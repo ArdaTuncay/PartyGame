@@ -1,0 +1,94 @@
+# ============================================================
+# KAOS — Unity uyumlu .gitignore
+# Kaynak: OYUN_VIZYONU.md Bölüm 12.1 + github/gitignore Unity şablonu
+# Unity projesi deponun KÖK klasöründe olduğu için yollar "/" ile başlar.
+# ============================================================
+
+# --- Unity'nin kendi ürettiği klasörler (asla commitlenmez) ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Unity'nin otomatik ürettiği asset'ler
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+/[Aa]ssets/StreamingAssets/aa/*
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.app
+mono_crash.*
+
+# Multiplayer Play Mode / ParrelSync klon klasörleri
+/[Ll]ibrary/VP/
+*_clone_*/
+*_clone/
+.clone
+
+# Burst / IL2CPP hata ayıklama çıktıları
+/[Bb]uild*_BurstDebugInformation_DoNotShip/
+/[Bb]uild*_BackUpThisFolder_ButDontShipItWithYourGame/
+
+# --- IDE ve editör dosyaları ---
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# --- İşletim sistemi çöpleri ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# --- GİZLİ ANAHTARLAR (asla commitlenmez) ---
+# Photon App ID'nin saklandığı Photon ayar dosyası.
+# Not: Faz 2'de bu dosyanın tam yolu doğrulanacak ve gerekirse kural güncellenecek.
+**/PhotonAppSettings.asset
+**/PhotonAppSettings.asset.meta
+# Genel gizli dosya kalıpları
+.env
+.env.*
+*.secret
+*.secrets
+*.key
+*.pem
+*.pfx
+secrets/
+[Ss]ecrets.json
+**/LocalSecrets/
+# Steamworks yerel ayarları (ileride)
+steam_appid.txt
+
+# --- Claude Code yerel ayarları ---
+.claude/settings.local.json
