@@ -45,11 +45,11 @@ Adım tanımları: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) Bölüm 6.0 (ön
 | Ö1 Kod derlemeleri (asmdef) | ✅ | `Kaos.Runtime` (+ testlerin iç üyelere erişimi). Test derlemeleri, boş derleme Console'a uyarı yazdığı için ilk testlerle (Ö2, Ö3) eklendi |
 | Ö2 Girdi eylemleri | ✅ | `ScriptableObjects/Input/KaosControls.inputactions` (Gameplay: Move/Jump/Grab + UI). Şablonun ortak `InputSystem_Actions`'ı kaldırıldı. EditMode 14/14 |
 | Ö3 Girdi okuyucu | ✅ | `InputFrame`, `InputFrameBuilder`, `ButtonLatch`, `PlayerInputReader`. EditMode 25/25, PlayMode 4/4 (iki oyuncu yalnızca kendi cihazını okuyor). Yan bulgu: MCP PlayMode testi Domain Reload ayarını diske geçici yazıyor → düzeltildi, F01 sık hatalar tablosunda |
-| Ö4 Hareket ayarları ve hesabı | ⬜ | |
-| Ö5 Oda kodu | ⬜ | |
-| Ö6 Katmanlar | ⬜ | |
-| Ö7 Menü metinleri | ⬜ | |
-| Ö8 Geliştirici menüsü (ağsız) | ⬜ | |
+| Ö4 Hareket ayarları ve hesabı | ✅ | `CharacterMovementSettings` + `DefaultMovement.asset` (7 / 40 / 25 / 0,6 / 720°), saf C# `CharacterMotor`. EditMode 37/37 |
+| Ö5 Oda kodu | ✅ | `RoomCode` (6 hane, baştaki sıfırlar korunur, boşluklu yazım kabul). EditMode 53/53 |
+| Ö6 Katmanlar | ✅ | Ground (8), Player (9), Grabbable (10); kod adla erişir (`GameLayers`). Sandbox zemini Ground |
+| Ö7 Menü metinleri | ✅ | `UI` tablosuna 14 `devlobby.*` anahtarı (TR/EN). Kalıcı test: her anahtarın her dilde karşılığı dolu |
+| Ö8 Geliştirici menüsü (ağsız) | ✅ | `Scenes/DevLobby.unity` (Build listesinde 1. sahne) + `DevLobbyMenu`. TR/EN, gamepad odağı sarı. EditMode 59/59, PlayMode 9/9. Ekran görüntüleri: `Temp/UIReview/` (depoya girmez). Görsel cila bilerek yok (Öneri D: geçici menü, Faz 9'da değişir) |
 | 2 Fusion SDK içe aktarma | ⏸️ | İndirme: Fusion 2 SDK |
 | 3 App ID | ⏸️ | Photon hesabı gerekir |
 | 4 Multiplayer Play Mode sanal oyuncular | ⏭️ | Paket kurulu; test edecek ağ olmadığı için Fusion gelince açılır |
