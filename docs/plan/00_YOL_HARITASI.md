@@ -4,6 +4,7 @@
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
 > Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-24 (Faz 0 tamamlandı) · Durum: **Faz 0 ✅ tamamlandı, sırada Faz 1**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
+> **Nerede kaldık?** → [GUNCEL_DURUM.md](../../GUNCEL_DURUM.md) (her oturum sonunda güncellenir).
 > **2026-11-24'ten beri indirmesiz çalışılıyor:** ne yapıldı / ne bekliyor → [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md) (en güncel hâli en son faz dalında)
 
 ---

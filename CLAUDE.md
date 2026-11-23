@@ -1,10 +1,16 @@
 # CLAUDE.md — KAOS projesi çalışma talimatı
 
 ## Her oturumun başında
-1. `OYUN_VIZYONU.md` dosyasını oku (ana vizyon; kararlar kesindir).
-2. `docs/plan/00_YOL_HARITASI.md` dosyasını oku; hangi fazda olduğumuzu ve sıradaki adımı bul.
-3. Aktif fazın plan dosyasını (`docs/plan/FNN_*.md`) ve `docs/kararlar/` altındaki kayıtları oku.
-4. `docs/plan/HATIRLATMALAR.md` listesine göz at.
+1. **`GUNCEL_DURUM.md` dosyasını oku:** nerede kaldığımızı, açık dalı ve sıradaki işi söyler. Sohbet buradan başlar.
+2. `OYUN_VIZYONU.md` dosyasını oku (ana vizyon; kararlar kesindir).
+3. `docs/plan/00_YOL_HARITASI.md` dosyasını oku; hangi fazda olduğumuzu ve sıradaki adımı bul.
+4. Aktif fazın plan dosyasını (`docs/plan/FNN_*.md`) ve `docs/kararlar/` altındaki kayıtları oku.
+5. `docs/plan/HATIRLATMALAR.md` listesine göz at.
+
+## Her oturumun sonunda (kapanış)
+- **`GUNCEL_DURUM.md` güncellenir:** tarih, açık dal, aşama, test sayıları, yapılanlar, eksikler, sıradaki iş.
+- İndirmesiz çalışma sürdükçe `docs/plan/INDIRMESIZ_CALISMA.md` de güncellenir.
+- Commit (`plan:`) + push; proje sahibine kısa rapor (yapılan, kalan, onun yapması gereken).
 
 ## Proje sahibiyle iletişim
 - Proje sahibinin Unity ve C# deneyimi çok az. **Her şey Türkçe ve adım adım** anlatılır.

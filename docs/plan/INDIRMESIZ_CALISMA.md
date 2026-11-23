@@ -5,6 +5,8 @@
 > **Kural:** Bu dönemde hiçbir şey indirilmez ve kurulmaz (CLAUDE.md). İndirme gerektiren her iş aşağıda
 > "⏸️ İndirme bekliyor" olarak, neyin indirileceğiyle birlikte yazılır.
 > Bu dosya her adımdan sonra güncellenir; en güncel hâli **en son açılan faz dalındadır** (aşağıdaki "Dallar" tablosu).
+> Kısa özet ve sıradaki iş: kök klasördeki [GUNCEL_DURUM.md](../../GUNCEL_DURUM.md).
+> **2026-11-24 oturum sonu:** Faz 1-3'ün indirmesiz adımları bitti; Faz 4 başlanmadı (sıradaki).
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
