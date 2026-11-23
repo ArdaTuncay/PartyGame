@@ -1,7 +1,7 @@
 # Faz 0 — Kurulum
 
 > **Dal:** `faz-00-kurulum` · **Etiket:** `v0.0-faz00` · **Tahmini süre:** 1-2 oturum (3-6 saat)
-> **Bağımlılık:** Yok · **Durum:** 🔨 Devam ediyor (onay 2026-11-23)
+> **Bağımlılık:** Yok · **Durum:** ✅ Tamamlandı (2026-11-24 · PR #1 `main`'e birleştirildi · etiket `v0.0-faz00`)
 >
 > **2026-11-23 kararlarının bu plana etkisi** (`docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md`):
 > - Unity sürümü **6000.3.8f1** (kurulu olan). Yükseltme yok → Adım 4 kapandı.
@@ -17,7 +17,8 @@
 
 ## 0. İlerleme (son güncelleme: 2026-11-24, 2. oturum)
 
-> **Sıradaki oturum buradan başlar.** Dal: `faz-00-kurulum`.
+> **Faz 0 kapandı.** Sıradaki faz: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) (proje sahibinin onayıyla başlar).
+> Aşağıdaki "Her çalışma oturumunda geçerli notlar" sonraki fazlarda da geçerlidir.
 
 | Adım | Durum | Not |
 |---|---|---|
@@ -37,7 +38,7 @@
 | 16 MCP for Unity | ✅ | `com.coplaydev.unity-mcp` v10.3.0, git adresiyle `manifest.json`'a eklendi (onaylı), hatasız derlendi |
 | 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez). **2026-11-24 düzeltmesi:** kayıt büyük harfli `C:/...` yoluna yazılmıştı; VS Code klasörü küçük harfli `c:/...` ile açtığı için Claude Code bunu ayrı proje sayıyor ve araçlar yüklenmiyordu. Kayıt küçük harfli yola da eklendi (aşağıdaki nota bak) |
 | 18 Bağlantı testi | ✅ | 2026-11-24: yol harfi düzeltmesinden sonra araçlar aynı oturumda yüklendi. MCP ile: aktif sahne = Sandbox; `MCP_Test_Kupu` (kırmızı, Rigidbody) `0,3,0`'da oluşturuldu; Play'de y=0,5'e (zemin üstü) düştü; Console 0 hata/0 uyarı; küp silindi, sahne kaydedildi. URP kendiliğinden ışığa `UniversalAdditionalLightData` ekledi ve `Mobile_RPAsset`'i 13. sürüme yükseltti (kırık Volume Profile bağlantısını temizledi; `HATIRLATMALAR.md` #5) |
-| 19 Fazı kapat | ⏭️ **Sıradaki** | "Bitti" listesi doğrulandı (Bölüm 9). PR → proje sahibi birleştirir → `v0.0-faz00` etiketi |
+| 19 Fazı kapat | ✅ | "Bitti" listesi doğrulandı (Bölüm 9). PR #1 proje sahibi tarafından birleştirildi (`516a954`), `v0.0-faz00` etiketi bu commit'e atıldı ve gönderildi |
 
 ### Kurulum betiği
 Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` commit'i).
@@ -48,7 +49,7 @@ Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` com
    **VS Code yeniden yüklenip yeni sohbet açılır** (MCP araçları oturum başında yüklenir). Yeni oturumda UnityMCP araçları görünmeli
    (`ToolSearch` ile "UnityMCP" aranınca `mcp__UnityMCP__...` araçları çıkmalı).
 3. ✅ Adım 18 bağlantı testi → commit `kurulum: MCP for Unity bağlantısı test edildi` (2026-11-24).
-4. Adım 19: PR (`faz-00-kurulum` → `main`), proje sahibi GitHub'da birleştirir, sonra `v0.0-faz00` etiketi ve yol haritasında Faz 0 ✅.
+4. ✅ Adım 19: PR #1 birleştirildi, `v0.0-faz00` etiketi atıldı, yol haritasında Faz 0 ✅ (2026-11-24).
 
 **Her çalışma oturumunda geçerli notlar**
 - Unity açık olmalı ve `Window > MCP for Unity > Toggle MCP Window` (`Ctrl+Shift+M`) penceresinde sunucu
@@ -372,14 +373,14 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 
 ## 9. "Bitti" tanımı
 
-> 2026-11-24 kontrolü: ilk beş madde dosyalardan ve MCP ile doğrulandı.
+> 2026-11-24 kontrolü: ilk beş madde dosyalardan ve MCP ile doğrulandı; altıncısı PR #1 birleşince tamamlandı.
 
 - [x] Unity 6.3 LTS (6000.3.8f1) ile proje depo kökünde hatasız açılıyor, Console temiz (0 hata, 0 uyarı).
 - [x] Asset Serialization = Force Text, Visible Meta Files, Input System (New) aktif.
 - [x] Paketler kurulu (Cinemachine 3 karar gereği Faz 2'de); `Assets/_Project/` yapısı ve `Sandbox` sahnesi var.
 - [x] GitHub'da Unity dosyaları var, `Library/`/`Temp/`/`Logs/`/`UserSettings/` yok.
 - [x] `claude mcp list` → UnityMCP bağlı; MCP ile küp oluşturma/Play/silme testi başarılı.
-- [ ] `main`'e birleştirildi, `v0.0-faz00` etiketi atıldı.
+- [x] `main`'e birleştirildi, `v0.0-faz00` etiketi atıldı.
 
 ## 10. Commit mesajı önerileri
 

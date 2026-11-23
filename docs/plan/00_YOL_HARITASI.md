@@ -2,7 +2,7 @@
 
 > Bu dosya tüm fazların listesi, sırası, bağımlılıkları ve "bitti" tanımlarıdır.
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
-> Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-23 (kararlar işlendi) · Durum: **Faz 0 devam ediyor**
+> Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-24 (Faz 0 tamamlandı) · Durum: **Faz 0 ✅ tamamlandı, sırada Faz 1**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
 
 ---
@@ -11,7 +11,7 @@
 
 | Faz | Plan dosyası | Dal | Etiket | Durum |
 |---|---|---|---|---|
-| 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | 🔨 Devam ediyor |
+| 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | ✅ Tamamlandı (2026-11-24, PR #1) |
 | 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | ⬜ |
 | 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | ⬜ |
 | 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | ⬜ |
