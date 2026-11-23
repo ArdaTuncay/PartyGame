@@ -9,3 +9,4 @@
 | 2 | Karakter teması (vizyon 14.1) ve oyunun adı (14.2) kararı | Faz 12'den önce | ⬜ | `KAOS` şimdilik geçici ad. |
 | 3 | Aynı ekranda yerel oyun modu (vizyon 14.4) | MVP'den (Faz 10) sonra | ⬜ | Girdi sistemi Faz 1'den itibaren buna hazır kuruluyor. |
 | 4 | Host göçü (host ayrılınca maçın devam etmesi) | MVP'den sonra, istenirse | ⬜ | MVP'de host ayrılınca maç biter. |
+| 5 | `PC_RPAsset`'in **Volume Profile** alanı silinmiş `SampleSceneProfile`'ı gösteriyor (kırık bağlantı; `Mobile_RPAsset`'te Unity temizledi) | Faz 11 (post-processing) | ⬜ | Zararsız: proje varsayılanı `DefaultVolumeProfile` geçerli. Faz 11'de yeni efekt profili atanırken bu alan da düzeltilir. Yer: `Assets/Settings/PC_RPAsset.asset` > Inspector > `Volumes > Volume Profile`. |
