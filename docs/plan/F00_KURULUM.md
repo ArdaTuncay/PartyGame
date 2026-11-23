@@ -15,6 +15,55 @@
 
 ---
 
+## 0. İlerleme (son güncelleme: 2026-11-24, 2. oturum)
+
+> **Sıradaki oturum buradan başlar.** Dal: `faz-00-kurulum`.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 0 Çalışma klasörü | ✅ | VS Code `...\PartyGame\PartyGame` klasöründe |
+| 1 Faz dalı | ✅ | `faz-00-kurulum` |
+| 2 Unity CLI | ⏭️ Atlandı | Gerek kalmadı; şablon editörün içinde (karar kaydı) |
+| 3 Lisans | ✅ | İlk komut satırı denemesi lisans yüzünden durdu (çıkış 198; Hub'da oturum yoktu). Proje sahibi Hub'a giriş yaptı → lisans yenilendi (2026-11-23) |
+| 4 Sürüm | ✅ | 6000.3.8f1 (karar). Yükseltme: `HATIRLATMALAR.md` #1 |
+| 5 VS Code Unity eklentisi | ⬜ | Proje sahibi, istediğinde (eklenti indirmesidir) |
+| 6 Proje dosyaları | ✅ | Şablon `urp-blank` 17.0.14 içeriği köke kopyalandı (şablonun `Library`'si alınmadı; Readme/TutorialInfo silindi), `ProjectVersion.txt` eklendi; Hub'dan hatasız açıldı |
+| 7 Editörü aç | ✅ | Hub > `Add project from disk` > aç. Console'da derleme hatası yok. Pipeline paketi yok (karar) |
+| 8 Proje ayarları | ✅ | Force Text, Visible Meta Files, Input System (New), Linear, `KAOS Studio`/`KAOS`, Run In Background: editör açıldıktan sonra dosyadan doğrulandı |
+| 9 Paketler | ✅ | Hepsi editöre gömülü sürümlerden kuruldu; internetten yalnızca 11,5 KB paket listesi indi (`upm.log`). URP 17.3.0, Input System 1.18.0, Localization 1.5.8 (+Addressables 2.8.1), MPPM 2.0.1, VS bağlantısı 2.0.26, Test Framework 1.6.0, uGUI 2.0.0 + modüller. **Cinemachine 3 Faz 2'de** (indirme, onay gerekir) |
+| 10-13 TMP, klasörler, Sandbox, Localization | ✅ | Kurulum betiği Hub'dan ilk açılışta kendiliğinden çalıştı. Sandbox (Build listesinde tek sahne), SampleScene silindi, tr/en + proje dili tr + `UI` tablosu (`menu.play` = Oyna/Play), TMP Essential Resources. Localization, Addressables ayarlarını `Assets/AddressableAssetsData` altına kurdu (normal). Betik ve asmdef silindi |
+| 14 İlk Unity commit'i | ✅ | `kurulum: Sandbox sahnesi, TR/EN yerelleştirme iskeleti ve TMP kaynakları eklendi` |
+| 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
+| 16 MCP for Unity | ✅ | `com.coplaydev.unity-mcp` v10.3.0, git adresiyle `manifest.json`'a eklendi (onaylı), hatasız derlendi |
+| 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez). **2026-11-24 düzeltmesi:** kayıt büyük harfli `C:/...` yoluna yazılmıştı; VS Code klasörü küçük harfli `c:/...` ile açtığı için Claude Code bunu ayrı proje sayıyor ve araçlar yüklenmiyordu. Kayıt küçük harfli yola da eklendi (aşağıdaki nota bak) |
+| 18 Bağlantı testi | ✅ | 2026-11-24: yol harfi düzeltmesinden sonra araçlar aynı oturumda yüklendi. MCP ile: aktif sahne = Sandbox; `MCP_Test_Kupu` (kırmızı, Rigidbody) `0,3,0`'da oluşturuldu; Play'de y=0,5'e (zemin üstü) düştü; Console 0 hata/0 uyarı; küp silindi, sahne kaydedildi. URP kendiliğinden ışığa `UniversalAdditionalLightData` ekledi ve `Mobile_RPAsset`'i 13. sürüme yükseltti (kırık Volume Profile bağlantısını temizledi; `HATIRLATMALAR.md` #5) |
+| 19 Fazı kapat | ⏭️ **Sıradaki** | "Bitti" listesi doğrulandı (Bölüm 9). PR → proje sahibi birleştirir → `v0.0-faz00` etiketi |
+
+### Kurulum betiği
+Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` commit'i).
+
+### Sıradaki iş
+1. ✅ Sunucu başlatıldı, Unity bağlı, Claude Code kaydı ✔ Connected (2026-11-23).
+2. ✅ (2026-11-24) Yol harfi sorunu bulundu ve düzeltildi: UnityMCP artık hem `C:/...` hem `c:/...` proje kaydında var.
+   **VS Code yeniden yüklenip yeni sohbet açılır** (MCP araçları oturum başında yüklenir). Yeni oturumda UnityMCP araçları görünmeli
+   (`ToolSearch` ile "UnityMCP" aranınca `mcp__UnityMCP__...` araçları çıkmalı).
+3. ✅ Adım 18 bağlantı testi → commit `kurulum: MCP for Unity bağlantısı test edildi` (2026-11-24).
+4. Adım 19: PR (`faz-00-kurulum` → `main`), proje sahibi GitHub'da birleştirir, sonra `v0.0-faz00` etiketi ve yol haritasında Faz 0 ✅.
+
+**Her çalışma oturumunda geçerli notlar**
+- Unity açık olmalı ve `Window > MCP for Unity > Toggle MCP Window` (`Ctrl+Shift+M`) penceresinde sunucu
+  çalışıyor olmalı. Değilse `Start Server`, sonra gerekirse `Start Session`.
+- UnityMCP kaydı **Local** kapsamda, `.../PartyGame/PartyGame` proje yoluna bağlı.
+  Claude Code bu klasörde açılmalı; üst klasörde açılırsa UnityMCP görünmez (`claude mcp get UnityMCP` de bulamaz).
+- **Yol harfi tuzağı:** Claude Code yerel kayıtları yolun yazımına göre tutar; `C:/...` ve `c:/...` ayrı projedir.
+  Terminaldeki CLI büyük harf, VS Code küçük harf kullanıyor. MCP kaydı yeniden yapılırsa (ör. Unity'de `Configure`'a
+  tekrar basılırsa) küçük harfli yola da eklenmeli:
+  `cmd /c "cd /d c:\Users\ardat\Desktop\Projects\PartyGame\PartyGame && claude mcp add --transport http --scope local UnityMCP http://127.0.0.1:8080/mcp"`.
+  Kontrol: `~/.claude.json` içinde `projects` altında iki yazımda da `UnityMCP` olmalı.
+- Editör açıkken komut satırı (batchmode) aynı projeyi açamaz.
+
+---
+
 ## 1. Fazın amacı
 
 Oyun kodu yazmadan önce sağlam bir zemin kurmak: doğru Unity sürümü, deponun kök klasöründe
@@ -246,7 +295,9 @@ Claude CLI/eval ile yapar; elle yol da yazılı:
 ### Adım 16 — MCP for Unity paketini ekle
 - **Claude:** Güncel README'den kararlı sürüm etiketini doğrular. `main` kanalı tercih edilir
   (yeni sürümler önce `beta`'ya gelir). Git adresi:
-  `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (veya doğrulanmış `#vX.Y.Z` etiketi).
+  `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.3.0`
+  (2026-11-23 kontrolü: son kararlı sürüm **v10.3.0**, 2026-10-04. Deponun varsayılan dalı artık `beta`;
+  README hâlâ `#main` / `#v10.0.0` gösteriyor. Sabit etiket her bilgisayarda aynı sürümü kurar.)
 - **Elle yol:** `Window > Package Management > Package Manager` > sol üstteki **`+`** > `Install package from git URL...`
   > adresi yapıştır > `Install`.
 - **Test:** Package Manager'da "MCP for Unity" görünmeli; üst menüde **`Window > MCP for Unity`** çıkmalı.
@@ -313,6 +364,7 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 | `uv Not Found` | uv kurulu değil ya da birden fazla uv | Adım 15; "Choose UV Install Location" |
 | `Claude Not Found` | Unity, `claude.exe`'yi bulamıyor | "Choose Claude Location"; `where claude` |
 | `claude mcp list`'te UnityMCP yok | Kayıt yapılmadı ya da Claude yeniden başlatılmadı | `Configure`'a tekrar bas, Claude Code'u yeniden aç |
+| CLI'da UnityMCP ✔ Connected ama VS Code'daki Claude'da MCP araçları yok | Kayıt `C:/...` yoluna yapılmış, VS Code `c:/...` kullanıyor (ayrı proje sayılıyor) | Bölüm 0 "Yol harfi tuzağı" notundaki `cmd /c ... claude mcp add ...` komutu, sonra VS Code'u yeniden yükle |
 | "No Unity Instances Found" | Unity kapalı ya da sunucu durmuş | Unity açık mı? `Restart Server` |
 | Port 8080 kullanımda | Başka program (ör. Tailscale) | MCP ayarlarından portu değiştir (ör. 8090) |
 | `fatal: not in a git directory` (MCP) | Git güvenlik ayarı | `git config --global --add safe.directory "C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame"` |
@@ -320,11 +372,13 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 
 ## 9. "Bitti" tanımı
 
-- [ ] Unity 6.3 LTS ile proje depo kökünde hatasız açılıyor, Console temiz.
-- [ ] Asset Serialization = Force Text, Visible Meta Files, Input System (New) aktif.
-- [ ] Paketler kurulu; `Assets/_Project/` yapısı ve `Sandbox` sahnesi var.
-- [ ] GitHub'da Unity dosyaları var, `Library/`/`Temp/`/`Logs/`/`UserSettings/` yok.
-- [ ] `claude mcp list` → UnityMCP bağlı; MCP ile küp oluşturma/Play/silme testi başarılı (veya B planı kayıtlı).
+> 2026-11-24 kontrolü: ilk beş madde dosyalardan ve MCP ile doğrulandı.
+
+- [x] Unity 6.3 LTS (6000.3.8f1) ile proje depo kökünde hatasız açılıyor, Console temiz (0 hata, 0 uyarı).
+- [x] Asset Serialization = Force Text, Visible Meta Files, Input System (New) aktif.
+- [x] Paketler kurulu (Cinemachine 3 karar gereği Faz 2'de); `Assets/_Project/` yapısı ve `Sandbox` sahnesi var.
+- [x] GitHub'da Unity dosyaları var, `Library/`/`Temp/`/`Logs/`/`UserSettings/` yok.
+- [x] `claude mcp list` → UnityMCP bağlı; MCP ile küp oluşturma/Play/silme testi başarılı.
 - [ ] `main`'e birleştirildi, `v0.0-faz00` etiketi atıldı.
 
 ## 10. Commit mesajı önerileri
@@ -339,6 +393,6 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 ## 11. Belirsizlikler (fazın başında doğrulanacak)
 
 - ~~6000.3 serisinin en güncel yama numarası~~ → 6000.3.8f1 ile devam (yükseltme `HATIRLATMALAR.md` #1).
-- MCP for Unity'nin `main` kanalındaki kararlı sürüm etiketi (README v10.0.x, sürümler sayfası v10.3.0 gösteriyor).
+- ~~MCP for Unity'nin kararlı sürüm etiketi~~ → `v10.3.0` (2026-11-23, GitHub releases).
 - MCP kaydının Claude Code'da hangi kapsamda (kullanıcı/proje) yapıldığı; proje kapsamındaysa `.mcp.json` commitlenebilir (yalnızca `localhost` adresi içerir).
 - URP şablonunda Input System'in hazır gelip gelmediği ve varsayılan `InputSystem_Actions` dosyası.
