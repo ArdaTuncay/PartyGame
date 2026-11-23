@@ -19,6 +19,7 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 |---|---|---|---|
 | 1 | `faz-01-photon-fusion` | `main` (`v0.0-faz00`) | ❌ Hayır: Fusion SDK adımları bekliyor |
 | 2 | `faz-02-karakter-hissi` | `faz-01-photon-fusion` | ❌ Hayır: Faz 1 + Fusion + Cinemachine bekliyor |
+| 3 | `faz-03-tut-firlat` | `faz-02-karakter-hissi` | ❌ Hayır: Faz 2 + Fusion bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -79,3 +80,22 @@ Adım tanımları: [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) Bölüm 6.0 (�
 | 8 Test parkuru | 🔶 Kısmen | Ö3: parkur ✅. "10 dakika oyna" ve ayar iyileştirmesi karakter gelince |
 | 9 Görsel geri bildirim | ✅ | Ö2: `CharacterVisual` (EditMode 77/77, PlayMode 11/11). Gerçek karaktere takılması gövdeyle birlikte |
 | 10 Fazı kapat | ⏸️ | Yukarıdakiler bitince |
+
+---
+
+## 5. Faz 3: Tut, fırlat, sersemleme (dal: `faz-03-tut-firlat`)
+
+Adım tanımları: [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) Bölüm 6.0 ve 6.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Dal ve ayar varlığı | ✅ | `faz-02`'nin üstüne; `DefaultGrabThrow.asset` |
+| Ö2-Ö3 Hesaplar ve durum kuralları | ✅ | `ThrowMath`, `GrabTargeting`, `GrabRules`, `CharacterActionState`. EditMode 114/114 |
+| 2 Tutulabilir kutu (`GrabbableProp`) | ⏸️ | NetworkObject + NetworkRigidbody3D gerekir (Fusion) |
+| 3 Güç doldurma | 🔶 Kısmen | Hesap ✅; dolan halka görseli karakterle birlikte |
+| 4 Oyuncu tutma (ağ) | ⏸️ | Lag compensated arama (Fusion); seçim kuralı hazır |
+| 5 Fırlatma ve sersemleme | 🔶 Kısmen | Kurallar ve hız hesabı ✅; uçuş ve yıldız efekti gövdeyle |
+| 6 Kurtulma | 🔶 Kısmen | 8 basış ve 2,5 sn otomatik bırakma kuralı ✅. **2,5 sn için onayın bekleniyor** |
+| 7 Uç durumlar | 🔶 Kısmen | Kurallar seçildi (F03 Bölüm 6.0); ağ sırası ve bağlantı kopması Fusion ile |
+| 8 Gecikme testi | ⏸️ | Fusion + MPPM |
+| 9 Fazı kapat | ⏸️ | |

@@ -1,7 +1,7 @@
 # Faz 3 — Tut, Fırlat ve Sersemleme (Ağ Üzerinde)
 
 > **Dal:** `faz-03-tut-firlat` · **Etiket:** `v0.3-faz03` · **Tahmini süre:** 3-4 oturum
-> **Bağımlılık:** Faz 2 · **Durum:** ⬜
+> **Bağımlılık:** Faz 2 · **Durum:** 🔨 İndirmesiz ön adımlar (2026-11-24) · İlerleme: [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md)
 
 ---
 
@@ -46,6 +46,20 @@ Normal ──Tut──► Holding ──Fırlat──► Normal
 - Fırlatma gücü: Grab basılı tutuldukça 0→1 (0.8 sn'de dolar), hız = lerp(min 8, max 18) m/s, 35° yukarı açı.
 - Ayarlar `GrabThrowSettings` ScriptableObject'inde.
 - Fırlatılan oyuncu ağda Faz 2'deki yönteme göre (KCC: hızı biz uygularız / Rigidbody: impulse) uçar.
+
+## 6.0 İndirmesiz ön adımlar (2026-11-24 eklendi)
+
+> Dal `faz-03-tut-firlat`, `faz-02-karakter-hissi`'nin üstüne açıldı. Ağ (tutma araması, taşıma, fırlatılan
+> gövdenin uçuşu) yazılmadı; Bölüm 5'teki kurallar ve hesaplar saf C# olarak hazır.
+
+| Ön adım | Ne yapıldı |
+|---|---|
+| Ö1 Ayar dosyası (Adım 1) | `GrabThrowSettings` + `ScriptableObjects/Player/DefaultGrabThrow.asset`: 1,2 m, ön 90°, şarj 0,8 sn, 8-18 m/sn, 35°, sersem 1,2 sn, 8 basış, **2,5 sn otomatik bırakma (onayın bekleniyor; istemezsen 0 yap)** |
+| Ö2 Hesaplar | `ThrowMath` (basılı tutma → güç → hız/yön), `GrabTargeting` (menzildeki adaylardan önde en yakını) |
+| Ö3 Durum kuralları | `CharacterAction` + `CharacterActionState` (ağda saklanacak) + `GrabRules` (tut, fırlat, bırak, kurtul, in, sersem bitişi, otomatik bırakma) |
+
+**Seçilen uç durum kuralları (öneri, oynayınca değişebilir):** tutulan/uçan/elenmiş tutulamaz; sersem olan tutulabilir;
+birini tutan tutulursa elindekini bırakır. "Aynı anda karşılıklı tutma" ağ sırasıyla (host tick'i) çözülecek.
 
 ## 6. Adımlar
 ### Adım 1 — Dal ve ayar varlığı
