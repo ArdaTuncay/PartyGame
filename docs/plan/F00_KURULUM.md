@@ -15,6 +15,49 @@
 
 ---
 
+## 0. İlerleme (son güncelleme: 2026-11-23, 1. oturum)
+
+> **Sıradaki oturum buradan başlar.** Dal: `faz-00-kurulum`.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 0 Çalışma klasörü | ✅ | VS Code `...\PartyGame\PartyGame` klasöründe |
+| 1 Faz dalı | ✅ | `faz-00-kurulum` |
+| 2 Unity CLI | ⏭️ Atlandı | Gerek kalmadı; şablon editörün içinde (karar kaydı) |
+| 3 Lisans | ❗ **Bekliyor (proje sahibi)** | Batchmode `No valid Unity Editor license found` ile durdu (çıkış kodu 198). Sebep: Hub'da oturum yok (`Access token is unavailable`); Personal lisans dosyası 2026-03-18'den beri yenilenmemiş. **Çözüm:** Unity Hub'a giriş + `Preferences > Licenses`'ta aktif Unity Personal. |
+| 4 Sürüm | ✅ | 6000.3.8f1 (karar). Yükseltme: `HATIRLATMALAR.md` #1 |
+| 5 VS Code Unity eklentisi | ⬜ | Proje sahibi, istediğinde (eklenti indirmesidir) |
+| 6 Proje dosyaları | 🟡 Dosyalar hazır, editörde açılmadı | Şablon `com.unity.template.urp-blank` 17.0.14 içeriği (Assets, Packages, ProjectSettings) köke kopyalandı; şablonun `Library`'si alınmadı; Readme/TutorialInfo silindi |
+| 7 Editörü aç | ⬜ | Lisans bekliyor. Pipeline paketi kurulmuyor (karar) |
+| 8 Proje ayarları | 🟡 Dosyada yapıldı | Force Text ✅, Visible Meta ✅, Input System (New) ✅, Linear ✅ (şablondan); `KAOS Studio`/`KAOS`, Run In Background açık (elle). Editörde doğrulanacak |
+| 9 Paketler | 🟡 `manifest.json` yazıldı | Hepsi editörde gömülü sürümler (indirme yok): URP 17.3.0, Input System 1.18.0, Localization 1.5.8, MPPM 2.0.1, VS bağlantısı 2.0.26, Test Framework 1.6.0, uGUI 2.0.0 + tüm `com.unity.modules.*`. **Cinemachine 3 Faz 2'ye ertelendi** (gömülü değil → indirme, onay gerekir) |
+| 10-13 TMP, klasörler, Sandbox, Localization | 🟡 Betik hazır | Klasörler + `.gitkeep` oluşturuldu. Gerisini `Assets/_Project/Editor/KaosProjectSetup.cs` yapacak (aşağıya bak) |
+| 14 İlk Unity commit'i | ⬜ | Proje açılıp `.meta` dosyaları oluşunca |
+| 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
+| 16 MCP for Unity | ⬜ **İndirme → önce onay** | Adres `#v10.3.0` etiketine sabitlendi (Adım 16) |
+| 17-19 | ⬜ | Ön kontrol: `claude.exe` = `C:\Users\ardat\.local\bin\claude.exe`; port 8080 boş |
+
+### Kurulum betiği nasıl çalışır?
+- `Assets/_Project/Editor/KaosProjectSetup.cs` (+ `Kaos.Editor.Setup.asmdef`): klasörler, `Sandbox.unity`
+  (zemin 20×20, ışık, kamera `0,12,-10` / `55°`), Build listesi, SampleScene silme, Localization
+  (tr + en, proje dili tr, `UI` tablosu, `menu.play` = Oyna/Play), TMP Essential Resources.
+- **Yol A (Claude, editör kapalıyken):**
+  `"C:\Program Files\Unity\Hub\Editor\6000.3.8f1\Editor\Unity.exe" -batchmode -projectPath "C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame" -executeMethod KaosProjectSetup.Run -quit -logFile <scratchpad>/unity.log`
+  → günlükte `[KAOS] Kurulum tamamlandı.` aranır, çıkış kodu 0 olmalı.
+- **Yol B (proje sahibi Hub'dan açarsa):** `Sandbox.unity` yoksa betik kendiliğinden bir kez çalışır ve
+  "KAOS kurulumu — Kurulum tamamlandı" penceresi çıkar. Editör açıkken Yol A çalışmaz (aynı proje iki kez açılamaz).
+- Betik asmdef'in `defineConstraints` ayarıyla korunuyor: Localization paketi yoksa derlenmez → Safe Mode çıkmaz.
+- **Derleme henüz test edilmedi** (lisans yüzünden editör açılamadı). API adları gömülü paket kaynak kodundan doğrulandı.
+- İş bitince betik ve asmdef silinir, sonra Adım 14 commit'i.
+
+### Sıradaki oturumda ilk iş
+1. Proje sahibine sor: Hub girişi yapıldı mı, proje Hub'dan açıldı mı?
+2. Açılmadıysa Yol A; açıldıysa `Assets/_Project/Scenes/Sandbox.unity` var mı ve Console temiz mi kontrol et.
+3. Doğrula (ayarlar, paketler, `.meta` dosyaları, `git status`'ta Library yok) → betiği sil → Adım 14 commit + push.
+4. MCP for Unity indirmesi için onay iste (Adım 16-18).
+
+---
+
 ## 1. Fazın amacı
 
 Oyun kodu yazmadan önce sağlam bir zemin kurmak: doğru Unity sürümü, deponun kök klasöründe
@@ -246,7 +289,9 @@ Claude CLI/eval ile yapar; elle yol da yazılı:
 ### Adım 16 — MCP for Unity paketini ekle
 - **Claude:** Güncel README'den kararlı sürüm etiketini doğrular. `main` kanalı tercih edilir
   (yeni sürümler önce `beta`'ya gelir). Git adresi:
-  `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main` (veya doğrulanmış `#vX.Y.Z` etiketi).
+  `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.3.0`
+  (2026-11-23 kontrolü: son kararlı sürüm **v10.3.0**, 2026-10-04. Deponun varsayılan dalı artık `beta`;
+  README hâlâ `#main` / `#v10.0.0` gösteriyor. Sabit etiket her bilgisayarda aynı sürümü kurar.)
 - **Elle yol:** `Window > Package Management > Package Manager` > sol üstteki **`+`** > `Install package from git URL...`
   > adresi yapıştır > `Install`.
 - **Test:** Package Manager'da "MCP for Unity" görünmeli; üst menüde **`Window > MCP for Unity`** çıkmalı.
@@ -339,6 +384,6 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 ## 11. Belirsizlikler (fazın başında doğrulanacak)
 
 - ~~6000.3 serisinin en güncel yama numarası~~ → 6000.3.8f1 ile devam (yükseltme `HATIRLATMALAR.md` #1).
-- MCP for Unity'nin `main` kanalındaki kararlı sürüm etiketi (README v10.0.x, sürümler sayfası v10.3.0 gösteriyor).
+- ~~MCP for Unity'nin kararlı sürüm etiketi~~ → `v10.3.0` (2026-11-23, GitHub releases).
 - MCP kaydının Claude Code'da hangi kapsamda (kullanıcı/proje) yapıldığı; proje kapsamındaysa `.mcp.json` commitlenebilir (yalnızca `localhost` adresi içerir).
 - URP şablonunda Input System'in hazır gelip gelmediği ve varsayılan `InputSystem_Actions` dosyası.

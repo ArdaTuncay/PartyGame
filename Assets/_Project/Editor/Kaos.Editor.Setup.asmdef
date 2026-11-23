@@ -1,0 +1,30 @@
+{
+    "name": "Kaos.Editor.Setup",
+    "rootNamespace": "",
+    "references": [
+        "Unity.Localization",
+        "Unity.Localization.Editor",
+        "Unity.Addressables",
+        "Unity.Addressables.Editor",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "KAOS_HAS_LOCALIZATION"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.localization",
+            "expression": "1.5.0",
+            "define": "KAOS_HAS_LOCALIZATION"
+        }
+    ],
+    "noEngineReferences": false
+}
