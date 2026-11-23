@@ -1,0 +1,62 @@
+# İndirmesiz Çalışma Günlüğü
+
+> **Başlangıç:** 2026-11-24. Proje sahibinin isteği: "İndirmeden tamamlanabilecek adımlara başla, sonraki fazlara da
+> geçebilirsin; neleri yapıp yapmadığını bir md dosyasında not al."
+> **Kural:** Bu dönemde hiçbir şey indirilmez ve kurulmaz (CLAUDE.md). İndirme gerektiren her iş aşağıda
+> "⏸️ İndirme bekliyor" olarak, neyin indirileceğiyle birlikte yazılır.
+> Bu dosya her adımdan sonra güncellenir; en güncel hâli **en son açılan faz dalındadır** (aşağıdaki "Dallar" tablosu).
+
+**İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
+
+---
+
+## 1. Dallar
+
+Fazlar birbirine bağlı olduğu için her faz dalı bir öncekinin üstüne açılır ("üst üste dallar").
+Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
+
+| Faz | Dal | Neyin üstüne açıldı | `main`'e birleşebilir mi? |
+|---|---|---|---|
+| 1 | `faz-01-photon-fusion` | `main` (`v0.0-faz00`) | ❌ Hayır: Fusion SDK adımları bekliyor |
+
+**İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
+(`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
+
+---
+
+## 2. İndirme gelince yapılacaklar (öncelik sırasıyla)
+
+| # | Ne indirilecek | Neden | Hangi adımı açar |
+|---|---|---|---|
+| 1 | **Photon Fusion 2 SDK** (`.unitypackage`, Photon sitesinden; sürüm ve boyut indirme anında doğrulanır) | Ağ altyapısı | Faz 1 Adım 2, 3, 5, 7, 8, 10 |
+| 2 | Photon hesabı + App ID (dosya indirmez, web sitesi) | Fusion'ın bağlanması için | Faz 1 Adım 3 |
+| 3 | Fusion **Physics Addon** ve/veya **Simple KCC** eklentisi (küçük paketler) | Ağ fizik yöntemi denemesi | Faz 1 Adım 9 |
+| 4 | Unity 6000.3 son yaması (yaklaşık 10-15 GB) | Güvenlik ve hata düzeltmeleri (`HATIRLATMALAR.md` #1) | Fazlar arası bakım |
+
+---
+
+## 3. Faz 1: Photon Fusion 2 (dal: `faz-01-photon-fusion`)
+
+Adım tanımları: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) Bölüm 6.0 (ön adımlar Ö1-Ö8) ve 6 (Adım 1-11).
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Dal | ✅ | `faz-01-photon-fusion`, `main`'den (2026-11-24) |
+| Ö1 Kod derlemeleri (asmdef) | ⬜ | |
+| Ö2 Girdi eylemleri | ⬜ | |
+| Ö3 Girdi okuyucu | ⬜ | |
+| Ö4 Hareket ayarları ve hesabı | ⬜ | |
+| Ö5 Oda kodu | ⬜ | |
+| Ö6 Katmanlar | ⬜ | |
+| Ö7 Menü metinleri | ⬜ | |
+| Ö8 Geliştirici menüsü (ağsız) | ⬜ | |
+| 2 Fusion SDK içe aktarma | ⏸️ | İndirme: Fusion 2 SDK |
+| 3 App ID | ⏸️ | Photon hesabı gerekir |
+| 4 Multiplayer Play Mode sanal oyuncular | ⏭️ | Paket kurulu; test edecek ağ olmadığı için Fusion gelince açılır |
+| 5 NetworkRunner + bağlantı yöneticisi | ⏸️ | Fusion API'si gerekir |
+| 6 Geliştirici menüsü | ⬜ | Ekranı Ö8'de; ağ bağlantısı Adım 5'te |
+| 7 Ağ girdisi (`INetworkInput`) | ⏸️ | Fusion gerekir |
+| 8 Karakter ağ nesnesi | ⏸️ | Fusion gerekir |
+| 9 Ağ fizik denemesi | ⏸️ | Fusion + Physics Addon / KCC |
+| 10 Senkron testi | ⏸️ | Fusion gerekir |
+| 11 Fazı kapat | ⏸️ | Yukarıdakiler bitince |

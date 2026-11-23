@@ -4,6 +4,7 @@
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
 > Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-24 (Faz 0 tamamlandı) · Durum: **Faz 0 ✅ tamamlandı, sırada Faz 1**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
+> **2026-11-24'ten beri indirmesiz çalışılıyor:** ne yapıldı / ne bekliyor → [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md) (en güncel hâli en son faz dalında)
 
 ---
 
@@ -12,7 +13,7 @@
 | Faz | Plan dosyası | Dal | Etiket | Durum |
 |---|---|---|---|---|
 | 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | ✅ Tamamlandı (2026-11-24, PR #1) |
-| 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | ⬜ |
+| 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | 🔨 İndirmesiz ön adımlar (Fusion SDK bekliyor) |
 | 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | ⬜ |
 | 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | ⬜ |
 | 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | ⬜ |

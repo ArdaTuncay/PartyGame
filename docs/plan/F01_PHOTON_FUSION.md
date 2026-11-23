@@ -1,7 +1,7 @@
 # Faz 1 — Photon Fusion 2: Oda Kur / Katıl, Ağda Kapsül Hareketi
 
 > **Dal:** `faz-01-photon-fusion` · **Etiket:** `v0.1-faz01` · **Tahmini süre:** 3-5 oturum
-> **Bağımlılık:** Faz 0 · **Durum:** ⬜
+> **Bağımlılık:** Faz 0 · **Durum:** 🔨 İndirmesiz ön adımlar (2026-11-24) · İlerleme: [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md)
 >
 > 🔁 **Öneri A onaylandı (2026-11-23).** Bu plan eski Faz 2'dir; artık **Faz 1**. Ayrıntılı yeniden
 > düzenleme Faz 1'in başında, Fusion sürümü doğrulanınca yapılacak. Şimdiden bilinen değişiklikler:
@@ -60,6 +60,30 @@ bu kodla katılması ve 2-4 karakterin her ekranda akıcı ve aynı hareket etme
 - **SDK'yı indirmek:** https://doc.photonengine.com/fusion/current/getting-started/sdk-download → en yeni
   **Stable** sürüm (.unitypackage). Dosyayı `Downloads` klasöründe bırak, yolunu söyle.
 - 2-4 pencerede oynayıp gecikme/titreme olup olmadığını değerlendirmek.
+
+## 6.0 İndirmesiz ön adımlar (2026-11-24 eklendi)
+
+> Fusion SDK şimdilik indirilemediği için önce ağdan bağımsız parçalar yapılır; hepsi Faz 0'da kurulu paketlerle
+> çalışır. **Ağa bağlı karakter gövdesi (`FixedUpdateNetwork`) bilerek yazılmaz**, çünkü vizyon (Bölüm 12)
+> "önce tek oyunculu yazıp sonra ağ ekleme"yi yasaklıyor. Yazılan hesaplar saf C#'tır ve Fusion gelince aynen kullanılır.
+
+| Ön adım | Ne yapılır | Test | Commit |
+|---|---|---|---|
+| Ö1 Kod derlemeleri | `Scripts/Kaos.Runtime.asmdef`, `Scripts/Tests/EditMode` ve `Scripts/Tests/PlayMode` test derlemeleri | Console temiz; Test Runner'da derlemeler görünür | `kurulum: kod derlemeleri ve test klasörleri eklendi` |
+| Ö2 Girdi eylemleri | `ScriptableObjects/Input/KaosControls.inputactions`: `Gameplay` (Move, Jump, Grab) + `UI` haritası; şablonun genel (project-wide) girdi dosyası kaldırılır | EditMode testi: eylemler ve klavye/gamepad bağları var | `özellik: oyuncu girdi eylemleri (Move, Jump, Grab) tanımlandı` |
+| Ö3 Girdi okuyucu | `InputFrame` (tek adımlık girdi), `InputFrameBuilder` (kameraya göre yön), `PlayerInputReader` (oyuncu başına `PlayerInput`) | EditMode: yön çevirme; PlayMode: sanal klavyede W → ileri | `özellik: oyuncu başına girdi okuyucu eklendi` |
+| Ö4 Hareket | `CharacterMovementSettings` + `ScriptableObjects/Player/DefaultMovement.asset`, saf C# `CharacterMotor` | EditMode: hızlanma, yavaşlama, havada kontrol, dönüş | `özellik: karakter hareket hesabı ve ayarları eklendi` |
+| Ö5 Oda kodu | `RoomCode`: 6 haneli kod üretir, yazılan kodu doğrular | EditMode | `özellik: 6 haneli oda kodu üretici eklendi` |
+| Ö6 Katmanlar | `Ground`, `Player`, `Grabbable`; Sandbox zemini `Ground` katmanında | `Edit > Project Settings > Tags and Layers` | `kurulum: oyun katmanları eklendi` |
+| Ö7 Menü metinleri | `UI` tablosuna `devlobby.*` anahtarları (TR/EN) | `Window > Asset Management > Localization Tables` | `özellik: geliştirici menüsü metinleri eklendi` |
+| Ö8 Geliştirici menüsü | `Scenes/DevLobby.unity` + `DevLobbyMenu` (ağsız; "Oda Kur"/"Katıl" olay yayınlar, dinleyen yoksa "ağ henüz yok" der) | Play: düğmeler görünür, hatalı kodda uyarı çıkar | `özellik: geliştirici menüsü ekranı eklendi (ağ bağlantısız)` |
+
+**Plandan bilinçli sapmalar (gerekçeli):**
+1. Girdi dosyası eski plandaki `Settings/Input` yerine **`ScriptableObjects/Input`** altında: vizyonun klasör listesinde
+   `Settings` yok; `.inputactions` dosyası zaten bir ScriptableObject.
+2. **"Generate C# Class" kullanılmıyor:** oluşturulan sınıf tek, ortak bir girdi kopyası kullanmaya iter. `PlayerInput`
+   bileşeni ise her oyuncuya kendi kopyasını verir (CLAUDE.md: girdi oyuncu başına; ileride aynı ekranda yerel oyun).
+3. **Multiplayer Play Mode sanal oyuncuları (Adım 4) Fusion gelince açılır:** paket kurulu ama şimdilik test edecek ağ yok.
 
 ## 6. Adımlar
 
