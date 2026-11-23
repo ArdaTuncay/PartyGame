@@ -54,7 +54,7 @@ Adım tanımları: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) Bölüm 6.0 (ön
 | 3 App ID | ⏸️ | Photon hesabı gerekir |
 | 4 Multiplayer Play Mode sanal oyuncular | ⏭️ | Paket kurulu; test edecek ağ olmadığı için Fusion gelince açılır |
 | 5 NetworkRunner + bağlantı yöneticisi | ⏸️ | Fusion API'si gerekir |
-| 6 Geliştirici menüsü | ⬜ | Ekranı Ö8'de; ağ bağlantısı Adım 5'te |
+| 6 Geliştirici menüsü | 🔶 Kısmen | Ekran ✅ (Ö8). "Ayrıl" düğmesi ve ağ bağlantısı ⏸️ Adım 5 ile (bağlantı yöneticisi `HostRequested`/`JoinRequested` olaylarını dinleyecek, sonucu `ShowRoomCode`/`ShowError` ile bildirecek) |
 | 7 Ağ girdisi (`INetworkInput`) | ⏸️ | Fusion gerekir |
 | 8 Karakter ağ nesnesi | ⏸️ | Fusion gerekir |
 | 9 Ağ fizik denemesi | ⏸️ | Fusion + Physics Addon / KCC |
