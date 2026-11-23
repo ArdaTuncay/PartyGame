@@ -23,6 +23,11 @@ namespace Kaos.Tests.EditMode
             Assert.That(settings.Deceleration, Is.GreaterThan(0f), "deceleration");
             Assert.That(settings.AirControl, Is.InRange(0f, 1f), "airControl");
             Assert.That(settings.TurnSpeed, Is.GreaterThan(0f), "turnSpeed");
+            Assert.That(settings.JumpHeight, Is.GreaterThan(0f), "jumpHeight");
+            Assert.That(settings.Gravity, Is.LessThan(0f), "gravity aşağı doğru olmalı");
+            Assert.That(settings.CoyoteTime, Is.GreaterThanOrEqualTo(0f), "coyoteTime");
+            Assert.That(settings.JumpBufferTime, Is.GreaterThanOrEqualTo(0f), "jumpBufferTime");
+            Assert.That(settings.GroundIgnoreAfterJump, Is.GreaterThanOrEqualTo(0f), "groundIgnoreAfterJump");
         }
     }
 }

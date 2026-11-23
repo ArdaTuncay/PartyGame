@@ -5,7 +5,6 @@ namespace Kaos.Player
     /// <summary>
     /// Karakter hareketinin ayarları. Sayılar Inspector'dan değiştirilip denenebilir (oyun hissi ayarı Faz 2'de).
     /// Ağ oyununda herkes aynı ayar dosyasını kullanır; böylece host ile istemcinin hesabı aynı çıkar.
-    /// Zıplama ayarları Faz 2'de eklenecek.
     /// </summary>
     [CreateAssetMenu(fileName = "MovementSettings", menuName = "KAOS/Player/Movement Settings")]
     public sealed class CharacterMovementSettings : ScriptableObject
@@ -25,11 +24,48 @@ namespace Kaos.Player
         [Tooltip("Dönüş hızı (derece/saniye): karakter yeni yöne ne kadar çabuk döner.")]
         [Min(0f)] [SerializeField] private float turnSpeed = 720f;
 
+        [Header("Zıplama")]
+        [Tooltip("Zıplama yüksekliği (metre).")]
+        [Min(0f)] [SerializeField] private float jumpHeight = 1.6f;
+
+        [Tooltip("Yerçekimi (m/sn², eksi sayı). -30 hızlı çıkış, hızlı iniş verir; zıplama 'yüzer gibi' olmaz.")]
+        [SerializeField] private float gravity = -30f;
+
+        [Tooltip("Kenardan düştükten sonra zıplamanın hâlâ kabul edildiği süre (sn). 'Bastım ama zıplamadı' hissini önler.")]
+        [Min(0f)] [SerializeField] private float coyoteTime = 0.1f;
+
+        [Tooltip("Yere değmeden hemen önce basılan zıplamanın hatırlandığı süre (sn).")]
+        [Min(0f)] [SerializeField] private float jumpBufferTime = 0.1f;
+
+        [Tooltip("Zıpladıktan sonra yer kontrolünün yok sayıldığı süre (sn). Çift zıplamayı önler.")]
+        [Min(0f)] [SerializeField] private float groundIgnoreAfterJump = 0.1f;
+
         public float MaxSpeed => maxSpeed;
         public float Acceleration => acceleration;
         public float Deceleration => deceleration;
         public float AirControl => airControl;
         public float TurnSpeed => turnSpeed;
+        public float JumpHeight => jumpHeight;
+        public float Gravity => gravity;
+        public float CoyoteTime => coyoteTime;
+        public float JumpBufferTime => jumpBufferTime;
+        public float GroundIgnoreAfterJump => groundIgnoreAfterJump;
+
+        private void OnValidate()
+        {
+            // Yerçekimi aşağı doğru olmalı; yanlışlıkla 0 ya da artı girilirse karakter uçup gider.
+            gravity = Mathf.Min(gravity, -0.1f);
+        }
+
+        /// <summary>Testlerde belirli zıplama değerleriyle ayar oluşturmak için.</summary>
+        internal void ConfigureJump(float jumpHeight, float gravity, float coyoteTime, float jumpBufferTime, float groundIgnoreAfterJump)
+        {
+            this.jumpHeight = jumpHeight;
+            this.gravity = gravity;
+            this.coyoteTime = coyoteTime;
+            this.jumpBufferTime = jumpBufferTime;
+            this.groundIgnoreAfterJump = groundIgnoreAfterJump;
+        }
 
         /// <summary>Testlerde belirli değerlerle ayar oluşturmak için.</summary>
         internal void Configure(float maxSpeed, float acceleration, float deceleration, float airControl, float turnSpeed)

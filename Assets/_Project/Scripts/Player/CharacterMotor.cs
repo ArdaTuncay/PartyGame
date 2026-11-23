@@ -4,9 +4,9 @@ using UnityEngine;
 namespace Kaos.Player
 {
     /// <summary>
-    /// Karakterin yatay hareket hesabı: şimdiki hız + girdi + adım süresi → yeni hız ve yeni yön.
-    /// Unity fiziğine dokunmaz ve durum tutmaz; aynı girdiye her seferinde aynı sonucu verir.
-    /// Bu sayede Fusion'ın tahmin ve yeniden hesaplama (resimulation) döngüsünde aynen kullanılabilir.
+    /// Karakterin hareket hesabı: şimdiki hız + girdi + adım süresi → yeni hız, yeni yön ve zıplama.
+    /// Unity fiziğine dokunmaz; tek durumu çağıranın tuttuğu JumpState'tir. Aynı girdiye her seferinde aynı sonucu
+    /// verir, bu sayede Fusion'ın tahmin ve yeniden hesaplama (resimulation) döngüsünde aynen kullanılabilir.
     /// Hızı uygulayan Unity bileşeni (karakter gövdesi) Fusion ile birlikte yazılacak.
     /// </summary>
     public sealed class CharacterMotor
@@ -22,7 +22,7 @@ namespace Kaos.Player
         }
 
         /// <summary>
-        /// Yeni hızı hesaplar. Dikey hız (zıplama ve yerçekimi) olduğu gibi korunur; o hesap Faz 2'de eklenecek.
+        /// Yeni yatay hızı hesaplar. Dikey hız olduğu gibi korunur; onu StepVertical hesaplar.
         /// </summary>
         /// <param name="velocity">Şimdiki hız (dünya koordinatı).</param>
         /// <param name="move">InputFrame.Move: dünya düzleminde istenen yön (uzunluğu en fazla 1).</param>
@@ -58,6 +58,53 @@ namespace Kaos.Player
 
             float targetYaw = Mathf.Atan2(move.x, move.y) * Mathf.Rad2Deg;
             return Mathf.MoveTowardsAngle(yawDegrees, targetYaw, _settings.TurnSpeed * deltaTime);
+        }
+
+        /// <summary>Ayarlanan yüksekliğe çıkmak için gereken kalkış hızı: v = √(2·|g|·h).</summary>
+        public float JumpVelocity => Mathf.Sqrt(2f * Mathf.Abs(_settings.Gravity) * _settings.JumpHeight);
+
+        /// <summary>
+        /// Yeni dikey hızı hesaplar: zıplama (coyote time ve jump buffer ile), yerçekimi ve yerde durma.
+        /// </summary>
+        /// <param name="verticalVelocity">Şimdiki dikey hız.</param>
+        /// <param name="groundDetected">Yer algılayıcısı (ör. SphereCast) zemin buldu mu?</param>
+        /// <param name="jumpPressed">Zıpla bu adımda YENİ mi basıldı (InputFrame.JumpPressed)? Basılı tutmak tekrar zıplatmaz.</param>
+        /// <param name="state">Zıplama zamanlayıcıları; bu yöntem günceller.</param>
+        /// <param name="deltaTime">Adım süresi (saniye).</param>
+        /// <param name="jumped">Bu adımda zıplandıysa true (ses/efekt için).</param>
+        public float StepVertical(float verticalVelocity, bool groundDetected, bool jumpPressed,
+            ref JumpState state, float deltaTime, out bool jumped)
+        {
+            jumped = false;
+            state.SinceJumped = Advance(state.SinceJumped, deltaTime);
+
+            // Zıpladıktan hemen sonra yer algılayıcısı hâlâ "yerde" diyebilir; bu kısa sürede yerde sayılmaz.
+            bool grounded = groundDetected && state.SinceJumped > _settings.GroundIgnoreAfterJump;
+            state.SinceGrounded = grounded ? 0f : Advance(state.SinceGrounded, deltaTime);
+            state.SincePressed = jumpPressed ? 0f : Advance(state.SincePressed, deltaTime);
+
+            bool canJump = state.SinceGrounded <= _settings.CoyoteTime;      // yerde ya da kenardan yeni düştü
+            bool wantsJump = state.SincePressed <= _settings.JumpBufferTime; // yeni basıldı ya da az önce basılmıştı
+            if (canJump && wantsJump)
+            {
+                jumped = true;
+                state.SinceJumped = 0f;
+                state.SinceGrounded = JumpState.Never; // havadayken coyote ile ikinci kez zıplanmasın
+                state.SincePressed = JumpState.Never;  // aynı basış bir kez kullanılır
+                return JumpVelocity;
+            }
+
+            if (grounded && verticalVelocity <= 0f)
+            {
+                return 0f;
+            }
+
+            return verticalVelocity + _settings.Gravity * deltaTime;
+        }
+
+        private static float Advance(float seconds, float deltaTime)
+        {
+            return Mathf.Min(seconds + deltaTime, JumpState.Never);
         }
     }
 }

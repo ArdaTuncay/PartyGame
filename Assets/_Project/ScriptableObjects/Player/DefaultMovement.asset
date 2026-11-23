@@ -17,3 +17,8 @@ MonoBehaviour:
   deceleration: 25
   airControl: 0.6
   turnSpeed: 720
+  jumpHeight: 1.6
+  gravity: -30
+  coyoteTime: 0.1
+  jumpBufferTime: 0.1
+  groundIgnoreAfterJump: 0.1
