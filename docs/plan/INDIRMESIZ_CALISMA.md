@@ -18,6 +18,7 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | Faz | Dal | Neyin üstüne açıldı | `main`'e birleşebilir mi? |
 |---|---|---|---|
 | 1 | `faz-01-photon-fusion` | `main` (`v0.0-faz00`) | ❌ Hayır: Fusion SDK adımları bekliyor |
+| 2 | `faz-02-karakter-hissi` | `faz-01-photon-fusion` | ❌ Hayır: Faz 1 + Fusion + Cinemachine bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -31,7 +32,8 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | 1 | **Photon Fusion 2 SDK** (`.unitypackage`, Photon sitesinden; sürüm ve boyut indirme anında doğrulanır) | Ağ altyapısı | Faz 1 Adım 2, 3, 5, 7, 8, 10 |
 | 2 | Photon hesabı + App ID (dosya indirmez, web sitesi) | Fusion'ın bağlanması için | Faz 1 Adım 3 |
 | 3 | Fusion **Physics Addon** ve/veya **Simple KCC** eklentisi (küçük paketler) | Ağ fizik yöntemi denemesi | Faz 1 Adım 9 |
-| 4 | Unity 6000.3 son yaması (yaklaşık 10-15 GB) | Güvenlik ve hata düzeltmeleri (`HATIRLATMALAR.md` #1) | Fazlar arası bakım |
+| 4 | **Cinemachine 3** (`com.unity.cinemachine`, Unity paket kaydından; birkaç MB) | Eğik açılı takip kamerası, sonra Target Group | Faz 2 Adım 7 |
+| 5 | Unity 6000.3 son yaması (yaklaşık 10-15 GB) | Güvenlik ve hata düzeltmeleri (`HATIRLATMALAR.md` #1) | Fazlar arası bakım |
 
 ---
 
@@ -60,3 +62,20 @@ Adım tanımları: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) Bölüm 6.0 (ön
 | 9 Ağ fizik denemesi | ⏸️ | Fusion + Physics Addon / KCC |
 | 10 Senkron testi | ⏸️ | Fusion gerekir |
 | 11 Fazı kapat | ⏸️ | Yukarıdakiler bitince |
+
+---
+
+## 4. Faz 2: Karakter hissi (dal: `faz-02-karakter-hissi`)
+
+Adım tanımları: [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) Bölüm 6.0 (ön adımlar) ve 6.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Dal | ✅ | `faz-01-photon-fusion`'ın üstüne (2026-11-24) |
+| 2-4 Girdi, ayarlar, okuyucu | ✅ | Faz 1 Ö2-Ö4'te yapıldı |
+| 5 Karakter gövdesi ve hareket | ⏸️ | Hesap hazır (`CharacterMotor`); Unity/ağ gövdesi Fusion ile yazılacak |
+| 6 Zıplama ve yer kontrolü | 🔶 Kısmen | Ö1: zıplama hesabı ✅ (EditMode 70/70). Yer algılayıcı (SphereCast, Ground katmanı) gövdeyle birlikte ⏸️ |
+| 7 Kamera | ⏸️ | İndirme: Cinemachine 3 |
+| 8 Test parkuru | 🔶 Kısmen | Ö3: parkur ✅. "10 dakika oyna" ve ayar iyileştirmesi karakter gelince |
+| 9 Görsel geri bildirim | ✅ | Ö2: `CharacterVisual` (EditMode 77/77, PlayMode 11/11). Gerçek karaktere takılması gövdeyle birlikte |
+| 10 Fazı kapat | ⏸️ | Yukarıdakiler bitince |
