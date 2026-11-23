@@ -42,9 +42,9 @@ Adım tanımları: [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) Bölüm 6.0 (ön
 | Adım | Durum | Not |
 |---|---|---|
 | 1 Dal | ✅ | `faz-01-photon-fusion`, `main`'den (2026-11-24) |
-| Ö1 Kod derlemeleri (asmdef) | ⬜ | |
-| Ö2 Girdi eylemleri | ⬜ | |
-| Ö3 Girdi okuyucu | ⬜ | |
+| Ö1 Kod derlemeleri (asmdef) | ✅ | `Kaos.Runtime` (+ testlerin iç üyelere erişimi). Test derlemeleri, boş derleme Console'a uyarı yazdığı için ilk testlerle (Ö2, Ö3) eklendi |
+| Ö2 Girdi eylemleri | ✅ | `ScriptableObjects/Input/KaosControls.inputactions` (Gameplay: Move/Jump/Grab + UI). Şablonun ortak `InputSystem_Actions`'ı kaldırıldı. EditMode 14/14 |
+| Ö3 Girdi okuyucu | ✅ | `InputFrame`, `InputFrameBuilder`, `ButtonLatch`, `PlayerInputReader`. EditMode 25/25, PlayMode 4/4 (iki oyuncu yalnızca kendi cihazını okuyor). Yan bulgu: MCP PlayMode testi Domain Reload ayarını diske geçici yazıyor → düzeltildi, F01 sık hatalar tablosunda |
 | Ö4 Hareket ayarları ve hesabı | ⬜ | |
 | Ö5 Oda kodu | ⬜ | |
 | Ö6 Katmanlar | ⬜ | |

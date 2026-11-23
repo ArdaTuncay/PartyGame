@@ -174,6 +174,7 @@ PR, `v0.1-faz01`, yol haritası güncellemesi.
 | Asset Serialization uyarısı | Force Text değil | Faz 0 Adım 8 |
 | `PhotonAppSettings.asset` git'te görünüyor | Yol farklı | `.gitignore` kuralını düzelt, `git rm --cached` |
 | Pencere arka plandayken oyun duruyor | Run In Background kapalı | Faz 0 Adım 8 |
+| MCP ile PlayMode testinden sonra `ProjectSettings/EditorSettings.asset`'te `m_EnterPlayModeOptions` değişmiş | MCP test aracı testleri hızlandırmak için Domain Reload'u geçici kapatıyor; editörde geri alıyor ama diske yazmıyor | Test sonrası `AssetDatabase.SaveAssets()`; dosyada `m_EnterPlayModeOptions: 0` olmalı (= Play'de kod ve sahne sıfırlanır). Unity 6.3'te önce `enterPlayModeOptions = None`, sonra `enterPlayModeOptionsEnabled = false` yazılır; ters sıra özelliği açar. Doğrulama: Play'e basınca `mcpforunity://editor/state` içindeki `last_domain_reload_after_unix_ms` değişmeli |
 
 ## 8. "Bitti" tanımı
 - [ ] Kodla oda kur/katıl çalışıyor (MPPM ile 4 oyuncu, ve en az bir kez gerçek internetten 2 bilgisayar).
