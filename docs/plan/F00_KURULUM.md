@@ -34,19 +34,24 @@
 | 10-13 TMP, klasörler, Sandbox, Localization | ✅ | Kurulum betiği Hub'dan ilk açılışta kendiliğinden çalıştı. Sandbox (Build listesinde tek sahne), SampleScene silindi, tr/en + proje dili tr + `UI` tablosu (`menu.play` = Oyna/Play), TMP Essential Resources. Localization, Addressables ayarlarını `Assets/AddressableAssetsData` altına kurdu (normal). Betik ve asmdef silindi |
 | 14 İlk Unity commit'i | ✅ | `kurulum: Sandbox sahnesi, TR/EN yerelleştirme iskeleti ve TMP kaynakları eklendi` |
 | 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
-| 16 MCP for Unity | ⏭️ **Sıradaki adım: indirme → önce onay** | Adres `#v10.3.0` etiketine sabitlendi (Adım 16) |
-| 17-19 | ⬜ | Ön kontrol: `claude.exe` = `C:\Users\ardat\.local\bin\claude.exe`; port 8080 boş |
+| 16 MCP for Unity | ✅ | `com.coplaydev.unity-mcp` v10.3.0, git adresiyle `manifest.json`'a eklendi (onaylı), hatasız derlendi |
+| 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez) |
+| 18 Bağlantı testi | ⏭️ **Sıradaki** | Sunucu başlatılacak (`Start Server`), Claude Code yeniden başlatılacak, sonra test |
+| 19 Fazı kapat | ⬜ | PR + `v0.0-faz00` etiketi |
 
 ### Kurulum betiği
 Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` commit'i).
 
 ### Sıradaki iş
-1. **MCP for Unity (Adım 16): indirme olduğu için önce proje sahibinin onayı.** Onaylanınca paket adı
-   GitHub'daki `MCPForUnity/package.json`'dan doğrulanır ve `Packages/manifest.json`'a git adresiyle eklenir
-   (ya da elle: `Window > Package Management > Package Manager > + > Install package from git URL`).
-2. Adım 17-18: sihirbaz, Claude Code için `Configure`, Claude Code'u yeniden başlatma, bağlantı testi.
-3. Adım 19: PR, `v0.0-faz00` etiketi.
-- Not: Editör açıkken komut satırı (batchmode) aynı projeyi açamaz. MCP için editörün açık olması gerekir.
+1. Unity'de `Window > MCP for Unity` > **Server** bölümü > `Local Server:` **Start Server**. İlk seferde uv,
+   sunucunun Python kütüphanelerini indirir (onaylı). Düğme `Stop Server`'a dönünce sunucu çalışıyor demektir.
+   Bağlantı durumu `Disconnected` ise yanındaki **Start** / **Start Session**.
+2. **Claude Code'u yeniden başlat** (MCP araçları oturum başında yüklenir). Kontrol: `claude mcp list` →
+   `UnityMCP: http://127.0.0.1:8080/mcp (HTTP) - ✔ Connected`.
+3. Adım 18 bağlantı testi (MCP ile aktif sahneyi oku, küp oluştur + Rigidbody, Play, Console, sil) →
+   commit `kurulum: MCP for Unity bağlantısı test edildi`.
+4. Adım 19: PR, `v0.0-faz00` etiketi.
+- Not: Editör açıkken komut satırı (batchmode) aynı projeyi açamaz; MCP için editör açık olmalı.
 
 ---
 
