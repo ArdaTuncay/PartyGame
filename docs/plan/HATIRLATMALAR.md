@@ -1,0 +1,11 @@
+# Hatırlatmalar (yapılacaklar listesi)
+
+> Şimdi yapılmayan ama unutulmaması gereken işler. Her oturum başında göz at.
+> **Kural:** Buradaki hiçbir indirme/kurulum proje sahibinin onayı olmadan yapılmaz.
+
+| # | Ne | Ne zaman | Durum | Not |
+|---|---|---|---|---|
+| 1 | **Unity'yi 6000.3 serisinin en güncel yamasına yükselt** (şu an 6000.3.8f1) | Bir fazın sonunda, `main` temizken. Önerilen: Faz 2'ye (karakter hissi) başlamadan önce, ya da bir hata eski yamadan kaynaklanıyorsa hemen | ⬜ Yapılacak | Önce proje sahibine sor (yaklaşık 10-15 GB indirme). Adımlar: Unity Hub > `Installs` > `Install Editor` > 6000.3'ün son yaması + `Windows Build Support` → projeyi Hub'dan yeni sürümle aç → Console temiz mi kontrol → `kurulum: Unity 6000.3.x yamasına yükseltildi` commit'i. Photon Fusion'ın o yamayı desteklediğini kontrol et. 6.4+ değil, 6.3 serisinde kal. |
+| 2 | Karakter teması (vizyon 14.1) ve oyunun adı (14.2) kararı | Faz 12'den önce | ⬜ | `KAOS` şimdilik geçici ad. |
+| 3 | Aynı ekranda yerel oyun modu (vizyon 14.4) | MVP'den (Faz 10) sonra | ⬜ | Girdi sistemi Faz 1'den itibaren buna hazır kuruluyor. |
+| 4 | Host göçü (host ayrılınca maçın devam etmesi) | MVP'den sonra, istenirse | ⬜ | MVP'de host ayrılınca maç biter. |

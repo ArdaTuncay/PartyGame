@@ -1,7 +1,17 @@
 # Faz 0 — Kurulum
 
 > **Dal:** `faz-00-kurulum` · **Etiket:** `v0.0-faz00` · **Tahmini süre:** 1-2 oturum (3-6 saat)
-> **Bağımlılık:** Yok · **Durum:** Onay bekliyor
+> **Bağımlılık:** Yok · **Durum:** 🔨 Devam ediyor (onay 2026-11-23)
+>
+> **2026-11-23 kararlarının bu plana etkisi** (`docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md`):
+> - Unity sürümü **6000.3.8f1** (kurulu olan). Yükseltme yok → Adım 4 kapandı.
+> - **Onaysız indirme yok.** Her indirme/kurulum (paketler, uv, MCP paketi) öncesinde ayrıca onay alınır.
+> - **Unity CLI kurulmuyor:** URP şablonu (`com.unity.template.urp-blank` 17.0.14) editörün içinde hazır.
+>   Proje, kurulu `Unity.exe` ile `-createProject ... -cloneFromTemplate ...` komutuyla oluşturulur → Adım 2, 3, 6 değişti.
+>   Lisans Unity Hub'dan gelir. Unity CLI yalnızca bu yol tıkanırsa (ve onayla) kurulur.
+> - **Pipeline paketi kurulmuyor** (`unity-pipeline` reddedildi) → Adım 7'de yalnızca editör açılır;
+>   paketler (Adım 9) editör ilk açılmadan önce `Packages/manifest.json`'a yazılır. MCP'nin "B planı" iptal; yedek plan elle anlatım.
+> - **Localization zorunlu** (Öneri B) → Adım 13 artık koşulsuz.
 
 ---
 
@@ -19,8 +29,7 @@ Claude Code'un Unity editörünü doğrudan kontrol edebilmesi için **MCP for U
 - Unity Hub + **Unity 6.3 LTS (6000.3.x)** + Unity CLI kurulu ve lisanslı.
 - `PartyGame/` deposunun kökünde `Assets/`, `Packages/`, `ProjectSettings/` bulunan URP 3D projesi.
 - `Assets/_Project/` altında vizyon belgesindeki klasör yapısı.
-- Paketler: URP, Input System, Cinemachine 3, TextMeshPro (uGUI içinde), Multiplayer Play Mode,
-  Unity Pipeline (CLI için), *(Öneri B onaylanırsa)* Localization.
+- Paketler: URP, Input System, Cinemachine 3, TextMeshPro (uGUI içinde), Multiplayer Play Mode, Localization.
 - `Sandbox` test sahnesi.
 - GitHub'da Unity dosyaları görünüyor, `Library/` yok.
 - MCP for Unity kurulu; Claude Code ile Unity arasında bağlantı test edilmiş.
@@ -47,7 +56,7 @@ Claude Code'un Unity editörünü doğrudan kontrol edebilmesi için **MCP for U
 | `new-unity-project` | Proje kurulum akışının iskeleti (bulut bağlantısı kapalı: `--no-cloud`) |
 | `unity-cli` | CLI kurulumu, oturum/lisans, editör kurulumu, proje oluşturma, editörü açma |
 | `unity-package-management` | Paketleri `manifest.json`'ı elle düzenlemeden kurmak |
-| `localize-unity-project` | *(Öneri B onaylanırsa)* Localization iskeleti |
+| `localize-unity-project` | Localization iskeleti (Öneri B onaylandı) |
 
 > `new-unity-project` skill'i varsayılan olarak Unity Cloud'a bağlanıp UGS kimliği, LiveOps ve
 > Cloud Save ekler, bir de "ilk oynanabilir döngü" kurmak ister. **Bunları kapatıyoruz**, çünkü
@@ -176,7 +185,7 @@ Claude CLI/eval ile yapar; elle yol da yazılı:
 | uGUI + TextMeshPro | `com.unity.ugui` | Unity 6'da TMP bu pakete dahil |
 | Multiplayer Play Mode | `com.unity.multiplayer.playmode` | Tek editörden 2-4 oyuncu testi (6.3+ ister) |
 | Visual Studio / VS Code entegrasyonu | `com.unity.ide.visualstudio` | VS Code desteği |
-| Localization *(Öneri B)* | `com.unity.localization` | TR/EN en baştan |
+| Localization | `com.unity.localization` | TR/EN en baştan (Öneri B) |
 | AI Navigation | `com.unity.ai.navigation` | **Şimdi değil**, Faz 8'de |
 | Photon Fusion 2 | .unitypackage | **Şimdi değil**, Faz 2'de |
 
@@ -212,7 +221,7 @@ Claude CLI/eval ile yapar; elle yol da yazılı:
   Sahne `File > Build Profiles > Scene List`'e eklenir.
 - **Test:** Sahneyi açıp Play'e bas → eğik açıdan gri bir zemin görmelisin, Console temiz.
 
-### Adım 13 — *(Öneri B onaylanırsa)* Localization iskeleti
+### Adım 13 — Localization iskeleti (Öneri B onaylandı)
 - **Claude (`localize-unity-project` skill'i):** `Edit > Project Settings > Localization` > `Create`
   ile ayar dosyası `Assets/_Project/Localization/` altına; locale'ler **Turkish (tr)** ve **English (en)**;
   String Table Collection **`UI`** oluşturulur; ilk anahtar `menu.play` = "Oyna" / "Play".
@@ -285,9 +294,8 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 2. `Window > MCP for Unity` > **`Restart Server`**, sonra Claude Code'u yeniden başlat.
 3. Taşıma yöntemini **stdio**'ya çevir (`Window > MCP for Unity > Settings`), yeniden `Configure`, Claude Code'u yeniden başlat.
 4. Elle kayıt (doğrulanmamış, son çare): `claude mcp add --transport http UnityMCP http://localhost:8080/mcp`.
-5. **B planı — Unity CLI + `unity-pipeline` skill'i:** Claude yine çoğu editör işini
-   `unity command script eval` ile çalışan editörde yapabilir (nesne oluşturma, bileşen ekleme, Play modu,
-   konsol okuma). MCP kadar rahat değil ama işler. Unity'nin kendi skill'i zaten bunu öneriyor.
+5. ~~B planı — Unity CLI + `unity-pipeline`~~ → **iptal** (2026-11-23: `unity-pipeline` kullanılmıyor).
+   Gerekirse proje sahibine yeniden sorulabilir.
 6. **C planı — elle:** Claude her editör adımını menü yollarıyla anlatır, sen tıklarsın (vizyon 12.2 bunu öngörüyor).
 7. Sorunu https://github.com/CoplayDev/unity-mcp/issues üzerinden takip et; yeni sürüm çıkınca tekrar dene.
 
@@ -324,13 +332,13 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 1. `kurulum: Unity 6.3 LTS URP projesi depo köküne oluşturuldu`
 2. `kurulum: proje ayarları, paketler ve klasör yapısı eklendi`
 3. `kurulum: Sandbox test sahnesi eklendi`
-4. `kurulum: yerelleştirme iskeleti (TR/EN) eklendi` *(Öneri B)*
+4. `kurulum: yerelleştirme iskeleti (TR/EN) eklendi`
 5. `kurulum: MCP for Unity eklendi ve bağlantı test edildi`
 6. `plan: faz 0 tamamlandı olarak işaretlendi`
 
 ## 11. Belirsizlikler (fazın başında doğrulanacak)
 
-- 6000.3 serisinin en güncel yama numarası.
+- ~~6000.3 serisinin en güncel yama numarası~~ → 6000.3.8f1 ile devam (yükseltme `HATIRLATMALAR.md` #1).
 - MCP for Unity'nin `main` kanalındaki kararlı sürüm etiketi (README v10.0.x, sürümler sayfası v10.3.0 gösteriyor).
 - MCP kaydının Claude Code'da hangi kapsamda (kullanıcı/proje) yapıldığı; proje kapsamındaysa `.mcp.json` commitlenebilir (yalnızca `localhost` adresi içerir).
 - URP şablonunda Input System'in hazır gelip gelmediği ve varsayılan `InputSystem_Actions` dosyası.

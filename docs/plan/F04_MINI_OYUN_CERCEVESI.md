@@ -9,7 +9,11 @@
 ## 1. Fazın amacı
 Vizyon Bölüm 3, 4 ve 12'deki maç akışını ağda çalışan tek bir durum makinesiyle kurmak; her mini oyunun
 türediği ortak sözleşmeyi, ScriptableObject tanımlarını, sıralama ve puanlamayı hazırlamak.
-*(Öneri C onaylanırsa)* girdi soyutlaması ve "aptal bot" da burada.
+Girdi soyutlaması ve "aptal bot" da burada (**Öneri C onaylandı, 2026-11-23**).
+
+> **Kararlar (2026-11-23):** Maç sonu beraberlikte **final düellosu** oynanır (durum makinesine
+> `Tiebreaker` durumu eklenir: eşit puanlı oyuncular kısa bir ek turda karşılaşır). Girdi soyutlaması
+> oyuncu başına ayrı kurulur (MVP sonrası aynı ekranda yerel oyun gelecek). Host ayrılırsa maç biter.
 
 ## 2. Faz sonunda elde edilecek
 - `MatchManager`: Lobi → Tanıtım (5 sn) → Geri sayım (3-2-1) → Oyun → Tur Sonucu → Skor → (tekrar) → Final.
@@ -19,7 +23,7 @@ türediği ortak sözleşmeyi, ScriptableObject tanımlarını, sıralama ve pua
 - Puanlama: 3/2/1/0, beraberlikte aynı sıra = aynı puan.
 - Test için **"Boş Arena"** mini oyunu (5 sn sonra rastgele sıralama).
 - Geçici, sade ekranlar (Faz 9'da güzelleşecek): tanıtım, sonuç, skor, final.
-- *(Öneri C)* `ICharacterInputSource`: insan ve bot aynı arayüzden `InputFrame` üretir; `DumbBot` rastgele dolaşır.
+- `ICharacterInputSource`: insan ve bot aynı arayüzden `InputFrame` üretir; `DumbBot` rastgele dolaşır.
 
 ## 3. Kullanılacak skill'ler
 | Skill | Ne için |
@@ -32,7 +36,7 @@ türediği ortak sözleşmeyi, ScriptableObject tanımlarını, sıralama ve pua
 ### 4.1 Claude Code
 Tüm scriptler, ScriptableObject varlıkları, sahneler, test sahnesi, birim testleri (puanlama ve torba için Unity Test Framework EditMode testleri).
 ### 4.2 Sen
-- Maç sonu **beraberlik kuralı** kararı (vizyon 14.3; öneri: kısa final düellosu — MVP'de "ortak 1." olabilir).
+- ~~Maç sonu beraberlik kuralı kararı~~ → **Karar: final düellosu** (2026-11-23).
 - Akışı baştan sona izleyip süreleri değerlendirmek (5 sn tanıtım uzun mu kısa mı?).
 
 ## 5. Mimari

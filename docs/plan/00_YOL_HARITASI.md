@@ -2,7 +2,8 @@
 
 > Bu dosya tüm fazların listesi, sırası, bağımlılıkları ve "bitti" tanımlarıdır.
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
-> Hazırlanma tarihi: 2026-11-21 · Durum: **Faz 0 onay bekliyor**
+> Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-23 (kararlar işlendi) · Durum: **Faz 0 devam ediyor**
+> Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
 
 ---
 
@@ -10,9 +11,9 @@
 
 | Faz | Plan dosyası | Dal | Etiket | Durum |
 |---|---|---|---|---|
-| 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | ⏳ Onay bekliyor |
-| 1 | [F01_KARAKTER_HAREKETI.md](F01_KARAKTER_HAREKETI.md) | `faz-01-karakter-hareketi` | `v0.1-faz01` | ⬜ |
-| 2 | [F02_PHOTON_FUSION.md](F02_PHOTON_FUSION.md) | `faz-02-photon-fusion` | `v0.2-faz02` | ⬜ |
+| 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | 🔨 Devam ediyor |
+| 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | ⬜ |
+| 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | ⬜ |
 | 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | ⬜ |
 | 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | ⬜ |
 | 5 | [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) | `faz-05-itis-ringi` | `v0.5-faz05` | ⬜ |
@@ -35,22 +36,21 @@ Faz 11-13 "yayına hazır" sürüm içindir.
 
 ## 2. Faz listesi, bağımlılıklar ve "bitti" tanımları
 
-Bu sıra **vizyon belgesindeki önerilen sıradır** (Bölüm 16). Önerdiğim değişiklikler aşağıda,
-Bölüm 3'te; **onayın olmadan uygulanmadı.**
+Vizyon sırasına (Bölüm 16) göre **Öneri A, B, C onaylandı ve uygulandı** (2026-11-23, Bölüm 3).
 
 | Faz | İçerik | Bağımlı olduğu fazlar | "Bitti" tanımı |
 |---|---|---|---|
-| 0 | Araçlar, Unity 6.3 LTS URP projesi (depo kökünde), paketler, klasör yapısı, ilk push, MCP for Unity bağlantısı | — | Proje Unity'de hatasız açılıyor, `Library/` commitlenmemiş, GitHub'da Unity dosyaları görünüyor, MCP ile bir küp oluşturulup silinebiliyor |
-| 1 | Tek karakter: hareket, zıplama, kamera (çevrimdışı test sahnesi) | 0 | Test sahnesinde kapsül karakter WASD/gamepad ile akıcı koşuyor, zıplıyor; kamera 50-60° eğik açıyla takip ediyor |
-| 2 | Photon Fusion 2: oda kur/katıl (6 haneli kod), 2-4 karakter ağda senkron | 1 | 2-4 pencerede (Multiplayer Play Mode) aynı odaya kodla girilip herkes birbirini akıcı görüyor |
+| 0 | Araçlar, Unity 6.3 LTS URP projesi (depo kökünde), paketler, **Localization TR/EN iskeleti**, klasör yapısı, ilk push, MCP for Unity bağlantısı | — | Proje Unity'de hatasız açılıyor, `Library/` commitlenmemiş, GitHub'da Unity dosyaları görünüyor, MCP ile bir küp oluşturulup silinebiliyor |
+| 1 | Photon Fusion 2: oda kur/katıl (6 haneli kod), geliştirici menüsü, ağda koşan kapsül (oyuncu başına girdi), ağ fizik yöntemi kararı | 0 | 2-4 pencerede (Multiplayer Play Mode) aynı odaya kodla girilip herkes birbirini akıcı görüyor; host ayrılınca herkes menüye dönüyor |
+| 2 | Karakter hissi: zıplama, kaygan fizik, eğik kamera, görsel esneme (ağ üzerinde) | 1 | Kapsül WASD/gamepad ile akıcı koşuyor, zıplıyor; kamera 50-60° eğik açıyla takip ediyor; 120 ms gecikmede his korunuyor |
 | 3 | Tut, fırlat, sersemleme (ağ üzerinde) | 2 | 2 oyunculu ağ testinde biri diğerini tutup fırlatabiliyor, kurtulma ve sersemleme her iki ekranda aynı |
-| 4 | Mini oyun çerçevesi, maç durum makinesi, puanlama, girdi soyutlaması | 3 | Boş bir "test mini oyunu" ile Lobi→Tanıtım→Oyun→Sonuç→Skor→Final döngüsü ağda tamamlanıyor, puanlar doğru |
+| 4 | Mini oyun çerçevesi, maç durum makinesi, puanlama, **beraberlikte final düellosu**, girdi soyutlaması, **basit test botu** | 3 | Boş bir "test mini oyunu" ile Lobi→Tanıtım→Oyun→Sonuç→Skor→(Düello)→Final döngüsü ağda, 1 insan + 3 basit botla tamamlanıyor, puanlar doğru |
 | 5 | İtiş Ringi | 4 | Küçülen ringde 2-4 oyuncu oynuyor, düşen eleniyor, sıralama/puan doğru |
 | 6 | Çöken Zemin | 4 (5 önerilir) | Karolar basınca titreyip 1 sn sonra çöküyor, ağda herkes aynı karoyu görüyor |
 | 7 | Sıcak Bomba | 4, 3 | Bomba rastgele başlıyor, çarpma/fırlatmayla aktarılıyor, gizli süre sonunda patlıyor, son kalan kazanıyor |
 | 8 | Botlar ve zorluk seviyeleri | 5, 6, 7 | Her 3 mini oyunda Kolay/Orta/Zor botlar mantıklı oynuyor; 1 insan + 3 bot maç tamamlanıyor |
 | 9 | Arayüz: ana menü, lobi, tanıtım, sonuç, skor, final, izleyici | 4 | Tüm ekranlar klavye-fare ve gamepad ile kullanılabiliyor; menüden maç sonuna kadar UI eksiksiz |
-| 10 | Yerelleştirme (TR/EN) ve ayarlar menüsü | 9 | Ayarlardan dil değişince tüm metinler anında değişiyor; ses/grafik/tuş ayarları kaydediliyor |
+| 10 | Yerelleştirme tamamlama (TR/EN), dil seçimi ve ayarlar menüsü | 9 | Ayarlardan dil değişince tüm metinler anında değişiyor; ses/grafik/tuş ayarları kaydediliyor |
 | 11 | Görsel cila, oyun hissi, sesler | 5-9 | Toon görünüm, efektler, ekran sarsıntısı, sesler; performans hedefi korunuyor |
 | 12 | Modüler karakter ve kozmetik altyapısı | 1, 9 | Lobide başlık/kıyafet slotları değiştirilebiliyor, ağda herkes aynı kostümü görüyor |
 | 13 | Test, optimizasyon, Steam'e hazırlık | hepsi | Hata listesi temiz, 60 FPS hedefi, Steam build'i alınabiliyor |
@@ -66,7 +66,7 @@ F0 ─► F1 ─► F2 ─► F3 ─► F4 ─┬─► F5 ─┐
 
 ---
 
-## 3. Faz sırası eleştirisi ve öneriler (⚠️ ONAY BEKLİYOR)
+## 3. Faz sırası eleştirisi ve öneriler (✅ A, B, C ONAYLANDI — 2026-11-23)
 
 Vizyon sırası genel olarak sağlam: ağ erken geliyor, çerçeve mini oyunlardan önce kuruluyor.
 Ama dört noktada riski azaltan değişiklik öneriyorum. **Hiçbiri onayın olmadan uygulanmayacak.**
@@ -114,8 +114,8 @@ Ama dört noktada riski azaltan değişiklik öneriyorum. **Hiçbiri onayın olm
 | 10 | Çeviri tamamlama + dil seçimi + ayarlar |
 | 11-13 | Aynı |
 
-> Onay verirsen F01/F02 plan dosyalarının içeriği yer değiştirilecek ve bu tablo güncellenecek.
-> Onaylanan karar `docs/kararlar/` altına yazılacak.
+> ✅ Uygulandı: F01/F02 plan dosyaları yer değiştirdi (`F01_PHOTON_FUSION.md`, `F02_KARAKTER_HISSI.md`),
+> Bölüm 1-2 tabloları güncellendi. Kayıt: `docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md`.
 
 ---
 
@@ -168,18 +168,19 @@ Plugin: `unity@unity-agent-plugin` sürüm **0.1.10-beta**. Claude Code'da tek b
 | Vivox / LevelPlay / 2D | `setup-vivox-voice-chat`, `levelplay-unity-integration`, `create-2d-physics`, `configure-2d-pixel-perfect`, sprite/tile skill'leri | — | ❌ Kullanılmayacak |
 | — | **`build-live-game`** (UGS canlı servisler) | — | ❌ Önerim: kullanılmasın (UGS'ye bağımlılık getirir) |
 
-**Vizyonda olmayan ama faydalı olabilecek skill'ler (onay bekliyor):**
+**Vizyonda olmayan skill'ler (2026-11-23 kararı: yalnızca `craft-game-floors` onaylandı):**
 
 | Skill | Ne işe yarar | Önerilen faz |
 |---|---|---|
-| `craft-game-floors` | Oyun hissi, ışık, "juice", ses, menü kabuğu için kontrol listesi | 2 (his), 11 (cila) |
-| `unity-pipeline` | Editörü komut satırından derleme, test, Play modu, ekran görüntüsü | 0+ (MCP'yi tamamlar) |
+| `craft-game-floors` ✅ | Oyun hissi, ışık, "juice", ses, menü kabuğu için kontrol listesi | 2 (his), 11 (cila) |
+| `unity-pipeline` ❌ | Editörü komut satırından derleme, test, Play modu, ekran görüntüsü | Kullanılmayacak |
 | `generate-editor-search-query` | Editörde asset/nesne arama | Gerektiğinde |
 | `migrate-birp-to-urp` | Built-in shader'lı Asset Store paketlerini URP'ye çevirme | 11 |
 
 > Not: `unity-cli` skill'i "komut çalıştırabiliyorsan MCP yerine Unity CLI kullan" diyor.
-> Vizyon ise MCP for Unity'yi seçti. Çelişki yok, işbölümü yapıyoruz: **proje oluşturma, paket,
-> derleme, test → Unity CLI**; **sahne, nesne, bileşen, Play modu, konsol → MCP for Unity**.
+> Vizyon ise MCP for Unity'yi seçti. 2026-11-23 kararıyla Pipeline paketi kurulmuyor: **proje oluşturma →
+> kurulu `Unity.exe` (komut satırı)**; **paketler → `Packages/manifest.json`**; **sahne, nesne, bileşen,
+> Play modu, konsol → MCP for Unity**.
 
 ---
 
@@ -197,13 +198,14 @@ Plugin: `unity@unity-agent-plugin` sürüm **0.1.10-beta**. Claude Code'da tek b
 
 ## 7. Proje sahibinin karar vermesi gerekenler (özet)
 
-Ayrıntılı sorular sohbette soruldu; cevaplar `docs/kararlar/` altına yazılacak.
+✅ Hepsi 2026-11-23'te cevaplandı. Ayrıntı: `docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md`.
 
-1. Faz sırası önerileri A, B, C (D bilgi amaçlı) — onay?
-2. Unity sürümü: 6000.3'ün en güncel yaması mı, kurulu 6000.3.8f1 mi?
-3. Host oyundan çıkarsa ne olsun? (MVP'de "maç biter" önerisi)
-4. Maç sonu beraberlik kuralı (vizyon 14.3) — Faz 4 puanlamayı etkiler.
-5. Aynı ekranda yerel oyunun zamanı (vizyon 14.4) — girdi mimarisini etkiler.
-6. Steam entegrasyonunun zamanı (vizyon 14.6).
-7. Vizyonda olmayan skill'lerin eklenmesi (`craft-game-floors`, `unity-pipeline`).
-8. `Screenshots/` referans görselleri depoya eklensin mi?
+1. Faz sırası: **A, B, C onaylandı.**
+2. Unity sürümü: **6000.3.8f1 kalır**; yükseltme `HATIRLATMALAR.md`'de bekliyor. **Onaysız indirme yok.**
+3. Host çıkarsa: **maç biter**, herkes menüye döner.
+4. Beraberlik (14.3): **final düellosu**.
+5. Aynı ekranda yerel oyun (14.4): **MVP sonrası gelecek**; girdi baştan oyuncu başına kurulur.
+6. Steam (14.6): **Faz 13'te**.
+7. Ek skill: **`craft-game-floors` evet, `unity-pipeline` hayır.**
+8. Referans görseller: **`docs/referans/` altına eklendi.**
+9. Hâlâ açık: karakter teması (14.1) ve oyunun adı (14.2) — Faz 12'den önce.

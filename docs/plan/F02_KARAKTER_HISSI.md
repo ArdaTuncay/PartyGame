@@ -1,11 +1,16 @@
-# Faz 1 — Tek Karakter: Hareket, Zıplama, Kamera
+# Faz 2 — Karakter Hissi: Zıplama, Kaygan Fizik, Kamera (ağ üzerinde)
 
-> **Dal:** `faz-01-karakter-hareketi` · **Etiket:** `v0.1-faz01` · **Tahmini süre:** 2-3 oturum
-> **Bağımlılık:** Faz 0 · **Durum:** ⬜
+> **Dal:** `faz-02-karakter-hissi` · **Etiket:** `v0.2-faz02` · **Tahmini süre:** 2-3 oturum
+> **Bağımlılık:** Faz 1 · **Durum:** ⬜
 >
-> ⚠️ **Öneri A** (yol haritası Bölüm 3) onaylanırsa bu fazın içeriği Faz 2 ile yer değiştirir ve
-> hareket doğrudan Fusion üzerinde (`GameMode.Single` ile tek başına test edilerek) yazılır.
-> Aşağıdaki plan **vizyon sırasına** göredir ve kodu, ağa taşırken baştan yazmayı en aza indirecek şekilde böler.
+> 🔁 **Öneri A onaylandı (2026-11-23).** Bu plan eski Faz 1'dir; artık **Faz 2**. Ayrıntılı yeniden
+> düzenleme Faz 2'nin başında yapılacak. Şimdiden bilinen değişiklikler:
+> - **Adım 2-4 ve Adım 5'in temel hali Faz 1'de yapıldı** (Input Actions, hareket ayarları, girdi okuyucu,
+>   ağda koşan kapsül). Bu faz onların üstüne kurar.
+> - Her şey ağ üzerinde: hareket `FixedUpdateNetwork()` içinde, test `GameMode.Single` ve MPPM ile.
+> - Ağ fizik yöntemi (Physics Addon / KCC) Faz 1 Adım 9'da seçilmiş olacak; bu faz o yönteme göre yazılır.
+> - `craft-game-floors` skill'i onaylandı; "karakter hareketi" kontrol listesi kullanılır.
+> - **Önerilen:** Bu faza başlamadan Unity yama yükseltmesini sor (`docs/plan/HATIRLATMALAR.md` #1).
 
 ---
 
@@ -25,7 +30,7 @@ kamera eğik üstten takip eder. "Kaygan-komik ama kontrol asla kaybolmaz" hissi
 |---|---|
 | `fix-3d-physics-collisions` | Zemin kontrolü, çarpışma katmanları, karakterin duvara takılması |
 | `unity-package-management` | Input System/Cinemachine sürüm kontrolü |
-| `craft-game-floors` *(onaylanırsa)* | "Karakter hareketi" hissi kontrol listesi |
+| `craft-game-floors` | "Karakter hareketi" hissi kontrol listesi (onaylandı) |
 
 ## 4. İş bölümü
 ### 4.1 Claude Code (MCP / kod)
@@ -53,7 +58,7 @@ KaosControls.inputactions ──► PlayerInputReader ──► InputFrame (stru
 ## 6. Adımlar
 
 ### Adım 1 — Dal
-`git checkout main && git pull && git checkout -b faz-01-karakter-hareketi`
+`git checkout main && git pull && git checkout -b faz-02-karakter-hissi`
 
 ### Adım 2 — Input Actions dosyası
 - **Claude:** `Assets/_Project/Settings/Input/KaosControls.inputactions` oluşturur. Action Map **`Gameplay`**:
@@ -114,7 +119,7 @@ KaosControls.inputactions ──► PlayerInputReader ──► InputFrame (stru
 - **Commit:** `görsel: karaktere basit esneme ve eğilme efekti eklendi`
 
 ### Adım 10 — Fazı kapat
-PR → main, `v0.1-faz01` etiketi, yol haritası güncelleme.
+PR → main, `v0.2-faz02` etiketi, yol haritası güncelleme.
 
 ## 7. Sık hatalar ve çözümleri
 | Belirti | Neden | Çözüm |
@@ -134,7 +139,7 @@ PR → main, `v0.1-faz01` etiketi, yol haritası güncelleme.
 - [ ] Sen hissi "kabul edilebilir" buldun.
 
 ## 9. Commit mesajı önerileri
-Adımlarda yazılı. Son: `plan: faz 1 tamamlandı olarak işaretlendi`
+Adımlarda yazılı. Son: `plan: faz 2 tamamlandı olarak işaretlendi`
 
 ## 10. Belirsizlikler
-- Ağda karakter yöntemi (Rigidbody + Physics Addon mu, Photon'un Simple KCC addon'u mu) → Faz 2 Adım 9'daki denemeyle.
+- Ağda karakter yöntemi (Rigidbody + Physics Addon mu, Photon'un Simple KCC addon'u mu) → Faz 1 Adım 9'daki denemeyle seçilmiş olacak.

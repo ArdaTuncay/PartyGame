@@ -1,7 +1,18 @@
-# Faz 2 — Photon Fusion 2: Oda Kur / Katıl, Ağda Senkron Hareket
+# Faz 1 — Photon Fusion 2: Oda Kur / Katıl, Ağda Kapsül Hareketi
 
-> **Dal:** `faz-02-photon-fusion` · **Etiket:** `v0.2-faz02` · **Tahmini süre:** 3-5 oturum
-> **Bağımlılık:** Faz 1 · **Durum:** ⬜
+> **Dal:** `faz-01-photon-fusion` · **Etiket:** `v0.1-faz01` · **Tahmini süre:** 3-5 oturum
+> **Bağımlılık:** Faz 0 · **Durum:** ⬜
+>
+> 🔁 **Öneri A onaylandı (2026-11-23).** Bu plan eski Faz 2'dir; artık **Faz 1**. Ayrıntılı yeniden
+> düzenleme Faz 1'in başında, Fusion sürümü doğrulanınca yapılacak. Şimdiden bilinen değişiklikler:
+> - Ortada hazır karakter yok. Eski Faz 1'in **Adım 2 (Input Actions), Adım 3 (hareket ayarları),
+>   Adım 4 (girdi okuyucu) ve Adım 5'in sade hali (kapsül, koşma)** bu faza gelir ve doğrudan
+>   `FixedUpdateNetwork()` + `INetworkInput` ile yazılır. Tek başına test `GameMode.Single` ile.
+> - Zıplama ayarı, kaygan his, kamera, test parkuru ve görsel esneme **Faz 2**'ye kalır.
+> - **Girdi oyuncu başına** kurulur (aynı ekranda yerel oyun MVP sonrası gelecek; karar 14.4).
+> - **Host ayrılırsa maç biter**, herkes "Host ayrıldı" mesajıyla menüye döner (host göçü yok).
+> - Oda kodu sistemi, ileride Steam davetinin (Faz 13) aynı kodu taşıyabileceği şekilde tasarlanır.
+> - Aşağıda "Faz 1 karakteri", "Faz 1'deki gibi" geçen yerler bu fazın kendi kapsülü demektir.
 > Bu fazın sonunda proje "gerçekten çok oyunculu" olur. Projenin **en riskli** fazlarından biridir.
 
 ---
@@ -34,7 +45,7 @@ bu kodla katılması ve 2-4 karakterin her ekranda akıcı ve aynı hareket etme
 | `unity-package-management` | MPPM paketi, bağımlılıklar |
 | `create-ui` | Geliştirici menüsü (uGUI + TMP) |
 | `fix-3d-physics-collisions` | Ağ nesnelerinde çarpışma/katman sorunları |
-| `localize-unity-project` | *(Öneri B)* Menü metinleri |
+| `localize-unity-project` | Menü metinleri (tablo Faz 0'da kuruldu) |
 | ❌ `build-multiplayer-game` | **Kullanılmaz** (Unity Netcode/UGS içindir) |
 
 ## 5. İş bölümü
@@ -53,7 +64,7 @@ bu kodla katılması ve 2-4 karakterin her ekranda akıcı ve aynı hareket etme
 ## 6. Adımlar
 
 ### Adım 1 — Dal
-`git checkout -b faz-02-photon-fusion`
+`git checkout main && git pull && git checkout -b faz-01-photon-fusion`
 
 ### Adım 2 — Fusion SDK'yı içe aktar
 - **Claude/Sen:** `Assets > Import Package > Custom Package...` > indirilen `.unitypackage` > `Import` (tümü seçili).
@@ -125,7 +136,7 @@ bu kodla katılması ve 2-4 karakterin her ekranda akıcı ve aynı hareket etme
 - **Commit:** `özellik: 2-4 oyuncu ağda senkron hareket ediyor`
 
 ### Adım 11 — Fazı kapat
-PR, `v0.2-faz02`, yol haritası güncellemesi.
+PR, `v0.1-faz01`, yol haritası güncellemesi.
 
 ## 7. Sık hatalar ve çözümleri
 | Belirti | Neden | Çözüm |
@@ -147,9 +158,9 @@ PR, `v0.2-faz02`, yol haritası güncellemesi.
 - [ ] Ağ fizik yöntemi kararı yazılı.
 
 ## 9. Commit mesajı önerileri
-Adımlarda yazılı. Son: `plan: faz 2 tamamlandı olarak işaretlendi`
+Adımlarda yazılı. Son: `plan: faz 1 tamamlandı olarak işaretlendi`
 
 ## 10. Belirsizlikler
 - Fusion SDK'nın kesin güncel sürümü ve 2.1'deki API isimleri (indirme anında dokümandan doğrulanacak).
 - `PhotonAppSettings.asset`'in kesin yolu ve git'ten çıkarılınca Fusion'ın onu yeniden üretip üretmediği.
-- Host göçü (host ayrılınca maçın devamı) MVP'ye alınacak mı → senin kararın.
+- ~~Host göçü MVP'ye alınacak mı~~ → **Karar: hayır, host ayrılınca maç biter** (2026-11-23).
