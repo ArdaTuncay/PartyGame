@@ -24,37 +24,29 @@
 | 0 Çalışma klasörü | ✅ | VS Code `...\PartyGame\PartyGame` klasöründe |
 | 1 Faz dalı | ✅ | `faz-00-kurulum` |
 | 2 Unity CLI | ⏭️ Atlandı | Gerek kalmadı; şablon editörün içinde (karar kaydı) |
-| 3 Lisans | ❗ **Bekliyor (proje sahibi)** | Batchmode `No valid Unity Editor license found` ile durdu (çıkış kodu 198). Sebep: Hub'da oturum yok (`Access token is unavailable`); Personal lisans dosyası 2026-03-18'den beri yenilenmemiş. **Çözüm:** Unity Hub'a giriş + `Preferences > Licenses`'ta aktif Unity Personal. |
+| 3 Lisans | ✅ | İlk komut satırı denemesi lisans yüzünden durdu (çıkış 198; Hub'da oturum yoktu). Proje sahibi Hub'a giriş yaptı → lisans yenilendi (2026-11-23) |
 | 4 Sürüm | ✅ | 6000.3.8f1 (karar). Yükseltme: `HATIRLATMALAR.md` #1 |
 | 5 VS Code Unity eklentisi | ⬜ | Proje sahibi, istediğinde (eklenti indirmesidir) |
-| 6 Proje dosyaları | 🟡 Dosyalar hazır, editörde açılmadı | Şablon `com.unity.template.urp-blank` 17.0.14 içeriği (Assets, Packages, ProjectSettings) köke kopyalandı; şablonun `Library`'si alınmadı; Readme/TutorialInfo silindi |
-| 7 Editörü aç | ⬜ | Lisans bekliyor. Pipeline paketi kurulmuyor (karar) |
-| 8 Proje ayarları | 🟡 Dosyada yapıldı | Force Text ✅, Visible Meta ✅, Input System (New) ✅, Linear ✅ (şablondan); `KAOS Studio`/`KAOS`, Run In Background açık (elle). Editörde doğrulanacak |
-| 9 Paketler | 🟡 `manifest.json` yazıldı | Hepsi editörde gömülü sürümler (indirme yok): URP 17.3.0, Input System 1.18.0, Localization 1.5.8, MPPM 2.0.1, VS bağlantısı 2.0.26, Test Framework 1.6.0, uGUI 2.0.0 + tüm `com.unity.modules.*`. **Cinemachine 3 Faz 2'ye ertelendi** (gömülü değil → indirme, onay gerekir) |
-| 10-13 TMP, klasörler, Sandbox, Localization | 🟡 Betik hazır | Klasörler + `.gitkeep` oluşturuldu. Gerisini `Assets/_Project/Editor/KaosProjectSetup.cs` yapacak (aşağıya bak) |
-| 14 İlk Unity commit'i | ⬜ | Proje açılıp `.meta` dosyaları oluşunca |
+| 6 Proje dosyaları | ✅ | Şablon `urp-blank` 17.0.14 içeriği köke kopyalandı (şablonun `Library`'si alınmadı; Readme/TutorialInfo silindi), `ProjectVersion.txt` eklendi; Hub'dan hatasız açıldı |
+| 7 Editörü aç | ✅ | Hub > `Add project from disk` > aç. Console'da derleme hatası yok. Pipeline paketi yok (karar) |
+| 8 Proje ayarları | ✅ | Force Text, Visible Meta Files, Input System (New), Linear, `KAOS Studio`/`KAOS`, Run In Background: editör açıldıktan sonra dosyadan doğrulandı |
+| 9 Paketler | ✅ | Hepsi editöre gömülü sürümlerden kuruldu; internetten yalnızca 11,5 KB paket listesi indi (`upm.log`). URP 17.3.0, Input System 1.18.0, Localization 1.5.8 (+Addressables 2.8.1), MPPM 2.0.1, VS bağlantısı 2.0.26, Test Framework 1.6.0, uGUI 2.0.0 + modüller. **Cinemachine 3 Faz 2'de** (indirme, onay gerekir) |
+| 10-13 TMP, klasörler, Sandbox, Localization | ✅ | Kurulum betiği Hub'dan ilk açılışta kendiliğinden çalıştı. Sandbox (Build listesinde tek sahne), SampleScene silindi, tr/en + proje dili tr + `UI` tablosu (`menu.play` = Oyna/Play), TMP Essential Resources. Localization, Addressables ayarlarını `Assets/AddressableAssetsData` altına kurdu (normal). Betik ve asmdef silindi |
+| 14 İlk Unity commit'i | ✅ | `kurulum: Sandbox sahnesi, TR/EN yerelleştirme iskeleti ve TMP kaynakları eklendi` |
 | 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
-| 16 MCP for Unity | ⬜ **İndirme → önce onay** | Adres `#v10.3.0` etiketine sabitlendi (Adım 16) |
+| 16 MCP for Unity | ⏭️ **Sıradaki adım: indirme → önce onay** | Adres `#v10.3.0` etiketine sabitlendi (Adım 16) |
 | 17-19 | ⬜ | Ön kontrol: `claude.exe` = `C:\Users\ardat\.local\bin\claude.exe`; port 8080 boş |
 
-### Kurulum betiği nasıl çalışır?
-- `Assets/_Project/Editor/KaosProjectSetup.cs` (+ `Kaos.Editor.Setup.asmdef`): klasörler, `Sandbox.unity`
-  (zemin 20×20, ışık, kamera `0,12,-10` / `55°`), Build listesi, SampleScene silme, Localization
-  (tr + en, proje dili tr, `UI` tablosu, `menu.play` = Oyna/Play), TMP Essential Resources.
-- **Yol A (Claude, editör kapalıyken):**
-  `"C:\Program Files\Unity\Hub\Editor\6000.3.8f1\Editor\Unity.exe" -batchmode -projectPath "C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame" -executeMethod KaosProjectSetup.Run -quit -logFile <scratchpad>/unity.log`
-  → günlükte `[KAOS] Kurulum tamamlandı.` aranır, çıkış kodu 0 olmalı.
-- **Yol B (proje sahibi Hub'dan açarsa):** `Sandbox.unity` yoksa betik kendiliğinden bir kez çalışır ve
-  "KAOS kurulumu — Kurulum tamamlandı" penceresi çıkar. Editör açıkken Yol A çalışmaz (aynı proje iki kez açılamaz).
-- Betik asmdef'in `defineConstraints` ayarıyla korunuyor: Localization paketi yoksa derlenmez → Safe Mode çıkmaz.
-- **Derleme henüz test edilmedi** (lisans yüzünden editör açılamadı). API adları gömülü paket kaynak kodundan doğrulandı.
-- İş bitince betik ve asmdef silinir, sonra Adım 14 commit'i.
+### Kurulum betiği
+Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` commit'i).
 
-### Sıradaki oturumda ilk iş
-1. Proje sahibine sor: Hub girişi yapıldı mı, proje Hub'dan açıldı mı?
-2. Açılmadıysa Yol A; açıldıysa `Assets/_Project/Scenes/Sandbox.unity` var mı ve Console temiz mi kontrol et.
-3. Doğrula (ayarlar, paketler, `.meta` dosyaları, `git status`'ta Library yok) → betiği sil → Adım 14 commit + push.
-4. MCP for Unity indirmesi için onay iste (Adım 16-18).
+### Sıradaki iş
+1. **MCP for Unity (Adım 16): indirme olduğu için önce proje sahibinin onayı.** Onaylanınca paket adı
+   GitHub'daki `MCPForUnity/package.json`'dan doğrulanır ve `Packages/manifest.json`'a git adresiyle eklenir
+   (ya da elle: `Window > Package Management > Package Manager > + > Install package from git URL`).
+2. Adım 17-18: sihirbaz, Claude Code için `Configure`, Claude Code'u yeniden başlatma, bağlantı testi.
+3. Adım 19: PR, `v0.0-faz00` etiketi.
+- Not: Editör açıkken komut satırı (batchmode) aynı projeyi açamaz. MCP için editörün açık olması gerekir.
 
 ---
 
