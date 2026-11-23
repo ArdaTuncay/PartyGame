@@ -4,6 +4,8 @@
     "references": [
         "Kaos.Runtime",
         "Unity.InputSystem",
+        "Unity.Localization",
+        "Unity.Localization.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

@@ -22,6 +22,64 @@ MonoBehaviour:
     m_Localized: Oyna
     m_Metadata:
       m_Items: []
+  - m_Id: 34779863965696
+    m_Localized: "Geli\u015Ftirici Men\xFCs\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Localized: Oda Kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Localized: "Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Localized: "Ayr\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Localized: 6 haneli kod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Localized: Oda kodu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Localized: "Bir oda kur ya da kodla kat\u0131l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Localized: "Ba\u011Flan\u0131yor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Localized: "A\u011F ba\u011Flant\u0131s\u0131 hen\xFCz kurulmad\u0131 (Photon
+      Fusion bekleniyor)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Localized: "Host ayr\u0131ld\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Localized: "Kod 6 haneli olmal\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Localized: "Bu kodla bir oda bulunamad\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Localized: Oda dolu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Localized: "Sunucuya ba\u011Flan\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131
+      kontrol et."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

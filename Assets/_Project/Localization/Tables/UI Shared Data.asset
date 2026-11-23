@@ -19,6 +19,62 @@ MonoBehaviour:
     m_Key: menu.play
     m_Metadata:
       m_Items: []
+  - m_Id: 34779863965696
+    m_Key: devlobby.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Key: devlobby.host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Key: devlobby.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Key: devlobby.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Key: devlobby.code_placeholder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Key: devlobby.room_code_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Key: devlobby.status.idle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Key: devlobby.status.connecting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Key: devlobby.status.network_missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Key: devlobby.status.host_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Key: devlobby.error.invalid_code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Key: devlobby.error.room_not_found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Key: devlobby.error.room_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Key: devlobby.error.no_connection
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -22,6 +22,62 @@ MonoBehaviour:
     m_Localized: Play
     m_Metadata:
       m_Items: []
+  - m_Id: 34779863965696
+    m_Localized: Developer Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Localized: Host Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Localized: Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Localized: 6-digit code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Localized: Room code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Localized: Host a room or join with a code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Localized: Connecting...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Localized: Networking is not set up yet (waiting for Photon Fusion).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Localized: The host left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Localized: The code must be 6 digits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Localized: No room found with this code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Localized: The room is full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Localized: Could not connect to the server. Check your internet connection.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
