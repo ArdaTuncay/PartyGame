@@ -15,7 +15,7 @@
 
 ---
 
-## 0. İlerleme (son güncelleme: 2026-11-23, 1. oturum)
+## 0. İlerleme (son güncelleme: 2026-11-24, 2. oturum)
 
 > **Sıradaki oturum buradan başlar.** Dal: `faz-00-kurulum`.
 
@@ -35,8 +35,8 @@
 | 14 İlk Unity commit'i | ✅ | `kurulum: Sandbox sahnesi, TR/EN yerelleştirme iskeleti ve TMP kaynakları eklendi` |
 | 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
 | 16 MCP for Unity | ✅ | `com.coplaydev.unity-mcp` v10.3.0, git adresiyle `manifest.json`'a eklendi (onaylı), hatasız derlendi |
-| 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez) |
-| 18 Bağlantı testi | ⏭️ **Sıradaki** | Sunucu çalışıyor (`Server ready on http://127.0.0.1:8080`, `Session connected`); repo kökünden `claude mcp get UnityMCP` → ✔ Connected. Claude Code yeniden başlatılınca MCP araçlarıyla test yapılacak |
+| 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez). **2026-11-24 düzeltmesi:** kayıt büyük harfli `C:/...` yoluna yazılmıştı; VS Code klasörü küçük harfli `c:/...` ile açtığı için Claude Code bunu ayrı proje sayıyor ve araçlar yüklenmiyordu. Kayıt küçük harfli yola da eklendi (aşağıdaki nota bak) |
+| 18 Bağlantı testi | ⏭️ **Sıradaki** | Sunucu çalışıyor; `claude mcp get UnityMCP` → ✔ Connected. 2. oturumda araçlar yüklenmedi (yol harfi sorunu, düzeltildi). Yeni oturumda MCP araçlarıyla test yapılacak |
 | 19 Fazı kapat | ⬜ | PR + `v0.0-faz00` etiketi |
 
 ### Kurulum betiği
@@ -44,7 +44,9 @@ Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` com
 
 ### Sıradaki iş
 1. ✅ Sunucu başlatıldı, Unity bağlı, Claude Code kaydı ✔ Connected (2026-11-23).
-2. **Claude Code yeniden başlatılır** (MCP araçları oturum başında yüklenir). Yeni oturumda UnityMCP araçları görünmeli.
+2. ✅ (2026-11-24) Yol harfi sorunu bulundu ve düzeltildi: UnityMCP artık hem `C:/...` hem `c:/...` proje kaydında var.
+   **VS Code yeniden yüklenip yeni sohbet açılır** (MCP araçları oturum başında yüklenir). Yeni oturumda UnityMCP araçları görünmeli
+   (`ToolSearch` ile "UnityMCP" aranınca `mcp__UnityMCP__...` araçları çıkmalı).
 3. Adım 18 bağlantı testi (MCP ile aktif sahneyi oku, `MCP_Test_Kupu` + Rigidbody, Play, Console, sil, sahneyi kaydet)
    → commit `kurulum: MCP for Unity bağlantısı test edildi`.
 4. Adım 19: PR, `v0.0-faz00` etiketi.
@@ -52,8 +54,13 @@ Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` com
 **Her çalışma oturumunda geçerli notlar**
 - Unity açık olmalı ve `Window > MCP for Unity > Toggle MCP Window` (`Ctrl+Shift+M`) penceresinde sunucu
   çalışıyor olmalı. Değilse `Start Server`, sonra gerekirse `Start Session`.
-- UnityMCP kaydı **Local** kapsamda, `C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame` proje yoluna bağlı.
+- UnityMCP kaydı **Local** kapsamda, `.../PartyGame/PartyGame` proje yoluna bağlı.
   Claude Code bu klasörde açılmalı; üst klasörde açılırsa UnityMCP görünmez (`claude mcp get UnityMCP` de bulamaz).
+- **Yol harfi tuzağı:** Claude Code yerel kayıtları yolun yazımına göre tutar; `C:/...` ve `c:/...` ayrı projedir.
+  Terminaldeki CLI büyük harf, VS Code küçük harf kullanıyor. MCP kaydı yeniden yapılırsa (ör. Unity'de `Configure`'a
+  tekrar basılırsa) küçük harfli yola da eklenmeli:
+  `cmd /c "cd /d c:\Users\ardat\Desktop\Projects\PartyGame\PartyGame && claude mcp add --transport http --scope local UnityMCP http://127.0.0.1:8080/mcp"`.
+  Kontrol: `~/.claude.json` içinde `projects` altında iki yazımda da `UnityMCP` olmalı.
 - Editör açıkken komut satırı (batchmode) aynı projeyi açamaz.
 
 ---
@@ -358,6 +365,7 @@ Sırayla dene; **en fazla 1 oturum** uğraşılır, sonra B planına geçilir ve
 | `uv Not Found` | uv kurulu değil ya da birden fazla uv | Adım 15; "Choose UV Install Location" |
 | `Claude Not Found` | Unity, `claude.exe`'yi bulamıyor | "Choose Claude Location"; `where claude` |
 | `claude mcp list`'te UnityMCP yok | Kayıt yapılmadı ya da Claude yeniden başlatılmadı | `Configure`'a tekrar bas, Claude Code'u yeniden aç |
+| CLI'da UnityMCP ✔ Connected ama VS Code'daki Claude'da MCP araçları yok | Kayıt `C:/...` yoluna yapılmış, VS Code `c:/...` kullanıyor (ayrı proje sayılıyor) | Bölüm 0 "Yol harfi tuzağı" notundaki `cmd /c ... claude mcp add ...` komutu, sonra VS Code'u yeniden yükle |
 | "No Unity Instances Found" | Unity kapalı ya da sunucu durmuş | Unity açık mı? `Restart Server` |
 | Port 8080 kullanımda | Başka program (ör. Tailscale) | MCP ayarlarından portu değiştir (ör. 8090) |
 | `fatal: not in a git directory` (MCP) | Git güvenlik ayarı | `git config --global --add safe.directory "C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame"` |
