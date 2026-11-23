@@ -36,22 +36,25 @@
 | 15 uv | ✅ | uv 0.13.9 (winget, onaylı). Yol: `%LOCALAPPDATA%\Microsoft\WinGet\Links\uv.exe` |
 | 16 MCP for Unity | ✅ | `com.coplaydev.unity-mcp` v10.3.0, git adresiyle `manifest.json`'a eklendi (onaylı), hatasız derlendi |
 | 17 Claude Code kaydı | ✅ | MCP kendini kaydetti: `UnityMCP`, HTTP `http://127.0.0.1:8080/mcp`, kapsam **Local** (`~/.claude.json`; depoya girmez) |
-| 18 Bağlantı testi | ⏭️ **Sıradaki** | Sunucu başlatılacak (`Start Server`), Claude Code yeniden başlatılacak, sonra test |
+| 18 Bağlantı testi | ⏭️ **Sıradaki** | Sunucu çalışıyor (`Server ready on http://127.0.0.1:8080`, `Session connected`); repo kökünden `claude mcp get UnityMCP` → ✔ Connected. Claude Code yeniden başlatılınca MCP araçlarıyla test yapılacak |
 | 19 Fazı kapat | ⬜ | PR + `v0.0-faz00` etiketi |
 
 ### Kurulum betiği
 Tamamlandı ve silindi (Adım 10-13). İçeriği git geçmişinde (`818a1ec` commit'i).
 
 ### Sıradaki iş
-1. Unity'de `Window > MCP for Unity` > **Server** bölümü > `Local Server:` **Start Server**. İlk seferde uv,
-   sunucunun Python kütüphanelerini indirir (onaylı). Düğme `Stop Server`'a dönünce sunucu çalışıyor demektir.
-   Bağlantı durumu `Disconnected` ise yanındaki **Start** / **Start Session**.
-2. **Claude Code'u yeniden başlat** (MCP araçları oturum başında yüklenir). Kontrol: `claude mcp list` →
-   `UnityMCP: http://127.0.0.1:8080/mcp (HTTP) - ✔ Connected`.
-3. Adım 18 bağlantı testi (MCP ile aktif sahneyi oku, küp oluştur + Rigidbody, Play, Console, sil) →
-   commit `kurulum: MCP for Unity bağlantısı test edildi`.
+1. ✅ Sunucu başlatıldı, Unity bağlı, Claude Code kaydı ✔ Connected (2026-11-23).
+2. **Claude Code yeniden başlatılır** (MCP araçları oturum başında yüklenir). Yeni oturumda UnityMCP araçları görünmeli.
+3. Adım 18 bağlantı testi (MCP ile aktif sahneyi oku, `MCP_Test_Kupu` + Rigidbody, Play, Console, sil, sahneyi kaydet)
+   → commit `kurulum: MCP for Unity bağlantısı test edildi`.
 4. Adım 19: PR, `v0.0-faz00` etiketi.
-- Not: Editör açıkken komut satırı (batchmode) aynı projeyi açamaz; MCP için editör açık olmalı.
+
+**Her çalışma oturumunda geçerli notlar**
+- Unity açık olmalı ve `Window > MCP for Unity > Toggle MCP Window` (`Ctrl+Shift+M`) penceresinde sunucu
+  çalışıyor olmalı. Değilse `Start Server`, sonra gerekirse `Start Session`.
+- UnityMCP kaydı **Local** kapsamda, `C:/Users/ardat/Desktop/Projects/PartyGame/PartyGame` proje yoluna bağlı.
+  Claude Code bu klasörde açılmalı; üst klasörde açılırsa UnityMCP görünmez (`claude mcp get UnityMCP` de bulamaz).
+- Editör açıkken komut satırı (batchmode) aynı projeyi açamaz.
 
 ---
 
