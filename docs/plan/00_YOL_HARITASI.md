@@ -22,7 +22,7 @@
 | 5 | [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) | `faz-05-itis-ringi` | `v0.5-faz05` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion bekliyor) |
 | 6 | [F06_COKEN_ZEMIN.md](F06_COKEN_ZEMIN.md) | `faz-06-coken-zemin` | `v0.6-faz06` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion bekliyor) |
 | 7 | [F07_SICAK_BOMBA.md](F07_SICAK_BOMBA.md) | `faz-07-sicak-bomba` | `v0.7-faz07` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion bekliyor) |
-| 8 | [F08_BOTLAR.md](F08_BOTLAR.md) | `faz-08-botlar` | `v0.8-faz08` | ⬜ |
+| 8 | [F08_BOTLAR.md](F08_BOTLAR.md) | `faz-08-botlar` | `v0.8-faz08` | 🔨 Zorluk seviyeleri + otomatik bot maçları bitti (NavMesh, Fusion bekliyor) |
 | 9 | [F09_ARAYUZ.md](F09_ARAYUZ.md) | `faz-09-arayuz` | `v0.9-faz09` | ⬜ |
 | 10 | [F10_YERELLESTIRME_AYARLAR.md](F10_YERELLESTIRME_AYARLAR.md) | `faz-10-yerellestirme` | `v0.10-faz10` | ⬜ |
 | 11 | [F11_GORSEL_SES_CILA.md](F11_GORSEL_SES_CILA.md) | `faz-11-cila` | `v0.11-faz11` | ⬜ |

@@ -11,6 +11,7 @@
 > **2026-11-25, 2. oturum:** Faz 4 Adım 6-7'nin ağsız kısımları bitti (geçici ekranlar, lobi). Faz 4'te indirmesiz iş kalmadı.
 > **2026-11-25, 3. oturum:** öncelik kararı (önce oynanış). Faz 5 (İtiş Ringi) ve Faz 6 (Çöken Zemin) oynanış mantığı, Kolay botlar, sahneler ve ağsız önizlemeler bitti.
 > **2026-11-25, 4. oturum:** Faz 7 (Sıcak Bomba) oynanış mantığı, Kolay bot, arena ve ağsız önizleme bitti. Üç MVP mini oyununun kuralları hazır.
+> **2026-11-25, 5. oturum:** Faz 8 indirmesiz kısmı: zorluk seviyeleri, Orta/Zor taktikleri, otomatik bot maçları, üç mini oyunlu tam maç simülasyonu.
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
@@ -30,6 +31,7 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | 5 | `faz-05-itis-ringi` | `faz-04-mini-oyun-cercevesi` | ❌ Hayır: Faz 4 + Fusion bekliyor |
 | 6 | `faz-06-coken-zemin` | `faz-05-itis-ringi` | ❌ Hayır: Faz 5 + Fusion bekliyor |
 | 7 | `faz-07-sicak-bomba` | `faz-06-coken-zemin` | ❌ Hayır: Faz 6 + Fusion bekliyor |
+| 8 | `faz-08-botlar` | `faz-07-sicak-bomba` | ❌ Hayır: Faz 7 + Fusion + AI Navigation bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -193,3 +195,30 @@ hepsi `DefaultSicakBomba.asset`'ten değiştirilebilir; proje sahibinin onayı b
 **Simülasyon (2026-11-25, 4 Kolay bot, 20 tur):** tur ortalama **49 sn** (40-58), tur başına ~27 çarparak aktarma, ~7 fırlatma (~5'i kapıldı).
 
 Testler: EditMode 293/293, PlayMode 35/35.
+
+---
+
+## 10. Faz 8: Botlar (dal: `faz-08-botlar`)
+
+Adım tanımları: [F08_BOTLAR.md](F08_BOTLAR.md) Bölüm 6.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Paket + NavMesh | ⏸️ | İndirme: AI Navigation paketi (`com.unity.ai.navigation`), kurulu değil |
+| 2 Zorluk altyapısı | ✅ | `Bots/BotDifficulty` (tepki 0,6/0,3/0,12 sn, nişan 30°/12°/4°, hata payı, saldırganlık, koşma hızı, kurtulma hızı, fırlatma gücü) + `ScriptableObjects/Bots/BotEasy/Medium/Hard.asset`. Botlar yeniden adlandı: `RingBot`, `FloorBot`, `BombBot` (zorluk alır). Önizlemelerde Inspector'dan `Bot Level` seçilir |
+| 3 İtiş Ringi Orta/Zor | ✅ (ağsız) | Rakibe merkez tarafından yaklaşma; nişan süresi tepkiyle kısalır; güç "kenardan aşırtacak kadar" |
+| 4 Sıcak Bomba Orta/Zor | ✅ (ağsız) | Duvar dibindeki rakibi hedefleme, tehlike arttıkça daha çok fırlatma, köşeye kaçmama. NavMesh ile engel etrafından dolaşma ⏸️ |
+| 5 Çöken Zemin Orta/Zor | ✅ (ağsız) | Rakibi en yakın çukura/titreyen karoya fırlatma (yalnızca yakında çukur varken), tutumlu yürüme, Zor: rakiplerin tükettiği bölgeden uzak durma; hedef yalnızca bozulunca değişir (zikzak düzeltmesi) |
+| 6 Lobide bot doldurma + zorluk | ⬜ | Mantık (LobbyState) indirmesiz yapılabilir; ağ kısmı Fusion |
+| 7 Kopunca bot devralma | ⏸️ | Puan koruma hazır (`MatchScoreboard`); devralma Fusion ile |
+| 8 Otomatik bot maçları | ✅ | `DevTools/BotMatchSimulator` (gerçek kurallar + gerçek tut-fırlat kuralları + basit kinematik, zıplama tamponu dahil) ve `DevTools/FullMatchSimulator` (MatchFlow + 3 mini oyun + botlar). Testler: her oyun her seviyede takılmadan biter; karışık maçlarda Zor > Kolay, Orta > Kolay, üç oyun toplamında Zor > Orta; 10 turluk maç her seviyede tamamlanır |
+
+**Simülasyon bulguları (2026-11-25):**
+- Zorluk sıralaması (karışık maç, 20-80 tur): İtiş Ringi Kolay 23 – Zor 97, Kolay 43 – Orta 77, Orta 51 – Zor 69; Çöken Zemin Kolay 177 – Zor 308,
+  Kolay 183 – Orta 306, Orta 446 – Zor 517; Sıcak Bomba Kolay 34 – Zor 86, Kolay 34 – Orta 86, Orta 43 – Zor 77.
+- Tam maç: 10 tur ≈ **7,4 dk** (ekranlar dahil); 1 Zor + 3 Kolay → Zor 40/40 maç kazandı; 1 Orta + 3 Kolay → Orta 37/40.
+- **İtiş Ringi dengesi:** tur ~16 sn; her fırlatma bir eleme (tur başına 3 fırlatma = 3 eleme); halkalar 20. sn'de düşmeye başladığı için küçülme
+  neredeyse hiç devreye girmiyor. **Tut-fırlat dengesi:** tutulan hızlı basarsa ~0,6 sn'de kurtuluyor; tutan ancak hızlı atarsa başarılı.
+  İki konu proje sahibine soruldu (GUNCEL_DURUM 4.2). Not: simülasyon basit kinematik; gerçek karakterle yeniden ölçülecek.
+
+Testler: EditMode 321/321, PlayMode 35/35.
