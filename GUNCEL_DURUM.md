@@ -1,7 +1,7 @@
 # GÜNCEL DURUM — KAOS
 
 > **Her yeni sohbet buradan başlar; her oturumun sonunda güncellenir** (kural: `CLAUDE.md`).
-> **Son güncelleme:** 2026-11-25, 7. oturumun sonu.
+> **Son güncelleme:** 2026-11-26, 8. oturumun sonu.
 
 ---
 
@@ -13,7 +13,7 @@
 | Aşama | Faz 0 ✅ · Faz 1-4: indirmesiz adımlar ✅ · Faz 5 (İtiş Ringi), 6 (Çöken Zemin), 7 (Sıcak Bomba): **oynanış mantığı, Kolay bot, sahne, ağsız önizleme ✅** · Faz 8: **zorluk seviyeleri, Orta/Zor taktikleri, otomatik bot maçları, tam maç simülasyonu ✅** |
 | **Öncelik** | **Önce oynanış mantığı**; arayüz ve güzelleştirme oynanış oturduktan sonra (karar: [docs/kararlar/2026-11-25_oncelik_oynanis.md](docs/kararlar/2026-11-25_oncelik_oynanis.md)) |
 | Çalışma şekli | **İndirme yapılmıyor** (proje sahibinin kararı; onaysız indirme yok, çok internet harcayan işler önce raporlanır) |
-| Testler | EditMode **321/321** ✅ · PlayMode **35/35** ✅ |
+| Testler | EditMode **325/325** ✅ · PlayMode **36/36** ✅ |
 | Depo | Her şey commit'li ve GitHub'a gönderilmiş |
 | Ayrıntılı günlük | [docs/plan/INDIRMESIZ_CALISMA.md](docs/plan/INDIRMESIZ_CALISMA.md): adım adım ne yapıldı, ne bekliyor |
 
@@ -28,7 +28,7 @@
    Çıkmıyorsa: `docs/plan/F00_KURULUM.md` Bölüm 0, "Yol harfi tuzağı". **Unity kapalıysa** testler komut satırından (Bölüm 6).
 4. `mcpforunity://editor/state` içinde `is_paused` **false** olmalı (Bölüm 6, "Pause tuzağı").
 5. Proje sahibine sor: **indirme durumu değişti mi?** (Fusion SDK, Cinemachine, Unity yaması). Değiştiyse Bölüm 4.1'den başla.
-6. Başlangıç doğrulaması: EditMode ve PlayMode testlerini çalıştır (321 ve 35 geçmeli). PlayMode sonrası Bölüm 6'daki ayar kontrolü.
+6. Başlangıç doğrulaması: EditMode ve PlayMode testlerini çalıştır (325 ve 36 geçmeli). PlayMode sonrası Bölüm 6'daki ayar kontrolü.
 
 ---
 
@@ -39,6 +39,7 @@
 | 1-2 (Faz 4) | Puanlama/sıralama, tekrarsız seçici, `MatchFlow` + final düellosu, `DumbBot`, geçici akış ekranları, lobi (bkz. günlük) |
 | 3 (karar) | **Öncelik kararı:** önce oynanış, arayüz ve cila sonra → `docs/kararlar/2026-11-25_oncelik_oynanis.md` |
 | 3 (Faz 5, İtiş Ringi) | Ortak `EliminationTracker`; `RingShrinkSchedule` + `ItisRingiRules` (çap 16 → 5 m, 3 halka 20/35/50. sn, 1,5 sn titreme, 90 sn); `RingEasyBot`; halka platformu `RingPlatform`; sahne + ağsız önizleme |
+| 6 (kararlar) | Bekleyen 12 karar soru-cevapla alındı; İtiş Ringi'ne ani ölüm eklendi; aynı tick'te düşen son oyuncuların kaybolması hatası düzeltildi (artık ortak sırayı paylaşıyorlar) |
 | 5 (Faz 8, Botlar) | `BotDifficulty` + Kolay/Orta/Zor varlıkları; `RingBot`/`FloorBot`/`BombBot` zorluğa bağlı + Orta/Zor taktikleri; `BotMatchSimulator` (gerçek tut-fırlat kurallarıyla otomatik bot maçları), `FullMatchSimulator` (MatchFlow + 3 mini oyun, 10 tur). Zorluk sıralaması testle sabit |
 | 4 (Faz 7, Sıcak Bomba) | `SicakBombaRules` (gizli 10-20 sn, çarparak/fırlatarak aktarma, 0,5 sn geri verme koruması, yerde 3 sn → en yakına, 2 sn sonra yeni bomba); `BombEasyBot`; engelli arena + ağsız önizleme (bomba kırmızı yanıp söner) |
 | 3 (Faz 6, Çöken Zemin) | `TileGrid` + `CokenZeminRules` (2 kat 12×12, 1 sn çökme, 120 sn); `FloorEasyBot` (açık alana yönelir, süre hesaplı geçer, sıkışınca zıplar); `TileFloor`; sahne + ağsız önizleme |
@@ -64,23 +65,14 @@
 4. **AI Navigation** paketi (`com.unity.ai.navigation`) → Faz 8 NavMesh (engelli arenada yol bulma). Kurulu değil.
 5. **Unity 6000.3 son yaması** (yaklaşık 10-15 GB) → `HATIRLATMALAR.md` #1.
 
-### 4.2 Proje sahibinin kararını bekleyenler
-1. **İtiş Ringi, süre dolunca:** şu an kalanlar ortak 1. (3'er puan). Önizlemede kimse itmeyince 4 bot da 5 m'lik dairede 90 sn'yi
-   tamamladı. Seçenekler: (a) böyle kalsın, (b) süre dolunca ortadaki daire de küçülsün/düşsün (ani ölüm), (c) süre kısalsın.
-2. **Çöken Zemin tur süresi:** 4 Kolay botla tur ~26 sn sürüyor (üst kat ~12 sn'de tükeniyor). Daha uzun olsun mu?
-   Seçenekler: ızgarayı büyütmek (ör. 14×14), 3 kat, ya da olduğu gibi (gerçek oyuncular farklı oynar; karakter gelince bakarız).
-   Çökme süresi 1 sn vizyonda kesin, değiştirilmedi.
-3. **İtiş Ringi dengesi (bot simülasyonu):** tur ~16 sn; her fırlatma bir eleme, halkalar 20. sn'de düşmeye başladığı için küçülme neredeyse
-   devreye girmiyor. Seçenekler: fırlatmayı zayıflatmak (min/max hız 8/18 m/sn), platformu büyütmek, halkaları erken düşürmek, ya da
-   gerçek karakterle görene kadar beklemek. **Tut-fırlat:** tutulan hızlı basarsa ~0,6 sn'de kurtuluyor (8 basış); uygun mu?
-4. **Sıcak Bomba tasarım soruları** (plan önerileri şimdilik uygulandı, ayar dosyasından değişir): bombayı yeni alan 0,5 sn geri veremez;
-   fırlatılan bomba yerden kapılır, 3 sn kimse almazsa en yakına geçer; taşıyan %10 hızlı koşar. **Eklenen kural:** bomba yerdeyken
-   (fırlatılmışken) patlarsa son fırlatan elenir. Simülasyonda tur ~49 sn, uygun görünüyor.
-5. Tutan oyuncu **2,5 sn sonra otomatik bıraksın mı?** (F03 Adım 6)
-6. Tut-fırlat **uç durum kuralları** uygun mu? (F03 Bölüm 6.0)
-7. **Final düellosu kuralı** uygun mu? (eşit birinciler ek tur oynar, düello puanı eklenmez, kazanan 1., diğerleri ortak 2.)
-8. **Ekran süreleri** (tanıtım 5, geri sayım 3, tur sonucu 4, skor 4, düello duyurusu 3 sn) ve lobide "Başlat" düğmesi istenip istenmediği.
-9. Önceden açık: karakter teması ve oyunun adı (Faz 12'den önce).
+### 4.2 Proje sahibinin kararları (2026-11-25, soru-cevap)
+
+Bekleyen kararların hepsi verildi → [docs/kararlar/2026-11-25_oynanis_kararlari.md](docs/kararlar/2026-11-25_oynanis_kararlari.md). Özet:
+- İtiş Ringi süre dolunca **ani ölüm** (orta daire de düşer, en son düşen kazanır) → uygulandı (2026-11-26).
+- İtiş Ringi dengesi ve Çöken Zemin tur süresi → **gerçek karakter gelince** ölçülüp ayarlanacak.
+- Kurtulma 8 basış, Sıcak Bomba kuralları, 2,5 sn otomatik bırakma, uç durumlar, final düellosu, ekran süreleri,
+  lobide herkes hazır → kendiliğinden başlama: **olduğu gibi onaylandı**.
+- İndirme: **henüz yok**. Karakter teması ve oyunun adı: **sonra** (Faz 12'den önce).
 
 ### 4.3 Küçük bekleyen işler
 - `HATIRLATMALAR.md` #5 (PC görüntü ayarında kırık efekt bağlantısı, Faz 11) ve #6 (Türkçe sabit font atlası, Faz 9/10).
@@ -94,8 +86,7 @@
 
 1. **Faz 8 Adım 6 (mantık):** lobide boş koltukları botla doldurma ve oda sahibinin bot zorluğu seçmesi (`LobbyState`'e bot oyuncular;
    botlar hep hazır). Geçici lobi ekranına yalnızca gereken düğmeler. `MatchFlowDemo` / `FullMatchSimulator` ile denenir.
-2. **Denge kararlarından gelecek ayarlar** (Bölüm 4.2: İtiş Ringi fırlatma/küçülme, Çöken Zemin tur süresi, Sıcak Bomba kuralları):
-   karar gelince ayar dosyaları değiştirilir ve simülasyonla yeniden ölçülür.
+2. **Denge ayarları:** İtiş Ringi fırlatma/küçülme ve Çöken Zemin tur süresi gerçek karakter gelince ölçülecek (karar).
 3. Sonrası indirme ister: **Photon Fusion 2** (gerçek karakter + ağ; oynanışı gerçekten denemenin tek yolu), **AI Navigation** (NavMesh), **Cinemachine 3**.
 
 Kural: her adım test edilir ve commit'lenir; günlük (`INDIRMESIZ_CALISMA.md`) ve bu dosya güncellenir.

@@ -222,3 +222,9 @@ Adım tanımları: [F08_BOTLAR.md](F08_BOTLAR.md) Bölüm 6.
   İki konu proje sahibine soruldu (GUNCEL_DURUM 4.2). Not: simülasyon basit kinematik; gerçek karakterle yeniden ölçülecek.
 
 Testler: EditMode 321/321, PlayMode 35/35.
+
+**2026-11-26:** proje sahibinin kararları alındı (`docs/kararlar/2026-11-25_oynanis_kararlari.md`). İtiş Ringi'ne **ani ölüm** eklendi
+(`ItisRingiSettings.suddenDeath`, varsayılan açık; orta daire süre dolunca 1,5 sn titreyip düşer; 30 sn güvenlik sınırı; `RingPlatform`
+ortadaki daireyi de düşürür). **Hata düzeltmesi:** son iki oyuncu aynı tick'te düşünce ikincisi yok sayılıyordu (birincisi bildirilince
+tur bitiyordu) → `EliminationTracker.AcceptsElimination`: tur bu tick'te bittiyse aynı tick'teki elemeler de kabul edilir (İtiş Ringi, Çöken Zemin).
+Testler: EditMode 325/325, PlayMode 36/36.
