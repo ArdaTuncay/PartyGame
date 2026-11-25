@@ -18,6 +18,13 @@ namespace Kaos.DevTools
     {
         [SerializeField] private TileFloor tileFloor;
         [SerializeField] private CokenZeminSettings settings;
+        [SerializeField] private GrabThrowSettings grabSettings;
+
+        [Tooltip("Botların zorluğu (Kolay/Orta/Zor). Tut/fırlat önizlemede yok; Orta/Zor'un saldırı taktiği gerçek karakterle görülür.")]
+        [SerializeField] private BotLevel botLevel = BotLevel.Easy;
+
+        private BotDifficulty _difficulty;
+        private GrabThrowSettings _grab;
         [SerializeField] private Transform[] spawnPoints;
         [SerializeField] private Material[] botMaterials;
 
@@ -40,7 +47,7 @@ namespace Kaos.DevTools
         {
             public int Id;
             public Transform Body;
-            public FloorEasyBot Brain;
+            public FloorBot Brain;
             public float VerticalSpeed;
             public bool Grounded;
             public InputFrame LastInput;
@@ -55,13 +62,15 @@ namespace Kaos.DevTools
                 return;
             }
 
+            _difficulty = BotDifficulty.Create(botLevel);
+            _grab = grabSettings != null ? grabSettings : ScriptableObject.CreateInstance<GrabThrowSettings>();
             _rules = new CokenZeminRules(settings, Enumerable.Range(1, spawnPoints.Length), timeLimitSeconds, Time.fixedDeltaTime);
             for (int i = 0; i < spawnPoints.Length; i++)
             {
                 _bots.Add(CreateBot(i + 1, spawnPoints[i]));
             }
 
-            Debug.Log($"[Çöken Zemin önizleme] {_bots.Count} bot üst katta başladı; süre sınırı {timeLimitSeconds} sn.");
+            Debug.Log($"[Çöken Zemin önizleme] {_bots.Count} bot ({botLevel}) üst katta başladı; süre sınırı {timeLimitSeconds} sn.");
         }
 
         private PreviewBot CreateBot(int id, Transform spawn)
@@ -76,7 +85,7 @@ namespace Kaos.DevTools
             }
 
             var bot = new PreviewBot { Id = id, Body = body.transform, Grounded = true };
-            bot.Brain = new FloorEasyBot(id * 7919, Time.fixedDeltaTime, _rules.Grid, () => See(bot));
+            bot.Brain = new FloorBot(id * 7919, Time.fixedDeltaTime, _rules.Grid, _grab, _difficulty, () => See(bot));
             return bot;
         }
 

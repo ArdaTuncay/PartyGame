@@ -7,13 +7,14 @@ using UnityEngine;
 
 namespace Kaos.Tests.EditMode
 {
-    /// <summary>İtiş Ringi Kolay botunu denetler (F05 Adım 4; 60 Hz adım, güvenli yarıçap 8 m).</summary>
-    public sealed class RingEasyBotTests
+    /// <summary>İtiş Ringi botunu (Kolay seviye) denetler (F05 Adım 4; 60 Hz adım, güvenli yarıçap 8 m).</summary>
+    public sealed class RingBotTests
     {
         private const float Step = 1f / 60f;
         private const float Radius = 8f;
 
         private GrabThrowSettings _grab;
+        private BotDifficulty _difficulty;
         private Vector2 _self;
         private CharacterAction _action;
         private List<Vector2> _rivals;
@@ -23,6 +24,7 @@ namespace Kaos.Tests.EditMode
         public void Create()
         {
             _grab = ScriptableObject.CreateInstance<GrabThrowSettings>();
+            _difficulty = BotDifficulty.Create(BotLevel.Easy);
             _self = Vector2.zero;
             _action = CharacterAction.Normal;
             _rivals = new List<Vector2>();
@@ -33,14 +35,15 @@ namespace Kaos.Tests.EditMode
         public void Destroy()
         {
             Object.DestroyImmediate(_grab);
+            Object.DestroyImmediate(_difficulty);
         }
 
-        private RingEasyBot NewBot(int seed = 1)
+        private RingBot NewBot(int seed = 1)
         {
-            return new RingEasyBot(seed, Step, _grab, () => new BotSnapshot(_self, _action, _rivals, _safeRadius));
+            return new RingBot(seed, Step, _grab, _difficulty, () => new BotSnapshot(_self, _action, _rivals, _safeRadius));
         }
 
-        private static List<InputFrame> Run(RingEasyBot bot, float seconds)
+        private static List<InputFrame> Run(RingBot bot, float seconds)
         {
             var frames = new List<InputFrame>();
             for (int i = 0; i < Mathf.RoundToInt(seconds / Step); i++)
@@ -88,9 +91,10 @@ namespace Kaos.Tests.EditMode
         public void RivalInReach_GetsGrabbedSoon()
         {
             _rivals.Add(new Vector2(0.8f, 0f));
-            int presses = CountPresses(Run(NewBot(), 3f));
+            int presses = CountPresses(Run(NewBot(), 8f));
 
-            Assert.That(presses, Is.GreaterThan(0), "3 sn içinde yakındaki rakibi tutmaya çalışmalı");
+            // Kolay bot her kararda saldırmaz (saldırganlık %35, hata payı %15) ama birkaç saniyede mutlaka dener.
+            Assert.That(presses, Is.GreaterThan(0), "8 sn içinde yakındaki rakibi tutmaya çalışmalı");
         }
 
         [Test]
@@ -99,7 +103,7 @@ namespace Kaos.Tests.EditMode
             _rivals.Add(new Vector2(3f, 0f));
             var frames = Run(NewBot(4), 4f);
 
-            Assert.That(frames.Exists(f => f.Move.x > 0.9f), Is.True, "rakibe doğru yürümeli");
+            Assert.That(frames.Exists(f => f.Move.x > 0.6f), Is.True, "rakibe doğru yürümeli (Kolay: 0,75 hız)");
         }
 
         [Test]

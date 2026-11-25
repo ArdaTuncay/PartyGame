@@ -7,24 +7,19 @@ using Random = System.Random;
 namespace Kaos.Bots
 {
     /// <summary>
-    /// İtiş Ringi "Kolay" botu (F05 Adım 4, Öneri C): merkeze yakın kalır, yakındaki rakibe yürür, tutar ve
-    /// kenara doğru fırlatır; tutulursa kurtulmak için tuşa basar. Kolay olduğu için yavaş karar verir
-    /// (tepki gecikmesi), her zaman saldırmaz ve kurtulmak için tuşa yavaş basar.
-    /// İnsanla aynı InputFrame'i üretir; dünyayı yalnızca BotSnapshot'tan görür. Orta/Zor seviyeler Faz 8'de.
+    /// İtiş Ringi botu (F05 Adım 4, F08 Adım 3): merkeze yakın kalır, titreyen halkadan kaçar, yakındaki rakibi tutup
+    /// kenara doğru fırlatır, tutulunca kurtulmak için basar. Zorluk (BotDifficulty) tepki hızını, saldırganlığı,
+    /// nişanı, fırlatma gücünü ve kurtulma hızını belirler. Orta/Zor: rakibe merkez tarafından yaklaşır (onu kenarla kendi
+    /// arasına alır), böylece fırlattığında rakip dışarı uçar. İnsanla aynı InputFrame'i üretir; dünyayı BotSnapshot'tan görür.
     /// </summary>
-    public sealed class RingEasyBot : ICharacterInputSource
+    public sealed class RingBot : ICharacterInputSource
     {
-        // Kolay seviyenin davranış sayıları (Faz 8'de seviye ayar dosyasına taşınacak).
+        // Seviyeden bağımsız geometri (m ve oranlar).
         private const float ComfortFraction = 0.55f;   // Güvenli yarıçapın bu kadarının içinde rahat dolaşır.
         private const float DangerFraction = 0.8f;     // Bunun dışına çıkınca her şeyi bırakıp merkeze döner.
-        private const float ChaseRange = 4f;           // Bu mesafedeki rakibi kovalar (m).
-        private const double AggressionChance = 0.5;   // Her kararda saldırmayı seçme olasılığı.
-        private const float MinThinkSeconds = 0.4f;    // Karar aralığı (tepki gecikmesi).
-        private const float MaxThinkSeconds = 0.9f;
+        private const float ChaseRange = 4f;           // Bu mesafedeki rakibi kovalar.
+        private const float FlankOffset = 0.7f;        // Taktik: rakibin merkez tarafındaki yaklaşma noktası uzaklığı.
         private const float AimSeconds = 0.35f;        // Tuttuktan sonra kenara dönme süresi.
-        private const float MinChargeFraction = 0.3f;  // Fırlatma gücü (doldurma süresinin oranı).
-        private const float MaxChargeFraction = 0.8f;
-        private const float EscapePressSeconds = 0.18f; // Tutulunca tuşa basma aralığı (yavaş).
 
         private enum Plan
         {
@@ -43,6 +38,7 @@ namespace Kaos.Bots
         private readonly Random _random;
         private readonly float _step;
         private readonly GrabThrowSettings _grab;
+        private readonly BotDifficulty _difficulty;
         private readonly Func<BotSnapshot> _see;
 
         private Plan _plan = Plan.Wander;
@@ -51,11 +47,12 @@ namespace Kaos.Bots
         private ThrowStep _throwStep;
         private float _throwTimer;
         private float _chargeTarget;
+        private float _aimError;
         private float _escapeTimer;
         private bool _grabWasHeld;
 
         /// <param name="see">Her adımda botun gördüğü dünyayı verir.</param>
-        public RingEasyBot(int seed, float stepSeconds, GrabThrowSettings grabSettings, Func<BotSnapshot> see)
+        public RingBot(int seed, float stepSeconds, GrabThrowSettings grabSettings, BotDifficulty difficulty, Func<BotSnapshot> see)
         {
             if (stepSeconds <= 0f)
             {
@@ -65,6 +62,7 @@ namespace Kaos.Bots
             _random = new Random(seed);
             _step = stepSeconds;
             _grab = grabSettings != null ? grabSettings : throw new ArgumentNullException(nameof(grabSettings));
+            _difficulty = difficulty != null ? difficulty : throw new ArgumentNullException(nameof(difficulty));
             _see = see ?? throw new ArgumentNullException(nameof(see));
         }
 
@@ -104,7 +102,7 @@ namespace Kaos.Bots
 
             if (inDanger)
             {
-                _plan = Plan.ReturnToCenter; // Tehlike beklemeden fark edilir: kenardan düşmemek önce gelir.
+                _plan = Plan.ReturnToCenter; // Kenardan düşmemek önce gelir; her seviyede hemen fark edilir.
             }
             else if (_thinkTimer <= 0f)
             {
@@ -132,10 +130,23 @@ namespace Kaos.Bots
                         break;
                     }
 
-                    Vector2 toTarget = world.Rivals[target] - world.SelfPosition;
-                    move = toTarget.normalized;
-                    // Menzildeyse tuşa bas (yalnızca bir adım; basılı kalırsa yeni basış sayılmaz).
-                    grab = targetDistance <= _grab.GrabRadius * 0.9f && !_grabWasHeld;
+                    Vector2 rival = world.Rivals[target];
+                    Vector2 goal = rival;
+                    if (_difficulty.UsesTactics && rival.sqrMagnitude > 1f && targetDistance > _grab.GrabRadius * 0.9f)
+                    {
+                        // Rakibin merkez tarafına geç: tutunca onu kenara doğru atabilmek için.
+                        goal = rival - rival.normalized * FlankOffset;
+                    }
+
+                    Vector2 toGoal = goal - world.SelfPosition;
+                    move = toGoal.sqrMagnitude > 0.0001f ? toGoal.normalized * _difficulty.MoveInput : Vector2.zero;
+                    // Menzildeyse tuşa bas (bir adım; basılı kalırsa yeni basış sayılmaz). Yüzü rakibe dönük olsun.
+                    if (targetDistance <= _grab.GrabRadius * 0.9f)
+                    {
+                        move = (rival - world.SelfPosition).normalized * 0.3f;
+                        grab = !_grabWasHeld;
+                    }
+
                     break;
                 default:
                     move = _wanderDirection;
@@ -152,9 +163,10 @@ namespace Kaos.Bots
 
         private void Think(BotSnapshot world)
         {
-            _thinkTimer = Range(MinThinkSeconds, MaxThinkSeconds);
+            _thinkTimer = _difficulty.NextThinkDelay(_random);
             int nearest = Nearest(world, out float nearestDistance);
-            if (nearest >= 0 && nearestDistance <= ChaseRange && _random.NextDouble() < AggressionChance)
+            bool mistake = _random.NextDouble() < _difficulty.MistakeChance;
+            if (!mistake && nearest >= 0 && nearestDistance <= ChaseRange && _random.NextDouble() < _difficulty.Aggression)
             {
                 _plan = Plan.Chase;
                 return;
@@ -168,51 +180,53 @@ namespace Kaos.Bots
             else
             {
                 float angle = (float)(_random.NextDouble() * Math.PI * 2.0);
-                _wanderDirection = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 0.6f;
+                _wanderDirection = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (0.6f * _difficulty.MoveInput);
             }
         }
 
         private InputFrame ActHolding(BotSnapshot world)
         {
-            // Fırlatma yönü: merkezden dışarı (rakip kenardan düşsün). Bot merkezdeyse herhangi bir yön.
+            // Fırlatma yönü: merkezden dışarı (rakip kenardan düşsün), seviyeye göre nişan hatasıyla.
             Vector2 outward = world.SelfPosition.sqrMagnitude > 0.01f ? world.SelfPosition.normalized : Vector2.right;
+            Vector2 aim = Rotate(outward, _aimError) * 0.3f;
 
             switch (_throwStep)
             {
                 case ThrowStep.None:
                     _throwStep = ThrowStep.Aim;
                     _throwTimer = AimSeconds;
-                    return new InputFrame { Move = outward * 0.3f }; // Tuş bırakılı: tutma basışı bitsin.
+                    _aimError = Range(-_difficulty.AimErrorDegrees, _difficulty.AimErrorDegrees) * Mathf.Deg2Rad;
+                    return new InputFrame { Move = Rotate(outward, _aimError) * 0.3f }; // Tuş bırakılı: tutma basışı bitsin.
                 case ThrowStep.Aim:
                     _throwTimer -= _step;
                     if (_throwTimer <= 0f)
                     {
                         _throwStep = ThrowStep.Charge;
-                        _chargeTarget = _grab.ChargeTime * Range(MinChargeFraction, MaxChargeFraction);
+                        _chargeTarget = _grab.ChargeTime * Range(_difficulty.MinCharge, _difficulty.MaxCharge);
                         _throwTimer = 0f;
                     }
 
-                    return new InputFrame { Move = outward * 0.3f };
+                    return new InputFrame { Move = aim };
                 default:
                     _throwTimer += _step;
                     if (_throwTimer >= _chargeTarget)
                     {
                         _throwStep = ThrowStep.None;
-                        return new InputFrame { Move = outward * 0.3f, GrabHeld = false }; // Bırak → fırlat.
+                        return new InputFrame { Move = aim, GrabHeld = false }; // Bırak → fırlat.
                     }
 
-                    return new InputFrame { Move = outward * 0.3f, GrabHeld = true };
+                    return new InputFrame { Move = aim, GrabHeld = true };
             }
         }
 
         private InputFrame ActHeld()
         {
-            // Kurtulmak için tuşa basıp bırakır; Kolay bot yavaş basar.
+            // Kurtulmak için tuşa basıp bırakır; hızı seviyeye bağlı.
             _throwStep = ThrowStep.None;
             _escapeTimer -= _step;
             if (_escapeTimer <= 0f && !_grabWasHeld)
             {
-                _escapeTimer = EscapePressSeconds;
+                _escapeTimer = _difficulty.EscapePressInterval;
                 return new InputFrame { GrabHeld = true };
             }
 
@@ -239,6 +253,12 @@ namespace Kaos.Bots
             }
 
             return best;
+        }
+
+        private static Vector2 Rotate(Vector2 v, float radians)
+        {
+            float c = Mathf.Cos(radians), s = Mathf.Sin(radians);
+            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
         }
 
         private float Range(float min, float max) => min + (float)_random.NextDouble() * (max - min);

@@ -8,30 +8,39 @@ using Random = System.Random;
 namespace Kaos.Bots
 {
     /// <summary>
-    /// Çöken Zemin "Kolay" botu (F06 Adım 5, Öneri C): durmak tehlikeli olduğu için sürekli hareket eder.
-    /// Yakındaki sağlam bir karoyu hedef seçer (komşuları sağlam olan, kenarda olmayan karoları tercih eder), yolu
-    /// çökmemiş ve titremeyen karolardan geçiyorsa oraya yürür; varınca ya da hedef bozulunca yenisini seçer.
-    /// Kolay olduğu için yavaş düşünür, tam hızla koşmaz, kimseyi tutmaz; tutulursa kurtulmak için yavaşça basar.
+    /// Çöken Zemin botu (F06 Adım 5, F08 Adım 5): durmak tehlikeli olduğu için sürekli hareket eder.
+    /// Yakındaki sağlam bir karoyu hedef seçer (açık alanları tercih eder, kenarda beklemez), yolu çökmemiş ve titremeyen
+    /// karolardan geçiyorsa oraya yürür; titreyen karodan ancak süresi yetiyorsa geçer; sıkışınca çukurun üstünden zıplar.
+    /// Zorluk (BotDifficulty) tepki hızını, koşma hızını, hata payını ve kurtulma hızını belirler. Orta/Zor ayrıca ana taktiği
+    /// kullanır (vizyon 7.2): yakındaki rakibi tutup en yakın çukura/titreyen karoya doğru fırlatır.
     /// İnsanla aynı InputFrame'i üretir; dünyayı BotSnapshot ve karo ızgarasından (herkesin gördüğü durum) okur.
     /// </summary>
-    public sealed class FloorEasyBot : ICharacterInputSource
+    public sealed class FloorBot : ICharacterInputSource
     {
-        private const float MoveInput = 0.75f;          // Tam hız değil (Kolay).
         private const int MinTargetTiles = 1;           // Hedef uzaklığı (karo).
         private const int MaxTargetTiles = 5;
         private const float ArriveDistance = 0.35f;     // Hedefe bu kadar yaklaşınca yeni hedef (m).
-        private const float MinThinkSeconds = 0.5f;     // Hedefi yeniden değerlendirme aralığı.
-        private const float MaxThinkSeconds = 1.0f;
         private const float PathSampleStep = 0.3f;      // Yol kontrolünde örnek aralığı (m).
-        private const float EscapePressSeconds = 0.18f;
         private const float ExpectedSpeed = 3.5f;       // Yol süresini tahmin etmek için varsayılan yürüme hızı (m/sn).
         private const float SafetyMargin = 0.15f;       // Titreyen karodan geçerken bırakılan pay (sn).
         private const float JumpReachTiles = 2.5f;      // Sıkışınca zıplayarak ulaşmayı denediği en uzak karo.
         private const float JumpLookAhead = 0.45f;      // Önündeki boşluğu bu kadar ileriden görünce zıplar (m).
+        private const float AttackRange = 2.5f;         // Taktik: bu mesafedeki rakibe saldırmayı düşünür (m).
+        private const float HoleSearchRange = 5f;       // Taktik: fırlatma yönü için çukur arama uzaklığı (m).
+        private const float AimSeconds = 0.25f;         // Tuttuktan sonra çukura dönme süresi.
+
+        private enum ThrowStep
+        {
+            None,
+            Aim,
+            Charge,
+        }
 
         private readonly Random _random;
         private readonly float _step;
         private readonly TileGrid _grid;
+        private readonly GrabThrowSettings _grab;
+        private readonly BotDifficulty _difficulty;
         private readonly Func<BotSnapshot> _see;
 
         private int _targetTile = -1;
@@ -41,8 +50,14 @@ namespace Kaos.Bots
         private bool _jumpWasHeld;
         private bool _lastResort;
         private bool _jumping;
+        private bool _attacking;
+        private ThrowStep _throwStep;
+        private float _throwTimer;
+        private float _chargeTarget;
+        private Vector2 _throwDirection;
 
-        public FloorEasyBot(int seed, float stepSeconds, TileGrid grid, Func<BotSnapshot> see)
+        public FloorBot(int seed, float stepSeconds, TileGrid grid, GrabThrowSettings grabSettings, BotDifficulty difficulty,
+            Func<BotSnapshot> see)
         {
             if (stepSeconds <= 0f)
             {
@@ -52,6 +67,8 @@ namespace Kaos.Bots
             _random = new Random(seed);
             _step = stepSeconds;
             _grid = grid ?? throw new ArgumentNullException(nameof(grid));
+            _grab = grabSettings != null ? grabSettings : throw new ArgumentNullException(nameof(grabSettings));
+            _difficulty = difficulty != null ? difficulty : throw new ArgumentNullException(nameof(difficulty));
             _see = see ?? throw new ArgumentNullException(nameof(see));
         }
 
@@ -65,11 +82,13 @@ namespace Kaos.Bots
             switch (world.SelfAction)
             {
                 case CharacterAction.Normal:
-                    frame = new InputFrame { Move = Walk(world, out bool jump), JumpHeld = jump };
+                    _throwStep = ThrowStep.None;
+                    frame = TryAttack(world, out InputFrame attack)
+                        ? attack
+                        : new InputFrame { Move = Walk(world, out bool jump), JumpHeld = jump };
                     break;
                 case CharacterAction.Holding:
-                    // Kolay bot kimseyi bilerek tutmaz; elinde biri varsa hemen bırakıp yoluna devam eder.
-                    frame = new InputFrame { Move = Walk(world, out bool jumpWhileHolding), JumpHeld = jumpWhileHolding, GrabHeld = !_grabWasHeld };
+                    frame = ThrowTowardHole(world);
                     break;
                 case CharacterAction.Held:
                     frame = Escape();
@@ -113,7 +132,9 @@ namespace Kaos.Bots
             if (targetBroken || arrived || _thinkTimer <= 0f || (targetTrembling && !_lastResort) ||
                 !PathIsClear(floor, world.SelfPosition, _targetTile, allowTrembling: _lastResort))
             {
-                _thinkTimer = MinThinkSeconds + (float)_random.NextDouble() * (MaxThinkSeconds - MinThinkSeconds);
+                _thinkTimer = _difficulty.NextThinkDelay(_random);
+                // Taktik (Orta/Zor): bu kararda yakındaki rakibe saldırmaya niyetlenebilir.
+                _attacking = _difficulty.UsesTactics && _random.NextDouble() < _difficulty.Aggression * 0.5;
                 // Önce yakında, yoksa bütün katta sağlam hedef ara; o da yoksa titreyen bir karoya geç (durmak = düşmek).
                 _targetTile = ChooseTarget(floor, world.SelfPosition, MaxTargetTiles, allowTrembling: false);
                 if (_targetTile < 0)
@@ -143,7 +164,7 @@ namespace Kaos.Bots
                         }
 
                         toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
-                        return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * MoveInput : Vector2.zero;
+                        return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * _difficulty.MoveInput : Vector2.zero;
                     }
 
                     _jumping = true;
@@ -154,7 +175,135 @@ namespace Kaos.Bots
                 toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
             }
 
-            return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * MoveInput : Vector2.zero;
+            return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * _difficulty.MoveInput : Vector2.zero;
+        }
+
+        /// <summary>Taktik: niyetliyse ve yakında rakip varsa ona yürü; menzile girince tut. Yol güvenli değilse vazgeç.</summary>
+        private bool TryAttack(BotSnapshot world, out InputFrame frame)
+        {
+            frame = default;
+            if (!_attacking)
+            {
+                return false;
+            }
+
+            int floor = _grid.FloorAt(world.SelfHeight);
+            int target = Nearest(world, out float distance);
+            if (floor < 0 || target < 0 || distance > AttackRange)
+            {
+                return false;
+            }
+
+            Vector2 toRival = (world.Rivals[target] - world.SelfPosition).normalized;
+            int ahead = _grid.TileAt(floor, world.SelfPosition + toRival * 0.6f);
+            if (_grid.GetState(Math.Max(0, ahead)) == TileState.Collapsed || ahead < 0)
+            {
+                _attacking = false; // Önü çukur: saldırı iptal.
+                return false;
+            }
+
+            _thinkTimer -= _step;
+            if (distance <= _grab.GrabRadius * 0.9f)
+            {
+                frame = new InputFrame { Move = toRival * 0.3f, GrabHeld = !_grabWasHeld };
+                if (frame.GrabHeld)
+                {
+                    _attacking = false; // Bir kez dener; tutamadıysa yoluna devam eder.
+                }
+
+                return true;
+            }
+
+            frame = new InputFrame { Move = toRival * _difficulty.MoveInput };
+            return true;
+        }
+
+        /// <summary>Elinde biri varken: en yakın çukura/titreyen karoya dönüp (yoksa merkezden dışarı) fırlat.</summary>
+        private InputFrame ThrowTowardHole(BotSnapshot world)
+        {
+            switch (_throwStep)
+            {
+                case ThrowStep.None:
+                    _throwStep = ThrowStep.Aim;
+                    _throwTimer = AimSeconds;
+                    _throwDirection = HoleDirection(world);
+                    float error = ((float)_random.NextDouble() * 2f - 1f) * _difficulty.AimErrorDegrees * Mathf.Deg2Rad;
+                    _throwDirection = Rotate(_throwDirection, error);
+                    return new InputFrame { Move = _throwDirection * 0.3f };
+                case ThrowStep.Aim:
+                    _throwTimer -= _step;
+                    if (_throwTimer <= 0f)
+                    {
+                        _throwStep = ThrowStep.Charge;
+                        float charge = _difficulty.MinCharge + (float)_random.NextDouble() * (_difficulty.MaxCharge - _difficulty.MinCharge);
+                        _chargeTarget = _grab.ChargeTime * charge;
+                        _throwTimer = 0f;
+                    }
+
+                    return new InputFrame { Move = _throwDirection * 0.3f };
+                default:
+                    _throwTimer += _step;
+                    if (_throwTimer >= _chargeTarget)
+                    {
+                        _throwStep = ThrowStep.None;
+                        return new InputFrame { Move = _throwDirection * 0.3f }; // Bırak → fırlat.
+                    }
+
+                    return new InputFrame { Move = _throwDirection * 0.3f, GrabHeld = true };
+            }
+        }
+
+        private Vector2 HoleDirection(BotSnapshot world)
+        {
+            int floor = _grid.FloorAt(world.SelfHeight);
+            Vector2 best = world.SelfPosition.sqrMagnitude > 0.01f ? world.SelfPosition.normalized : Vector2.right;
+            if (floor < 0)
+            {
+                return best;
+            }
+
+            float bestDistance = HoleSearchRange;
+            int here = _grid.TileAt(floor, world.SelfPosition);
+            for (int tile = floor * _grid.TilesPerFloor; tile < (floor + 1) * _grid.TilesPerFloor; tile++)
+            {
+                if (tile == here || _grid.GetState(tile) == TileState.Solid)
+                {
+                    continue;
+                }
+
+                Vector2 offset = _grid.TileCenter(tile, out _) - world.SelfPosition;
+                float distance = offset.magnitude;
+                if (distance > 0.5f && distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    best = offset / distance;
+                }
+            }
+
+            return best;
+        }
+
+        private static int Nearest(BotSnapshot world, out float distance)
+        {
+            int best = -1;
+            distance = float.MaxValue;
+            for (int i = 0; i < world.Rivals.Count; i++)
+            {
+                float d = Vector2.Distance(world.SelfPosition, world.Rivals[i]);
+                if (d < distance)
+                {
+                    distance = d;
+                    best = i;
+                }
+            }
+
+            return best;
+        }
+
+        private static Vector2 Rotate(Vector2 v, float radians)
+        {
+            float c = Mathf.Cos(radians), s = Mathf.Sin(radians);
+            return new Vector2(v.x * c - v.y * s, v.x * s + v.y * c);
         }
 
         private Vector2 JumpToward(int floor, Vector2 position, Vector2 toTarget, out bool jump)
@@ -196,6 +345,8 @@ namespace Kaos.Bots
             int here = _grid.TileAt(floor, position);
             int n = _grid.Settings.TilesPerSide;
             float tileSize = _grid.Settings.TileSize;
+            // Hata payı: bazen en iyi hedef yerine rastgele (ama güvenli) bir hedef seçer.
+            bool sloppy = _random.NextDouble() < _difficulty.MistakeChance;
 
             for (int tile = floor * _grid.TilesPerFloor; tile < (floor + 1) * _grid.TilesPerFloor; tile++)
             {
@@ -228,6 +379,11 @@ namespace Kaos.Bots
                 {
                     // Son çare: varınca çökmesine en çok süre kalacak karo açık ara önce gelir.
                     score += (_grid.SecondsUntilCollapse(tile) - distanceInTiles * tileSize / ExpectedSpeed) * 100f;
+                }
+
+                if (sloppy)
+                {
+                    score += (float)_random.NextDouble() * 30f;
                 }
                 if (score > bestScore)
                 {
@@ -315,7 +471,7 @@ namespace Kaos.Bots
             _escapeTimer -= _step;
             if (_escapeTimer <= 0f && !_grabWasHeld)
             {
-                _escapeTimer = EscapePressSeconds;
+                _escapeTimer = _difficulty.EscapePressInterval;
                 return new InputFrame { GrabHeld = true };
             }
 

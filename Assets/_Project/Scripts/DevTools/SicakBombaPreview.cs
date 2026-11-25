@@ -27,6 +27,11 @@ namespace Kaos.DevTools
         [Min(0.05f)] [SerializeField] private float throwFlightSeconds = 0.5f;
         [Min(0.1f)] [SerializeField] private float pillarRadius = 1f;
 
+        [Tooltip("Botların zorluğu (Kolay/Orta/Zor).")]
+        [SerializeField] private BotLevel botLevel = BotLevel.Easy;
+
+        private BotDifficulty _difficulty;
+
         private SicakBombaRules _rules;
         private readonly List<PreviewBot> _bots = new List<PreviewBot>();
         private Renderer _bombRenderer;
@@ -42,7 +47,7 @@ namespace Kaos.DevTools
         {
             public int Id;
             public Transform Body;
-            public BombEasyBot Brain;
+            public BombBot Brain;
             public Vector2 Position;
             public Vector2 Facing = Vector2.up;
             public bool GrabWasHeld;
@@ -57,6 +62,7 @@ namespace Kaos.DevTools
                 return;
             }
 
+            _difficulty = BotDifficulty.Create(botLevel);
             _bombRenderer = bomb.GetComponent<Renderer>();
             _rules = new SicakBombaRules(settings, Enumerable.Range(1, spawnPoints.Length), System.Environment.TickCount,
                 Time.fixedDeltaTime);
@@ -66,7 +72,7 @@ namespace Kaos.DevTools
                 _bots.Add(CreateBot(i + 1, spawnPoints[i]));
             }
 
-            Debug.Log($"[Sıcak Bomba önizleme] {_bots.Count} bot başladı; bomba Bot {_rules.Holder}'de.");
+            Debug.Log($"[Sıcak Bomba önizleme] {_bots.Count} bot ({botLevel}) başladı; bomba Bot {_rules.Holder}'de.");
         }
 
         private PreviewBot CreateBot(int id, Transform spawn)
@@ -80,7 +86,7 @@ namespace Kaos.DevTools
             }
 
             var bot = new PreviewBot { Id = id, Body = body.transform, Position = Flat(spawn.position) };
-            bot.Brain = new BombEasyBot(id * 7919, Time.fixedDeltaTime, () => See(bot), () => SeeBomb(bot));
+            bot.Brain = new BombBot(id * 7919, Time.fixedDeltaTime, _difficulty, () => See(bot), () => SeeBomb(bot));
             return bot;
         }
 
@@ -95,7 +101,7 @@ namespace Kaos.DevTools
         {
             bool active = _rules.State != BombState.Waiting;
             bool mine = _rules.State == BombState.Held && _rules.Holder == self.Id;
-            return new BombView(active, mine, mine && _rules.CanPass(_tick), CurrentBombPosition());
+            return new BombView(active, mine, mine && _rules.CanPass(_tick), CurrentBombPosition(), _rules.DangerLevel(_tick));
         }
 
         private Vector2 CurrentBombPosition()

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Kaos.Bots;
 using Kaos.Player;
 using Kaos.Player.Grab;
@@ -8,7 +9,7 @@ using UnityEngine;
 namespace Kaos.Tests.EditMode
 {
     /// <summary>Sıcak Bomba Kolay botunu denetler (F07 Adım 7; arena yarı genişliği 7 m, 60 Hz adım).</summary>
-    public sealed class BombEasyBotTests
+    public sealed class BombBotTests
     {
         private const float Step = 1f / 60f;
 
@@ -19,6 +20,7 @@ namespace Kaos.Tests.EditMode
         private bool _active;
         private Vector2 _bombAt;
         private CharacterAction _action;
+        private BotDifficulty _difficulty;
 
         [SetUp]
         public void Create()
@@ -30,16 +32,23 @@ namespace Kaos.Tests.EditMode
             _active = true;
             _bombAt = Vector2.zero;
             _action = CharacterAction.Normal;
+            _difficulty = BotDifficulty.Create(BotLevel.Easy);
         }
 
-        private BombEasyBot NewBot(int seed = 1)
+        [TearDown]
+        public void Destroy()
         {
-            return new BombEasyBot(seed, Step,
+            Object.DestroyImmediate(_difficulty);
+        }
+
+        private BombBot NewBot(int seed = 1)
+        {
+            return new BombBot(seed, Step, _difficulty,
                 () => new BotSnapshot(_self, _action, _rivals, 7f),
                 () => new BombView(_active, _hasBomb, _hasBomb && _canPass, _hasBomb ? _self : _bombAt));
         }
 
-        private static List<InputFrame> Run(BombEasyBot bot, float seconds)
+        private static List<InputFrame> Run(BombBot bot, float seconds)
         {
             var frames = new List<InputFrame>();
             for (int i = 0; i < Mathf.RoundToInt(seconds / Step); i++)
@@ -70,9 +79,10 @@ namespace Kaos.Tests.EditMode
             _hasBomb = true;
             _rivals.Add(new Vector2(0f, 1.5f));
             _rivals.Add(new Vector2(-5f, 0f));
-            InputFrame frame = NewBot().ReadFrame();
+            var frames = Run(NewBot(), 2f);
 
-            Assert.That(frame.Move.y, Is.GreaterThan(0.9f), "en yakın rakibe (+z) koşmalı");
+            // Ara sıra hata yapıp dolaşabilir; çoğunlukla en yakın rakibe koşmalı.
+            Assert.That(frames.Average(f => f.Move.y), Is.GreaterThan(0.5f), "en yakın rakibe (+z) koşmalı");
         }
 
         [Test]
@@ -100,10 +110,10 @@ namespace Kaos.Tests.EditMode
         {
             _bombAt = new Vector2(2f, 0f);
             _rivals.Add(_bombAt);
-            InputFrame frame = NewBot().ReadFrame();
+            var frames = Run(NewBot(), 2f);
 
-            Assert.That(frame.Move.x, Is.LessThan(-0.9f), "bombadan (−x) uzaklaşmalı");
-            Assert.That(frame.GrabHeld, Is.False);
+            Assert.That(frames.Average(f => f.Move.x), Is.LessThan(-0.3f), "çoğunlukla bombadan (−x) uzaklaşmalı");
+            Assert.That(frames.Any(f => f.GrabHeld), Is.False);
         }
 
         [Test]
@@ -111,10 +121,10 @@ namespace Kaos.Tests.EditMode
         {
             _self = new Vector2(-6.5f, 0f);
             _bombAt = new Vector2(-4f, 0f);
-            InputFrame frame = NewBot().ReadFrame();
+            var frames = Run(NewBot(), 2f);
 
-            Assert.That(frame.Move.x, Is.GreaterThanOrEqualTo(0f), "duvara (−x) doğru itmemeli");
-            Assert.That(frame.Move.magnitude, Is.GreaterThan(0.4f), "durmamalı");
+            Assert.That(frames.All(f => f.Move.x >= -0.001f), Is.True, "duvara (−x) doğru hiç itmemeli");
+            Assert.That(frames.Average(f => f.Move.magnitude), Is.GreaterThan(0.3f), "çoğunlukla hareket etmeli");
         }
 
         [Test]
@@ -124,9 +134,9 @@ namespace Kaos.Tests.EditMode
             Vector2 a = new Vector2(-3f, 0f), b = new Vector2(3f, 0f);
             int holder = 0;
             int cooldown = 0, passes = 0;
-            var botA = new BombEasyBot(1, Step, () => new BotSnapshot(a, CharacterAction.Normal, new[] { b }, 7f),
+            var botA = new BombBot(1, Step, _difficulty, () => new BotSnapshot(a, CharacterAction.Normal, new[] { b }, 7f),
                 () => new BombView(true, holder == 0, holder == 0 && cooldown <= 0, holder == 0 ? a : b));
-            var botB = new BombEasyBot(2, Step, () => new BotSnapshot(b, CharacterAction.Normal, new[] { a }, 7f),
+            var botB = new BombBot(2, Step, _difficulty, () => new BotSnapshot(b, CharacterAction.Normal, new[] { a }, 7f),
                 () => new BombView(true, holder == 1, holder == 1 && cooldown <= 0, holder == 0 ? a : b));
 
             for (int i = 0; i < 30 * 60; i++)

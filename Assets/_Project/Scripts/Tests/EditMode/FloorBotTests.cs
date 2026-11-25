@@ -12,12 +12,14 @@ namespace Kaos.Tests.EditMode
     /// Çöken Zemin Kolay botunu denetler (F06 Adım 5). Varsayılan ızgara: 12×12, karo 1,5 m, çökme 1 sn; 60 Hz adım.
     /// Basit simülasyon: bot 5 m/sn × girdi hızla kayar, bastığı karo titrer ve çöker.
     /// </summary>
-    public sealed class FloorEasyBotTests
+    public sealed class FloorBotTests
     {
         private const float Step = 1f / 60f;
         private const float Speed = 5f;
 
         private CokenZeminSettings _settings;
+        private GrabThrowSettings _grab;
+        private BotDifficulty _difficulty;
         private TileGrid _grid;
         private Vector2 _self;
         private float _height;
@@ -27,6 +29,8 @@ namespace Kaos.Tests.EditMode
         public void Create()
         {
             _settings = ScriptableObject.CreateInstance<CokenZeminSettings>();
+            _grab = ScriptableObject.CreateInstance<GrabThrowSettings>();
+            _difficulty = BotDifficulty.Create(BotLevel.Easy);
             _grid = new TileGrid(_settings, Step);
             _self = new Vector2(0.75f, 0.75f);
             _height = 0f;
@@ -37,16 +41,18 @@ namespace Kaos.Tests.EditMode
         public void Destroy()
         {
             Object.DestroyImmediate(_settings);
+            Object.DestroyImmediate(_grab);
+            Object.DestroyImmediate(_difficulty);
         }
 
-        private FloorEasyBot NewBot(int seed = 1)
+        private FloorBot NewBot(int seed = 1)
         {
-            return new FloorEasyBot(seed, Step, _grid,
+            return new FloorBot(seed, Step, _grid, _grab, _difficulty,
                 () => new BotSnapshot(_self, _action, new List<Vector2>(), 0f, _height));
         }
 
         /// <summary>Botu çalıştırır; bastığı karolar titrer/çöker. Çökmüş karoya basarsa düştüğü saniyeyi döndürür (-1: düşmedi).</summary>
-        private float Simulate(FloorEasyBot bot, float seconds)
+        private float Simulate(FloorBot bot, float seconds)
         {
             const int airTicks = 36; // Zıplama: yaklaşık 0,6 sn havada (bu sürede karoya basılmaz).
             int airLeft = 0;

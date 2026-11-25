@@ -18,35 +18,38 @@ namespace Kaos.Bots
         /// <summary>Bombanın konumu (taşıyanın ya da yerdeki/havadaki bombanın).</summary>
         public readonly Vector2 BombPosition;
 
-        public BombView(bool bombActive, bool selfHasBomb, bool canPass, Vector2 bombPosition)
+        /// <summary>Herkesin gördüğü tehlike seviyesi 0-3 (yanıp sönme/tik-tak hızı).</summary>
+        public readonly int DangerLevel;
+
+        public BombView(bool bombActive, bool selfHasBomb, bool canPass, Vector2 bombPosition, int dangerLevel = 0)
         {
             BombActive = bombActive;
             SelfHasBomb = selfHasBomb;
             CanPass = canPass;
             BombPosition = bombPosition;
+            DangerLevel = dangerLevel;
         }
     }
 
     /// <summary>
-    /// Sıcak Bomba "Kolay" botu (F07 Adım 7, Öneri C): bomba bendeyse en yakın rakibe koşar (çarparak verir), ara sıra
-    /// fırlatır; bomba bende değilse bombadan kaçar, duvara sıkışmamaya çalışır. Kolay olduğu için yavaş karar verir,
-    /// fırlatırken nişanı biraz kaçar ve her fırsatta fırlatmaz. İnsanla aynı InputFrame'i üretir.
+    /// Sıcak Bomba botu (F07 Adım 7, F08 Adım 4): bomba bendeyse rakibe koşar (çarparak verir), fırsat bulunca fırlatır;
+    /// bomba bende değilse bombadan kaçar, duvara sıkışmaz. Zorluk tepki hızını, fırlatma sıklığını, nişanı ve hata payını
+    /// belirler. Orta/Zor taktikleri: köşeye/duvara sıkışmış "kolay hedefi" seçer, tehlike arttıkça daha çok fırlatır,
+    /// kaçarken köşelerden uzak durur. İnsanla aynı InputFrame'i üretir.
     /// </summary>
-    public sealed class BombEasyBot : ICharacterInputSource
+    public sealed class BombBot : ICharacterInputSource
     {
-        private const float MinThinkSeconds = 0.3f;
-        private const float MaxThinkSeconds = 0.6f;
         private const float MinThrowDistance = 2.5f;     // Daha yakındaysa çarparak vermek daha kolay.
         private const float MaxThrowDistance = 6f;
-        private const double ThrowChance = 0.35;         // Her kararda, uygun mesafedeyse fırlatma olasılığı.
-        private const float AimErrorDegrees = 15f;       // Kolay botun nişan hatası.
         private const float ChargeSeconds = 0.2f;
         private const float RelaxDistance = 8f;          // Bomba bu kadar uzaktaysa kaçmayı bırakıp dolaşır.
         private const float WallMargin = 2f;             // Duvara bu kadar yaklaşınca içeri yönelir.
-        private const float EscapePressSeconds = 0.18f;
+        private const float CorneredBonus = 2f;          // Taktik: duvar dibindeki rakip bu kadar metre "daha yakın" sayılır.
+        private const float CenterPull = 0.35f;          // Taktik: kaçarken merkeze doğru hafif çekim (köşeye sıkışmamak için).
 
         private readonly Random _random;
         private readonly float _step;
+        private readonly BotDifficulty _difficulty;
         private readonly Func<BotSnapshot> _see;
         private readonly Func<BombView> _bomb;
 
@@ -58,7 +61,7 @@ namespace Kaos.Bots
         private bool _grabWasHeld;
         private float _escapeTimer;
 
-        public BombEasyBot(int seed, float stepSeconds, Func<BotSnapshot> see, Func<BombView> bomb)
+        public BombBot(int seed, float stepSeconds, BotDifficulty difficulty, Func<BotSnapshot> see, Func<BombView> bomb)
         {
             if (stepSeconds <= 0f)
             {
@@ -67,6 +70,7 @@ namespace Kaos.Bots
 
             _random = new Random(seed);
             _step = stepSeconds;
+            _difficulty = difficulty != null ? difficulty : throw new ArgumentNullException(nameof(difficulty));
             _see = see ?? throw new ArgumentNullException(nameof(see));
             _bomb = bomb ?? throw new ArgumentNullException(nameof(bomb));
         }
@@ -99,7 +103,7 @@ namespace Kaos.Bots
             _thinkTimer -= _step;
             if (_thinkTimer <= 0f)
             {
-                _thinkTimer = Range(MinThinkSeconds, MaxThinkSeconds);
+                _thinkTimer = _difficulty.NextThinkDelay(_random);
                 Think(world, bomb);
             }
 
@@ -139,7 +143,7 @@ namespace Kaos.Bots
         private void Think(BotSnapshot world, BombView bomb)
         {
             _wantsThrow = false;
-            if (!bomb.BombActive)
+            if (!bomb.BombActive || _random.NextDouble() < _difficulty.MistakeChance)
             {
                 Wander();
                 return;
@@ -147,7 +151,7 @@ namespace Kaos.Bots
 
             if (bomb.SelfHasBomb)
             {
-                int target = Nearest(world, out float distance);
+                int target = ChooseVictim(world, out float distance);
                 if (target < 0)
                 {
                     Wander();
@@ -155,12 +159,17 @@ namespace Kaos.Bots
                 }
 
                 Vector2 toTarget = (world.Rivals[target] - world.SelfPosition).normalized;
-                _direction = toTarget;
-                if (bomb.CanPass && distance >= MinThrowDistance && distance <= MaxThrowDistance &&
-                    _random.NextDouble() < ThrowChance)
+                _direction = toTarget * 1f; // Bombalıyken hep tam hız: kovalamak gerekir.
+                float throwChance = _difficulty.Aggression;
+                if (_difficulty.UsesTactics)
                 {
-                    // Kolay bot biraz kaçık nişan alır: atış yönü = yürüme (bakış) yönü.
-                    float error = Range(-AimErrorDegrees, AimErrorDegrees) * Mathf.Deg2Rad;
+                    throwChance = Mathf.Min(1f, throwChance + 0.1f * bomb.DangerLevel); // Patlama yaklaştıkça daha çok fırlat.
+                }
+
+                if (bomb.CanPass && distance >= MinThrowDistance && distance <= MaxThrowDistance && _random.NextDouble() < throwChance)
+                {
+                    // Atış yönü = bakış yönü; seviyeye göre nişan hatası.
+                    float error = Range(-_difficulty.AimErrorDegrees, _difficulty.AimErrorDegrees) * Mathf.Deg2Rad;
                     _direction = Rotate(toTarget, error);
                     _wantsThrow = true;
                 }
@@ -175,12 +184,52 @@ namespace Kaos.Bots
                 return;
             }
 
-            _direction = away.sqrMagnitude > 0.0001f ? away.normalized : Rotate(Vector2.right, Range(0f, 6.28f));
+            Vector2 flee = away.sqrMagnitude > 0.0001f ? away.normalized : Rotate(Vector2.right, Range(0f, 6.28f));
+            if (_difficulty.UsesTactics && world.SelfPosition.sqrMagnitude > 0.01f)
+            {
+                flee = (flee - world.SelfPosition.normalized * CenterPull).normalized; // Köşeye kaçma.
+            }
+
+            _direction = flee * _difficulty.MoveInput;
+        }
+
+        /// <summary>Hedef: en yakın rakip; Orta/Zor için duvar dibindeki (kaçamayan) rakip daha çekici.</summary>
+        private int ChooseVictim(BotSnapshot world, out float distance)
+        {
+            int best = -1;
+            float bestScore = float.MaxValue;
+            distance = float.MaxValue;
+            float half = world.SafeRadius;
+            for (int i = 0; i < world.Rivals.Count; i++)
+            {
+                Vector2 rival = world.Rivals[i];
+                float d = Vector2.Distance(world.SelfPosition, rival);
+                float score = d;
+                if (_difficulty.UsesTactics && half > 0f)
+                {
+                    bool cornered = Mathf.Abs(rival.x) > half - WallMargin || Mathf.Abs(rival.y) > half - WallMargin;
+                    if (cornered)
+                    {
+                        score -= CorneredBonus;
+                    }
+                }
+
+                if (score < bestScore)
+                {
+                    bestScore = score;
+                    best = i;
+                    distance = d;
+                }
+            }
+
+            return best;
         }
 
         private void Wander()
         {
-            _direction = _random.NextDouble() < 0.3 ? Vector2.zero : Rotate(Vector2.right, Range(0f, 6.28f)) * 0.5f;
+            _direction = _random.NextDouble() < 0.3
+                ? Vector2.zero
+                : Rotate(Vector2.right, Range(0f, 6.28f)) * (0.5f * _difficulty.MoveInput);
         }
 
         /// <summary>Duvara yaklaşınca dışarı doğru bileşeni kaldırıp içeri doğru iter (köşeye sıkışmasın).</summary>
@@ -211,28 +260,11 @@ namespace Kaos.Bots
             _escapeTimer -= _step;
             if (_escapeTimer <= 0f && !_grabWasHeld)
             {
-                _escapeTimer = EscapePressSeconds;
+                _escapeTimer = _difficulty.EscapePressInterval;
                 return new InputFrame { GrabHeld = true };
             }
 
             return default;
-        }
-
-        private static int Nearest(BotSnapshot world, out float distance)
-        {
-            int best = -1;
-            distance = float.MaxValue;
-            for (int i = 0; i < world.Rivals.Count; i++)
-            {
-                float d = Vector2.Distance(world.SelfPosition, world.Rivals[i]);
-                if (d < distance)
-                {
-                    distance = d;
-                    best = i;
-                }
-            }
-
-            return best;
         }
 
         private static Vector2 Rotate(Vector2 v, float radians)

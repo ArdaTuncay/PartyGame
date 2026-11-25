@@ -30,6 +30,11 @@ namespace Kaos.DevTools
         [Tooltip("Önizlemeyi hızlandırır (1 = gerçek zaman).")]
         [Range(0.25f, 4f)] [SerializeField] private float timeScale = 1f;
 
+        [Tooltip("Botların zorluğu (Kolay/Orta/Zor).")]
+        [SerializeField] private BotLevel botLevel = BotLevel.Easy;
+
+        private BotDifficulty _difficulty;
+
         private ItisRingiRules _rules;
         private readonly List<PreviewBot> _bots = new List<PreviewBot>();
         private int _tick;
@@ -41,7 +46,7 @@ namespace Kaos.DevTools
         {
             public int Id;
             public Transform Body;
-            public RingEasyBot Brain;
+            public RingBot Brain;
             public float VerticalSpeed;
         }
 
@@ -54,6 +59,7 @@ namespace Kaos.DevTools
                 return;
             }
 
+            _difficulty = BotDifficulty.Create(botLevel);
             var ids = Enumerable.Range(1, spawnPoints.Length).ToList();
             _rules = new ItisRingiRules(settings, ids, timeLimitSeconds);
             for (int i = 0; i < spawnPoints.Length; i++)
@@ -61,7 +67,7 @@ namespace Kaos.DevTools
                 _bots.Add(CreateBot(i + 1, spawnPoints[i]));
             }
 
-            Debug.Log($"[İtiş Ringi önizleme] {_bots.Count} bot başladı. Halkalar {settings.FirstFallTime} sn'den itibaren " +
+            Debug.Log($"[İtiş Ringi önizleme] {_bots.Count} bot ({botLevel}) başladı. Halkalar {settings.FirstFallTime} sn'den itibaren " +
                       $"{settings.FallInterval} sn arayla düşecek; süre sınırı {timeLimitSeconds} sn.");
         }
 
@@ -77,7 +83,7 @@ namespace Kaos.DevTools
             }
 
             var bot = new PreviewBot { Id = id, Body = body.transform };
-            bot.Brain = new RingEasyBot(id * 7919, Time.fixedDeltaTime, grabSettings, () => See(bot));
+            bot.Brain = new RingBot(id * 7919, Time.fixedDeltaTime, grabSettings, _difficulty, () => See(bot));
             return bot;
         }
 
