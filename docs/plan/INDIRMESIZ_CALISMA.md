@@ -6,7 +6,8 @@
 > "⏸️ İndirme bekliyor" olarak, neyin indirileceğiyle birlikte yazılır.
 > Bu dosya her adımdan sonra güncellenir; en güncel hâli **en son açılan faz dalındadır** (aşağıdaki "Dallar" tablosu).
 > Kısa özet ve sıradaki iş: kök klasördeki [GUNCEL_DURUM.md](../../GUNCEL_DURUM.md).
-> **2026-11-24 oturum sonu:** Faz 1-3'ün indirmesiz adımları bitti; Faz 4 başlanmadı (sıradaki).
+> **2026-11-24 oturum sonu:** Faz 1-3'ün indirmesiz adımları bitti.
+> **2026-11-25 oturum sonu:** Faz 4'ün ağsız mantık adımları (2, 3, 4, 5, 8) bitti; sırada geçici ekranlar (Adım 6-7, Unity açıkken MCP ile).
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
@@ -22,6 +23,7 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | 1 | `faz-01-photon-fusion` | `main` (`v0.0-faz00`) | ❌ Hayır: Fusion SDK adımları bekliyor |
 | 2 | `faz-02-karakter-hissi` | `faz-01-photon-fusion` | ❌ Hayır: Faz 1 + Fusion + Cinemachine bekliyor |
 | 3 | `faz-03-tut-firlat` | `faz-02-karakter-hissi` | ❌ Hayır: Faz 2 + Fusion bekliyor |
+| 4 | `faz-04-mini-oyun-cercevesi` | `faz-03-tut-firlat` | ❌ Hayır: Faz 3 + Fusion bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -101,3 +103,24 @@ Adım tanımları: [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) Bölüm 6.0 ve 6.
 | 7 Uç durumlar | 🔶 Kısmen | Kurallar seçildi (F03 Bölüm 6.0); ağ sırası ve bağlantı kopması Fusion ile |
 | 8 Gecikme testi | ⏸️ | Fusion + MPPM |
 | 9 Fazı kapat | ⏸️ | |
+
+---
+
+## 6. Faz 4: Mini oyun çerçevesi (dal: `faz-04-mini-oyun-cercevesi`)
+
+Adım tanımları: [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) Bölüm 6.
+**Test yöntemi notu (2026-11-25):** Unity kapalıyken testler Unity'nin komut satırı moduyla (`Unity.exe -batchmode -runTests`)
+çalıştırıldı; internet kullanmaz, yaklaşık 15 sn sürer. Unity editörü açıkken bu yöntem çalışmaz (proje kilitli) → o zaman MCP ya da Test Runner.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Dal ve klasörler | ✅ | `faz-03`'ün üstüne (2026-11-25). `Scripts/Core/Match/`, `Scripts/Minigames/Common/`, `Scripts/Bots/`, `ScriptableObjects/Minigames/`, `ScriptableObjects/Match/` |
+| 2 Sıralama ve puan | ✅ | `PointsTable` (3/2/1/0), `RankingCalculator` (gruplardan ya da eleme tick'lerinden; aynı tick = aynı sıra, sonraki sıra atlanır). EditMode 133/133 |
+| 3 Tekrarsız seçici | ✅ | `MinigameSelector` (tohumlu torba; tur sınırında arka arkaya aynısı gelmez). EditMode 142/142 |
+| 4 Tanım ve ortak sözleşme | 🔶 Kısmen | `MinigameDefinition` + `EmptyArena.asset` + TR/EN metinleri (UI tablosu, `minigame.empty_arena.*`). EditMode 151/151. `MinigameBase` (NetworkBehaviour) ve `EmptyArena` sahnesi ⏸️ Fusion. Karakterlerin sahneler arası taşınma kararı da Fusion ile |
+| 5 Maç durum makinesi | 🔶 Kısmen | Mantık ✅: `MatchFlow` (Lobi → Tanıtım 5 sn → 3-2-1 → Oyun → Tur Sonucu 4 sn → Skor 4 sn → ... → Final), `MatchScoreboard`, `MatchFlowSettings` + `DefaultMatchFlow.asset`. **Final düellosu:** birinciler berabereyse yalnızca onlar oynar, düello puanı genel puana eklenmez, düelloda yine beraberlik olursa berabere kalanlarla tekrar edilir; kazanan 1., diğer berabere kalanlar ortak 2. EditMode 167/167. Ağ sarmalayıcısı `MatchManager` ⏸️ Fusion |
+| 6 Geçici ekranlar | ⬜ | Ağsız kurulabilir (`create-ui`); Unity açık ve MCP bağlıyken yapılacak (görsel kontrol gerekir) |
+| 7 Lobi ayarları | ⬜ | Arayüz kısmı Adım 6 ile; ağ kısmı ⏸️ Fusion |
+| 8 Girdi soyutlaması ve bot | 🔶 Kısmen | `ICharacterInputSource` (insan: `PlayerInputReader`, bot: `DumbBot`). Bot tohumlu, rastgele dolaşır, ara sıra durur/zıplar, alan dışına çıkınca merkeze döner. EditMode 175/175, PlayMode 11/11. Host'ta bot girdisini karaktere bağlama ⏸️ Fusion |
+| 9 Bağlantı kopması | ⏸️ | Puan korunması `MatchScoreboard`'da hazır (oyuncu listesi maç başında sabit); bot devralma Fusion ile |
+| 10 Fazı kapat | ⏸️ | |
