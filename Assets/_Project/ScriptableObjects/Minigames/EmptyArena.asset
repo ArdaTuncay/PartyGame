@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00202b070ed86764eb3992341282101a, type: 3}
+  m_Name: EmptyArena
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.MinigameDefinition
+  id: empty_arena
+  nameKey: minigame.empty_arena.name
+  descriptionKey: minigame.empty_arena.description
+  controlsKey: minigame.empty_arena.controls
+  sceneName: EmptyArena
+  timeLimitSeconds: 5
+  minPlayers: 2
+  maxPlayers: 4
+  icon: {fileID: 0}

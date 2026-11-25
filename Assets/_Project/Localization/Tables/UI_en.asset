@@ -78,6 +78,18 @@ MonoBehaviour:
     m_Localized: Could not connect to the server. Check your internet connection.
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103100
+    m_Localized: Empty Arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Localized: "Test minigame: after 5 seconds the ranking is picked at random."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Localized: "Move: WASD / left stick. Jump: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

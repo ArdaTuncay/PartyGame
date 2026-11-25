@@ -80,6 +80,18 @@ MonoBehaviour:
       kontrol et."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103100
+    m_Localized: "Bo\u015F Arena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Localized: "Deneme mini oyunu: 5 saniye sonra s\u0131ralama rastgele belirlenir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

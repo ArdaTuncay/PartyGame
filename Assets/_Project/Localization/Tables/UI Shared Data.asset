@@ -75,6 +75,18 @@ MonoBehaviour:
     m_Key: devlobby.error.no_connection
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103100
+    m_Key: minigame.empty_arena.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Key: minigame.empty_arena.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Key: minigame.empty_arena.controls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
