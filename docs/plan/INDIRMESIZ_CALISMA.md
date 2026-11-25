@@ -9,6 +9,7 @@
 > **2026-11-24 oturum sonu:** Faz 1-3'ün indirmesiz adımları bitti.
 > **2026-11-25 oturum sonu:** Faz 4'ün ağsız mantık adımları (2, 3, 4, 5, 8) bitti; sırada geçici ekranlar (Adım 6-7, Unity açıkken MCP ile).
 > **2026-11-25, 2. oturum:** Faz 4 Adım 6-7'nin ağsız kısımları bitti (geçici ekranlar, lobi). Faz 4'te indirmesiz iş kalmadı.
+> **2026-11-25, 3. oturum:** öncelik kararı (önce oynanış). Faz 5 (İtiş Ringi) ve Faz 6 (Çöken Zemin) oynanış mantığı, Kolay botlar, sahneler ve ağsız önizlemeler bitti.
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
@@ -25,6 +26,8 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | 2 | `faz-02-karakter-hissi` | `faz-01-photon-fusion` | ❌ Hayır: Faz 1 + Fusion + Cinemachine bekliyor |
 | 3 | `faz-03-tut-firlat` | `faz-02-karakter-hissi` | ❌ Hayır: Faz 2 + Fusion bekliyor |
 | 4 | `faz-04-mini-oyun-cercevesi` | `faz-03-tut-firlat` | ❌ Hayır: Faz 3 + Fusion bekliyor |
+| 5 | `faz-05-itis-ringi` | `faz-04-mini-oyun-cercevesi` | ❌ Hayır: Faz 4 + Fusion bekliyor |
+| 6 | `faz-06-coken-zemin` | `faz-05-itis-ringi` | ❌ Hayır: Faz 5 + Fusion bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -146,3 +149,25 @@ Adım tanımları: [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) Bölüm 5. **Öncelik:
 Gerçek oyunda tut-fırlat bunu azaltır; yine de "süre dolunca ne olur?" kararı proje sahibine soruldu (GUNCEL_DURUM 4.2).
 
 Testler: EditMode 244/244, PlayMode 29/29.
+
+---
+
+## 8. Faz 6: Çöken Zemin (dal: `faz-06-coken-zemin`)
+
+Adım tanımları: [F06_COKEN_ZEMIN.md](F06_COKEN_ZEMIN.md) Bölüm 6.
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Izgara ve sahne | ✅ (yer tutucu) | `Scenes/Minigames/CokenZemin.unity`: `TileFloor` 2 kat × 12×12 küp karo (karo 1,5 m, katlar y = 0 / 6), 4 doğma noktası üst katta karo merkezlerinde, sabit 55° kamera |
+| 2 Durum ve çökme | 🔶 Kısmen | Mantık ✅: `TileGrid` (karo durumu Sağlam/Titriyor/Çöktü + titreme tick'i, ızgara matematiğiyle basılan karo, 1 sn sonra çöker, geri gelmez; ağda tek `NetworkArray<byte>` olacak). Görünüm tick'ten (herkes aynı görür), çöken karonun çarpışması kapanır (PlayMode testli). Ağ ⏸️ Fusion |
+| 3 Katlar ve elenme | 🔶 Kısmen | `CokenZeminRules` (+ `CokenZeminSettings`, `DefaultCokenZemin.asset`, `CokenZemin.asset` + TR/EN): üstten düşen alta iner (fizik), en alttan düşen y < -5'te elenir, süre 120 sn (bitince kalanlar ortak 1.). PlayMode: üst kattaki top karo çökünce alt kata iniyor |
+| 4 Tut-fırlat taktiği | ⏸️ | Kural hazır: fırlatılan oyuncu yere değdiği karoya basmış sayılır (`grounded`). Deneme gerçek karakterle (Fusion) |
+| 5 Kolay bot | 🔶 Kısmen | `Bots/FloorEasyBot`: sürekli hareket, açık alanlara yönelir, kenarda beklemez, titreyen karodan ancak süresi yetiyorsa geçer, sıkışınca çukurun üstünden zıplar, tutulunca kurtulmaya çalışır. Karaktere bağlama ⏸️ Fusion |
+| Ağsız önizleme | ✅ (geçici) | `DevTools/CokenZeminPreview`: 4 kapsül + Kolay bot, zıplama ve havada yön verme, kat inişi, elenme; Console'a yazar |
+| 6 Oyun testi | ⏸️ | Gerçek karakter gerekir |
+
+**Simülasyon bulguları (2026-11-25, 4 Kolay bot, 20 tur):** tur ortalama **26 sn** (23-32), üst kattan ortalama düşüş 12 sn,
+ortalama elenme 24,5 sn; 120 sn süre sınırına hiç yaklaşılmıyor. Bot iyileştirmeleriyle ilk 4 sn'de üst kattan düşen bot 6/80'den 1/80'e indi.
+Turu uzatma seçenekleri proje sahibine soruldu (GUNCEL_DURUM 4.2). Çökme süresi (1 sn) vizyonda kesin, değiştirilmedi.
+
+Testler: EditMode 272/272, PlayMode 33/33.
