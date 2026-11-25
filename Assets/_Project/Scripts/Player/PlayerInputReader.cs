@@ -9,7 +9,7 @@ namespace Kaos.Player
     /// ve kendi cihazlarını verir. Ortak/global girdi kullanılmaz (ileride aynı ekranda yerel oyun için).
     /// </summary>
     [RequireComponent(typeof(PlayerInput))]
-    public sealed class PlayerInputReader : MonoBehaviour
+    public sealed class PlayerInputReader : MonoBehaviour, ICharacterInputSource
     {
         [Tooltip("Hareket yönünün göreceği kamera. Boş bırakılırsa sahnedeki ana kamera (MainCamera) kullanılır.")]
         [SerializeField] private Transform cameraTransform;
