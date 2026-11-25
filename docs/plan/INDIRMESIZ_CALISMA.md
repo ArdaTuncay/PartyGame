@@ -125,3 +125,24 @@ Adım tanımları: [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) Böl
 | 8 Girdi soyutlaması ve bot | 🔶 Kısmen | `ICharacterInputSource` (insan: `PlayerInputReader`, bot: `DumbBot`). Bot tohumlu, rastgele dolaşır, ara sıra durur/zıplar, alan dışına çıkınca merkeze döner. EditMode 175/175, PlayMode 11/11. Host'ta bot girdisini karaktere bağlama ⏸️ Fusion |
 | 9 Bağlantı kopması | ⏸️ | Puan korunması `MatchScoreboard`'da hazır (oyuncu listesi maç başında sabit); bot devralma Fusion ile |
 | 10 Fazı kapat | ⏸️ | |
+
+---
+
+## 7. Faz 5: İtiş Ringi (dal: `faz-05-itis-ringi`)
+
+Adım tanımları: [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) Bölüm 5. **Öncelik:** önce oynanış (karar `docs/kararlar/2026-11-25_oncelik_oynanis.md`).
+
+| Adım | Durum | Not |
+|---|---|---|
+| Ortak eleme kaydı | ✅ | `Minigames/Common/EliminationTracker`: tick'li eleme, aynı tick = aynı sıra, bitiş (≤1 kişi ya da süre). Çöken Zemin ve Sıcak Bomba da kullanacak |
+| 1 Sahne | 🔶 Kısmen | `Scenes/Minigames/ItisRingi.unity`: kodla üretilen halka platformu (`RingMeshBuilder`, `RingPlatform`), 4 doğma noktası, sabit 55° kamera, yer tutucu malzemeler (`Art/Materials/Placeholder`). Cinemachine Target Group ⏸️ indirme. Build listesine ekleme Fusion ile |
+| 2 Kurallar | 🔶 Kısmen | Mantık ✅: `ItisRingiSettings` + `DefaultItisRingi.asset` (çap 16 → 5 m, 3 halka, 20/35/50. sn, 1,5 sn titreme, elenme y < -5), `RingShrinkSchedule`, `ItisRingiRules` (süre 90 sn, bitince kalanlar ortak 1.), `ItisRingi.asset` + TR/EN metinleri. Platform süreye göre titrer/düşer, düşen halkanın çarpışması kapanır (PlayMode testli). `ItisRingiMinigame : MinigameBase` ⏸️ Fusion |
+| 3 Elenme ve izleyici | ⏸️ | Elenme kuralı hazır; komik çıkış ve "Elendin — X. sıra" sonra (önce oynanış kararı + Fusion) |
+| 4 Kolay bot | 🔶 Kısmen | `Bots/RingEasyBot` + `BotSnapshot`: merkeze yakın kalır, titreyen halkadan kaçar, yakındaki rakibi kovalar/tutar, dışarı doğru fırlatır, tutulunca kurtulmak için basar. 60 sn simülasyonda kendiliğinden düşmüyor. Karaktere bağlama ⏸️ Fusion |
+| Ağsız önizleme | ✅ (geçici) | `DevTools/ItisRingiPreview`: 4 kapsül + Kolay bot, halka düşüşü; tut/fırlat yok. Fusion karakteri gelince silinecek |
+| 5 Oyun testi | ⏸️ | Gerçek karakter (Fusion) gerekir |
+
+**Önizleme bulgusu (2026-11-25):** kimse itmezse 4 bot da 5 m'lik ortadaki dairede 90 sn'yi tamamlıyor ve hepsi ortak 1. (3'er puan).
+Gerçek oyunda tut-fırlat bunu azaltır; yine de "süre dolunca ne olur?" kararı proje sahibine soruldu (GUNCEL_DURUM 4.2).
+
+Testler: EditMode 244/244, PlayMode 29/29.
