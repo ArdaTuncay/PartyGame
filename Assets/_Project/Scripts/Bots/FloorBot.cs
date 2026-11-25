@@ -27,7 +27,8 @@ namespace Kaos.Bots
         private const float JumpLookAhead = 0.45f;      // Önündeki boşluğu bu kadar ileriden görünce zıplar (m).
         private const float AttackRange = 2.5f;         // Taktik: bu mesafedeki rakibe saldırmayı düşünür (m).
         private const float HoleSearchRange = 5f;       // Taktik: fırlatma yönü için çukur arama uzaklığı (m).
-        private const float AimSeconds = 0.25f;         // Tuttuktan sonra çukura dönme süresi.
+        private const float AimSeconds = 0.25f;         // Tuttuktan sonra çukura dönme süresi (Kolay; hızlı seviyede kısalır).
+        private const float ThriftyMoveInput = 0.55f;   // Taktik: tutumlu yürüme (daha az karo çöktürür, karodan yine 1 sn'den önce çıkar).
 
         private enum ThrowStep
         {
@@ -55,6 +56,8 @@ namespace Kaos.Bots
         private float _throwTimer;
         private float _chargeTarget;
         private Vector2 _throwDirection;
+        private float _holeDistance;
+        private System.Collections.Generic.IReadOnlyList<Vector2> _rivalsForChoice;
 
         public FloorBot(int seed, float stepSeconds, TileGrid grid, GrabThrowSettings grabSettings, BotDifficulty difficulty,
             Func<BotSnapshot> see)
@@ -106,6 +109,7 @@ namespace Kaos.Bots
         private Vector2 Walk(BotSnapshot world, out bool jump)
         {
             jump = false;
+            _rivalsForChoice = world.Rivals;
             int floor = _grid.FloorAt(world.SelfHeight);
             if (floor < 0)
             {
@@ -129,12 +133,20 @@ namespace Kaos.Bots
             }
 
             _jumping = false;
-            if (targetBroken || arrived || _thinkTimer <= 0f || (targetTrembling && !_lastResort) ||
-                !PathIsClear(floor, world.SelfPosition, _targetTile, allowTrembling: _lastResort))
+            // Düşünme anı: saldırı niyeti yenilenir. Geçerli hedef yalnızca bozulunca/varınca/yol kapanınca değişir;
+            // aksi hâlde hızlı düşünen bot hedefini sürekli değiştirip zikzak çizer (F08 sık hatalar: "olduğu yerde titriyor").
+            bool rethink = _thinkTimer <= 0f;
+            if (rethink)
             {
                 _thinkTimer = _difficulty.NextThinkDelay(_random);
-                // Taktik (Orta/Zor): bu kararda yakındaki rakibe saldırmaya niyetlenebilir.
-                _attacking = _difficulty.UsesTactics && _random.NextDouble() < _difficulty.Aggression * 0.5;
+                // Taktik (Orta/Zor): saldırmaya niyetlenebilir. Saniyedeki niyet karar sıklığından bağımsız olsun.
+                _attacking = _difficulty.UsesTactics &&
+                             _random.NextDouble() < _difficulty.Aggression * 0.5 * (_difficulty.ReactionSeconds / 0.6f);
+            }
+
+            if (targetBroken || arrived || (rethink && _lastResort) || (targetTrembling && !_lastResort) ||
+                !PathIsClear(floor, world.SelfPosition, _targetTile, allowTrembling: _lastResort))
+            {
                 // Önce yakında, yoksa bütün katta sağlam hedef ara; o da yoksa titreyen bir karoya geç (durmak = düşmek).
                 _targetTile = ChooseTarget(floor, world.SelfPosition, MaxTargetTiles, allowTrembling: false);
                 if (_targetTile < 0)
@@ -175,7 +187,13 @@ namespace Kaos.Bots
                 toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
             }
 
-            return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * _difficulty.MoveInput : Vector2.zero;
+            return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * WalkInput() : Vector2.zero;
+        }
+
+        /// <summary>Normal yürüyüş hızı: Orta/Zor zemini tutumlu kullanır (son çarede tam hız).</summary>
+        private float WalkInput()
+        {
+            return _difficulty.UsesTactics && !_lastResort ? Mathf.Min(_difficulty.MoveInput, ThriftyMoveInput) : _difficulty.MoveInput;
         }
 
         /// <summary>Taktik: niyetliyse ve yakında rakip varsa ona yürü; menzile girince tut. Yol güvenli değilse vazgeç.</summary>
@@ -192,6 +210,11 @@ namespace Kaos.Bots
             if (floor < 0 || target < 0 || distance > AttackRange)
             {
                 return false;
+            }
+
+            if (!HasHoleNear(floor, world.Rivals[target]))
+            {
+                return false; // Yakında çukur yoksa fırlatmak işe yaramaz; yoluna devam.
             }
 
             Vector2 toRival = (world.Rivals[target] - world.SelfPosition).normalized;
@@ -225,8 +248,9 @@ namespace Kaos.Bots
             {
                 case ThrowStep.None:
                     _throwStep = ThrowStep.Aim;
-                    _throwTimer = AimSeconds;
-                    _throwDirection = HoleDirection(world);
+                    // Tutulan hızlı basarsa ~0,6 sn'de kurtulur: nişan süresi tepki hızıyla kısalır.
+                    _throwTimer = AimSeconds * (_difficulty.ReactionSeconds / 0.6f);
+                    _throwDirection = HoleDirection(world, out _holeDistance);
                     float error = ((float)_random.NextDouble() * 2f - 1f) * _difficulty.AimErrorDegrees * Mathf.Deg2Rad;
                     _throwDirection = Rotate(_throwDirection, error);
                     return new InputFrame { Move = _throwDirection * 0.3f };
@@ -236,6 +260,12 @@ namespace Kaos.Bots
                     {
                         _throwStep = ThrowStep.Charge;
                         float charge = _difficulty.MinCharge + (float)_random.NextDouble() * (_difficulty.MaxCharge - _difficulty.MinCharge);
+                        if (_difficulty.UsesTactics)
+                        {
+                            // Çukura yetecek kadar: uzun doldurmak rakibe kurtulma süresi verir.
+                            charge = Mathf.Clamp(_holeDistance / HoleSearchRange, 0.15f, _difficulty.MaxCharge);
+                        }
+
                         _chargeTarget = _grab.ChargeTime * charge;
                         _throwTimer = 0f;
                     }
@@ -253,10 +283,11 @@ namespace Kaos.Bots
             }
         }
 
-        private Vector2 HoleDirection(BotSnapshot world)
+        private Vector2 HoleDirection(BotSnapshot world, out float holeDistance)
         {
             int floor = _grid.FloorAt(world.SelfHeight);
             Vector2 best = world.SelfPosition.sqrMagnitude > 0.01f ? world.SelfPosition.normalized : Vector2.right;
+            holeDistance = HoleSearchRange;
             if (floor < 0)
             {
                 return best;
@@ -280,7 +311,22 @@ namespace Kaos.Bots
                 }
             }
 
+            holeDistance = bestDistance;
             return best;
+        }
+
+        /// <summary>Bir noktanın yakınında (3 m) çökmüş ya da titreyen karo var mı?</summary>
+        private bool HasHoleNear(int floor, Vector2 point)
+        {
+            for (int tile = floor * _grid.TilesPerFloor; tile < (floor + 1) * _grid.TilesPerFloor; tile++)
+            {
+                if (_grid.GetState(tile) != TileState.Solid && Vector2.Distance(_grid.TileCenter(tile, out _), point) < 3f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static int Nearest(BotSnapshot world, out float distance)
@@ -340,6 +386,7 @@ namespace Kaos.Bots
 
         private int ChooseTarget(int floor, Vector2 position, int maxTiles, bool allowTrembling, bool strictTiming = true)
         {
+            System.Collections.Generic.IReadOnlyList<Vector2> rivals = _rivalsForChoice;
             int best = -1;
             float bestScore = float.MinValue;
             int here = _grid.TileAt(floor, position);
@@ -384,6 +431,19 @@ namespace Kaos.Bots
                 if (sloppy)
                 {
                     score += (float)_random.NextDouble() * 30f;
+                }
+
+                if (_difficulty.Level == BotLevel.Hard && rivals != null)
+                {
+                    // Zor: rakiplerin yakınındaki karolar yakında çöker (orayı onlar tüketiyor) → oradan uzak dur.
+                    foreach (Vector2 rival in rivals)
+                    {
+                        float d = Vector2.Distance(rival, center);
+                        if (d < 3f)
+                        {
+                            score -= (3f - d) * 2f;
+                        }
+                    }
                 }
                 if (score > bestScore)
                 {

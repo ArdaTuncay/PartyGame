@@ -150,6 +150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.DevTools.CokenZeminPreview
   tileFloor: {fileID: 1353908635}
   settings: {fileID: 11400000, guid: b36a9c88c1fa4e74faf3ff35fd1b61c8, type: 2}
+  grabSettings: {fileID: 11400000, guid: 44b7a859277afec4485ad83f6d75762d, type: 2}
+  botLevel: 0
   spawnPoints:
   - {fileID: 235586882}
   - {fileID: 1831485084}

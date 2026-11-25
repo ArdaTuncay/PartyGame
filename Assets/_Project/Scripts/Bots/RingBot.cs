@@ -194,7 +194,8 @@ namespace Kaos.Bots
             {
                 case ThrowStep.None:
                     _throwStep = ThrowStep.Aim;
-                    _throwTimer = AimSeconds;
+                    // Nişan süresi tepki hızıyla ölçeklenir: tutulan hızlı basarsa ~0,6 sn'de kurtulur, Zor bot çabuk atar.
+                    _throwTimer = AimSeconds * (_difficulty.ReactionSeconds / 0.6f);
                     _aimError = Range(-_difficulty.AimErrorDegrees, _difficulty.AimErrorDegrees) * Mathf.Deg2Rad;
                     return new InputFrame { Move = Rotate(outward, _aimError) * 0.3f }; // Tuş bırakılı: tutma basışı bitsin.
                 case ThrowStep.Aim:
@@ -202,7 +203,7 @@ namespace Kaos.Bots
                     if (_throwTimer <= 0f)
                     {
                         _throwStep = ThrowStep.Charge;
-                        _chargeTarget = _grab.ChargeTime * Range(_difficulty.MinCharge, _difficulty.MaxCharge);
+                        _chargeTarget = _grab.ChargeTime * ChooseCharge(world);
                         _throwTimer = 0f;
                     }
 
@@ -217,6 +218,23 @@ namespace Kaos.Bots
 
                     return new InputFrame { Move = aim, GrabHeld = true };
             }
+        }
+
+        /// <summary>
+        /// Fırlatma gücü (0-1). Kolay: rastgele. Orta/Zor: kenara uzaklığa göre "yetecek kadar" (uzun doldurmak = rakibe
+        /// kurtulma süresi vermek), seviyenin üst sınırını geçmeden.
+        /// </summary>
+        private float ChooseCharge(BotSnapshot world)
+        {
+            float random = Range(_difficulty.MinCharge, _difficulty.MaxCharge);
+            if (!_difficulty.UsesTactics || world.SafeRadius <= 0f)
+            {
+                return random;
+            }
+
+            float toEdge = Mathf.Max(0f, world.SafeRadius - world.SelfPosition.magnitude);
+            float needed = Mathf.Clamp01((toEdge + 1f) / world.SafeRadius);
+            return Mathf.Clamp(needed, 0.15f, _difficulty.MaxCharge);
         }
 
         private InputFrame ActHeld()

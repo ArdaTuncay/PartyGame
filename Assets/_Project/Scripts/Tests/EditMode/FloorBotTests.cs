@@ -54,17 +54,27 @@ namespace Kaos.Tests.EditMode
         /// <summary>Botu çalıştırır; bastığı karolar titrer/çöker. Çökmüş karoya basarsa düştüğü saniyeyi döndürür (-1: düşmedi).</summary>
         private float Simulate(FloorBot bot, float seconds)
         {
-            const int airTicks = 36; // Zıplama: yaklaşık 0,6 sn havada (bu sürede karoya basılmaz).
+            const int airTicks = 36;   // Zıplama: yaklaşık 0,6 sn havada (bu sürede karoya basılmaz).
+            const int bufferTicks = 6; // Zıplama tamponu 0,1 sn (CharacterMotor: yere değmeden az önce basılan zıplama sayılır).
             int airLeft = 0;
+            int buffered = 0;
             InputFrame previous = default;
             for (int tick = 1; tick <= Mathf.RoundToInt(seconds / Step); tick++)
             {
                 InputFrame frame = bot.ReadFrame();
                 _self += frame.Move * (Speed * Step);
-                if (airLeft == 0 && frame.JumpPressed(previous))
+                if (frame.JumpPressed(previous))
+                {
+                    buffered = bufferTicks;
+                }
+
+                if (airLeft == 0 && buffered > 0)
                 {
                     airLeft = airTicks;
+                    buffered = 0;
                 }
+
+                buffered = Mathf.Max(0, buffered - 1);
 
                 previous = frame;
                 if (airLeft > 0)
