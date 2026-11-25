@@ -8,6 +8,7 @@
 > Kısa özet ve sıradaki iş: kök klasördeki [GUNCEL_DURUM.md](../../GUNCEL_DURUM.md).
 > **2026-11-24 oturum sonu:** Faz 1-3'ün indirmesiz adımları bitti.
 > **2026-11-25 oturum sonu:** Faz 4'ün ağsız mantık adımları (2, 3, 4, 5, 8) bitti; sırada geçici ekranlar (Adım 6-7, Unity açıkken MCP ile).
+> **2026-11-25, 2. oturum:** Faz 4 Adım 6-7'nin ağsız kısımları bitti (geçici ekranlar, lobi). Faz 4'te indirmesiz iş kalmadı.
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
@@ -119,8 +120,8 @@ Adım tanımları: [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) Böl
 | 3 Tekrarsız seçici | ✅ | `MinigameSelector` (tohumlu torba; tur sınırında arka arkaya aynısı gelmez). EditMode 142/142 |
 | 4 Tanım ve ortak sözleşme | 🔶 Kısmen | `MinigameDefinition` + `EmptyArena.asset` + TR/EN metinleri (UI tablosu, `minigame.empty_arena.*`). EditMode 151/151. `MinigameBase` (NetworkBehaviour) ve `EmptyArena` sahnesi ⏸️ Fusion. Karakterlerin sahneler arası taşınma kararı da Fusion ile |
 | 5 Maç durum makinesi | 🔶 Kısmen | Mantık ✅: `MatchFlow` (Lobi → Tanıtım 5 sn → 3-2-1 → Oyun → Tur Sonucu 4 sn → Skor 4 sn → ... → Final), `MatchScoreboard`, `MatchFlowSettings` + `DefaultMatchFlow.asset`. **Final düellosu:** birinciler berabereyse yalnızca onlar oynar, düello puanı genel puana eklenmez, düelloda yine beraberlik olursa berabere kalanlarla tekrar edilir; kazanan 1., diğer berabere kalanlar ortak 2. EditMode 167/167. Ağ sarmalayıcısı `MatchManager` ⏸️ Fusion |
-| 6 Geçici ekranlar | ⬜ | Ağsız kurulabilir (`create-ui`); Unity açık ve MCP bağlıyken yapılacak (görsel kontrol gerekir) |
-| 7 Lobi ayarları | ⬜ | Arayüz kısmı Adım 6 ile; ağ kısmı ⏸️ Fusion |
+| 6 Geçici ekranlar | ✅ | uGUI (DevLobby ile aynı), `create-ui` skill'i. `MatchFlowScreens` (tanıtım, 3-2-1, oyun, tur sonucu, skor, düello duyurusu, final + Tekrar Oyna/Lobiye Dön), `MatchFlowPresenter` (akış → ekran), ağsız deneme `MatchFlowDemo` + sahne `Scenes/MatchFlowDemo.unity`. 12 yeni TR/EN metni (`match.*`). Dil değişince açık ekran yeniden yazılır; finalde gamepad için ilk düğme seçili. Görsel cila bilerek yok (Faz 9). Ekran görüntüleri `Temp/UIReview/`. EditMode 183/183, PlayMode 20/20 |
+| 7 Lobi ayarları | 🔶 Kısmen | Ağsız kısım ✅: `LobbyState` (oda sahibi 5/10/15 seçer, 2-4 oyuncunun hepsi hazırsa başlar, lobiye dönünce hazırlar sıfırlanır), `LobbyScreen` (8 TR/EN metni, `lobby.*`), demo lobiyle başlar. EditMode 193/193, PlayMode 24/24. İsteklerin ağdan host'a gitmesi ⏸️ Fusion |
 | 8 Girdi soyutlaması ve bot | 🔶 Kısmen | `ICharacterInputSource` (insan: `PlayerInputReader`, bot: `DumbBot`). Bot tohumlu, rastgele dolaşır, ara sıra durur/zıplar, alan dışına çıkınca merkeze döner. EditMode 175/175, PlayMode 11/11. Host'ta bot girdisini karaktere bağlama ⏸️ Fusion |
 | 9 Bağlantı kopması | ⏸️ | Puan korunması `MatchScoreboard`'da hazır (oyuncu listesi maç başında sabit); bot devralma Fusion ile |
 | 10 Fazı kapat | ⏸️ | |

@@ -17,7 +17,7 @@
 | 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | 🔨 İndirmesiz ön adımlar (Fusion SDK bekliyor) |
 | 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | 🔨 İndirmesiz ön adımlar (Fusion + Cinemachine bekliyor) |
 | 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | 🔨 İndirmesiz ön adımlar (Fusion bekliyor) |
-| 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | 🔨 İndirmesiz ön adımlar (Fusion bekliyor; ekranlar sırada) |
+| 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | 🔨 İndirmesiz ön adımlar bitti (Fusion bekliyor) |
 | 5 | [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) | `faz-05-itis-ringi` | `v0.5-faz05` | ⬜ |
 | 6 | [F06_COKEN_ZEMIN.md](F06_COKEN_ZEMIN.md) | `faz-06-coken-zemin` | `v0.6-faz06` | ⬜ |
 | 7 | [F07_SICAK_BOMBA.md](F07_SICAK_BOMBA.md) | `faz-07-sicak-bomba` | `v0.7-faz07` | ⬜ |
