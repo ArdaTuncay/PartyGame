@@ -20,12 +20,17 @@ namespace Kaos.Bots
         /// <summary>Merkezden güvenle durulabilecek en uzak mesafe (m). İtiş Ringi'nde titreyen halkanın içi.</summary>
         public readonly float SafeRadius;
 
-        public BotSnapshot(Vector2 selfPosition, CharacterAction selfAction, IReadOnlyList<Vector2> rivals, float safeRadius)
+        /// <summary>Ayak yüksekliği (m). Katlı arenalarda (Çöken Zemin) hangi katta olunduğunu bulmak için.</summary>
+        public readonly float SelfHeight;
+
+        public BotSnapshot(Vector2 selfPosition, CharacterAction selfAction, IReadOnlyList<Vector2> rivals, float safeRadius,
+            float selfHeight = 0f)
         {
             SelfPosition = selfPosition;
             SelfAction = selfAction;
             Rivals = rivals ?? System.Array.Empty<Vector2>();
             SafeRadius = safeRadius;
+            SelfHeight = selfHeight;
         }
     }
 }
