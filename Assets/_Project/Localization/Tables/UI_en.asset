@@ -138,6 +138,38 @@ MonoBehaviour:
     m_Localized: "Back to Lobby"
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103130
+    m_Localized: "Lobby"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103131
+    m_Localized: "Rounds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103132
+    m_Localized: "{0}: Ready"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103133
+    m_Localized: "{0}: Waiting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103134
+    m_Localized: "{0} (host)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103135
+    m_Localized: "I'm Ready"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103136
+    m_Localized: "Cancel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103137
+    m_Localized: "The match starts when everyone is ready."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

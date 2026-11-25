@@ -233,13 +233,9 @@ namespace Kaos.UI
             return sorted;
         }
 
-        /// <summary>Oyuncu adı. Şimdilik "Oyuncu 1"; takma adlar gelince buradan değişir.</summary>
-        private static string PlayerName(int playerId) => Text(MatchTexts.PlayerName, playerId);
+        private static string PlayerName(int playerId) => UiText.PlayerName(playerId);
 
-        private static string Text(string key, params object[] args)
-        {
-            return LocalizationSettings.StringDatabase.GetLocalizedString(MatchTexts.Table, key, args);
-        }
+        private static string Text(string key, params object[] args) => UiText.Get(key, args);
 
         private void OnLocaleChanged(Locale _) => _redraw?.Invoke();
 

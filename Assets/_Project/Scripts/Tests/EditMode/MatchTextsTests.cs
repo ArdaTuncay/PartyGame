@@ -14,7 +14,8 @@ namespace Kaos.Tests.EditMode
             var collection = LocalizationEditorSettings.GetStringTableCollection(MatchTexts.Table);
             Assert.That(collection, Is.Not.Null, "UI tablosu yok");
 
-            var missing = MatchTexts.All.Where(key => collection.SharedData.GetEntry(key) == null).ToList();
+            var missing = MatchTexts.All.Concat(LobbyTexts.All)
+                .Where(key => collection.SharedData.GetEntry(key) == null).ToList();
 
             Assert.That(missing, Is.Empty, "Tabloda olmayan anahtarlar: " + string.Join(", ", missing));
         }
@@ -23,7 +24,11 @@ namespace Kaos.Tests.EditMode
         public void KeysWithNumbers_HavePlaceholderInEveryLanguage()
         {
             var collection = LocalizationEditorSettings.GetStringTableCollection(MatchTexts.Table);
-            string[] withNumber = { MatchTexts.PlayerName, MatchTexts.PointsGained, MatchTexts.PointsTotal, MatchTexts.RoundLabel };
+            string[] withNumber =
+            {
+                MatchTexts.PlayerName, MatchTexts.PointsGained, MatchTexts.PointsTotal, MatchTexts.RoundLabel,
+                LobbyTexts.PlayerReady, LobbyTexts.PlayerWaiting, LobbyTexts.HostName,
+            };
 
             foreach (var table in collection.StringTables)
             {

@@ -42,6 +42,7 @@ namespace Kaos.Tests.PlayMode
 
             Object.Destroy(Object.FindFirstObjectByType<MatchFlowDemo>().gameObject);
             yield return null;
+            Object.FindFirstObjectByType<LobbyScreen>().Hide();
 
             _screens = Object.FindFirstObjectByType<MatchFlowScreens>();
             Assert.That(_screens, Is.Not.Null, "Sahnede MatchFlowScreens yok");

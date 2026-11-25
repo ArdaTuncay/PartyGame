@@ -140,6 +140,38 @@ MonoBehaviour:
     m_Localized: "Lobiye D\u00F6n"
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103130
+    m_Localized: "Lobi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103131
+    m_Localized: "Tur say\u0131s\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103132
+    m_Localized: "{0}: Haz\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103133
+    m_Localized: "{0}: Bekliyor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103134
+    m_Localized: "{0} (oda sahibi)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103135
+    m_Localized: "Haz\u0131r\u0131m"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103136
+    m_Localized: "Vazge\u00E7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103137
+    m_Localized: "Herkes haz\u0131r olunca ma\u00E7 ba\u015Flar."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
