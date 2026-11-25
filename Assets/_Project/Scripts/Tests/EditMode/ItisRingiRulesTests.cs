@@ -61,21 +61,49 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
-        public void TimeUp_SurvivorsShareFirst()
+        public void TimeUp_SuddenDeath_CenterFalls_LastToFallWins()
         {
             var round = NewRound(1, 2, 3);
             round.ReportHeight(3, -10f, 50);
-            round.Advance(89.9f);
-            Assert.That(round.IsFinished, Is.False);
+            round.Advance(88f);
+            Assert.That(round.IsCenterTrembling(round.Elapsed), Is.False);
+            round.Advance(1f);
+            Assert.That(round.IsCenterTrembling(round.Elapsed), Is.True, "düşmeden 1,5 sn önce titrer");
+            Assert.That(round.SafeRadius(round.Elapsed), Is.EqualTo(0f));
 
-            round.Advance(0.2f);
+            round.Advance(1.1f);
             Assert.That(round.IsTimeUp, Is.True);
+            Assert.That(round.IsFinished, Is.False, "ani ölüm: süre dolması turu bitirmez");
+            Assert.That(round.IsCenterFallen(round.Elapsed), Is.True);
+            Assert.That(round.StandingRadius(round.Elapsed), Is.EqualTo(0f));
+
+            round.ReportHeight(2, -10f, 5500);
+            round.ReportHeight(1, -10f, 5520);
             Assert.That(round.IsFinished, Is.True);
 
             var r = round.BuildRanking().ToDictionary(p => p.PlayerId);
-            Assert.That(r[1].Place, Is.EqualTo(1));
-            Assert.That(r[2].Place, Is.EqualTo(1));
+            Assert.That(r[1].Place, Is.EqualTo(1), "en son düşen kazanır");
+            Assert.That(r[2].Place, Is.EqualTo(2));
             Assert.That(r[3].Place, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void SuddenDeath_FallingTogether_ShareFirst()
+        {
+            var round = NewRound(1, 2);
+            round.Advance(91f);
+            round.ReportHeight(1, -10f, 5600);
+            round.ReportHeight(2, -10f, 5600);
+
+            Assert.That(round.BuildRanking().All(p => p.Place == 1), Is.True);
+        }
+
+        [Test]
+        public void SuddenDeath_HasFailsafe()
+        {
+            var round = NewRound(1, 2);
+            round.Advance(90f + 30f);
+            Assert.That(round.IsFinished, Is.True, "tur sonsuza uzamaz");
         }
 
         [Test]

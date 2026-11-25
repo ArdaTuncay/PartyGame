@@ -156,6 +156,16 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
+        public void LastTwoFallSameTick_ShareFirst()
+        {
+            var round = NewRound(1, 2);
+            round.ReportPlayer(1, new Vector3(0f, -6f, 0f), false, 300);
+            round.ReportPlayer(2, new Vector3(0f, -6f, 0f), false, 300);
+
+            Assert.That(round.BuildRanking().All(p => p.Place == 1), Is.True, "aynı anda düşenler ikisi de 1.");
+        }
+
+        [Test]
         public void TimeUp_SurvivorsShareFirst()
         {
             var round = NewRound(1, 2);

@@ -72,6 +72,18 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator SuddenDeath_CenterTremblesThenFalls()
+        {
+            _platform.Apply(89f, centerFallTime: 90f);
+            Assert.That(_platform.IsCenterSolid, Is.True);
+            Assert.That(GameObject.Find("CenterDisc").transform.localPosition, Is.Not.EqualTo(Vector3.zero), "titremeli");
+
+            _platform.Apply(90.5f, centerFallTime: 90f);
+            Assert.That(_platform.IsCenterSolid, Is.False, "ani ölümde orta da düşer");
+            yield break;
+        }
+
+        [UnityTest]
         public IEnumerator SupportsPlayer_UntilRingFalls()
         {
             // Dış halkanın üstüne bırakılan bir küre önce durur, halka düşünce aşağı düşer (çarpışma gerçekten kapanıyor mu?).

@@ -81,6 +81,19 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
+        public void FinishedThisTick_StillAcceptsSameTickEliminations()
+        {
+            var t = new EliminationTracker(new[] { 1, 2, 3 });
+            t.Eliminate(3, 10);
+            t.Eliminate(1, 20);
+            Assert.That(t.IsFinished(false), Is.True, "1 kişi kaldı");
+
+            Assert.That(t.AcceptsElimination(20, false), Is.True, "aynı tick'te düşen de sayılmalı");
+            Assert.That(t.AcceptsElimination(21, false), Is.False, "sonraki tick'te değil");
+            Assert.That(t.AcceptsElimination(20, true), Is.False, "süre dolup bittiyse değil");
+        }
+
+        [Test]
         public void EliminatingTwice_CountsOnce()
         {
             var t = new EliminationTracker(Four);

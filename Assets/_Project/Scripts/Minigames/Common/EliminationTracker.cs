@@ -62,6 +62,20 @@ namespace Kaos.Minigames
             return timeUp || (StartingPlayerCount > 1 && _alive.Count <= 1);
         }
 
+        /// <summary>
+        /// Bu tick'te eleme kabul edilir mi? Oyun bitmediyse evet. "En fazla 1 kişi kaldı" diye bu tick'te bittiyse de evet:
+        /// aynı anda düşen son oyuncular sırayla bildirilir ve hepsi aynı sırayı paylaşmalıdır (vizyon Bölüm 4).
+        /// </summary>
+        public bool AcceptsElimination(int tick, bool timeUp)
+        {
+            if (!IsFinished(timeUp))
+            {
+                return true;
+            }
+
+            return !timeUp && _eliminations.Count > 0 && _eliminations[_eliminations.Count - 1].Tick == tick;
+        }
+
         /// <summary>Sıralama: ayakta kalanlar ortak 1., sonra en geç düşenden en erken düşene.</summary>
         public IReadOnlyList<PlayerPlacement> BuildRanking()
         {

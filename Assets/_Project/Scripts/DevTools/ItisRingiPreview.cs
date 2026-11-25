@@ -91,7 +91,7 @@ namespace Kaos.DevTools
         {
             var rivals = _bots.Where(b => b != self && _rules.IsAlive(b.Id)).Select(b => Flat(b.Body.position)).ToList();
             CharacterAction action = _rules.IsAlive(self.Id) ? CharacterAction.Normal : CharacterAction.Eliminated;
-            return new BotSnapshot(Flat(self.Body.position), action, rivals, _rules.Schedule.SafeRadius(_rules.Elapsed));
+            return new BotSnapshot(Flat(self.Body.position), action, rivals, _rules.SafeRadius(_rules.Elapsed));
         }
 
         private void FixedUpdate()
@@ -104,8 +104,8 @@ namespace Kaos.DevTools
             float dt = Time.fixedDeltaTime * timeScale;
             _tick++;
             _rules.Advance(dt);
-            platform.Apply(_rules.Elapsed);
-            float standing = _rules.Schedule.StandingRadius(_rules.Elapsed);
+            platform.Apply(_rules.Elapsed, _rules.CenterFallTime);
+            float standing = _rules.StandingRadius(_rules.Elapsed);
 
             foreach (PreviewBot bot in _bots)
             {

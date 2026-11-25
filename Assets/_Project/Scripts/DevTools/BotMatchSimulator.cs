@@ -70,7 +70,7 @@ namespace Kaos.DevTools
                 Body self = bodies[i];
                 self.Brain = new RingBot(seed * 31 + i, Tick, grab, bots[i],
                     () => new BotSnapshot(self.Position, self.State.Action, Rivals(bodies, self),
-                        rules.Schedule.SafeRadius(rules.Elapsed)));
+                        rules.SafeRadius(rules.Elapsed)));
             }
 
             var result = new Result();
@@ -79,7 +79,7 @@ namespace Kaos.DevTools
             {
                 tick++;
                 rules.Advance(Tick);
-                float standing = rules.Schedule.StandingRadius(rules.Elapsed);
+                float standing = rules.StandingRadius(rules.Elapsed);
                 StepBodies(bodies, grab, result, (p, y) => p.magnitude <= standing ? 0f : float.NegativeInfinity);
                 foreach (Body b in bodies.Where(b => !b.Out))
                 {

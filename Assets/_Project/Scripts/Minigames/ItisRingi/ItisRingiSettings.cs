@@ -30,6 +30,10 @@ namespace Kaos.Minigames.ItisRingi
         [Tooltip("Halka düşmeden önce bu kadar süre titrer (uyarı).")]
         [Min(0f)] [SerializeField] private float warningSeconds = 1.5f;
 
+        [Header("Süre dolunca (karar 2026-11-25)")]
+        [Tooltip("Açık: süre dolunca ortadaki daire de titreyip düşer, en son düşen kazanır (ani ölüm). Kapalı: kalanlar ortak 1.")]
+        [SerializeField] private bool suddenDeath = true;
+
         [Header("Elenme")]
         [Tooltip("Karakter bu yüksekliğin altına inince elenir (m).")]
         [SerializeField] private float eliminationHeight = -5f;
@@ -41,6 +45,7 @@ namespace Kaos.Minigames.ItisRingi
         public float FallInterval => fallInterval;
         public float WarningSeconds => warningSeconds;
         public float EliminationHeight => eliminationHeight;
+        public bool SuddenDeath => suddenDeath;
 
         private void OnValidate()
         {

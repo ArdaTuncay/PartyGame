@@ -28,6 +28,7 @@ namespace Kaos.Minigames.ItisRingi
         private RingShrinkSchedule _schedule;
         private Transform[] _rings;
         private MeshCollider[] _colliders;
+        private MeshCollider _center;
 
         public RingShrinkSchedule Schedule => _schedule;
 
@@ -67,12 +68,19 @@ namespace Kaos.Minigames.ItisRingi
                 _rings[i] = _colliders[i].transform;
             }
 
-            CreatePiece("CenterDisc", RingMeshBuilder.Build(0f, settings.MinRadius, thickness, segments), centerMaterial);
+            _center = CreatePiece("CenterDisc", RingMeshBuilder.Build(0f, settings.MinRadius, thickness, segments), centerMaterial);
         }
 
-        /// <summary>Platformu oyunun başından geçen süreye göre ayarlar.</summary>
-        public void Apply(float elapsed)
+        /// <summary>Ortadaki dairenin çarpışması açık mı?</summary>
+        public bool IsCenterSolid => _center.enabled;
+
+        /// <summary>
+        /// Platformu oyunun başından geçen süreye göre ayarlar. <paramref name="centerFallTime"/>: ani ölümde ortadaki dairenin
+        /// düştüğü an (ItisRingiRules.CenterFallTime); verilmezse daire hiç düşmez.
+        /// </summary>
+        public void Apply(float elapsed, float centerFallTime = float.PositiveInfinity)
         {
+            ApplyCenter(elapsed, centerFallTime);
             int warning = _schedule.WarningRing(elapsed);
             for (int i = 0; i < _rings.Length; i++)
             {
@@ -90,6 +98,24 @@ namespace Kaos.Minigames.ItisRingi
                 _colliders[i].enabled = true;
                 ring.localPosition = i == warning ? Shake(elapsed) : Vector3.zero;
             }
+        }
+
+        private void ApplyCenter(float elapsed, float fallTime)
+        {
+            Transform center = _center.transform;
+            if (elapsed >= fallTime)
+            {
+                float sinceFall = elapsed - fallTime;
+                _center.enabled = false;
+                center.localPosition = new Vector3(0f, -0.5f * fallAcceleration * sinceFall * sinceFall, 0f);
+                center.gameObject.SetActive(sinceFall < hideAfterSeconds);
+                return;
+            }
+
+            center.gameObject.SetActive(true);
+            _center.enabled = true;
+            bool trembling = elapsed >= fallTime - settings.WarningSeconds;
+            center.localPosition = trembling ? Shake(elapsed) : Vector3.zero;
         }
 
         private Vector3 Shake(float elapsed)

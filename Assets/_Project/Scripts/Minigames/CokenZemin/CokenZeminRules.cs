@@ -74,14 +74,20 @@ namespace Kaos.Minigames.CokenZemin
         /// </summary>
         public bool ReportPlayer(int playerId, Vector3 feet, bool grounded, int tick)
         {
-            if (IsFinished || !_tracker.IsAlive(playerId))
+            if (!_tracker.IsAlive(playerId))
             {
                 return false;
             }
 
             if (feet.y < _settings.EliminationHeight)
             {
-                return _tracker.Eliminate(playerId, tick);
+                // Aynı tick'te düşen son oyuncular, tur o tick'te bitse de aynı sırayı paylaşır.
+                return _tracker.AcceptsElimination(tick, IsTimeUp) && _tracker.Eliminate(playerId, tick);
+            }
+
+            if (IsFinished)
+            {
+                return false;
             }
 
             if (grounded)
@@ -96,7 +102,7 @@ namespace Kaos.Minigames.CokenZemin
         /// <summary>Oyuncu koptu ve yerini bot almadıysa elenmiş sayılır (ağ katmanı karar verir).</summary>
         public bool EliminateDisconnected(int playerId, int tick)
         {
-            return !IsFinished && _tracker.Eliminate(playerId, tick);
+            return _tracker.AcceptsElimination(tick, IsTimeUp) && _tracker.Eliminate(playerId, tick);
         }
 
         /// <summary>Tur sonucu: MatchFlow.ReportRoundResult'a verilir.</summary>
