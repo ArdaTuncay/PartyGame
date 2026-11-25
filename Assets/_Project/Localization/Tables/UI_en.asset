@@ -90,6 +90,54 @@ MonoBehaviour:
     m_Localized: "Move: WASD / left stick. Jump: Space / A."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103110
+    m_Localized: "Round {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103111
+    m_Localized: "Final duel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103112
+    m_Localized: "Playing..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103113
+    m_Localized: "Round Results"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103114
+    m_Localized: "Scoreboard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103115
+    m_Localized: "Final Duel!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103116
+    m_Localized: "Match Over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103117
+    m_Localized: "Player {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103118
+    m_Localized: "+{0} pts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103119
+    m_Localized: "{0} pts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103120
+    m_Localized: "Play Again"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103121
+    m_Localized: "Back to Lobby"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

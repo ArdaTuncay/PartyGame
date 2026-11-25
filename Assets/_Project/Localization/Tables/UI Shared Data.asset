@@ -87,6 +87,54 @@ MonoBehaviour:
     m_Key: minigame.empty_arena.controls
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103110
+    m_Key: match.round_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103111
+    m_Key: match.tiebreaker_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103112
+    m_Key: match.playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103113
+    m_Key: match.title.round_result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103114
+    m_Key: match.title.scoreboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103115
+    m_Key: match.title.tiebreaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103116
+    m_Key: match.title.final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103117
+    m_Key: match.player_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103118
+    m_Key: match.points_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103119
+    m_Key: match.points_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103120
+    m_Key: match.play_again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103121
+    m_Key: match.back_to_lobby
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
