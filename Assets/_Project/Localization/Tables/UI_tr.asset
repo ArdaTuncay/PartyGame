@@ -184,6 +184,18 @@ MonoBehaviour:
     m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103150
+    m_Localized: "\u00C7\u00F6ken Zemin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Localized: "Bast\u0131\u011F\u0131n karo titrer ve bir saniye sonra \u00E7\u00F6ker. \u00DCst kattan d\u00FC\u015Fen alt kata iner, en alttan d\u00FC\u015Fen elenir. Son ayakta kalan kazan\u0131r!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

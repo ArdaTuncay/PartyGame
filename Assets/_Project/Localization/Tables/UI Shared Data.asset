@@ -179,6 +179,18 @@ MonoBehaviour:
     m_Key: minigame.ring.controls
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103150
+    m_Key: minigame.floor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Key: minigame.floor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Key: minigame.floor.controls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

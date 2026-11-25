@@ -182,6 +182,18 @@ MonoBehaviour:
     m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103150
+    m_Localized: "Crumbling Floor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Localized: "Tiles shake when you step on them and crumble a second later. Fall from the top floor and you land on the lower one; fall from the bottom and you're out. Last one standing wins!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
