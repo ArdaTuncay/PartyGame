@@ -10,6 +10,7 @@
 > **2026-11-25 oturum sonu:** Faz 4'ün ağsız mantık adımları (2, 3, 4, 5, 8) bitti; sırada geçici ekranlar (Adım 6-7, Unity açıkken MCP ile).
 > **2026-11-25, 2. oturum:** Faz 4 Adım 6-7'nin ağsız kısımları bitti (geçici ekranlar, lobi). Faz 4'te indirmesiz iş kalmadı.
 > **2026-11-25, 3. oturum:** öncelik kararı (önce oynanış). Faz 5 (İtiş Ringi) ve Faz 6 (Çöken Zemin) oynanış mantığı, Kolay botlar, sahneler ve ağsız önizlemeler bitti.
+> **2026-11-25, 4. oturum:** Faz 7 (Sıcak Bomba) oynanış mantığı, Kolay bot, arena ve ağsız önizleme bitti. Üç MVP mini oyununun kuralları hazır.
 
 **İşaretler:** ✅ yapıldı ve test edildi · ⏸️ indirme bekliyor · ⏭️ bilerek ertelendi (nedeni yazılı) · ⬜ henüz başlanmadı
 
@@ -28,6 +29,7 @@ Hiçbiri, kendi fazı bitip test edilmeden `main`'e birleştirilmez.
 | 4 | `faz-04-mini-oyun-cercevesi` | `faz-03-tut-firlat` | ❌ Hayır: Faz 3 + Fusion bekliyor |
 | 5 | `faz-05-itis-ringi` | `faz-04-mini-oyun-cercevesi` | ❌ Hayır: Faz 4 + Fusion bekliyor |
 | 6 | `faz-06-coken-zemin` | `faz-05-itis-ringi` | ❌ Hayır: Faz 5 + Fusion bekliyor |
+| 7 | `faz-07-sicak-bomba` | `faz-06-coken-zemin` | ❌ Hayır: Faz 6 + Fusion bekliyor |
 
 **İndirme gelince birleştirme sırası:** Faz 1 tamamlanır → `main`'e birleşir → sonraki faz dalına `main` birleştirilir
 (`git merge main`) → o faz tamamlanır → `main`'e birleşir → ... Ayrıntı her faz bölümünde.
@@ -171,3 +173,23 @@ ortalama elenme 24,5 sn; 120 sn süre sınırına hiç yaklaşılmıyor. Bot iyi
 Turu uzatma seçenekleri proje sahibine soruldu (GUNCEL_DURUM 4.2). Çökme süresi (1 sn) vizyonda kesin, değiştirilmedi.
 
 Testler: EditMode 272/272, PlayMode 33/33.
+
+---
+
+## 9. Faz 7: Sıcak Bomba (dal: `faz-07-sicak-bomba`)
+
+Adım tanımları: [F07_SICAK_BOMBA.md](F07_SICAK_BOMBA.md) Bölüm 7. Tasarım soruları (Bölüm 5) için **planın önerileri varsayılan** yapıldı,
+hepsi `DefaultSicakBomba.asset`'ten değiştirilebilir; proje sahibinin onayı bekleniyor (GUNCEL_DURUM 4.2).
+
+| Adım | Durum | Not |
+|---|---|---|
+| 1 Arena | ✅ (yer tutucu) | `Scenes/Minigames/SicakBomba.unity`: 14×14 m zemin, duvarlar, 4 sütun engel, 4 doğma noktası, sabit 55° kamera |
+| 2-5 Bomba kuralları | 🔶 Kısmen | Mantık ✅: `SicakBombaRules` (+ `SicakBombaSettings`, `SicakBomba.asset` + TR/EN, süre sınırı yok): rastgele başlangıç, gizli 10-20 sn (yalnızca host'ta; dışarı 0-3 tehlike seviyesi), çarparak aktarma + 0,5 sn geri verme koruması, fırlatma, yerden kapma (fırlatan 0,5 sn geri kapamaz), 3 sn yerde kalırsa en yakına, patlamada tutan elenir (**yerdeyken patlarsa son fırlatan**), 2 sn sonra yeni bomba, son kalan 1. Ağ nesnesi ⏸️ Fusion |
+| 6 Ses/yanıp sönme | 🔶 | Önizlemede tehlike seviyesine göre kırmızı yanıp sönme (yer tutucu). Ses: önce oynanış kararı gereği sonra |
+| 7 Kolay bot | 🔶 Kısmen | `Bots/BombEasyBot` + `BombView`: bombalıyken en yakına koşar/ara sıra fırlatır (nişan hatalı), bombasızken kaçar, duvara sıkışmaz |
+| Ağsız önizleme | ✅ (geçici) | `DevTools/SicakBombaPreview`: 4 kapsül + Kolay bot, sütunlardan itilme, fırlatma uçuşu; PlayMode'da 8× hızla tam tur testi |
+| 8 Oyun testi | ⏸️ | Gerçek karakter gerekir |
+
+**Simülasyon (2026-11-25, 4 Kolay bot, 20 tur):** tur ortalama **49 sn** (40-58), tur başına ~27 çarparak aktarma, ~7 fırlatma (~5'i kapıldı).
+
+Testler: EditMode 293/293, PlayMode 35/35.

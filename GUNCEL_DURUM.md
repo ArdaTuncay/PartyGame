@@ -1,7 +1,7 @@
 # GÜNCEL DURUM — KAOS
 
 > **Her yeni sohbet buradan başlar; her oturumun sonunda güncellenir** (kural: `CLAUDE.md`).
-> **Son güncelleme:** 2026-11-25, 5. oturumun sonu.
+> **Son güncelleme:** 2026-11-25, 6. oturumun sonu.
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Konu | Durum |
 |---|---|
-| Açık dal | **`faz-06-coken-zemin`** (en son dal; GitHub'da). Dallar üst üste: faz-04 → faz-05 → faz-06 |
-| Aşama | Faz 0 ✅ · Faz 1-4: indirmesiz adımlar ✅ · Faz 5 (İtiş Ringi) ve Faz 6 (Çöken Zemin): **oynanış mantığı, Kolay bot, sahne, ağsız önizleme ✅** · Faz 7: başlanmadı |
+| Açık dal | **`faz-07-sicak-bomba`** (en son dal; GitHub'da). Dallar üst üste: faz-04 → faz-05 → faz-06 → faz-07 |
+| Aşama | Faz 0 ✅ · Faz 1-4: indirmesiz adımlar ✅ · Faz 5 (İtiş Ringi), 6 (Çöken Zemin), 7 (Sıcak Bomba): **oynanış mantığı, Kolay bot, sahne, ağsız önizleme ✅** · Faz 8: başlanmadı |
 | **Öncelik** | **Önce oynanış mantığı**; arayüz ve güzelleştirme oynanış oturduktan sonra (karar: [docs/kararlar/2026-11-25_oncelik_oynanis.md](docs/kararlar/2026-11-25_oncelik_oynanis.md)) |
 | Çalışma şekli | **İndirme yapılmıyor** (proje sahibinin kararı; onaysız indirme yok, çok internet harcayan işler önce raporlanır) |
-| Testler | EditMode **272/272** ✅ · PlayMode **33/33** ✅ |
+| Testler | EditMode **293/293** ✅ · PlayMode **35/35** ✅ |
 | Depo | Her şey commit'li ve GitHub'a gönderilmiş |
 | Ayrıntılı günlük | [docs/plan/INDIRMESIZ_CALISMA.md](docs/plan/INDIRMESIZ_CALISMA.md): adım adım ne yapıldı, ne bekliyor |
 
@@ -23,12 +23,12 @@
 
 1. Bu dosyayı, sonra `CLAUDE.md`'deki listeyi (vizyon, yol haritası, aktif faz planı, kararlar, hatırlatmalar) ve
    `docs/plan/INDIRMESIZ_CALISMA.md`'yi oku.
-2. `git branch --show-current` → `faz-06-coken-zemin` olmalı (ya da bu dosyada yazan son dal).
+2. `git branch --show-current` → `faz-07-sicak-bomba` olmalı (ya da bu dosyada yazan son dal).
 3. Unity açık ve MCP sunucusu çalışıyor mu? `ToolSearch` ile "UnityMCP" aranınca `mcp__UnityMCP__...` araçları çıkmalı.
    Çıkmıyorsa: `docs/plan/F00_KURULUM.md` Bölüm 0, "Yol harfi tuzağı". **Unity kapalıysa** testler komut satırından (Bölüm 6).
 4. `mcpforunity://editor/state` içinde `is_paused` **false** olmalı (Bölüm 6, "Pause tuzağı").
 5. Proje sahibine sor: **indirme durumu değişti mi?** (Fusion SDK, Cinemachine, Unity yaması). Değiştiyse Bölüm 4.1'den başla.
-6. Başlangıç doğrulaması: EditMode ve PlayMode testlerini çalıştır (272 ve 33 geçmeli). PlayMode sonrası Bölüm 6'daki ayar kontrolü.
+6. Başlangıç doğrulaması: EditMode ve PlayMode testlerini çalıştır (293 ve 35 geçmeli). PlayMode sonrası Bölüm 6'daki ayar kontrolü.
 
 ---
 
@@ -39,12 +39,14 @@
 | 1-2 (Faz 4) | Puanlama/sıralama, tekrarsız seçici, `MatchFlow` + final düellosu, `DumbBot`, geçici akış ekranları, lobi (bkz. günlük) |
 | 3 (karar) | **Öncelik kararı:** önce oynanış, arayüz ve cila sonra → `docs/kararlar/2026-11-25_oncelik_oynanis.md` |
 | 3 (Faz 5, İtiş Ringi) | Ortak `EliminationTracker`; `RingShrinkSchedule` + `ItisRingiRules` (çap 16 → 5 m, 3 halka 20/35/50. sn, 1,5 sn titreme, 90 sn); `RingEasyBot`; halka platformu `RingPlatform`; sahne + ağsız önizleme |
+| 4 (Faz 7, Sıcak Bomba) | `SicakBombaRules` (gizli 10-20 sn, çarparak/fırlatarak aktarma, 0,5 sn geri verme koruması, yerde 3 sn → en yakına, 2 sn sonra yeni bomba); `BombEasyBot`; engelli arena + ağsız önizleme (bomba kırmızı yanıp söner) |
 | 3 (Faz 6, Çöken Zemin) | `TileGrid` + `CokenZeminRules` (2 kat 12×12, 1 sn çökme, 120 sn); `FloorEasyBot` (açık alana yönelir, süre hesaplı geçer, sıkışınca zıplar); `TileFloor`; sahne + ağsız önizleme |
 
 **Unity'de görmek için (ağsız önizlemeler; gerçek karakter değil, kapsüller kayar, tut/fırlat yok):**
 - `Assets/_Project/Scenes/Minigames/ItisRingi` → Play: halkalar 20/35/50. sn'de titreyip düşer, botlar ortada kalır.
   Hızlandırmak için Hierarchy'de `ItisRingiPreview (GEÇİCİ)` > Inspector > `Time Scale` (en fazla 4).
 - `Assets/_Project/Scenes/Minigames/CokenZemin` → Play: botların bastığı karolar titreyip çöker, üstten düşen alt kata iner.
+- `Assets/_Project/Scenes/Minigames/SicakBomba` → Play: bomba taşıyanın başının üstünde, patlamaya yaklaştıkça hızlı yanıp söner; fırlatma/kapma/patlama Console'da.
 - Olaylar (düşme, elenme, tur sonucu) **Console**'a yazılır: `Window > General > Console`.
 - Maç akışı denemesi: `Assets/_Project/Scenes/MatchFlowDemo` (Faz 4).
 
@@ -54,10 +56,11 @@
 
 ### 4.1 İndirme bekleyenler (gelince bu sırayla)
 1. **Photon Fusion 2 SDK** + Photon hesabı/App ID → gerçek karakter, ağ, `MinigameBase`/`MatchManager`, mini oyun sınıfları
-   (`ItisRingiMinigame`, `CokenZeminMinigame`), botların karaktere bağlanması. **Oynanışı gerçekten denemek için en önemli indirme budur.**
+   (`ItisRingiMinigame`, `CokenZeminMinigame`, `SicakBombaMinigame`), botların karaktere bağlanması. **Oynanışı gerçekten denemek için en önemli indirme budur.**
 2. **Fusion Physics Addon ve/veya Simple KCC** → ağ fizik yöntemi denemesi.
 3. **Cinemachine 3** → kamera (Faz 2), Target Group (Faz 5).
-4. **Unity 6000.3 son yaması** (yaklaşık 10-15 GB) → `HATIRLATMALAR.md` #1.
+4. **AI Navigation** paketi (`com.unity.ai.navigation`) → Faz 8 NavMesh (engelli arenada yol bulma). Kurulu değil.
+5. **Unity 6000.3 son yaması** (yaklaşık 10-15 GB) → `HATIRLATMALAR.md` #1.
 
 ### 4.2 Proje sahibinin kararını bekleyenler
 1. **İtiş Ringi, süre dolunca:** şu an kalanlar ortak 1. (3'er puan). Önizlemede kimse itmeyince 4 bot da 5 m'lik dairede 90 sn'yi
@@ -65,11 +68,14 @@
 2. **Çöken Zemin tur süresi:** 4 Kolay botla tur ~26 sn sürüyor (üst kat ~12 sn'de tükeniyor). Daha uzun olsun mu?
    Seçenekler: ızgarayı büyütmek (ör. 14×14), 3 kat, ya da olduğu gibi (gerçek oyuncular farklı oynar; karakter gelince bakarız).
    Çökme süresi 1 sn vizyonda kesin, değiştirilmedi.
-3. Tutan oyuncu **2,5 sn sonra otomatik bıraksın mı?** (F03 Adım 6)
-4. Tut-fırlat **uç durum kuralları** uygun mu? (F03 Bölüm 6.0)
-5. **Final düellosu kuralı** uygun mu? (eşit birinciler ek tur oynar, düello puanı eklenmez, kazanan 1., diğerleri ortak 2.)
-6. **Ekran süreleri** (tanıtım 5, geri sayım 3, tur sonucu 4, skor 4, düello duyurusu 3 sn) ve lobide "Başlat" düğmesi istenip istenmediği.
-7. Önceden açık: karakter teması ve oyunun adı (Faz 12'den önce).
+3. **Sıcak Bomba tasarım soruları** (plan önerileri şimdilik uygulandı, ayar dosyasından değişir): bombayı yeni alan 0,5 sn geri veremez;
+   fırlatılan bomba yerden kapılır, 3 sn kimse almazsa en yakına geçer; taşıyan %10 hızlı koşar. **Eklenen kural:** bomba yerdeyken
+   (fırlatılmışken) patlarsa son fırlatan elenir. Simülasyonda tur ~49 sn, uygun görünüyor.
+4. Tutan oyuncu **2,5 sn sonra otomatik bıraksın mı?** (F03 Adım 6)
+5. Tut-fırlat **uç durum kuralları** uygun mu? (F03 Bölüm 6.0)
+6. **Final düellosu kuralı** uygun mu? (eşit birinciler ek tur oynar, düello puanı eklenmez, kazanan 1., diğerleri ortak 2.)
+7. **Ekran süreleri** (tanıtım 5, geri sayım 3, tur sonucu 4, skor 4, düello duyurusu 3 sn) ve lobide "Başlat" düğmesi istenip istenmediği.
+8. Önceden açık: karakter teması ve oyunun adı (Faz 12'den önce).
 
 ### 4.3 Küçük bekleyen işler
 - `HATIRLATMALAR.md` #5 (PC görüntü ayarında kırık efekt bağlantısı, Faz 11) ve #6 (Türkçe sabit font atlası, Faz 9/10).
@@ -77,15 +83,16 @@
 
 ---
 
-## 5. Sıradaki iş: Faz 7 (Sıcak Bomba) oynanış mantığı
+## 5. Sıradaki iş (indirmesiz, önce oynanış)
 
-Dal **`faz-07-sicak-bomba`**, `faz-06-coken-zemin`'in üstüne açılacak. Plan: [docs/plan/F07_SICAK_BOMBA.md](docs/plan/F07_SICAK_BOMBA.md). Vizyon 7.1.
+Üç MVP mini oyununun kuralları hazır. İndirme gelene kadar oynanışı oturtmak için sıradaki öneriler:
 
-1. **Bomba kuralları (saf C#):** tur başında rastgele bir oyuncuda bomba; görünmeyen süre (10-20 sn) sonra patlar, tutan elenir;
-   çarpışma ya da fırlatmayla aktarım (aktarımdan hemen sonra geri alma engeli); yeni bomba; son kalan kazanır. Ortak `EliminationTracker`.
-2. **Kolay bot:** bombası varken en yakın rakibe koş/fırlat; bombası yokken bombalıdan kaç.
-3. **Sahne iskeleti** (küçük engelli arena, yer tutucu) + **ağsız önizleme** (aynı yöntem).
-4. Sonra (indirme gelince): Fusion karakteri → üç mini oyunun ağ sınıfları → gerçek oyun testi.
+1. **Faz 8 zorluk seviyeleri (indirmesiz kısmı):** `BotDifficulty` ScriptableObject (tepki gecikmesi, nişan hatası, karar sıklığı,
+   hata yapma olasılığı) + Kolay/Orta/Zor varlıkları; üç botun sabit sayıları bu dosyaya taşınır; Orta/Zor davranışları
+   (ör. İtiş Ringi'nde rakibi kenara doğru tutup atma, Çöken Zemin'de rakibin yoluna çukur açma, Sıcak Bomba'da patlamaya yakın daha agresif aktarma).
+   Simülasyonla Kolay < Orta < Zor sıralaması doğrulanır. Dal: `faz-08-botlar` (faz-07'nin üstüne).
+2. **Üç mini oyunlu tam maç simülasyonu (EditMode):** `MatchFlow` + üç mini oyunun kuralları + botlar, 10 tur; puanlar ve final doğru mu.
+3. NavMesh (AI Navigation paketi) ve lobide bot doldurma/zorluk seçimi → indirme ve Fusion ile.
 
 Kural: her adım test edilir ve commit'lenir; günlük (`INDIRMESIZ_CALISMA.md`) ve bu dosya güncellenir.
 
@@ -96,8 +103,9 @@ Kural: her adım test edilir ve commit'lenir; günlük (`INDIRMESIZ_CALISMA.md`)
 - **MCP yol harfi:** kayıt hem `C:/...` hem `c:/...` yolunda olmalı (F00 Bölüm 0).
 - **Pause tuzağı:** Unity'nin üstteki **Pause** düğmesi basılı kalırsa PlayMode testleri "başlamadı, zaman aşımı" ile düşer.
   Kontrol: `mcpforunity://editor/state` → `play_mode.is_paused`. Düzeltme: `EditorApplication.isPaused = false`.
-- **Sahne kurduktan sonra bağlantıları dosyadan doğrula** (2026-11-25): yeniden derlemeden hemen sonra yüklenen bir ScriptableObject
-  sahneye boş (`{fileID: 0}`) kaydedilebildi. `grep "settings:" sahne.unity` ile kontrol et; boşsa yeniden ata ve kaydet.
+- **Sahne kurduktan sonra bağlantıları dosyadan doğrula** (2026-11-25, iki kez yaşandı): yeni bir betik derlendikten hemen sonraki
+  `execute_code` çağrısında `LoadAssetAtPath` ScriptableObject'i "null" döndürebiliyor ve sahneye boş (`{fileID: 0}`) kaydediliyor.
+  Çözüm: varlıkları ayrı bir çağrıda yükle/ata; sonra `grep "settings:" sahne.unity` ile kontrol et.
 - **Unity kapalıyken test:** `Unity.exe -batchmode -projectPath <proje> -runTests -testPlatform EditMode -testResults <xml> -logFile <log>`
   (`Start-Process -Wait`). İnternet kullanmaz, ~15 sn. Editör açıkken çalışmaz.
 - **MCP ile PlayMode testi** sonrasında: `EditorSettings.enterPlayModeOptions = None`, `enterPlayModeOptionsEnabled = false`, `SaveAssets()`.
