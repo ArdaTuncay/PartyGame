@@ -95,6 +95,20 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
+        public void SecondsUntilCollapse_CountsDown()
+        {
+            var grid = NewGrid();
+            Assert.That(grid.SecondsUntilCollapse(3), Is.EqualTo(float.PositiveInfinity), "sağlam karo çökmez");
+
+            grid.StepOn(3, 100);
+            grid.Advance(130);
+            Assert.That(grid.SecondsUntilCollapse(3), Is.EqualTo(0.5f).Within(1e-3f), "60 tick'in 30'u geçti");
+
+            grid.Advance(160);
+            Assert.That(grid.SecondsUntilCollapse(3), Is.EqualTo(0f));
+        }
+
+        [Test]
         public void SteppingAgain_DoesNotRestartTimer()
         {
             var grid = NewGrid();

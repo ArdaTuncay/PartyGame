@@ -24,6 +24,10 @@ namespace Kaos.Bots
         private const float MaxThinkSeconds = 1.0f;
         private const float PathSampleStep = 0.3f;      // Yol kontrolünde örnek aralığı (m).
         private const float EscapePressSeconds = 0.18f;
+        private const float ExpectedSpeed = 3.5f;       // Yol süresini tahmin etmek için varsayılan yürüme hızı (m/sn).
+        private const float SafetyMargin = 0.15f;       // Titreyen karodan geçerken bırakılan pay (sn).
+        private const float JumpReachTiles = 2.5f;      // Sıkışınca zıplayarak ulaşmayı denediği en uzak karo.
+        private const float JumpLookAhead = 0.45f;      // Önündeki boşluğu bu kadar ileriden görünce zıplar (m).
 
         private readonly Random _random;
         private readonly float _step;
@@ -34,7 +38,9 @@ namespace Kaos.Bots
         private float _thinkTimer;
         private float _escapeTimer;
         private bool _grabWasHeld;
+        private bool _jumpWasHeld;
         private bool _lastResort;
+        private bool _jumping;
 
         public FloorEasyBot(int seed, float stepSeconds, TileGrid grid, Func<BotSnapshot> see)
         {
@@ -59,11 +65,11 @@ namespace Kaos.Bots
             switch (world.SelfAction)
             {
                 case CharacterAction.Normal:
-                    frame = new InputFrame { Move = Walk(world) };
+                    frame = new InputFrame { Move = Walk(world, out bool jump), JumpHeld = jump };
                     break;
                 case CharacterAction.Holding:
                     // Kolay bot kimseyi bilerek tutmaz; elinde biri varsa hemen bırakıp yoluna devam eder.
-                    frame = new InputFrame { Move = Walk(world), GrabHeld = !_grabWasHeld };
+                    frame = new InputFrame { Move = Walk(world, out bool jumpWhileHolding), JumpHeld = jumpWhileHolding, GrabHeld = !_grabWasHeld };
                     break;
                 case CharacterAction.Held:
                     frame = Escape();
@@ -74,11 +80,13 @@ namespace Kaos.Bots
             }
 
             _grabWasHeld = frame.GrabHeld;
+            _jumpWasHeld = frame.JumpHeld;
             return frame;
         }
 
-        private Vector2 Walk(BotSnapshot world)
+        private Vector2 Walk(BotSnapshot world, out bool jump)
         {
+            jump = false;
             int floor = _grid.FloorAt(world.SelfHeight);
             if (floor < 0)
             {
@@ -95,6 +103,13 @@ namespace Kaos.Bots
             bool arrived = !targetBroken &&
                            (toTarget.magnitude < ArriveDistance || _grid.TileAt(floor, world.SelfPosition) == _targetTile);
 
+            if (_jumping && !targetBroken && !arrived)
+            {
+                // Sıkışınca seçilen atlama hedefine yürü; çukurun kenarına gelince zıpla.
+                return JumpToward(floor, world.SelfPosition, toTarget, out jump);
+            }
+
+            _jumping = false;
             if (targetBroken || arrived || _thinkTimer <= 0f || (targetTrembling && !_lastResort) ||
                 !PathIsClear(floor, world.SelfPosition, _targetTile, allowTrembling: _lastResort))
             {
@@ -115,7 +130,25 @@ namespace Kaos.Bots
 
                 if (_targetTile < 0)
                 {
-                    return Vector2.zero;
+                    // Yürüyerek çıkış yok (etraf çökmüş): en yakın sağlam karoya zıplayarak geç.
+                    _targetTile = NearestSolid(floor, world.SelfPosition, JumpReachTiles);
+                    if (_targetTile < 0)
+                    {
+                        // Zıplanacak yer de yok: zamanlama yetmese bile en uzun dayanacak titreyen karoya yürü.
+                        _targetTile = ChooseTarget(floor, world.SelfPosition, 2, allowTrembling: true, strictTiming: false);
+                        _lastResort = _targetTile >= 0;
+                        if (_targetTile < 0)
+                        {
+                            return Vector2.zero;
+                        }
+
+                        toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
+                        return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * MoveInput : Vector2.zero;
+                    }
+
+                    _jumping = true;
+                    toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
+                    return JumpToward(floor, world.SelfPosition, toTarget, out jump);
                 }
 
                 toTarget = _grid.TileCenter(_targetTile, out _) - world.SelfPosition;
@@ -124,7 +157,39 @@ namespace Kaos.Bots
             return toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized * MoveInput : Vector2.zero;
         }
 
-        private int ChooseTarget(int floor, Vector2 position, int maxTiles, bool allowTrembling)
+        private Vector2 JumpToward(int floor, Vector2 position, Vector2 toTarget, out bool jump)
+        {
+            Vector2 direction = toTarget.sqrMagnitude > 0.0001f ? toTarget.normalized : Vector2.zero;
+            int ahead = _grid.TileAt(floor, position + direction * JumpLookAhead);
+            int here = _grid.TileAt(floor, position);
+            jump = ahead != here && !_grid.IsStandable(ahead) && !_jumpWasHeld;
+            return direction; // Zıplarken tam hız (uzağa ulaşmak için).
+        }
+
+        private int NearestSolid(int floor, Vector2 position, float maxTiles)
+        {
+            int best = -1;
+            float bestDistance = maxTiles * _grid.Settings.TileSize;
+            int here = _grid.TileAt(floor, position);
+            for (int tile = floor * _grid.TilesPerFloor; tile < (floor + 1) * _grid.TilesPerFloor; tile++)
+            {
+                if (tile == here || _grid.GetState(tile) != TileState.Solid)
+                {
+                    continue;
+                }
+
+                float distance = Vector2.Distance(_grid.TileCenter(tile, out _), position);
+                if (distance <= bestDistance)
+                {
+                    bestDistance = distance;
+                    best = tile;
+                }
+            }
+
+            return best;
+        }
+
+        private int ChooseTarget(int floor, Vector2 position, int maxTiles, bool allowTrembling, bool strictTiming = true)
         {
             int best = -1;
             float bestScore = float.MinValue;
@@ -147,7 +212,7 @@ namespace Kaos.Bots
                     continue;
                 }
 
-                if (!PathIsClear(floor, position, tile, allowTrembling))
+                if (!PathIsClear(floor, position, tile, allowTrembling, strictTiming))
                 {
                     continue;
                 }
@@ -161,8 +226,8 @@ namespace Kaos.Bots
                               - (distanceInTiles > MaxTargetTiles ? distanceInTiles * 0.5f : 0f);
                 if (state == TileState.Trembling)
                 {
-                    // Son çare: en geç titremeye başlayan (çökmesine en çok süre kalan) karo açık ara önce gelir.
-                    score += _grid.TrembleStartTick(tile) * 100f;
+                    // Son çare: varınca çökmesine en çok süre kalacak karo açık ara önce gelir.
+                    score += (_grid.SecondsUntilCollapse(tile) - distanceInTiles * tileSize / ExpectedSpeed) * 100f;
                 }
                 if (score > bestScore)
                 {
@@ -198,7 +263,7 @@ namespace Kaos.Bots
         }
 
         /// <summary>Düz yol, bulunulan karodan sonra yalnızca sağlam karolardan mı geçiyor?</summary>
-        private bool PathIsClear(int floor, Vector2 from, int targetTile, bool allowTrembling = false)
+        private bool PathIsClear(int floor, Vector2 from, int targetTile, bool allowTrembling = false, bool strictTiming = true)
         {
             if (targetTile < 0)
             {
@@ -209,6 +274,7 @@ namespace Kaos.Bots
             Vector2 to = _grid.TileCenter(targetTile, out _);
             float length = Vector2.Distance(from, to);
             int samples = Mathf.Max(1, Mathf.CeilToInt(length / PathSampleStep));
+            float tileSize = _grid.Settings.TileSize;
             for (int i = 1; i <= samples; i++)
             {
                 int tile = _grid.TileAt(floor, Vector2.Lerp(from, to, i / (float)samples));
@@ -217,8 +283,25 @@ namespace Kaos.Bots
                     continue;
                 }
 
-                if (tile < 0 || _grid.GetState(tile) == TileState.Collapsed ||
-                    (!allowTrembling && _grid.GetState(tile) != TileState.Solid))
+                if (tile < 0)
+                {
+                    return false;
+                }
+
+                TileState state = _grid.GetState(tile);
+                if (state == TileState.Solid)
+                {
+                    continue;
+                }
+
+                if (state == TileState.Collapsed || !allowTrembling)
+                {
+                    return false;
+                }
+
+                // Titreyen karodan ancak, üstünden geçene kadar dayanacaksa geçilir.
+                float passedAt = (length * i / samples + tileSize) / ExpectedSpeed;
+                if (strictTiming && _grid.SecondsUntilCollapse(tile) < passedAt + SafetyMargin)
                 {
                     return false;
                 }

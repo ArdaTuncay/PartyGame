@@ -48,9 +48,26 @@ namespace Kaos.Tests.EditMode
         /// <summary>Botu çalıştırır; bastığı karolar titrer/çöker. Çökmüş karoya basarsa düştüğü saniyeyi döndürür (-1: düşmedi).</summary>
         private float Simulate(FloorEasyBot bot, float seconds)
         {
+            const int airTicks = 36; // Zıplama: yaklaşık 0,6 sn havada (bu sürede karoya basılmaz).
+            int airLeft = 0;
+            InputFrame previous = default;
             for (int tick = 1; tick <= Mathf.RoundToInt(seconds / Step); tick++)
             {
-                _self += bot.ReadFrame().Move * (Speed * Step);
+                InputFrame frame = bot.ReadFrame();
+                _self += frame.Move * (Speed * Step);
+                if (airLeft == 0 && frame.JumpPressed(previous))
+                {
+                    airLeft = airTicks;
+                }
+
+                previous = frame;
+                if (airLeft > 0)
+                {
+                    airLeft--;
+                    _grid.Advance(tick);
+                    continue;
+                }
+
                 int tile = _grid.TileAt(0, _self);
                 if (!_grid.IsStandable(tile))
                 {
@@ -62,6 +79,43 @@ namespace Kaos.Tests.EditMode
             }
 
             return -1f;
+        }
+
+        [Test]
+        public void Trapped_JumpsOverHoleToSolidTile()
+        {
+            // Bot 1 karoluk bir adada; çevresindeki halka çökmüş, iki karo ötesi sağlam.
+            int here = _grid.TileAt(0, _self);
+            Vector2 center = _grid.TileCenter(here, out _);
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    int tile = _grid.TileAt(0, center + new Vector2(dx, dz) * _settings.TileSize);
+                    if (tile != here)
+                    {
+                        _grid.StepOn(tile, 0);
+                    }
+                }
+            }
+
+            _grid.Advance(60);
+            _self = center;
+            var bot = NewBot();
+            bool jumped = false;
+            InputFrame previous = default;
+            for (int i = 0; i < 60 && !jumped; i++)
+            {
+                InputFrame frame = bot.ReadFrame();
+                jumped = frame.JumpPressed(previous);
+                previous = frame;
+                _self += frame.Move * (Speed * Step);
+            }
+
+            Assert.That(jumped, Is.True, "sıkışınca zıplamalı");
+            Assert.That(_grid.GetState(bot.TargetTile), Is.EqualTo(TileState.Solid), "zıplama hedefi sağlam karo");
+            Assert.That(Vector2.Distance(_grid.TileCenter(bot.TargetTile, out _), center), Is.GreaterThan(_settings.TileSize * 1.5f),
+                "çukurun ötesine");
         }
 
         [Test]

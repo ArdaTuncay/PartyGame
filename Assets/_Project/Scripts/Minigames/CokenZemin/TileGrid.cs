@@ -50,6 +50,23 @@ namespace Kaos.Minigames.CokenZemin
         /// <summary>Titremeden çökmeye kadar geçen tick sayısı.</summary>
         public int CollapseTicks => _collapseTicks;
 
+        /// <summary>Izgaranın en son ilerletildiği tick (Advance).</summary>
+        public int CurrentTick { get; private set; }
+
+        /// <summary>Titreyen karonun çökmesine kalan süre (sn); sağlamsa sonsuz, çökmüşse 0.</summary>
+        public float SecondsUntilCollapse(int tile)
+        {
+            switch (_states[tile])
+            {
+                case TileState.Solid:
+                    return float.PositiveInfinity;
+                case TileState.Trembling:
+                    return (_trembleStartTicks[tile] + _collapseTicks - CurrentTick) * TickSeconds;
+                default:
+                    return 0f;
+            }
+        }
+
         public TileState GetState(int tile) => _states[tile];
 
         public int TrembleStartTick(int tile) => _trembleStartTicks[tile];
@@ -129,6 +146,7 @@ namespace Kaos.Minigames.CokenZemin
         /// <summary>Zamanı ilerletir: süresi dolan titreyen karolar çöker. Bu tick'te çöken karo sayısını döndürür.</summary>
         public int Advance(int tick)
         {
+            CurrentTick = Math.Max(CurrentTick, tick);
             int collapsed = 0;
             for (int i = 0; i < _states.Length; i++)
             {
