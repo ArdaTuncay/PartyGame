@@ -172,6 +172,18 @@ MonoBehaviour:
     m_Localized: "Herkes haz\u0131r olunca ma\u00E7 ba\u015Flar."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103140
+    m_Localized: "\u0130ti\u015F Ringi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Localized: "Rakiplerini platformdan d\u00FC\u015F\u00FCr, son ayakta kalan sen ol! Platform zamanla kenarlardan k\u00FC\u00E7\u00FCl\u00FCr."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

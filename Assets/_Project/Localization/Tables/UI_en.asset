@@ -170,6 +170,18 @@ MonoBehaviour:
     m_Localized: "The match starts when everyone is ready."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103140
+    m_Localized: "Push Ring"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Localized: "Knock your rivals off the platform and be the last one standing! The platform shrinks from the edges over time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

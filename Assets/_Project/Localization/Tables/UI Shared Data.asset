@@ -167,6 +167,18 @@ MonoBehaviour:
     m_Key: lobby.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103140
+    m_Key: minigame.ring.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Key: minigame.ring.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Key: minigame.ring.controls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
