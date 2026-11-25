@@ -194,6 +194,18 @@ MonoBehaviour:
     m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103160
+    m_Localized: "Hot Bomb"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Localized: "Don't be holding the bomb when it goes off! Bump into a rival or throw it to get rid of it. Whoever holds it when it explodes is out; last one standing wins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Localized: "Move: WASD / left stick. Throw: E / X. Jump: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

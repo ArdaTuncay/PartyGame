@@ -196,6 +196,18 @@ MonoBehaviour:
     m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103160
+    m_Localized: "S\u0131cak Bomba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Rakibine \u00E7arparak ya da f\u0131rlatarak ondan kurtul. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Localized: "Hareket: WASD / sol analog. F\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

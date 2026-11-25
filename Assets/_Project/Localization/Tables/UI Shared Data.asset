@@ -191,6 +191,18 @@ MonoBehaviour:
     m_Key: minigame.floor.controls
     m_Metadata:
       m_Items: []
+  - m_Id: 34779910103160
+    m_Key: minigame.bomb.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Key: minigame.bomb.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Key: minigame.bomb.controls
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
