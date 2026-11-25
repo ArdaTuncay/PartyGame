@@ -1,0 +1,165 @@
+using System.Collections.Generic;
+using Kaos.Bots;
+using Kaos.Player;
+using Kaos.Player.Grab;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Kaos.Tests.EditMode
+{
+    /// <summary>Sıcak Bomba Kolay botunu denetler (F07 Adım 7; arena yarı genişliği 7 m, 60 Hz adım).</summary>
+    public sealed class BombEasyBotTests
+    {
+        private const float Step = 1f / 60f;
+
+        private Vector2 _self;
+        private List<Vector2> _rivals;
+        private bool _hasBomb;
+        private bool _canPass;
+        private bool _active;
+        private Vector2 _bombAt;
+        private CharacterAction _action;
+
+        [SetUp]
+        public void Create()
+        {
+            _self = Vector2.zero;
+            _rivals = new List<Vector2>();
+            _hasBomb = false;
+            _canPass = true;
+            _active = true;
+            _bombAt = Vector2.zero;
+            _action = CharacterAction.Normal;
+        }
+
+        private BombEasyBot NewBot(int seed = 1)
+        {
+            return new BombEasyBot(seed, Step,
+                () => new BotSnapshot(_self, _action, _rivals, 7f),
+                () => new BombView(_active, _hasBomb, _hasBomb && _canPass, _hasBomb ? _self : _bombAt));
+        }
+
+        private static List<InputFrame> Run(BombEasyBot bot, float seconds)
+        {
+            var frames = new List<InputFrame>();
+            for (int i = 0; i < Mathf.RoundToInt(seconds / Step); i++)
+            {
+                frames.Add(bot.ReadFrame());
+            }
+
+            return frames;
+        }
+
+        private static int Throws(List<InputFrame> frames)
+        {
+            int releases = 0;
+            for (int i = 1; i < frames.Count; i++)
+            {
+                if (frames[i].GrabReleased(frames[i - 1]))
+                {
+                    releases++;
+                }
+            }
+
+            return releases;
+        }
+
+        [Test]
+        public void WithBomb_RunsToNearestRival()
+        {
+            _hasBomb = true;
+            _rivals.Add(new Vector2(0f, 1.5f));
+            _rivals.Add(new Vector2(-5f, 0f));
+            InputFrame frame = NewBot().ReadFrame();
+
+            Assert.That(frame.Move.y, Is.GreaterThan(0.9f), "en yakın rakibe (+z) koşmalı");
+        }
+
+        [Test]
+        public void WithBomb_RivalAtMidRange_SometimesThrows()
+        {
+            _hasBomb = true;
+            _rivals.Add(new Vector2(4f, 0f));
+            Assert.That(Throws(Run(NewBot(), 5f)), Is.GreaterThan(0), "5 sn'de en az bir kez fırlatmalı");
+        }
+
+        [Test]
+        public void WithBomb_OnCooldown_NeverThrows()
+        {
+            _hasBomb = true;
+            _canPass = false;
+            _rivals.Add(new Vector2(4f, 0f));
+            foreach (InputFrame f in Run(NewBot(), 5f))
+            {
+                Assert.That(f.GrabHeld, Is.False);
+            }
+        }
+
+        [Test]
+        public void WithoutBomb_RunsAwayFromBomb()
+        {
+            _bombAt = new Vector2(2f, 0f);
+            _rivals.Add(_bombAt);
+            InputFrame frame = NewBot().ReadFrame();
+
+            Assert.That(frame.Move.x, Is.LessThan(-0.9f), "bombadan (−x) uzaklaşmalı");
+            Assert.That(frame.GrabHeld, Is.False);
+        }
+
+        [Test]
+        public void Fleeing_AtWall_DoesNotPushIntoWall()
+        {
+            _self = new Vector2(-6.5f, 0f);
+            _bombAt = new Vector2(-4f, 0f);
+            InputFrame frame = NewBot().ReadFrame();
+
+            Assert.That(frame.Move.x, Is.GreaterThanOrEqualTo(0f), "duvara (−x) doğru itmemeli");
+            Assert.That(frame.Move.magnitude, Is.GreaterThan(0.4f), "durmamalı");
+        }
+
+        [Test]
+        public void Chase_TwoBotsKinematic_BombChangesHands()
+        {
+            // İki bot, biri bombalı: taşıyan kovalar, diğeri kaçar; 30 sn içinde bomba en az bir kez el değiştirmeli.
+            Vector2 a = new Vector2(-3f, 0f), b = new Vector2(3f, 0f);
+            int holder = 0;
+            int cooldown = 0, passes = 0;
+            var botA = new BombEasyBot(1, Step, () => new BotSnapshot(a, CharacterAction.Normal, new[] { b }, 7f),
+                () => new BombView(true, holder == 0, holder == 0 && cooldown <= 0, holder == 0 ? a : b));
+            var botB = new BombEasyBot(2, Step, () => new BotSnapshot(b, CharacterAction.Normal, new[] { a }, 7f),
+                () => new BombView(true, holder == 1, holder == 1 && cooldown <= 0, holder == 0 ? a : b));
+
+            for (int i = 0; i < 30 * 60; i++)
+            {
+                float speedA = holder == 0 ? 5.5f : 5f, speedB = holder == 1 ? 5.5f : 5f; // Taşıyan %10 hızlı.
+                a = Clamp(a + botA.ReadFrame().Move * (speedA * Step));
+                b = Clamp(b + botB.ReadFrame().Move * (speedB * Step));
+                cooldown--;
+                if (cooldown <= 0 && Vector2.Distance(a, b) < 1.1f)
+                {
+                    holder = 1 - holder;
+                    cooldown = 30;
+                    passes++;
+                }
+            }
+
+            Assert.That(passes, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void MoveNeverLongerThanOne_AndDeterministic()
+        {
+            _hasBomb = true;
+            _rivals.Add(new Vector2(3f, 3f));
+            var a = Run(NewBot(5), 5f);
+            var b = Run(NewBot(5), 5f);
+            for (int i = 0; i < a.Count; i++)
+            {
+                Assert.That(a[i].Move.magnitude, Is.LessThanOrEqualTo(1.0001f));
+                Assert.That(a[i].Move, Is.EqualTo(b[i].Move));
+            }
+        }
+
+        private static Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, -7f, 7f), Mathf.Clamp(p.y, -7f, 7f));
+    }
+}
