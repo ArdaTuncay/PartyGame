@@ -5,6 +5,7 @@
 > Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-24 (Faz 0 tamamlandı) · Durum: **Faz 0 ✅ tamamlandı, sırada Faz 1**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
 > **Nerede kaldık?** → [GUNCEL_DURUM.md](../../GUNCEL_DURUM.md) (her oturum sonunda güncellenir).
+> **Öncelik (2026-11-25 kararı):** önce oynanış mantığı; arayüz ve güzelleştirme oynanış oturduktan sonra → [docs/kararlar/2026-11-25_oncelik_oynanis.md](../kararlar/2026-11-25_oncelik_oynanis.md)
 > **2026-11-24'ten beri indirmesiz çalışılıyor:** ne yapıldı / ne bekliyor → [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md) (en güncel hâli en son faz dalında)
 
 ---

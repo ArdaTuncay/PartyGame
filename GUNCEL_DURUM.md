@@ -11,6 +11,7 @@
 |---|---|
 | Açık dal | **`faz-04-mini-oyun-cercevesi`** (en son dal; GitHub'da). Dal değiştirme: Unity'deki dosyalar değişir |
 | Aşama | Faz 0 ✅ · Faz 1, 2, 3, 4: **indirme gerektirmeyen adımlar ✅** · Faz 5: başlanmadı |
+| **Öncelik** | **Önce oynanış mantığı**; arayüz ve güzelleştirme oynanış oturduktan sonra (karar: [docs/kararlar/2026-11-25_oncelik_oynanis.md](docs/kararlar/2026-11-25_oncelik_oynanis.md)) |
 | Çalışma şekli | **İndirme yapılmıyor** (proje sahibinin kararı, 2026-11-24; 2026-11-25'te tekrarlandı: onaysız indirme yok, çok internet harcayan işler önce raporlanır) |
 | Testler | EditMode **193/193** ✅ · PlayMode **24/24** ✅ |
 | Depo | Her şey commit'li ve GitHub'a gönderilmiş |
