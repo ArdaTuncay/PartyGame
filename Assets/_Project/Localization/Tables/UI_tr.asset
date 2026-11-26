@@ -93,55 +93,55 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103110
-    m_Localized: "Tur {0} / {1}"
+    m_Localized: Tur {0} / {1}
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103111
-    m_Localized: "Final d\u00FCellosu"
+    m_Localized: "Final d\xFCellosu"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103112
-    m_Localized: "Oyun s\u00FCr\u00FCyor..."
+    m_Localized: "Oyun s\xFCr\xFCyor..."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103113
-    m_Localized: "Tur Sonucu"
+    m_Localized: Tur Sonucu
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103114
-    m_Localized: "Skor Tablosu"
+    m_Localized: Skor Tablosu
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103115
-    m_Localized: "Final D\u00FCellosu!"
+    m_Localized: "Final D\xFCellosu!"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103116
-    m_Localized: "Ma\u00E7 Sonu"
+    m_Localized: "Ma\xE7 Sonu"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103117
-    m_Localized: "Oyuncu {0}"
+    m_Localized: Oyuncu {0}
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103118
-    m_Localized: "+{0} puan"
+    m_Localized: +{0} puan
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103119
-    m_Localized: "{0} puan"
+    m_Localized: '{0} puan'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103120
-    m_Localized: "Tekrar Oyna"
+    m_Localized: Tekrar Oyna
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103121
-    m_Localized: "Lobiye D\u00F6n"
+    m_Localized: "Lobiye D\xF6n"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103130
-    m_Localized: "Lobi"
+    m_Localized: Lobi
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103131
@@ -153,11 +153,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103133
-    m_Localized: "{0}: Bekliyor"
+    m_Localized: '{0}: Bekliyor'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103134
-    m_Localized: "{0} (oda sahibi)"
+    m_Localized: '{0} (oda sahibi)'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103135
@@ -165,11 +165,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103136
-    m_Localized: "Vazge\u00E7"
+    m_Localized: "Vazge\xE7"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103137
-    m_Localized: "Herkes haz\u0131r olunca ma\u00E7 ba\u015Flar."
+    m_Localized: "Herkes haz\u0131r olunca ma\xE7 ba\u015Flar."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103140
@@ -177,23 +177,28 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103141
-    m_Localized: "Rakiplerini platformdan d\u00FC\u015F\u00FCr, son ayakta kalan sen ol! Platform zamanla kenarlardan k\u00FC\u00E7\u00FCl\u00FCr."
+    m_Localized: "Rakiplerini platformdan d\xFC\u015F\xFCr, son ayakta kalan sen
+      ol! Platform zamanla kenarlardan k\xFC\xE7\xFCl\xFCr."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla:
+      Space / A."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
-    m_Localized: "\u00C7\u00F6ken Zemin"
+    m_Localized: "\xC7\xF6ken Zemin"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103151
-    m_Localized: "Bast\u0131\u011F\u0131n karo titrer ve bir saniye sonra \u00E7\u00F6ker. \u00DCst kattan d\u00FC\u015Fen alt kata iner, en alttan d\u00FC\u015Fen elenir. Son ayakta kalan kazan\u0131r!"
+    m_Localized: "Bast\u0131\u011F\u0131n karo titrer ve bir saniye sonra \xE7\xF6ker.
+      \xDCst kattan d\xFC\u015Fen alt kata iner, en alttan d\xFC\u015Fen elenir.
+      Son ayakta kalan kazan\u0131r!"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla:
+      Space / A."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
@@ -201,11 +206,42 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103161
-    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Rakibine \u00E7arparak ya da f\u0131rlatarak ondan kurtul. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan kazan\u0131r."
+    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Rakibine
+      \xE7arparak ya da f\u0131rlatarak ondan kurtul. Patlad\u0131\u011F\u0131nda
+      bombay\u0131 tutan elenir; son kalan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: "Hareket: WASD / sol analog. F\u0131rlat: E / X. Z\u0131pla: Space / A."
+    m_Localized: "Hareket: WASD / sol analog. F\u0131rlat: E / X. Z\u0131pla: Space
+      / A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468256964608
+    m_Localized: Bot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Localized: Botla doldur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Localized: "Botlar\u0131 \xE7\u0131kar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Localized: 'Bot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Localized: Kolay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Localized: Orta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Localized: Zor
     m_Metadata:
       m_Items: []
   references:

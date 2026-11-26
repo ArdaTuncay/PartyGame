@@ -83,127 +83,160 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103101
-    m_Localized: "Test minigame: after 5 seconds the ranking is picked at random."
+    m_Localized: 'Test minigame: after 5 seconds the ranking is picked at random.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103102
-    m_Localized: "Move: WASD / left stick. Jump: Space / A."
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103110
-    m_Localized: "Round {0} / {1}"
+    m_Localized: Round {0} / {1}
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103111
-    m_Localized: "Final duel"
+    m_Localized: Final duel
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103112
-    m_Localized: "Playing..."
+    m_Localized: Playing...
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103113
-    m_Localized: "Round Results"
+    m_Localized: Round Results
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103114
-    m_Localized: "Scoreboard"
+    m_Localized: Scoreboard
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103115
-    m_Localized: "Final Duel!"
+    m_Localized: Final Duel!
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103116
-    m_Localized: "Match Over"
+    m_Localized: Match Over
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103117
-    m_Localized: "Player {0}"
+    m_Localized: Player {0}
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103118
-    m_Localized: "+{0} pts"
+    m_Localized: +{0} pts
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103119
-    m_Localized: "{0} pts"
+    m_Localized: '{0} pts'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103120
-    m_Localized: "Play Again"
+    m_Localized: Play Again
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103121
-    m_Localized: "Back to Lobby"
+    m_Localized: Back to Lobby
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103130
-    m_Localized: "Lobby"
+    m_Localized: Lobby
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103131
-    m_Localized: "Rounds"
+    m_Localized: Rounds
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103132
-    m_Localized: "{0}: Ready"
+    m_Localized: '{0}: Ready'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103133
-    m_Localized: "{0}: Waiting"
+    m_Localized: '{0}: Waiting'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103134
-    m_Localized: "{0} (host)"
+    m_Localized: '{0} (host)'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103135
-    m_Localized: "I'm Ready"
+    m_Localized: I'm Ready
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103136
-    m_Localized: "Cancel"
+    m_Localized: Cancel
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103137
-    m_Localized: "The match starts when everyone is ready."
+    m_Localized: The match starts when everyone is ready.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103140
-    m_Localized: "Push Ring"
+    m_Localized: Push Ring
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103141
-    m_Localized: "Knock your rivals off the platform and be the last one standing! The platform shrinks from the edges over time."
+    m_Localized: Knock your rivals off the platform and be the last one standing!
+      The platform shrinks from the edges over time.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
+    m_Localized: 'Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
-    m_Localized: "Crumbling Floor"
+    m_Localized: Crumbling Floor
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103151
-    m_Localized: "Tiles shake when you step on them and crumble a second later. Fall from the top floor and you land on the lower one; fall from the bottom and you're out. Last one standing wins!"
+    m_Localized: Tiles shake when you step on them and crumble a second later. Fall
+      from the top floor and you land on the lower one; fall from the bottom and
+      you're out. Last one standing wins!
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: "Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A."
+    m_Localized: 'Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
-    m_Localized: "Hot Bomb"
+    m_Localized: Hot Bomb
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103161
-    m_Localized: "Don't be holding the bomb when it goes off! Bump into a rival or throw it to get rid of it. Whoever holds it when it explodes is out; last one standing wins."
+    m_Localized: Don't be holding the bomb when it goes off! Bump into a rival or
+      throw it to get rid of it. Whoever holds it when it explodes is out; last one
+      standing wins.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: "Move: WASD / left stick. Throw: E / X. Jump: Space / A."
+    m_Localized: 'Move: WASD / left stick. Throw: E / X. Jump: Space / A.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468256964608
+    m_Localized: Bot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Localized: Fill with bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Localized: Remove bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Localized: 'Bot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Localized: Hard
     m_Metadata:
       m_Items: []
   references:

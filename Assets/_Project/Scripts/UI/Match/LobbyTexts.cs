@@ -11,11 +11,26 @@ namespace Kaos.UI
         public const string ReadyButton = "lobby.ready_button";
         public const string CancelReady = "lobby.cancel_ready";
         public const string Hint = "lobby.hint";
+        public const string FillBots = "lobby.fill_bots";
+        public const string RemoveBots = "lobby.remove_bots";
+        public const string BotLevel = "lobby.bot_level";             // Bot: {0}
+        public const string BotEasy = "lobby.bot_easy";
+        public const string BotMedium = "lobby.bot_medium";
+        public const string BotHard = "lobby.bot_hard";
+
+        /// <summary>Bot zorluğunun çeviri anahtarı.</summary>
+        public static string LevelName(Kaos.Bots.BotLevel level) => level switch
+        {
+            Kaos.Bots.BotLevel.Easy => BotEasy,
+            Kaos.Bots.BotLevel.Hard => BotHard,
+            _ => BotMedium,
+        };
 
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
         {
             Title, RoundCount, PlayerReady, PlayerWaiting, HostName, ReadyButton, CancelReady, Hint,
+            FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
         };
     }
 }

@@ -28,6 +28,13 @@ namespace Kaos.UI
         [SerializeField] private TMP_Text readyLabel;
         [SerializeField] private TMP_Text hint;
 
+        [Tooltip("Oda sahibi: boş koltukları botla doldurur / botları çıkarır (F08 Adım 6).")]
+        [SerializeField] private UnityEngine.UI.Button botsButton;
+        [SerializeField] private TMP_Text botsLabel;
+        [Tooltip("Oda sahibi: bot zorluğunu sırayla değiştirir (Kolay → Orta → Zor).")]
+        [SerializeField] private UnityEngine.UI.Button botLevelButton;
+        [SerializeField] private TMP_Text botLevelLabel;
+
         [Tooltip("Seçili tur sayısı düğmesinin rengi.")]
         [SerializeField] private Color selectedRoundColor = new Color(1f, 0.83f, 0.35f);
 
@@ -41,13 +48,20 @@ namespace Kaos.UI
         /// <summary>Yerel oyuncu "Hazırım"/"Vazgeç"e bastı; değer: istenen yeni hazır durumu.</summary>
         public event Action<bool> ReadyToggled;
 
+        /// <summary>Oda sahibi bot düğmesine bastı (lobide bot yoksa doldur, varsa çıkar).</summary>
+        public event Action BotsToggled;
+
+        /// <summary>Oda sahibi bot zorluğu düğmesine bastı (sıradaki seviyeye geç).</summary>
+        public event Action BotLevelCycled;
+
         public bool IsVisible => panel != null && panel.activeSelf;
 
         private void Awake()
         {
             if (panel == null || title == null || roundCountLabel == null || roundButtons == null ||
                 roundButtons.Length != MatchFlowSettings.AllowedRoundCounts.Length || playerRows == null ||
-                playerRows.Length < MatchFlowSettings.MaxPlayers || readyButton == null || readyLabel == null || hint == null)
+                playerRows.Length < MatchFlowSettings.MaxPlayers || readyButton == null || readyLabel == null || hint == null ||
+                botsButton == null || botsLabel == null || botLevelButton == null || botLevelLabel == null)
             {
                 Debug.LogError("LobbyScreen: Inspector'da bağlanmamış alan var.", this);
                 enabled = false;
@@ -73,6 +87,8 @@ namespace Kaos.UI
             }
 
             readyButton.onClick.AddListener(OnReadyClicked);
+            botsButton.onClick.AddListener(OnBotsClicked);
+            botLevelButton.onClick.AddListener(OnBotLevelClicked);
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
@@ -84,6 +100,8 @@ namespace Kaos.UI
             }
 
             readyButton.onClick.RemoveListener(OnReadyClicked);
+            botsButton.onClick.RemoveListener(OnBotsClicked);
+            botLevelButton.onClick.RemoveListener(OnBotLevelClicked);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
@@ -154,6 +172,11 @@ namespace Kaos.UI
             }
 
             readyLabel.text = UiText.Get(_lobby.IsReady(_localPlayerId) ? LobbyTexts.CancelReady : LobbyTexts.ReadyButton);
+
+            botsButton.interactable = isHost;
+            botLevelButton.interactable = isHost;
+            botsLabel.text = UiText.Get(_lobby.BotCount > 0 ? LobbyTexts.RemoveBots : LobbyTexts.FillBots);
+            botLevelLabel.text = UiText.Get(LobbyTexts.BotLevel, UiText.Get(LobbyTexts.LevelName(_lobby.BotLevel)));
         }
 
         private string PlayerRow(int playerId)
@@ -174,6 +197,10 @@ namespace Kaos.UI
                 ReadyToggled?.Invoke(!_lobby.IsReady(_localPlayerId));
             }
         }
+
+        private void OnBotsClicked() => BotsToggled?.Invoke();
+
+        private void OnBotLevelClicked() => BotLevelCycled?.Invoke();
 
         private void OnLocaleChanged(Locale _) => Redraw();
     }

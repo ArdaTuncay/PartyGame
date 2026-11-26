@@ -1,5 +1,7 @@
+using System.Linq;
 using System;
 using Kaos.Match;
+using Kaos.Bots;
 using NUnit.Framework;
 
 namespace Kaos.Tests.EditMode
@@ -132,6 +134,116 @@ namespace Kaos.Tests.EditMode
             lobby.TrySetRoundCount(Host, 10); // 3
 
             Assert.That(count, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void FillWithBots_FillsEmptySeats_BotsAlwaysReady()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.AddPlayer(2);
+
+            Assert.That(lobby.TryFillWithBots(Host), Is.True);
+            Assert.That(lobby.IsFull, Is.True);
+            Assert.That(lobby.BotCount, Is.EqualTo(2));
+            Assert.That(lobby.Players.Where(lobby.IsBot).All(lobby.IsReady), Is.True);
+            Assert.That(lobby.CanStart, Is.False, "insanlar hâlâ hazır değil");
+
+            lobby.SetReady(Host, true);
+            lobby.SetReady(2, true);
+            Assert.That(lobby.CanStart, Is.True);
+        }
+
+        [Test]
+        public void HostAloneWithBot_CanStart()
+        {
+            var lobby = new LobbyState(Host);
+            Assert.That(lobby.TryAddBot(Host), Is.True);
+            lobby.SetReady(Host, true);
+
+            Assert.That(lobby.CanStart, Is.True, "tek kişi + bot oynayabilir");
+        }
+
+        [Test]
+        public void OnlyHost_ManagesBots_AndLevel()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.AddPlayer(2);
+
+            Assert.That(lobby.TryAddBot(2), Is.False);
+            Assert.That(lobby.TryFillWithBots(2), Is.False);
+            Assert.That(lobby.TryRemoveBots(2), Is.False);
+            Assert.That(lobby.TrySetBotLevel(2, BotLevel.Hard), Is.False);
+            Assert.That(lobby.BotCount, Is.Zero);
+            Assert.That(lobby.BotLevel, Is.EqualTo(BotLevel.Medium), "varsayılan Orta");
+
+            Assert.That(lobby.TrySetBotLevel(Host, BotLevel.Hard), Is.True);
+            Assert.That(lobby.BotLevel, Is.EqualTo(BotLevel.Hard));
+            Assert.That(lobby.TrySetBotLevel(Host, (BotLevel)99), Is.False);
+        }
+
+        [Test]
+        public void HumanJoinsFullBotLobby_LastBotGivesSeat()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.TryFillWithBots(Host);
+            int lastBot = lobby.Players.Last();
+
+            Assert.That(lobby.HasRoomForHuman, Is.True);
+            lobby.AddPlayer(2);
+
+            Assert.That(lobby.Players.Count, Is.EqualTo(4));
+            Assert.That(lobby.Players, Has.Member(2));
+            Assert.That(lobby.Players, Has.No.Member(lastBot));
+            Assert.That(lobby.BotCount, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void FullOfHumans_NoRoom_AddBotFails()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.AddPlayer(2);
+            lobby.AddPlayer(3);
+            lobby.AddPlayer(4);
+
+            Assert.That(lobby.HasRoomForHuman, Is.False);
+            Assert.That(lobby.TryAddBot(Host), Is.False);
+            Assert.Throws<System.InvalidOperationException>(() => lobby.AddPlayer(5));
+        }
+
+        [Test]
+        public void BotReady_CannotBeChanged_AndSurvivesResetReady()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.TryAddBot(Host);
+            int bot = lobby.Players.Last();
+
+            Assert.That(lobby.SetReady(bot, false), Is.False);
+            lobby.SetReady(Host, true);
+            lobby.ResetReady();
+
+            Assert.That(lobby.IsReady(Host), Is.False);
+            Assert.That(lobby.IsReady(bot), Is.True);
+        }
+
+        [Test]
+        public void RemoveBots_LeavesHumans_IdsReused()
+        {
+            var lobby = new LobbyState(Host);
+            lobby.AddPlayer(2);
+            lobby.TryFillWithBots(Host);
+
+            Assert.That(lobby.TryRemoveBots(Host), Is.True);
+            Assert.That(lobby.Players, Is.EqualTo(new[] { Host, 2 }));
+
+            lobby.TryAddBot(Host);
+            Assert.That(lobby.Players.Last(), Is.EqualTo(LobbyState.FirstBotId));
+        }
+
+        [Test]
+        public void HumanIdInBotRange_Rejected()
+        {
+            var lobby = new LobbyState(Host);
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => lobby.AddPlayer(LobbyState.FirstBotId));
         }
     }
 }

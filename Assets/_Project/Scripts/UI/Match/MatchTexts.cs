@@ -16,6 +16,7 @@ namespace Kaos.UI
         public const string TitleTiebreaker = "match.title.tiebreaker";
         public const string TitleFinal = "match.title.final";
         public const string PlayerName = "match.player_name";              // Oyuncu {0}
+        public const string BotName = "match.bot_name";                    // Bot {0}
         public const string PointsGained = "match.points_gained";          // +{0} puan
         public const string PointsTotal = "match.points_total";            // {0} puan
         public const string PlayAgain = "match.play_again";
@@ -26,7 +27,7 @@ namespace Kaos.UI
         {
             RoundLabel, TiebreakerLabel, Playing,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
-            PlayerName, PointsGained, PointsTotal, PlayAgain, BackToLobby,
+            PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby,
         };
     }
 }

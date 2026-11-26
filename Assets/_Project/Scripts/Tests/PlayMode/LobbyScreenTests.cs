@@ -53,6 +53,26 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator BotButtons_RemoveFill_AndCycleLevel()
+        {
+            Assert.That(_demo.Lobby.BotCount, Is.EqualTo(3));
+            Click("BotsButton");
+            Assert.That(_demo.Lobby.BotCount, Is.Zero, "botları çıkar");
+            Assert.That(GameObject.Find("PlayerRow2"), Is.Null);
+
+            Click("BotsButton");
+            Assert.That(_demo.Lobby.BotCount, Is.EqualTo(3), "botla doldur");
+            Assert.That(TextOf("PlayerRow2"), Does.Contain("Bot"));
+
+            Assert.That(_demo.Lobby.BotLevel, Is.EqualTo(Kaos.Bots.BotLevel.Medium));
+            string before = TextOf("BotLevelButton/Label");
+            Click("BotLevelButton");
+            Assert.That(_demo.Lobby.BotLevel, Is.EqualTo(Kaos.Bots.BotLevel.Hard));
+            Assert.That(TextOf("BotLevelButton/Label"), Is.Not.EqualTo(before));
+            yield break;
+        }
+
+        [UnityTest]
         public IEnumerator StartsInLobby_ListsFourPlayers_HostFirst()
         {
             Assert.That(_lobbyScreen.IsVisible, Is.True);
@@ -64,8 +84,9 @@ namespace Kaos.Tests.PlayMode
             Assert.That(hostRow, Does.Contain("1"));
             Assert.That(hostRow.Length, Is.GreaterThan(otherRow.Length), "oda sahibi etiketi");
             Assert.That(_demo.Lobby.IsReady(1), Is.False, "yerel oyuncu henüz hazır değil");
-            Assert.That(_demo.Lobby.IsReady(2), Is.True, "yer tutucular hazır");
-            Assert.That(otherRow, Is.EqualTo(TextOf("PlayerRow3").Replace("3", "2")), "hazır oyuncuların satırı aynı biçimde");
+            Assert.That(_demo.Lobby.Players.Where(_demo.Lobby.IsBot).All(_demo.Lobby.IsReady), Is.True, "botlar hazır");
+            Assert.That(_demo.Lobby.BotCount, Is.EqualTo(_demo.Lobby.Players.Count - 1), "boş koltuklar botla dolu");
+            Assert.That(otherRow, Is.EqualTo(TextOf("PlayerRow3").Replace("2", "1")), "bot satırları aynı biçimde (Bot 1, Bot 2)");
             Assert.That(GameObject.Find("ReadyButton").GetComponentInChildren<TMP_Text>().text, Is.Not.Empty);
             Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name, Is.EqualTo("ReadyButton"));
             yield break;

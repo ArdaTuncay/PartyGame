@@ -16,6 +16,9 @@ namespace Kaos.UI
         }
 
         /// <summary>Şimdilik "Oyuncu 1" / "Player 1".</summary>
-        public static string PlayerName(int playerId) => Get(MatchTexts.PlayerName, playerId);
+        /// <summary>Oyuncu adı; botlar (LobbyState.FirstBotId ve üstü) "Bot 1, Bot 2..." diye görünür.</summary>
+        public static string PlayerName(int playerId) => playerId >= Kaos.Match.LobbyState.FirstBotId
+            ? Get(MatchTexts.BotName, playerId - Kaos.Match.LobbyState.FirstBotId + 1)
+            : Get(MatchTexts.PlayerName, playerId);
     }
 }

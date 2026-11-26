@@ -203,6 +203,34 @@ MonoBehaviour:
     m_Key: minigame.bomb.controls
     m_Metadata:
       m_Items: []
+  - m_Id: 1082468256964608
+    m_Key: match.bot_name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Key: lobby.fill_bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Key: lobby.remove_bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Key: lobby.bot_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Key: lobby.bot_easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Key: lobby.bot_medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Key: lobby.bot_hard
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

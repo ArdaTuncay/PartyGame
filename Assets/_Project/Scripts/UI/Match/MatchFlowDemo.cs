@@ -54,15 +54,17 @@ namespace Kaos.UI
             _presenter = new MatchFlowPresenter(_flow, minigames, screens);
 
             _lobby = new LobbyState(LocalPlayerId);
-            for (int id = 2; id <= playerCount; id++)
+            for (int i = 1; i < playerCount; i++)
             {
-                _lobby.AddPlayer(id);
+                _lobby.TryAddBot(LocalPlayerId); // Boş koltuklar botla dolar (F08 Adım 6).
             }
 
             screens.PlayAgainRequested += OnPlayAgain;
             screens.LobbyRequested += OnBackToLobby;
             lobbyScreen.RoundCountChosen += OnRoundCountChosen;
             lobbyScreen.ReadyToggled += OnReadyToggled;
+            lobbyScreen.BotsToggled += OnBotsToggled;
+            lobbyScreen.BotLevelCycled += OnBotLevelCycled;
 
             ShowLobby();
         }
@@ -85,6 +87,8 @@ namespace Kaos.UI
             {
                 lobbyScreen.RoundCountChosen -= OnRoundCountChosen;
                 lobbyScreen.ReadyToggled -= OnReadyToggled;
+                lobbyScreen.BotsToggled -= OnBotsToggled;
+                lobbyScreen.BotLevelCycled -= OnBotLevelCycled;
             }
         }
 
@@ -113,11 +117,7 @@ namespace Kaos.UI
 
         private void ShowLobby()
         {
-            _lobby.ResetReady();
-            foreach (int id in _lobby.Players.Where(id => id != LocalPlayerId))
-            {
-                _lobby.SetReady(id, true); // Yer tutucular hep hazır.
-            }
+            _lobby.ResetReady(); // Botlar hazır kalır.
 
             lobbyScreen.Show(_lobby, LocalPlayerId);
         }
@@ -129,6 +129,24 @@ namespace Kaos.UI
         }
 
         private void OnRoundCountChosen(int rounds) => _lobby.TrySetRoundCount(LocalPlayerId, rounds);
+
+        private void OnBotsToggled()
+        {
+            if (_lobby.BotCount > 0)
+            {
+                _lobby.TryRemoveBots(LocalPlayerId);
+            }
+            else
+            {
+                _lobby.TryFillWithBots(LocalPlayerId);
+            }
+        }
+
+        private void OnBotLevelCycled()
+        {
+            var next = (Kaos.Bots.BotLevel)(((int)_lobby.BotLevel + 1) % 3);
+            _lobby.TrySetBotLevel(LocalPlayerId, next);
+        }
 
         private void OnReadyToggled(bool ready)
         {
