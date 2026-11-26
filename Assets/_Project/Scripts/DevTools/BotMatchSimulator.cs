@@ -41,7 +41,7 @@ namespace Kaos.DevTools
             public int PointsOf(int playerId) => Ranking?.FirstOrDefault(p => p.PlayerId == playerId).Points ?? 0;
         }
 
-        private sealed class Body
+        internal sealed class Body
         {
             public int Id;
             public Vector2 Position;
@@ -239,7 +239,7 @@ namespace Kaos.DevTools
 
         // ---------------- Ortak gövde adımı (tut-fırlat ile) ----------------
 
-        private static void StepBodies(List<Body> bodies, GrabThrowSettings grab, Result result, Func<Vector2, float, float> groundBelow)
+        internal static void StepBodies(List<Body> bodies, GrabThrowSettings grab, Result result, Func<Vector2, float, float> groundBelow)
         {
             var grabRules = new GrabRules(grab);
             foreach (Body b in bodies.Where(b => !b.Out))
@@ -409,7 +409,7 @@ namespace Kaos.DevTools
             result.Throws++;
         }
 
-        private static void Eliminate(List<Body> bodies, Body body)
+        internal static void Eliminate(List<Body> bodies, Body body)
         {
             if (body.Partner >= 0)
             {
@@ -427,7 +427,7 @@ namespace Kaos.DevTools
             body.Out = true;
         }
 
-        private static List<Body> Spawn(int count, float distance, float height, bool diagonal = false)
+        internal static List<Body> Spawn(int count, float distance, float height, bool diagonal = false)
         {
             var bodies = new List<Body>();
             for (int i = 0; i < count; i++)
@@ -440,7 +440,7 @@ namespace Kaos.DevTools
             return bodies;
         }
 
-        private static List<Vector2> Rivals(List<Body> bodies, Body self)
+        internal static List<Vector2> Rivals(List<Body> bodies, Body self)
         {
             return bodies.Where(b => b != self && !b.Out).Select(b => b.Position).ToList();
         }
