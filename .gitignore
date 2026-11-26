@@ -92,3 +92,6 @@ steam_appid.txt
 
 # --- Claude Code yerel ayarları ---
 .claude/settings.local.json
+
+# CodeGraph kod bilgi grafiği indeksi (yerel)
+.codegraph/
