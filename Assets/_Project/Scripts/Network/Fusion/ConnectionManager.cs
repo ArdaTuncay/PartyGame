@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Fusion;
+using Fusion.Sockets;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Kaos.Network
+{
+    /// <summary>
+    /// Oda kurma / kodla katılma / ayrılma (Faz 1, Host Mode).
+    /// Her bağlantı denemesi için yeni bir NetworkRunner oluşturur (Fusion'da runner kapandıktan sonra yeniden kullanılmaz).
+    /// Arayüzden bağımsızdır: sonucu dönüş değeri ve olaylarla bildirir.
+    /// </summary>
+    public sealed class ConnectionManager : MonoBehaviour, INetworkRunnerCallbacks
+    {
+        /// <summary>Odadaki en fazla oyuncu (vizyon: 2-4 kişilik parti oyunu).</summary>
+        public const int MaxPlayers = 4;
+
+        // Aynı kod başka bir odada kullanılıyorsa yeni kodla tekrar dener.
+        private const int HostAttempts = 3;
+
+        private readonly System.Random _random = new System.Random();
+        private bool _starting;
+
+        /// <summary>Çalışan runner; bağlı değilken null.</summary>
+        public NetworkRunner Runner { get; private set; }
+
+        /// <summary>Bağlı olunan odanın 6 haneli kodu; bağlı değilken null.</summary>
+        public string RoomCodeValue { get; private set; }
+
+        /// <summary>Oyun sürerken bağlantı kapandı (host ayrıldı, internet koptu ya da biz ayrıldık).</summary>
+        public event Action<ShutdownReason> Disconnected;
+
+        /// <summary>Bir oyuncu odaya girdi (yalnızca bilgi; karakteri doğurmak PlayerSpawner'ın işi).</summary>
+        public event Action<NetworkRunner, PlayerRef> PlayerJoined;
+
+        /// <summary>Bir oyuncu odadan çıktı.</summary>
+        public event Action<NetworkRunner, PlayerRef> PlayerLeft;
+
+        /// <summary>Fusion girdi istiyor: girdiyi toplayan sınıf buna abone olur.</summary>
+        public event Action<NetworkRunner, NetworkInput> InputRequested;
+
+        public bool IsConnected => Runner != null && Runner.IsRunning;
+
+        /// <summary>Yeni bir oda kurar; başarılıysa oda kodunu döndürür.</summary>
+        public async Task<ConnectionResult> HostAsync()
+        {
+            ShutdownReason lastReason = ShutdownReason.Error;
+            for (int attempt = 0; attempt < HostAttempts; attempt++)
+            {
+                string code = RoomCode.Generate(_random);
+                StartGameResult result = await StartAsync(GameMode.Host, code);
+                if (result.Ok)
+                {
+                    return ConnectionResult.Success(code);
+                }
+
+                lastReason = result.ShutdownReason;
+                if (lastReason != ShutdownReason.GameIdAlreadyExists)
+                {
+                    break;
+                }
+            }
+
+            return ConnectionResult.Failure(lastReason);
+        }
+
+        /// <summary>Var olan bir odaya kodla katılır. Kod RoomCode.TryNormalize ile denetlenmiş olmalı.</summary>
+        public async Task<ConnectionResult> JoinAsync(string code)
+        {
+            StartGameResult result = await StartAsync(GameMode.Client, code);
+            return result.Ok ? ConnectionResult.Success(code) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
+        /// <summary>Tek başına (ağsız) çalıştırma: hareket ve kurallar ağ koduyla aynı yoldan test edilir.</summary>
+        public async Task<ConnectionResult> StartSingleAsync()
+        {
+            StartGameResult result = await StartAsync(GameMode.Single, "single");
+            return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
+        /// <summary>Odadan ayrılır. Host ayrılırsa oda herkes için kapanır (MVP kararı).</summary>
+        public async Task LeaveAsync()
+        {
+            if (Runner != null)
+            {
+                await Runner.Shutdown(true, ShutdownReason.Ok);
+            }
+        }
+
+        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName)
+        {
+            if (Runner != null)
+            {
+                await LeaveAsync();
+            }
+
+            var runnerObject = new GameObject($"NetworkRunner ({mode})");
+            DontDestroyOnLoad(runnerObject);
+            NetworkRunner runner = runnerObject.AddComponent<NetworkRunner>();
+            NetworkSceneManagerDefault sceneManager = runnerObject.AddComponent<NetworkSceneManagerDefault>();
+            runner.ProvideInput = true;
+            runner.AddCallbacks(this);
+            Runner = runner;
+
+            var args = new StartGameArgs
+            {
+                GameMode = mode,
+                SessionName = sessionName,
+                PlayerCount = MaxPlayers,
+                SceneManager = sceneManager,
+                // Katılan oyuncu yanlış kod yazdıysa yeni oda açılmasın, "oda bulunamadı" desin.
+                EnableClientSessionCreation = false,
+            };
+
+            // Sahne Build Settings'teyse ağ sahnesi olarak kaydedilir; sahnedeki ağ nesneleri herkeste eşleşir.
+            int buildIndex = SceneManager.GetActiveScene().buildIndex;
+            if (buildIndex >= 0)
+            {
+                var scene = new NetworkSceneInfo();
+                scene.AddSceneRef(SceneRef.FromIndex(buildIndex));
+                args.Scene = scene;
+            }
+
+            StartGameResult result;
+            _starting = true;
+            try
+            {
+                result = await runner.StartGame(args);
+            }
+            finally
+            {
+                _starting = false;
+            }
+
+            if (result.Ok)
+            {
+                RoomCodeValue = mode == GameMode.Single ? null : sessionName;
+                Debug.Log($"[Ağ] {mode} başladı. Oda: {RoomCodeValue ?? "-"}");
+            }
+            else
+            {
+                Debug.LogWarning($"[Ağ] {mode} başlatılamadı: {result.ShutdownReason} {result.ErrorMessage}");
+                ClearRunner(runner);
+            }
+
+            return result;
+        }
+
+        private void ClearRunner(NetworkRunner runner)
+        {
+            if (Runner != runner)
+            {
+                return;
+            }
+
+            Runner = null;
+            RoomCodeValue = null;
+            if (runner != null)
+            {
+                Destroy(runner.gameObject);
+            }
+        }
+
+        // --- INetworkRunnerCallbacks ---
+
+        public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
+        {
+            Debug.Log($"[Ağ] Oyuncu girdi: {player} (toplam {runner.ActivePlayers.Count()})");
+            PlayerJoined?.Invoke(runner, player);
+        }
+
+        public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
+        {
+            Debug.Log($"[Ağ] Oyuncu çıktı: {player}");
+            PlayerLeft?.Invoke(runner, player);
+        }
+
+        public void OnInput(NetworkRunner runner, NetworkInput input)
+        {
+            InputRequested?.Invoke(runner, input);
+        }
+
+        public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
+        {
+            // Başlatma sırasındaki kapanış StartAsync'in sonucu olarak bildirilir; olay olarak ikinci kez yayınlanmaz.
+            bool wasCurrent = Runner == runner && !_starting;
+            Debug.Log($"[Ağ] Bağlantı kapandı: {shutdownReason}");
+            ClearRunner(runner);
+            if (wasCurrent)
+            {
+                Disconnected?.Invoke(shutdownReason);
+            }
+        }
+
+        public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }
+        public void OnObjectExitAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+        public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+        public void OnConnectedToServer(NetworkRunner runner) { }
+        public void OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason) { }
+        public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+        public void OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason) { }
+#pragma warning disable CS0618 // Arayüz hâlâ bu eski tipi istiyor (Fusion 2.1).
+        public void OnUserSimulationMessage(NetworkRunner runner, SimulationMessagePtr message) { }
+#pragma warning restore CS0618
+        public void OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList) { }
+        public void OnCustomAuthenticationResponse(NetworkRunner runner, Dictionary<string, object> data) { }
+        public void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken) { }
+        public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data) { }
+        public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, ReliableKey key, float progress) { }
+        public void OnSceneLoadDone(NetworkRunner runner) { }
+        public void OnSceneLoadStart(NetworkRunner runner) { }
+    }
+}

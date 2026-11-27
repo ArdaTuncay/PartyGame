@@ -3,6 +3,7 @@
     "rootNamespace": "Kaos.Tests.EditMode",
     "references": [
         "Kaos.Runtime",
+        "Kaos.Network",
         "Unity.InputSystem",
         "Unity.Localization",
         "Unity.Localization.Editor",
@@ -16,7 +17,9 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "nunit.framework.dll"
+        "nunit.framework.dll",
+        "Fusion.Runtime.dll",
+        "Fusion.Common.dll"
     ],
     "autoReferenced": false,
     "defineConstraints": [
