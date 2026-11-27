@@ -7,24 +7,27 @@ namespace Kaos.Network
     /// <summary>
     /// Geliştirici menüsünü (DevLobbyMenu) bağlantı yöneticisine bağlar.
     /// Menü ağ bilmez, bağlantı yöneticisi arayüz bilmez; aradaki köprü budur (Faz 9'da gerçek menüyle değişecek).
+    /// Menü sahnesiyle birlikte yaşar; bağlantı yöneticisi ise sahneler arasında yaşadığı için ConnectionManager.Instance ile bulunur.
     /// </summary>
     public sealed class DevLobbyConnector : MonoBehaviour
     {
         [SerializeField] private DevLobbyMenu menu;
-        [SerializeField] private ConnectionManager connection;
+
+        private ConnectionManager _connection;
 
         private void OnEnable()
         {
-            if (menu == null || connection == null)
+            _connection = ConnectionManager.Instance;
+            if (menu == null || _connection == null)
             {
-                Debug.LogError("DevLobbyConnector: Inspector'da bağlanmamış alan var.", this);
+                Debug.LogError("DevLobbyConnector: menü ya da bağlantı yöneticisi bulunamadı.", this);
                 enabled = false;
                 return;
             }
 
             menu.HostRequested += OnHostRequested;
             menu.JoinRequested += OnJoinRequested;
-            connection.Disconnected += OnDisconnected;
+            _connection.Disconnected += OnDisconnected;
         }
 
         private void OnDisable()
@@ -35,9 +38,19 @@ namespace Kaos.Network
                 menu.JoinRequested -= OnJoinRequested;
             }
 
-            if (connection != null)
+            if (_connection != null)
             {
-                connection.Disconnected -= OnDisconnected;
+                _connection.Disconnected -= OnDisconnected;
+            }
+        }
+
+        private void Start()
+        {
+            // Oyundan bağlantı koptuğu için menüye dönüldüyse nedenini göster (ör. "Oda sahibi ayrıldı").
+            string pending = _connection != null ? _connection.TakePendingMessage() : null;
+            if (pending != null)
+            {
+                menu.ShowError(pending);
             }
         }
 
@@ -45,12 +58,12 @@ namespace Kaos.Network
         {
             try
             {
-                Show(await connection.HostAsync());
+                Show(await _connection.HostAsync());
             }
             catch (Exception e)
             {
                 Debug.LogException(e, this);
-                menu.ShowError(DevLobbyTexts.ErrorNoConnection);
+                ShowError(DevLobbyTexts.ErrorNoConnection);
             }
         }
 
@@ -58,17 +71,23 @@ namespace Kaos.Network
         {
             try
             {
-                Show(await connection.JoinAsync(code));
+                Show(await _connection.JoinAsync(code));
             }
             catch (Exception e)
             {
                 Debug.LogException(e, this);
-                menu.ShowError(DevLobbyTexts.ErrorNoConnection);
+                ShowError(DevLobbyTexts.ErrorNoConnection);
             }
         }
 
         private void Show(ConnectionResult result)
         {
+            // Başarılıysa oyun sahnesi açılır ve bu menü kapanmış olabilir.
+            if (menu == null)
+            {
+                return;
+            }
+
             if (result.Ok)
             {
                 menu.ShowRoomCode(result.RoomCode);
@@ -79,8 +98,21 @@ namespace Kaos.Network
             }
         }
 
+        private void ShowError(string key)
+        {
+            if (menu != null)
+            {
+                menu.ShowError(key);
+            }
+        }
+
         private void OnDisconnected(Fusion.ShutdownReason reason)
         {
+            if (menu == null)
+            {
+                return;
+            }
+
             string key = ConnectionMessages.ForDisconnect(reason);
             if (key == null)
             {

@@ -14,6 +14,7 @@ namespace Kaos.Network
     /// Her bağlantı denemesi için yeni bir NetworkRunner oluşturur (Fusion'da runner kapandıktan sonra yeniden kullanılmaz).
     /// Arayüzden bağımsızdır: sonucu dönüş değeri ve olaylarla bildirir.
     /// </summary>
+    [DefaultExecutionOrder(-1000)] // Instance, menü köprüsü ondan önce aransın diye erkenden kurulur.
     public sealed class ConnectionManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         /// <summary>Odadaki en fazla oyuncu (vizyon: 2-4 kişilik parti oyunu).</summary>
@@ -22,8 +23,27 @@ namespace Kaos.Network
         // Aynı kod başka bir odada kullanılıyorsa yeni kodla tekrar dener.
         private const int HostAttempts = 3;
 
+        [Tooltip("Oda kurulunca (ve tek başına modda) açılacak oyun sahnesinin Build Settings sırası. Katılan oyuncu bu sahneyi host'tan alır.")]
+        [SerializeField] private int gameplaySceneBuildIndex = 1;
+
+        [Tooltip("Bağlantı kapanınca dönülecek menü sahnesinin Build Settings sırası.")]
+        [SerializeField] private int menuSceneBuildIndex = 0;
+
         private readonly System.Random _random = new System.Random();
         private bool _starting;
+
+        /// <summary>
+        /// Sahneler arasında yaşayan tek bağlantı yöneticisi. Menü sahnesi yeniden açılınca oradaki kopya kendini siler.
+        /// </summary>
+        public static ConnectionManager Instance { get; private set; }
+
+        /// <summary>
+        /// Bağlantı koptuğu için menüye dönüldüyse menüde gösterilecek mesajın çeviri anahtarı. Menü okuyunca TakePendingMessage ile temizler.
+        /// </summary>
+        public string PendingMessageKey { get; private set; }
+
+        /// <summary>Ağ sahnesi yüklendi (host burada eksik karakterleri doğurur).</summary>
+        public event Action<NetworkRunner> SceneLoadDone;
 
         /// <summary>Çalışan runner; bağlı değilken null.</summary>
         public NetworkRunner Runner { get; private set; }
@@ -44,6 +64,34 @@ namespace Kaos.Network
         public event Action<NetworkRunner, NetworkInput> InputRequested;
 
         public bool IsConnected => Runner != null && Runner.IsRunning;
+
+        private void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        /// <summary>Bekleyen menü mesajını verir ve temizler; yoksa null.</summary>
+        public string TakePendingMessage()
+        {
+            string key = PendingMessageKey;
+            PendingMessageKey = null;
+            return key;
+        }
 
         /// <summary>Yeni bir oda kurar; başarılıysa oda kodunu döndürür.</summary>
         public async Task<ConnectionResult> HostAsync()
@@ -116,12 +164,11 @@ namespace Kaos.Network
                 EnableClientSessionCreation = false,
             };
 
-            // Sahne Build Settings'teyse ağ sahnesi olarak kaydedilir; sahnedeki ağ nesneleri herkeste eşleşir.
-            int buildIndex = SceneManager.GetActiveScene().buildIndex;
-            if (buildIndex >= 0)
+            // Odayı kuran oyun sahnesini açar; katılan oyuncu sahneyi host'tan alır (Scene vermez).
+            if (mode != GameMode.Client && gameplaySceneBuildIndex >= 0)
             {
                 var scene = new NetworkSceneInfo();
-                scene.AddSceneRef(SceneRef.FromIndex(buildIndex));
+                scene.AddSceneRef(SceneRef.FromIndex(gameplaySceneBuildIndex));
                 args.Scene = scene;
             }
 
@@ -190,9 +237,18 @@ namespace Kaos.Network
             bool wasCurrent = Runner == runner && !_starting;
             Debug.Log($"[Ağ] Bağlantı kapandı: {shutdownReason}");
             ClearRunner(runner);
-            if (wasCurrent)
+            if (!wasCurrent)
             {
-                Disconnected?.Invoke(shutdownReason);
+                return;
+            }
+
+            Disconnected?.Invoke(shutdownReason);
+
+            // Oyun sahnesindeyken bağlantı koptuysa (host ayrıldı, internet gitti ya da biz ayrıldık) menüye dön.
+            if (SceneManager.GetActiveScene().buildIndex != menuSceneBuildIndex)
+            {
+                PendingMessageKey = ConnectionMessages.ForDisconnect(shutdownReason);
+                SceneManager.LoadScene(menuSceneBuildIndex);
             }
         }
 
@@ -211,7 +267,10 @@ namespace Kaos.Network
         public void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken) { }
         public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data) { }
         public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, ReliableKey key, float progress) { }
-        public void OnSceneLoadDone(NetworkRunner runner) { }
+        public void OnSceneLoadDone(NetworkRunner runner)
+        {
+            SceneLoadDone?.Invoke(runner);
+        }
         public void OnSceneLoadStart(NetworkRunner runner) { }
     }
 }

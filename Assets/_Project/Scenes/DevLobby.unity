@@ -1344,6 +1344,7 @@ GameObject:
   - component: {fileID: 484327186}
   - component: {fileID: 484327185}
   - component: {fileID: 484327184}
+  - component: {fileID: 484327189}
   m_Layer: 5
   m_Name: DevLobbyCanvas
   m_TagString: Untagged
@@ -1452,6 +1453,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &484327189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 484327183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d0dac6c2b0bb04cbcd7a396fca4cde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.DevLobbyConnector
+  menu: {fileID: 484327184}
 --- !u!1 &913750003
 GameObject:
   m_ObjectHideFlags: 0
@@ -2233,7 +2247,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1913618532}
   - component: {fileID: 1913618531}
-  - component: {fileID: 1913618530}
+  - component: {fileID: 1913618536}
+  - component: {fileID: 1913618535}
+  - component: {fileID: 1913618534}
+  - component: {fileID: 1913618533}
   m_Layer: 0
   m_Name: Network
   m_TagString: Untagged
@@ -2241,20 +2258,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1913618530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1913618529}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22d0dac6c2b0bb04cbcd7a396fca4cde, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.DevLobbyConnector
-  menu: {fileID: 484327184}
-  connection: {fileID: 1913618531}
 --- !u!114 &1913618531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2267,6 +2270,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91e16d48d3b303949885eb433f84f333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Kaos.Network::Kaos.Network.ConnectionManager
+  gameplaySceneBuildIndex: 1
+  menuSceneBuildIndex: 0
 --- !u!4 &1913618532
 Transform:
   m_ObjectHideFlags: 0
@@ -2282,6 +2287,83 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1913618533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913618529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4c4ae4472956494ca429e6713715a9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.PlayerSpawner
+  connection: {fileID: 1913618531}
+  playerPrefab:
+    RawGuidValue: 183859587249e6f49ab05ee2e63b8046
+  spawnPoints:
+  - {x: -2, y: 1, z: -2}
+  - {x: 2, y: 1, z: -2}
+  - {x: -2, y: 1, z: 2}
+  - {x: 2, y: 1, z: 2}
+--- !u!114 &1913618534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913618529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d830e7aa418de742ba11ae2f5c1f23d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.NetworkInputProvider
+  connection: {fileID: 1913618531}
+  reader: {fileID: 1913618535}
+--- !u!114 &1913618535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913618529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9477b105b8b30c4e8f5c709e8a837a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Player.PlayerInputReader
+  cameraTransform: {fileID: 0}
+--- !u!114 &1913618536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1913618529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: d5e3091a82d334f4283e511911747f06, type: 3}
+  m_NotificationBehavior: 3
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents: []
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Gameplay
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &1920077213
 GameObject:
   m_ObjectHideFlags: 0
