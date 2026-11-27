@@ -10,12 +10,12 @@
 
 ## 1. Bugünkü durum (özet)
 
-- **Kurulu:** Unity 6000.3.29f1, Photon Fusion 2.1.4 + Physics Addon 2.1.3, Cinemachine 3.1.8, Splines, AI Navigation 2.0.17,
+- **Kurulu:** Unity 6000.3.29f1 (+ Windows IL2CPP modülü), Photon Fusion 2.1.4 + Physics Addon 2.1.3 + Simple KCC 2.1.1, Cinemachine 3.1.8, Splines, AI Navigation 2.0.17,
   MCP for Unity, Multiplayer Play Mode (Player 2 açık). App ID ve bölge (`eu`) gizli dosyada, git'e girmiyor.
 - **Çalışan:** kodla oda kurma ve katılma (gerçek Photon sunucusu, 2 oyuncu MPPM ile denendi), yanlış kodda "oda bulunamadı".
 - **Ağsız hazır olanlar (Faz 1-8):** girdi okuyucu, hareket/zıplama hesabı, tut-fırlat kuralları, maç akışı ve puanlama,
   3 mini oyunun kuralları, Kolay/Orta/Zor botlar, otomatik bot maçları, geçici ekranlar, İtiş Ringi ve Çöken Zemin yerel deneme sahneleri.
-- **Testler:** EditMode 343/343.
+- **Testler:** EditMode 350/350.
 - **Dal:** `faz-01b-fusion` (`faz-08-botlar`'ın üstünde). Faz dalları zincir halinde: `faz-01` → … → `faz-08` → `faz-01b-fusion`.
   Bu yüzden Fusion işi eski `faz-01` dalına değil, zincirin ucuna eklendi.
 - **Push:** `f77f460`'tan sonraki commit'ler henüz GitHub'da değil (👤 onay bekliyor).
@@ -50,10 +50,15 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 
 ## 3. Sıradaki adımlar (bu sırayla)
 
-1. **Ağ girdisi (F01 Adım 7):** `PlayerInputReader` → `NetworkInputData` (Move, Jump, Grab). Girdi oyuncu başına kalır.
-2. **Ağ karakteri (F01 Adım 8 + F02 Adım 5-6):** `NetworkObject` + `CharacterMotor`'u `FixedUpdateNetwork`'te çalıştıran gövde,
-   yer algılayıcı, host'ta `PlayerSpawner`. Test: Single modda Sandbox'ta koşma/zıplama.
-3. **Ağ fizik denemesi (F01 Adım 9):** küçük deneme sahnesinde iki yöntem, 1 saat sınırı → `docs/kararlar/` kaydı. Gerekirse 👤'e sorulur.
+1. ✅ **Ağ girdisi (F01 Adım 7)** — `c775f5d`: `PlayerInputReader` → `NetworkInputData` (Move, Jump, Grab).
+2. ✅ **Ağ karakteri (F01 Adım 8)** — `c775f5d`: `PlayerCharacter` (CharacterController + Fusion NetworkCharacterController, yer algılama
+   CharacterController'dan), `PlayerSpawner`, oda kurunca Sandbox açılır, kopunca menüye dönülür. Tek kişilik testte koşma/zıplama/geri doğma çalıştı.
+   Not: Unity penceresi odakta değilken klavye oyuna gitmez; MCP testlerinde girdi doğrudan ağ girdisine verildi.
+   - ✅ 2 oyunculu ağ testi (2026-11-27): Player 2 kodla katıldı, iki yönde akıcı hareket, kapsüller çarpışıyor, tuşlara anında tepki.
+   - ✅ Renk/doğma sırası düzeltildi (`PlayerSlot`: Fusion oyuncu numarası 1'den başlıyor).
+3. **⏭️ SIRADAKİ — Ağ fizik denemesi (F01 Adım 9):** Simple KCC 2.1.1 kuruldu. Şu anki yöntem (Unity CharacterController +
+   NetworkCharacterController) ile Simple KCC'yi karşılaştır; itme/fırlatma için Physics Addon (NetworkRigidbody3D) ile bomba/kutu dene.
+   Eski metin: küçük deneme sahnesinde iki yöntem, 1 saat sınırı → `docs/kararlar/` kaydı. Gerekirse 👤'e sorulur.
 4. **Senkron testi (F01 Adım 10):** MPPM ile 2-4 oyuncu, 120 ms gecikme simülasyonu. 👤 Player 2 penceresinden oynar.
 5. **Faz 1'i kapat:** "Ayrıl" düğmesi, plan güncellemesi, PR → `main`, etiket `v0.1-faz01`. (👤 push/PR onayı)
 6. **Kamera ve his (F02):** Cinemachine eğik kamera, görsel esneme, parkurda ayar. 👤 "10 dk oyna" geri bildirimi.
@@ -82,5 +87,7 @@ Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'
 
 - **MPPM + Fusion:** sanal oyuncuda "Failed to load NetworkProjectConfigAsset" → F01 "Sık hatalar" tablosundaki çözüm.
 - MCP yalnızca ana editöre bağlanır; Player 2'yi 👤 elle kullanır ve ana editör Play modunda olmalıdır.
+- Player 2, ana editörde açık olan sahneyi kopyalar ama MCP'nin sonradan yaptığı sahne değişikliklerini kaçırabilir. Test öncesi ana editörde
+  DevLobby açık olmalı; Player 2 yanlış sahnedeyse kapatılıp açılır (MPPM penceresinde işaret kaldır/koy).
 - Ağ kodu `Kaos.Network` derlemesinde (`Scripts/Network/Fusion/`); Fusion'ın weave listesinde olmalı (`NetworkProjectConfig.fusion` → `AssembliesToWeave`).
 - `PhotonAppSettings.asset` git'e girmez; yeni bilgisayarda Fusion Hub'a App ID yeniden girilir, Fixed Region `eu` yapılır.

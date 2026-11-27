@@ -81,7 +81,7 @@ namespace Kaos.Network
                 return;
             }
 
-            Vector3 position = spawnPoints[Mathf.Abs(player.AsIndex) % spawnPoints.Length];
+            Vector3 position = spawnPoints[PlayerSlot.Of(player, spawnPoints.Length)];
             NetworkObject character = runner.Spawn(playerPrefab, position, Quaternion.identity, player);
             runner.SetPlayerObject(player, character);
             _characters[player] = character;

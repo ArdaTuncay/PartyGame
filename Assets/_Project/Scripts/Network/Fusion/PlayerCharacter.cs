@@ -120,9 +120,7 @@ namespace Kaos.Network
                 return;
             }
 
-            PlayerRef owner = Object.InputAuthority;
-            int index = owner.IsRealPlayer ? owner.AsIndex : 0;
-            bodyRenderer.sharedMaterial = playerMaterials[Mathf.Abs(index) % playerMaterials.Length];
+            bodyRenderer.sharedMaterial = playerMaterials[PlayerSlot.Of(Object.InputAuthority, playerMaterials.Length)];
         }
     }
 }
