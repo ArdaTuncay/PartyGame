@@ -10,6 +10,7 @@
 
 ## Durum takibi (MD yerine git)
 - Yeni oturumda "neredeydik" için `git log --oneline -15`, `git status` ve `git diff --stat` yeterli; projeyi yeniden tarama.
+- Sıradaki adımlar ve fazların durumu `docs/plan/DEVAM_PLANI.md`'dedir: oturum başında okunur, her iş biriminden sonra güncellenir.
 - `GUNCEL_DURUM.md` ve `docs/plan/INDIRMESIZ_CALISMA.md` donduruldu: her oturumda okunmaz/güncellenmez, yalnızca bir faz
   bitince kısa bir not düşülür. Yarım kalan iş commit mesajında `WIP: ...` notuyla belirtilir.
 - Her anlamlı iş biriminin sonunda açıklayıcı commit mesajı öner (ne yapıldı + yarım kalan); **commit/push öncesi proje sahibine sor.**
