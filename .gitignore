@@ -95,3 +95,7 @@ steam_appid.txt
 
 # CodeGraph kod bilgi grafiği indeksi (yerel)
 .codegraph/
+
+# Proje sahibinin kişisel ekran görüntüleri (repo dışı)
+/Screenshots/
+/Indirilenler/
