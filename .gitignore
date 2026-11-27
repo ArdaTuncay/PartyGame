@@ -99,3 +99,7 @@ steam_appid.txt
 # Proje sahibinin kişisel ekran görüntüleri (repo dışı)
 /Screenshots/
 /Indirilenler/
+
+# Photon App ID içeren ayar dosyası: gizli anahtar, asla commitlenmez
+**/PhotonAppSettings.asset
+**/PhotonAppSettings.asset.meta
