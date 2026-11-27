@@ -116,9 +116,8 @@ namespace Kaos.DevTools
                 StepBodies(bodies, grab, result, (p, y) => FloorGround(rules.Grid, settings, p, y));
                 foreach (Body b in bodies.Where(b => !b.Out))
                 {
-                    bool grounded = b.VerticalSpeed == 0f && !float.IsNegativeInfinity(FloorGround(rules.Grid, settings, b.Position, b.Height)) &&
-                                    Mathf.Abs(b.Height - FloorGround(rules.Grid, settings, b.Position, b.Height)) < 0.01f;
-                    if (rules.ReportPlayer(b.Id, new Vector3(b.Position.x, b.Height, b.Position.y), grounded, tick))
+                    if (rules.ReportPlayer(b.Id, new Vector3(b.Position.x, b.Height, b.Position.y),
+                            IsOnFloor(rules.Grid, settings, b), tick))
                     {
                         Eliminate(bodies, b);
                     }
@@ -130,7 +129,15 @@ namespace Kaos.DevTools
             return Finish(result, rules.IsFinished, tick, rules.IsFinished ? rules.BuildRanking() : null);
         }
 
-        private static float FloorGround(TileGrid grid, CokenZeminSettings settings, Vector2 p, float y)
+        /// <summary>Gövde şu an bir katın sağlam karosunun üstünde duruyor mu (Çöken Zemin).</summary>
+        internal static bool IsOnFloor(TileGrid grid, CokenZeminSettings settings, Body b)
+        {
+            float ground = FloorGround(grid, settings, b.Position, b.Height);
+            return b.VerticalSpeed == 0f && !float.IsNegativeInfinity(ground) && Mathf.Abs(b.Height - ground) < 0.01f;
+        }
+
+        /// <summary>Bu noktada, bu yükseklikte ya da altında basılabilecek en yüksek kat yüzeyi; yoksa -∞.</summary>
+        internal static float FloorGround(TileGrid grid, CokenZeminSettings settings, Vector2 p, float y)
         {
             for (int floor = settings.FloorCount - 1; floor >= 0; floor--)
             {
