@@ -231,6 +231,10 @@ MonoBehaviour:
     m_Key: lobby.bot_hard
     m_Metadata:
       m_Items: []
+  - m_Id: 1420365514399744
+    m_Key: devlobby.status.in_room
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

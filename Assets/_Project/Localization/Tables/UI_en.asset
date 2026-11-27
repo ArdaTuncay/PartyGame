@@ -239,6 +239,10 @@ MonoBehaviour:
     m_Localized: Hard
     m_Metadata:
       m_Items: []
+  - m_Id: 1420365514399744
+    m_Localized: You're in the room. Others can join with this code.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

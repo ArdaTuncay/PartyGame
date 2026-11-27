@@ -84,6 +84,7 @@ namespace Kaos.UI
             roomCodeValue.text = code;
             roomCodeGroup.SetActive(true);
             SetControlsInteractable(false);
+            SetStatus(DevLobbyTexts.StatusInRoom);
         }
 
         /// <summary>Hata ya da bilgi mesajı gösterir ve düğmeleri yeniden açar. Anahtar: DevLobbyTexts.</summary>
