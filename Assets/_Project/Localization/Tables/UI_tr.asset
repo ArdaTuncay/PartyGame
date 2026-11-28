@@ -252,6 +252,10 @@ MonoBehaviour:
     m_Localized: "Ma\xE7\u0131 Ba\u015Flat"
     m_Metadata:
       m_Items: []
+  - m_Id: 1729745208205312
+    m_Localized: "Elendin \u2014 {0}. s\u0131ra"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

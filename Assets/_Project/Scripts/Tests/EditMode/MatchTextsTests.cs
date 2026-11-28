@@ -26,7 +26,7 @@ namespace Kaos.Tests.EditMode
             var collection = LocalizationEditorSettings.GetStringTableCollection(MatchTexts.Table);
             string[] withNumber =
             {
-                MatchTexts.PlayerName, MatchTexts.PointsGained, MatchTexts.PointsTotal, MatchTexts.RoundLabel,
+                MatchTexts.PlayerName, MatchTexts.PointsGained, MatchTexts.PointsTotal, MatchTexts.RoundLabel, MatchTexts.Eliminated,
                 LobbyTexts.PlayerReady, LobbyTexts.PlayerWaiting, LobbyTexts.HostName,
             };
 

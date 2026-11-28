@@ -19,6 +19,7 @@ namespace Kaos.Network.Match
         private int _shownRound = int.MinValue;
         private bool _shownTiebreaker;
         private int _shownCountdown;
+        private int _shownEliminatedPlace;
 
         private void Awake()
         {
@@ -57,11 +58,14 @@ namespace Kaos.Network.Match
 
             MatchState state = match.State;
             int countdown = state == MatchState.Countdown ? CountdownNumber(match.StateTimeRemaining) : 0;
+            int eliminatedPlace = state == MatchState.Playing ? LocalEliminationPlace(match) : 0;
             if (state == _shownState && match.RoundIndex == _shownRound && match.IsTiebreakerRound == _shownTiebreaker &&
-                countdown == _shownCountdown)
+                countdown == _shownCountdown && eliminatedPlace == _shownEliminatedPlace)
             {
                 return;
             }
+
+            _shownEliminatedPlace = eliminatedPlace;
 
             _shownState = state;
             _shownRound = match.RoundIndex;
@@ -85,7 +89,15 @@ namespace Kaos.Network.Match
                     screens.ShowCountdown(countdown);
                     break;
                 case MatchState.Playing:
-                    screens.ShowPlaying();
+                    if (_shownEliminatedPlace > 0)
+                    {
+                        screens.ShowEliminated(_shownEliminatedPlace);
+                    }
+                    else
+                    {
+                        screens.ShowPlaying();
+                    }
+
                     break;
                 case MatchState.RoundResult:
                     screens.ShowRoundResult(match.LastRoundResult());
@@ -104,6 +116,15 @@ namespace Kaos.Network.Match
                     screens.HideAll();
                     break;
             }
+        }
+
+        /// <summary>Bu bilgisayarın oyuncusu bu turda elendiyse sırası, değilse 0.</summary>
+        private static int LocalEliminationPlace(MatchManager match)
+        {
+            MinigameBase minigame = MatchManager.ActiveMinigame;
+            return minigame != null && match.Runner != null
+                ? minigame.EliminationPlaceOf(match.Runner.LocalPlayer.PlayerId)
+                : 0;
         }
 
         /// <summary>Geri sayımda gösterilecek sayı: kalan 2,4 sn → 3.</summary>

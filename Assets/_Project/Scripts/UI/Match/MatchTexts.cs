@@ -21,13 +21,14 @@ namespace Kaos.UI
         public const string PointsTotal = "match.points_total";            // {0} puan
         public const string PlayAgain = "match.play_again";
         public const string BackToLobby = "match.back_to_lobby";
+        public const string Eliminated = "match.eliminated";               // Elendin — {0}. sıra
 
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
         {
             RoundLabel, TiebreakerLabel, Playing,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
-            PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby,
+            PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,
         };
     }
 }

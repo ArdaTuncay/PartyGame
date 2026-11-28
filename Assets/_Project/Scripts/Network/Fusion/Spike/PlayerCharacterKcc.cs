@@ -88,7 +88,7 @@ namespace Kaos.Network.Spike
             Vector2 move = Vector2.zero;
             bool jumpPressed = false;
             bool hasInput = GetInput(out NetworkInputData input);
-            if (!hasInput && HasStateAuthority && PlayerId >= Kaos.Match.LobbyState.FirstBotId)
+            if (!hasInput && HasStateAuthority && IsBotControlled)
             {
                 hasInput = TryReadBotInput(out input);
             }
@@ -162,6 +162,10 @@ namespace Kaos.Network.Spike
         /// Bot karakteri (yalnızca host): girdiyi mini oyunun bot beyninden okur ve insan girdisiyle aynı yapıya çevirir.
         /// Beyin oyun başlayınca bir kez kurulur; oyun dışında (tanıtım, sonuç) bot durur.
         /// </summary>
+        /// <summary>Bot mu oynatıyor (gerçek bot ya da maç sırasında çıkan oyuncu; yalnızca host'ta anlamlı)?</summary>
+        private bool IsBotControlled => PlayerId != 0 && Match.MatchManager.Instance != null &&
+                                        Match.MatchManager.Instance.IsBotControlled(PlayerId);
+
         private bool TryReadBotInput(out NetworkInputData input)
         {
             input = default;

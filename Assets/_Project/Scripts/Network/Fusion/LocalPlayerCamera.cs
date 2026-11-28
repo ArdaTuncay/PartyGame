@@ -6,7 +6,8 @@ namespace Kaos.Network
 {
     /// <summary>
     /// Bu bilgisayardaki oyuncunun karakteri doğunca sahnedeki takip kamerasını ona bağlar.
-    /// Diğer oyuncuların karakterleri kamerayı değiştirmez. Faz 4/5'te mini oyunlarda Target Group (herkesi gösteren kamera) gelecek.
+    /// Diğer oyuncuların karakterleri kamerayı değiştirmez. Mini oyunda kendi karakterin elenince kamera
+    /// ayakta kalanları izler (SpectatorTargetGroup; tam izleyici modu Faz 9'da).
     /// </summary>
     public sealed class LocalPlayerCamera : NetworkBehaviour
     {
@@ -14,6 +15,9 @@ namespace Kaos.Network
         [SerializeField] private Transform cameraTarget;
 
         private CinemachineCamera _camera;
+
+        /// <summary>Kameranın bu karakterde bakacağı nokta (izleyici grubu da bunu kullanır).</summary>
+        public Transform CameraTarget => cameraTarget != null ? cameraTarget : transform;
 
         public override void Spawned()
         {
@@ -29,7 +33,7 @@ namespace Kaos.Network
                 return;
             }
 
-            _camera.Target.TrackingTarget = cameraTarget != null ? cameraTarget : transform;
+            _camera.Target.TrackingTarget = CameraTarget;
             // Doğduğu yere atla; uzaktan süzülerek gelmesin.
             _camera.PreviousStateIsValid = false;
         }
@@ -40,6 +44,13 @@ namespace Kaos.Network
                 _camera.Target.TrackingTarget.IsChildOf(transform))
             {
                 _camera.Target.TrackingTarget = null;
+
+                // Mini oyunda elendik (oturum sürüyor): kalanları izle.
+                Match.MatchManager match = Match.MatchManager.Instance;
+                if (runner != null && runner.IsRunning && match != null && match.State == Kaos.Match.MatchState.Playing)
+                {
+                    SpectatorTargetGroup.Follow(_camera, this);
+                }
             }
         }
     }

@@ -7,7 +7,7 @@ namespace Kaos.Network
     /// <summary>
     /// Host'ta her oyuncu için bir karakter doğurur, oyuncu çıkınca kaldırır.
     /// Oyun sahnesi yüklenirken doğurmaz (yoksa karakter eski sahneyle birlikte silinir); yükleme bitince eksikleri doğurur.
-    /// Faz 8'de çıkan oyuncunun karakterini bot devralacak; şimdilik karakter kaldırılır.
+    /// Maç sırasında çıkan oyuncunun karakteri kalır ve bot devralır (karar a); lobide çıkanın karakteri kaldırılır.
     /// </summary>
     public sealed class PlayerSpawner : MonoBehaviour
     {
@@ -132,8 +132,8 @@ namespace Kaos.Network
         }
 
         /// <summary>
-        /// Mini oyun sahnesinde, bu turdaki botlar için de karakter doğar (girdisi yok; host'ta bot beyni F08'de bağlanacak).
-        /// Şimdilik hareketsiz dururlar ama tutulup fırlatılabilir, düşünce elenirler.
+        /// Mini oyun sahnesinde, bu turda bot oynatılan herkes için karakter doğar: botlar ve maç sırasında çıkan oyuncular.
+        /// Girdi sahipleri yoktur; host'ta mini oyunun bot beyni oynatır.
         /// </summary>
         private void SpawnBots(NetworkRunner runner)
         {
@@ -142,9 +142,10 @@ namespace Kaos.Network
                 return;
             }
 
-            foreach (int id in Match.MatchManager.Instance.Participants)
+            Match.MatchManager match = Match.MatchManager.Instance;
+            foreach (int id in match.Participants)
             {
-                if (id >= Kaos.Match.LobbyState.FirstBotId)
+                if (match.IsBotControlled(id))
                 {
                     SpawnCharacter(runner, PlayerRef.None, id, SlotOf(id, 0));
                 }
@@ -203,10 +204,19 @@ namespace Kaos.Network
             }
 
             _characters.Remove(player);
-            if (runner.IsServer && character != null)
+            if (!runner.IsServer || character == null)
             {
-                runner.Despawn(character);
+                return;
             }
+
+            if (InMinigame && IsParticipant(player.PlayerId))
+            {
+                // Bot devralır: girdi sahibi kalmaz, karakter host'ta bot beyninden okur (PlayerCharacterKcc).
+                character.RemoveInputAuthority();
+                return;
+            }
+
+            runner.Despawn(character);
         }
 
         private void OnDisconnected(ShutdownReason reason)

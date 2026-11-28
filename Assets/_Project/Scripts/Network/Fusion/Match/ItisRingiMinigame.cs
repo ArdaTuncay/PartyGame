@@ -50,11 +50,23 @@ namespace Kaos.Network.Match
             _rules.Advance(Runner.DeltaTime);
             RoundElapsed = _rules.Elapsed;
 
+            List<int> fallen = null;
             foreach (PlayerCharacterKcc character in Characters())
             {
                 if (_rules.ReportHeight(character.PlayerId, character.transform.position.y, Runner.Tick))
                 {
+                    (fallen ??= new List<int>()).Add(character.PlayerId);
                     Runner.Despawn(character.Object);
+                }
+            }
+
+            // Aynı adımda düşenler aynı sırayı paylaşır: ayakta kalanların hemen arkası.
+            if (fallen != null)
+            {
+                int place = _rules.Alive.Count + 1;
+                foreach (int id in fallen)
+                {
+                    AnnounceElimination(id, place);
                 }
             }
 

@@ -33,8 +33,8 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
-| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · lobi isteklerinin host'a gitmesi (Adım 7) · bot girdisini karaktere bağlama · kopunca bot devralma |
-| 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme ✅ (izleyici yazısı/kamera kaldı) · Target Group · bot beyni · oyun testi + denge (karar #2) · önizlemeyi silme |
+| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · lobi isteklerinin host'a gitmesi (Adım 7) |
+| 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme + "Elendin — X. sıra" + izleyici Target Group ✅ · bot beyni ✅ · elenme efekti (Faz 11) · oyun testi + denge (karar #2, 👤) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Bomba ağ nesnesi (gizli süre yalnızca host'ta) · `SicakBombaMinigame` · oyun testi · önizlemeyi silme |
 | 8 Botlar | 🔶 | Bot beyni → ağ karakteri ✅ (İtiş Ringi) · Çöken Zemin/Sıcak Bomba botlarını bağlama · NavMesh ve engel dolaşma · kopunca bot devralma · gerçek karakterle bot ayarı |
@@ -95,10 +95,16 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
     `MinigameBase.CreateBotBrain`'den okur (insanla aynı NetworkInputData yolu; yalnızca oyun sürerken). İtiş Ringi → `RingBot`
     (BotSnapshot: kendisi, ayaktaki rakipler, güvenli yarıçap). Zorluk lobiden (`MatchManager.botDifficulties` = Kolay/Orta/Zor, varsayılan Orta).
     MCP testi (Orta, ben hareketsiz): botlar birbirini tuttu, biri kurtulup karşısındakini attı, son bot beni attı; tur ~18 sn, sıralama doğru.
-11. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
+11. ✅ **İtiş Ringi tamamlandı + kopunca bot devralma (F04 Adım 9, karar a, 2026-11-28):** maç sırasında çıkan oyuncunun
+    karakteri kalır, girdi sahibi kaldırılır ve host'ta bot beyni oynatır; sonraki turlarda da onun yerine bot doğar, puanı korunur.
+    Lobiye dönünce (ya da "Tekrar Oyna") koltuğu boşalır, bot doldurur (`MatchManager.IsBotControlled`, `_departed`).
+    Elenen oyuncu "Elendin — X. sıra" görür (`match.eliminated`, `MinigameBase.AnnounceElimination`, aynı adımda düşenler aynı sıra);
+    kamerası ayakta kalanları izleyen `SpectatorTargetGroup`'a geçer. MCP testi (tek kişilik): 3. sıra yazısı ve sonuç aynı, kamera 2 kişilik
+    gruba geçti, sonraki turda kendi karakterine döndü. Bot devralma 2 oyuncu gerektirir → son testler.
+12. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
     Çöken Zemin (F06) ya da Sıcak Bomba (F07) ağ sürümü (FloorBot/BombBot hazır).
    → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-12. **MVP ekranları (F09-F10).**
+13. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 
@@ -107,7 +113,8 @@ Hazırlık: `NetworkProjectConfig.fusion` → `NetworkConditions.Enabled = true`
 Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB (👤'e söylenir).
 1. **F01 Adım 9-10:** MPPM Player 2 ile KCC turu ve CharacterController turu (`useKccPrefab` kapat). Kendi hareketin, diğer oyuncu,
    itilince titreme/ışınlanma, kutular. Sonuca göre karar kaydı "kesin" yapılır, deneme kodu kalıcı yere taşınır, diğer yöntem silinir.
-2. 3-4 oyuncu (Player 3/4), bir oyuncu çıkınca karakterinin kaybolması, "Ayrıl" düğmesi ağda.
+2. 3-4 oyuncu (Player 3/4), "Ayrıl" düğmesi ağda. Lobide çıkanın karakteri kaybolur; **İtiş Ringi sırasında** Player 2 "Ayrıl" deyince
+   karakteri yerinde kalıp bot gibi oynamalı, sonraki turda da bot olarak doğmalı, lobiye dönünce koltuğu "Bot" olmalı.
 3. F02 his testi (10 dk parkur).
 
 ---

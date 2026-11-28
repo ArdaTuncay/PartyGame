@@ -247,6 +247,10 @@ MonoBehaviour:
     m_Localized: Start Match
     m_Metadata:
       m_Items: []
+  - m_Id: 1729745208205312
+    m_Localized: "Eliminated \u2014 place {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -18,6 +18,11 @@ namespace Kaos.Network.Match
     {
         [SerializeField] private MinigameDefinition definition;
 
+        private const int MaxSlots = 4;
+
+        /// <summary>Koltuk başına elenme sırası (0 = elenmedi). Herkes okur; elenen "Elendin — X. sıra" görür.</summary>
+        [Networked, Capacity(MaxSlots)] private NetworkArray<int> SlotEliminatedPlace => default;
+
         private bool _begun;
         private IReadOnlyList<PlayerPlacement> _result;
 
@@ -123,6 +128,25 @@ namespace Kaos.Network.Match
         protected bool Eliminate(int playerId)
         {
             return Tracker.AcceptsElimination(Runner.Tick, false) && Tracker.Eliminate(playerId, Runner.Tick);
+        }
+
+        /// <summary>Elenen oyuncunun sırasını herkese duyurur (yalnızca host).</summary>
+        protected void AnnounceElimination(int playerId, int place)
+        {
+            MatchManager match = MatchManager.Instance;
+            int slot = match != null ? match.SlotOf(playerId) : -1;
+            if (slot >= 0 && slot < MaxSlots)
+            {
+                SlotEliminatedPlace.Set(slot, place);
+            }
+        }
+
+        /// <summary>Bu oyuncu bu turda elendiyse sırası, elenmediyse 0 (herkes okuyabilir).</summary>
+        public int EliminationPlaceOf(int playerId)
+        {
+            MatchManager match = MatchManager.Instance;
+            int slot = match != null ? match.SlotOf(playerId) : -1;
+            return Object != null && Object.IsValid && slot >= 0 && slot < MaxSlots ? SlotEliminatedPlace[slot] : 0;
         }
 
         /// <summary>Oyunu kendi sıralamasıyla bitirir (bitiş koşulunu kendisi yöneten mini oyunlar için).</summary>

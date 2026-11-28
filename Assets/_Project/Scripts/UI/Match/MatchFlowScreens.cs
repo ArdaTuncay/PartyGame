@@ -139,6 +139,12 @@ namespace Kaos.UI
             Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Playing));
         }
 
+        /// <summary>Oyun sürerken bu bilgisayarın oyuncusu elendi: "Elendin — X. sıra" (tam izleyici ekranı Faz 9'da).</summary>
+        public void ShowEliminated(int place)
+        {
+            Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Eliminated, place));
+        }
+
         /// <summary>Tur sonucu: sıra, oyuncu, kazanılan puan.</summary>
         public void ShowRoundResult(IReadOnlyList<PlayerPlacement> result)
         {

@@ -35,6 +35,10 @@ namespace Kaos.Network.Match
 
         private static MinigameBase _activeMinigame;
 
+        // Yalnızca host'ta: maç sırasında çıkan insanlar. Karar (a): yerlerine bot oynar, puanları korunur;
+        // lobiye dönünce koltukları boşalır ve bot doldurur.
+        private readonly HashSet<int> _departed = new HashSet<int>();
+
         // Yalnızca host'ta.
         private MatchFlow _flow;
         private LobbyState _lobby;
@@ -98,6 +102,12 @@ namespace Kaos.Network.Match
 
         /// <summary>Şu an yüklü sahnenin mini oyunu (yoksa null).</summary>
         public static MinigameBase ActiveMinigame => _activeMinigame;
+
+        /// <summary>
+        /// Bu kimliği bot mu oynatıyor (yalnızca host'ta anlamlı)? Gerçek botlar (1001+) ve maç sırasında çıkan oyuncular.
+        /// </summary>
+        public bool IsBotControlled(int playerId) =>
+            playerId >= LobbyState.FirstBotId || _departed.Contains(playerId);
 
         /// <summary>Lobide seçilen bot zorluğu (yalnızca host'ta anlamlı).</summary>
         public BotDifficulty CurrentBotDifficulty
@@ -202,12 +212,35 @@ namespace Kaos.Network.Match
 
         void IPlayerLeft.PlayerLeft(PlayerRef player)
         {
-            // Maç sırasında çıkanın puanı korunur (F04 Adım 9); lobideyse koltuğu boşalır, bot doldurur.
-            if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby && player.PlayerId != _lobby.HostId)
+            int id = player.PlayerId;
+            if (!HasStateAuthority || _lobby == null || id == _lobby.HostId || !_lobby.Players.Contains(id))
             {
-                _lobby.RemovePlayer(player.PlayerId);
-                RefillBots();
+                return;
             }
+
+            if (_flow.State == MatchState.Lobby)
+            {
+                // Lobide çıkanın koltuğu boşalır, bot doldurur.
+                _lobby.RemovePlayer(id);
+                RefillBots();
+                return;
+            }
+
+            // Maç sırasında çıkan (F04 Adım 9, karar a): puanı korunur, karakterini ve sonraki turlarını bot oynar.
+            _departed.Add(id);
+            Debug.Log($"[Maç] Oyuncu {id} çıktı; yerine bot oynayacak.");
+        }
+
+        /// <summary>Lobiye dönünce maç sırasında çıkanların koltuğu boşalır, botla dolar.</summary>
+        private void DropDepartedPlayers()
+        {
+            foreach (int id in _departed)
+            {
+                _lobby.RemovePlayer(id);
+            }
+
+            _departed.Clear();
+            RefillBots();
         }
 
         private void AddToLobby(PlayerRef player)
@@ -260,6 +293,7 @@ namespace Kaos.Network.Match
                     LoadScene(minigames[_flow.CurrentMinigame].SceneName);
                     break;
                 case MatchState.Lobby:
+                    DropDepartedPlayers();
                     if (!_skipHubLoad)
                     {
                         LoadScene(hubSceneName);
