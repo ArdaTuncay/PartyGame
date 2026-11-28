@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 4542762463851613092}
   - component: {fileID: 8254244051490902715}
   - component: {fileID: 288516879398348829}
+  - component: {fileID: 3759406827805183589}
   m_Layer: 0
   m_Name: SpikeCrate
   m_TagString: Untagged
@@ -161,6 +162,7 @@ MonoBehaviour:
   NestedObjects: []
   NetworkedBehaviours:
   - {fileID: 288516879398348829}
+  - {fileID: 3759406827805183589}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &288516879398348829
 MonoBehaviour:
@@ -178,3 +180,16 @@ MonoBehaviour:
   SyncScale: 0
   SyncParent: 1
   _interpolationTarget: {fileID: 0}
+--- !u!114 &3759406827805183589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3106279836413675842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c271f5458c4292d409ca9966c597ca2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Grab.GrabbableProp
+  throwSpin: 6

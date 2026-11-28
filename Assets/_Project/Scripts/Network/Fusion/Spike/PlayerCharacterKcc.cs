@@ -1,5 +1,6 @@
 using Fusion;
 using Fusion.Addons.SimpleKCC;
+using Kaos.Network.Grab;
 using Kaos.Player;
 using UnityEngine;
 
@@ -39,6 +40,7 @@ namespace Kaos.Network.Spike
 
         private SimpleKCC _kcc;
         private CharacterMotor _motor;
+        private PlayerGrab _grab;
 
         public Vector3 Velocity => _kcc != null ? _kcc.RealVelocity : Vector3.zero;
         public bool IsGrounded => _kcc != null && _kcc.IsGrounded;
@@ -47,6 +49,7 @@ namespace Kaos.Network.Spike
         public override void Spawned()
         {
             _kcc = GetComponent<SimpleKCC>();
+            _grab = GetComponent<PlayerGrab>();
             _motor = new CharacterMotor(movement);
             _kcc.SetGravity(movement.Gravity);
 
@@ -67,25 +70,45 @@ namespace Kaos.Network.Spike
         {
             Vector2 move = Vector2.zero;
             bool jumpPressed = false;
-            if (GetInput(out NetworkInputData input))
+            bool hasInput = GetInput(out NetworkInputData input);
+            if (hasInput)
             {
                 move = input.Move;
                 jumpPressed = input.Buttons.WasPressed(PreviousButtons, InputButton.Jump);
                 PreviousButtons = input.Buttons;
             }
 
-            bool locked = !KnockbackLock.ExpiredOrNotRunning(Runner);
+            float dt = Runner.DeltaTime;
+            bool grounded = _kcc.IsGrounded;
+            Vector3 facing = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+
+            // Tut-fırlat durumu harekete ne yapacağını söyler (tutuluyor, uçuyor, sersem...).
+            GrabStep grab = _grab != null ? _grab.Simulate(input, hasInput, grounded, facing) : GrabStep.Free;
+            if (grab.FollowAnchor)
+            {
+                FollowHolder(grab.AnchorPosition);
+                return;
+            }
+
+            bool knockedBack = !KnockbackLock.ExpiredOrNotRunning(Runner);
+            bool locked = knockedBack || !grab.CanMove;
             if (locked)
             {
                 move = Vector2.zero;
+            }
+
+            if (locked || !grab.CanJump)
+            {
                 jumpPressed = false;
             }
 
-            float dt = Runner.DeltaTime;
-            bool grounded = _kcc.IsGrounded;
+            move *= grab.MoveScale;
 
             // Yatay hız bizim hesabımız; dikey hızı KCC kendi yerçekimiyle yürütür.
-            Vector3 horizontal = _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt);
+            // Fırlatılan ya da itilen oyuncu (kilit süresince) yavaşlamaz: savrulma mesafesi tutarlı olsun.
+            Vector3 horizontal = grab.Ballistic || knockedBack
+                ? HorizontalVelocity
+                : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt);
             horizontal.y = 0f;
             HorizontalVelocity = horizontal;
 
@@ -108,7 +131,19 @@ namespace Kaos.Network.Spike
                 _kcc.SetPosition(SpawnPosition, true);
                 _kcc.ResetVelocity();
                 HorizontalVelocity = Vector3.zero;
+                PendingLift = 0f;
+                _grab?.ResetState();
             }
+        }
+
+        /// <summary>Tutulurken: kendi hareketi yok, tutanın başının üstünde durur.</summary>
+        private void FollowHolder(Vector3 anchor)
+        {
+            HorizontalVelocity = Vector3.zero;
+            PendingLift = 0f;
+            _kcc.Move(Vector3.zero, 0f);
+            _kcc.ResetVelocity();
+            _kcc.SetPosition(anchor, false);
         }
 
         public void ApplyKnockback(Vector3 velocity)

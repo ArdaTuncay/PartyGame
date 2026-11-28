@@ -32,7 +32,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 0 Kurulum | ✅ | — |
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
-| 3 Tut-fırlat | 🔶 | `GrabbableProp` ağ nesnesi · gecikme telafili oyuncu tutma · fırlatma uçuşu + sersemleme yıldızları · güç halkası görseli · uç durumların ağ sırası · gecikme testi |
+| 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
 | 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` (NetworkBehaviour) + `EmptyArena` sahnesi · `MatchManager` ağ sarmalayıcısı · sahneler arası karakter taşıma kararı · lobi isteklerinin host'a gitmesi · bot girdisini host'ta karaktere bağlama · kopunca bot devralma |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` · Build listesine ekleme · elenme/izleyici · Cinemachine Target Group · gerçek karakterle oyun testi + denge (karar #2) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
@@ -69,8 +69,14 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    ofset 0/12/-9, 55°, FOV 50, sönüm 0,5 sn) + Main Camera'da `CinemachineBrain`. `LocalPlayerCamera` yalnızca kendi karakterini bağlar.
    İki karakter prefab'ı: kök → `Visual` (`CharacterVisual`) → `Body`; kökte `CameraTarget` (y=1). MCP ile denendi: takip, zıplama,
    koşarken 7,8° öne eğilme. 👤 "10 dk oyna" ve sayı ayarı son testlerde.
-7. **⏭️ SIRADAKİ — Tut-fırlat ağda (F03).**
-8. **Mini oyun çerçevesi ağda (F04)** → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
+7. 🔶 **Tut-fırlat ağda (F03, 2026-11-28):** `Scripts/Network/Fusion/Grab/`: `IGrabbable`, `PlayerGrab` (ağ durumu + host kararları,
+   GrabRules/ThrowMath/GrabTargeting kullanır), `GrabbableProp` (deneme kutuları), `GrabVisuals` (güç halkası, sersem yıldızları).
+   Tuş kuralı botlarla aynı: bas=tut, bırak, basılı tut=güç, bırak=fırlat; tutulan Tut/Zıpla ile 8 basışta kurtulur; 2,5 sn'de otomatik bırakma.
+   Bırakılan/kurtulan oyuncu tutanın ~2-3 m önüne düşer. Yalnızca KCC karakterinde (CharacterController karakteri hâlâ `SpikePusher`).
+   MCP ile tek kişilik modda (sahneye girdisiz ikinci karakter doğurarak) denendi: kutu ve oyuncu tut/fırlat, sersemleme, kurtulma, otomatik bırakma.
+   **Kalan:** gecikme dengelemeli tutma (`LagCompensation` + Hitbox), uç durumlar (karşılıklı tutma, duvara çarpma), 2-4 oyunculu ağ testi (👤 son testler).
+8. **⏭️ SIRADAKİ — Mini oyun çerçevesi ağda (F04).**
+   → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
 9. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
@@ -105,4 +111,7 @@ Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB 
 - Player 2, ana editörde açık olan sahneyi kopyalar ama MCP'nin sonradan yaptığı sahne değişikliklerini kaçırabilir. Test öncesi ana editörde
   DevLobby açık olmalı; Player 2 yanlış sahnedeyse kapatılıp açılır (MPPM penceresinde işaret kaldır/koy).
 - Ağ kodu `Kaos.Network` derlemesinde (`Scripts/Network/Fusion/`); Fusion'ın weave listesinde olmalı (`NetworkProjectConfig.fusion` → `AssembliesToWeave`).
+- `LobbyScreenTests.StartsInLobby...` (seçili düğme = Ready) Unity arka plandayken ara sıra düşer; tekrar çalıştırınca geçer (kararsız test).
+- MCP ile girdi denemesi: `ConnectionManager.InputRequested`'e geçici dinleyici eklenir; zamanlı basışlar `EditorApplication.update` ile verilir.
+  Konumlu ekran görüntüsü (`view_position`) editörü duraklatabilir; sonra `EditorApplication.isPaused = false`.
 - `PhotonAppSettings.asset` git'e girmez; yeni bilgisayarda Fusion Hub'a App ID yeniden girilir, Fixed Region `eu` yapılır.
