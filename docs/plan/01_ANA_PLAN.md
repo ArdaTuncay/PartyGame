@@ -34,7 +34,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 |---|---|---:|---:|---:|
 | **A Temel** | F00 Kurulum | 3 | %100 | 3,0 |
 | | F01 Photon Fusion (ağ) | 5 | %90 | 4,5 |
-| **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %75 | 3,0 |
+| **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %80 | 3,2 |
 | | F03 Tut-fırlat | 4 | %85 | 3,4 |
 | | F04 Maç çerçevesi | 5 | %90 | 4,5 |
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %85 | 2,6 |
@@ -58,7 +58,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
 | | **TOPLAM** | **100** | | **≈ %30** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,7 / 43 ≈ **%69** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri, tut-fırlat uç durumları).
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,9 / 43 ≈ **%70** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri, tut-fırlat uç durumları).
 - **Steam'de ticari yayına göre:** **≈ %30**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
@@ -132,12 +132,13 @@ Bitti (2026-11-24, `v0.0-faz00`).
 
 ### AŞAMA B — ÇEKİRDEK OYNANIŞ (ağırlık 13) → **M1**
 
-#### F02 Karakter hissi 🔶 %75 (4)
+#### F02 Karakter hissi 🔶 %80 (4)
 - **F02.1** ✅ KCC gövdesi, Cinemachine eğik kamera, `CharacterVisual` (öne eğilme)
 - **F02.2 His ayarı**
   - ☐ Test parkurunda 10 dk oyna → hız, ivme, kayganlık, zıplama yüksekliği ve havada kontrol sayılarını ayarla (👤 yorum)
   - ☐ 120 ms gecikmede his korunuyor mu
-  - ☐ Ayar değerlerini tek bir ScriptableObject'te topla, böylece kod değişmeden ayar yapılabilir
+  - ☑ Ayar değerleri ScriptableObject'lerde: `DefaultMovement` (hareket, zıplama, savrulma kilidi) ve `DefaultGrabThrow`
+    (tutma, fırlatma, taşıma yüksekliği, taşırken hız, kurtulma itişi); kod değişmeden Inspector'dan ayarlanır
 - **F02.3 Temizlik**
   - ☐ Kullanılmayan CharacterController karakterini ve `SpikePusher`'ı kaldır (F01.2 kararından sonra)
 

@@ -237,7 +237,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: bf58a1c704697c64d86e91ab18734492, type: 2}
   - {fileID: 2100000, guid: 4d5c749d6f7c644418d06c877f9f2cbf, type: 2}
   respawnBelowY: -10
-  knockbackControlLock: 0.35
+  _PlayerId: 0
 --- !u!114 &1799333497377967056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,9 +264,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Grab.PlayerGrab
   settings: {fileID: 11400000, guid: 44b7a859277afec4485ad83f6d75762d, type: 2}
-  carryHeight: 2.2
-  holdingSpeedFactor: 0.7
-  escapePush: {x: 6, y: 3}
   _Action: 0
 --- !u!1 &1925222528960216030
 GameObject:

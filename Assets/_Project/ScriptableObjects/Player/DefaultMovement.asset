@@ -22,3 +22,4 @@ MonoBehaviour:
   coyoteTime: 0.1
   jumpBufferTime: 0.1
   groundIgnoreAfterJump: 0.1
+  knockbackControlLock: 0.35

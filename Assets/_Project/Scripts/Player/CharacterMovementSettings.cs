@@ -40,6 +40,10 @@ namespace Kaos.Player
         [Tooltip("Zıpladıktan sonra yer kontrolünün yok sayıldığı süre (sn). Çift zıplamayı önler.")]
         [Min(0f)] [SerializeField] private float groundIgnoreAfterJump = 0.1f;
 
+        [Header("Savrulma")]
+        [Tooltip("İtildikten sonra girdinin yok sayıldığı süre (sn): oyuncu savrulmayı hemen iptal edemesin.")]
+        [Min(0f)] [SerializeField] private float knockbackControlLock = 0.35f;
+
         public float MaxSpeed => maxSpeed;
         public float Acceleration => acceleration;
         public float Deceleration => deceleration;
@@ -50,6 +54,7 @@ namespace Kaos.Player
         public float CoyoteTime => coyoteTime;
         public float JumpBufferTime => jumpBufferTime;
         public float GroundIgnoreAfterJump => groundIgnoreAfterJump;
+        public float KnockbackControlLock => knockbackControlLock;
 
         private void OnValidate()
         {

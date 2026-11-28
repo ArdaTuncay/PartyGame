@@ -21,3 +21,6 @@ MonoBehaviour:
   throwUpAngle: 35
   stunDuration: 1.2
   escapePresses: 8
+  carryHeight: 2.2
+  holdingSpeedFactor: 0.7
+  escapePush: {x: 6, y: 3}

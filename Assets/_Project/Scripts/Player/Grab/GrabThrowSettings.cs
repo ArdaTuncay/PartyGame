@@ -39,6 +39,16 @@ namespace Kaos.Player.Grab
         [Tooltip("Tutulan oyuncunun kurtulmak için yapması gereken tuş basışı sayısı.")]
         [Min(1)] [SerializeField] private int escapePresses = 8;
 
+        [Header("Taşıma ve kurtulma")]
+        [Tooltip("Tutulan şey tutanın ayağından bu kadar yukarıda taşınır (m).")]
+        [Min(0f)] [SerializeField] private float carryHeight = 2.2f;
+
+        [Tooltip("Birini/bir şeyi taşırken koşma hızı çarpanı.")]
+        [Range(0.1f, 1f)] [SerializeField] private float holdingSpeedFactor = 0.7f;
+
+        [Tooltip("Kurtulan ya da bırakılan oyuncuya verilen itiş: yatay ve yukarı (m/sn). Tutanın önüne yaklaşık 2 m düşer.")]
+        [SerializeField] private Vector2 escapePush = new Vector2(6f, 3f);
+
         public float GrabRadius => grabRadius;
         public float GrabMaxAngle => grabMaxAngle;
         public float MaxHoldTime => maxHoldTime;
@@ -48,6 +58,9 @@ namespace Kaos.Player.Grab
         public float ThrowUpAngle => throwUpAngle;
         public float StunDuration => stunDuration;
         public int EscapePresses => escapePresses;
+        public float CarryHeight => carryHeight;
+        public float HoldingSpeedFactor => holdingSpeedFactor;
+        public Vector2 EscapePush => escapePush;
 
         private void OnValidate()
         {

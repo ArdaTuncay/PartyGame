@@ -25,8 +25,6 @@ namespace Kaos.Network.Spike
         [Tooltip("Bu yüksekliğin altına düşen karakter doğduğu yere geri konur.")]
         [SerializeField] private float respawnBelowY = -10f;
 
-        [Tooltip("İtildikten sonra girdinin yok sayıldığı süre (sn): oyuncu savrulmayı hemen iptal edemesin.")]
-        [SerializeField] private float knockbackControlLock = 0.35f;
 
         [Networked] private NetworkButtons PreviousButtons { get; set; }
         [Networked] private float Yaw { get; set; }
@@ -230,7 +228,7 @@ namespace Kaos.Network.Spike
             HorizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
             SkipBlockCheck = true;
             PendingLift = Mathf.Max(0f, velocity.y);
-            KnockbackLock = TickTimer.CreateFromSeconds(Runner, knockbackControlLock);
+            KnockbackLock = TickTimer.CreateFromSeconds(Runner, movement.KnockbackControlLock);
         }
 
         private void ApplyPlayerColor()

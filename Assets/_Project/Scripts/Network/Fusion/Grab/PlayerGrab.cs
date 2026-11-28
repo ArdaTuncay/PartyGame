@@ -22,14 +22,6 @@ namespace Kaos.Network.Grab
 
         [SerializeField] private GrabThrowSettings settings;
 
-        [Tooltip("Tutulan şey tutanın ayağından bu kadar yukarıda taşınır (m).")]
-        [SerializeField] private float carryHeight = 2.2f;
-
-        [Tooltip("Birini/bir şeyi taşırken koşma hızı çarpanı.")]
-        [Range(0.1f, 1f)] [SerializeField] private float holdingSpeedFactor = 0.7f;
-
-        [Tooltip("Kurtulan ya da bırakılan oyuncuya verilen itiş: yatay ve yukarı (m/sn). Tutanın önüne yaklaşık 2 m düşer.")]
-        [SerializeField] private Vector2 escapePush = new Vector2(6f, 3f);
 
         [Networked] public CharacterAction Action { get; private set; }
         [Networked] private float ActionTimer { get; set; }
@@ -55,7 +47,7 @@ namespace Kaos.Network.Grab
             : 0f;
 
         /// <summary>Tutulan şeyin konacağı nokta (tutanın başının üstü).</summary>
-        public Vector3 CarryAnchor => FootPosition + Vector3.up * carryHeight;
+        public Vector3 CarryAnchor => FootPosition + Vector3.up * settings.CarryHeight;
 
         private Vector3 FootPosition => _kcc != null ? _kcc.Position : transform.position;
 
@@ -210,7 +202,7 @@ namespace Kaos.Network.Grab
             switch (Action)
             {
                 case CharacterAction.Holding:
-                    return new GrabStep { CanMove = true, CanJump = false, MoveScale = holdingSpeedFactor };
+                    return new GrabStep { CanMove = true, CanJump = false, MoveScale = settings.HoldingSpeedFactor };
                 case CharacterAction.Held:
                     var step = new GrabStep();
                     if (Partner != null && Partner.TryGetComponent(out PlayerGrab holder))
@@ -341,7 +333,7 @@ namespace Kaos.Network.Grab
 
         private void PushAwayFrom(PlayerGrab holder)
         {
-            _body?.ApplyKnockback(holder.transform.forward * escapePush.x + Vector3.up * escapePush.y);
+            _body?.ApplyKnockback(holder.transform.forward * settings.EscapePush.x + Vector3.up * settings.EscapePush.y);
         }
 
         private IGrabbable PartnerGrabbable()
