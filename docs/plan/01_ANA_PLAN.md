@@ -1,0 +1,436 @@
+# 01 — ANA PLAN: Yayına kadar tüm iş (KAOS)
+
+> **Hazırlanma:** 2026-11-28 · **Amaç:** Oyunu "çalışan prototip"ten **Steam'de binlerce oyuncuya satılan ürüne** taşıyan işlerin tamamı.
+> **Kural:** Proje bu plana sadık kalır. Bir iş plana yoksa önce buraya eklenir (proje sahibinin onayıyla), sonra yapılır.
+> **Diğer dosyalarla ilişki:**
+> - `OYUN_VIZYONU.md` → oyunun **ne** olduğu (değişmez kararlar).
+> - **Bu dosya** → yayına kadar **tüm kapsam**, katmanlar, ağırlıklar ve ilerleme yüzdesi.
+> - `DEVAM_PLANI.md` → **şu an** neredeyiz, sıradaki 3-5 adım.
+> - `F00`...`F23` dosyaları → her fazın ayrıntılı adımları (tıklama yolları, testler, sık hatalar). F14-F23 dosyaları o faza gelince yazılır.
+
+**İşaretler:** ✅ bitti · 🔶 kısmen · ⬜ başlanmadı · 👤 proje sahibinin işi · 💰 para gerektirir (önce onay) · ❓ karar bekliyor
+
+---
+
+## 0. Planın yapısı (4 katman)
+
+```
+AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) vardır
+ └─ FAZ (F00-F23)     → bir dal + bir etiket; kendi "bitti" tanımı ve ağırlığı vardır
+     └─ İŞ PAKETİ     → fazın içindeki konu (ör. F06.2 "Ağ sürümü")
+         └─ GÖREV     → tek oturumda bitebilen, test edilip commitlenen iş (☐ / ☑)
+```
+
+- **Faz numaraları değişmedi** (eski dallar, etiketler ve dosyalar bozulmasın diye). Yeni fazlar F14-F23 olarak eklendi;
+  **çalışma sırası numara sırası değil, Bölüm 2'deki sıradır** (ör. F14 "Kimlik" F11 "Görsel cila"dan önce gelir).
+- **Yüzde hesabı:** Her fazın bir **ağırlığı** var (toplam 100). Faz ilerlemesi = biten görev / toplam görev.
+  **Genel ilerleme = Σ (faz ağırlığı × faz ilerlemesi).** Bir faz bitince ya da büyük bir iş paketi kapanınca Bölüm 1 güncellenir.
+
+---
+
+## 1. İlerleme panosu (2026-11-28)
+
+| Aşama | Faz | Ağırlık | İlerleme | Katkı |
+|---|---|---:|---:|---:|
+| **A Temel** | F00 Kurulum | 3 | %100 | 3,0 |
+| | F01 Photon Fusion (ağ) | 5 | %90 | 4,5 |
+| **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %75 | 3,0 |
+| | F03 Tut-fırlat | 4 | %70 | 2,8 |
+| | F04 Maç çerçevesi | 5 | %75 | 3,8 |
+| **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
+| | F06 Çöken Zemin | 3 | %40 | 1,2 |
+| | F07 Sıcak Bomba | 3 | %40 | 1,2 |
+| | F08 Botlar | 4 | %50 | 2,0 |
+| **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
+| | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
+| **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
+| | F11 Görsel/ses cila | 8 | %0 | 0 |
+| | F12 Modüler karakter | 5 | %0 | 0 |
+| **F İçerik ve deneyim** | F15 Yeni mini oyunlar 🆕 | 10 | %0 | 0 |
+| | F16 İlerleme ve kayıt 🆕 | 4 | %0 | 0 |
+| | F17 Eğitim ve erişilebilirlik 🆕 | 3 | %0 | 0 |
+| | F18 Yerel oyun + Remote Play 🆕 | 3 | %5 | 0,2 |
+| **G Ticari hazırlık** | F19 Online altyapı ölçekleme 🆕 | 4 | %0 | 0 |
+| | F20 Steamworks entegrasyonu 🆕 | 3 | %0 | 0 |
+| | F21 Pazarlama ve topluluk 🆕 | 4 | %0 | 0 |
+| | F22 Hukuk, mali, ticari 🆕 | 2 | %0 | 0 |
+| **H Kalite ve yayın** | F13 Test, optimizasyon, yayın adayı | 6 | %0 | 0 |
+| | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
+| | **TOPLAM** | **100** | | **≈ %25** |
+
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 25,2 / 43 ≈ **%58**.
+- **Steam'de ticari yayına göre:** **≈ %25**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
+  yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
+
+---
+
+## 2. Çalışma sırası ve kilometre taşları
+
+```
+A Temel ─► B Çekirdek ─► C MVP içerik ─► D Kabuk ══► M2 MVP (iç alfa)
+                                                    │
+                     E Kimlik + görsel (F14→F11→F12) ══► M3 Görsel dilim ──► Steam sayfası açılır (F21 başlar)
+                                                    │
+         F İçerik (F15, F16, F17, F18) + G (F19, F20) ══► M4 Beta (içerik tamam) ──► M5 Demo / Next Fest
+                                                    │
+                                H Kalite (F13) ══► M6 Yayın adayı ══► M7 YAYIN ──► M8 Yayın sonrası (F23)
+Paralel izler: F22 Hukuk (M3'ten itibaren) · F21 Pazarlama (M3'ten itibaren, sürekli)
+```
+
+| Taş | Adı | Etiket | Hangi fazlar bitmiş olmalı | Çıkış kapısı (hepsi ✅ olmadan geçilmez) |
+|---|---|---|---|---|
+| **M1** | Ağ çekirdeği | `v0.4` | F00-F04 | 2-4 oyuncu, 120 ms gecikmede akıcı; tut-fırlat iki ekranda aynı; boş arenayla tam maç döngüsü; `main`'e birleşmiş |
+| **M2** | **MVP / iç alfa** | `v0.10` | F05-F10 | 3 mini oyun online + botlu, TR/EN, menüden finale gamepad ile; arkadaşla internet üzerinden 1 saat sorunsuz |
+| **M3** | Görsel dilim | `v0.12` | F14, F11, F12 | 3 mini oyun son görsel kalitede; oyunun adı/logosu belli; mağaza için ekran görüntüsü alınabilir |
+| **M4** | Beta (içerik tamam) | `v0.18` | F15-F19 | Yayındaki tüm mini oyunlar var; ilerleme, eğitim, erişilebilirlik, hızlı eşleşme çalışıyor |
+| **M5** | Demo / Next Fest | `v0.20-demo` | F20 + F13'ün demo kısmı | Steam demosu yayında; çökme oranı düşük; geri bildirim toplanıyor |
+| **M6** | Yayın adayı | `v1.0-rc1` | F13, F21, F22 | Kritik hata yok; 60 FPS; Steam incelemesi geçti; yasal metinler hazır |
+| **M7** | **YAYIN** | `v1.0` | — | Mağaza "Yayınla" düğmesi 👤 |
+| **M8** | Yayın sonrası | `v1.x` | F23 | İlk 30 günün yamaları, ilk içerik güncellemesi |
+
+---
+
+## 3. Açık kararlar (❓ proje sahibinin)
+
+Bunlar planın bazı kısımlarını değiştirir. Karar verilince `docs/kararlar/` altına tarihli kayıt yazılır.
+
+| # | Karar | Seçenekler / önerim | Ne zamana kadar | Etkilediği faz |
+|---|---|---|---|---|
+| K1 | **Gelir modeli** — ⏸️ **ERTELENDİ (2026-11-28, 👤):** "Öncelik oyunu tam profesyonel çıkarmak; yayında ne yapacağımız en son kararlaştırılır." Şimdilik vizyon geçerli: *ücretsiz + kozmetik*. Kod **iki yola da açık** kurulur: kozmetik kilidi `IUnlockProvider` arkasında, satış kodu F20.5'e kadar yazılmaz. Seçenekler: ücretsiz + kozmetik / ücretli + isteğe bağlı kozmetik | **F22 başında** (M6'dan önce; mali müşavir görüşmesiyle birlikte) | F16, F20.5, F22 |
+| K2 | Oyunun adı + karakter teması | Vizyon 14.1-14.2 | F14 başında | F12, F14, F21 |
+| K3 | Yayındaki mini oyun sayısı | Önerim **10-12** (3 tanesi tam satış için az) | F15 başında | F15 |
+| K4 | Kostümler nasıl kazanılır | Seviye ile / oyun içi para ile / satın alma ile (K1'e bağlı) | F16 başında | F12, F16 |
+| K5 | Yerel oyun yayından önce mi? | Önerim **evet**: Steam "Remote Play Together" ile tek kopya oyunu arkadaşlar internetten birlikte oynayabilir. Parti oyunları için büyük artı | F18 başında | F18 |
+| K6 | Ek diller | Yayında TR + EN; sonra DE, FR, ES, PT-BR, RU, ZH… (çeviri 💰) | F21 başında | F10, F21 |
+| K7 | Erken Erişim mi, tam yayın mı | Erken Erişim: daha erken gelir ve geri bildirim, ama ilk izlenim riski var | M4 | F21, F23 |
+| K8 | Steam Deck desteği | Önerim evet (gamepad zaten var) | F17 | F13, F17 |
+| K9 | Hızlı eşleşme (açık oda) | Önerim evet: oda kodu yalnızca arkadaş grupları için yeterli | F19 başında | F19 |
+| K10 | Çökme raporu ve analitik aracı | Gizliliğe uygun, ücretsiz katmanı olan bir araç (KVKK/GDPR uyumlu, oyuncu onaylı) | F19 | F19, F22 |
+| K11 | Toplam bütçe | Asset, ses, Steam 100 USD, Photon planı, çeviri, fragman, hukuk → Bölüm 6 | F14 | hepsi |
+
+---
+
+## 4. Tüm aşamalar, fazlar, iş paketleri ve görevler
+
+### AŞAMA A — TEMEL (ağırlık 8)
+
+#### F00 Kurulum ✅ (3)
+Bitti (2026-11-24, `v0.0-faz00`).
+
+#### F01 Photon Fusion — ağ 🔶 %90 (5)
+**Bitti tanımı:** 2-4 pencerede aynı odaya kodla girilir, herkes birbirini akıcı görür, host çıkınca herkes menüye döner.
+- **F01.1 Ağ temeli** ✅: oda kur/katıl (6 haneli kod), ağ girdisi, ağ karakteri, KCC + NetworkRigidbody (geçici karar), "Ayrıl" düğmesi.
+- **F01.2 Son testler** (👤 en sona bırakıldı)
+  - ☐ MPPM 2 oyuncu: KCC turu ve CharacterController turu, 120 ms + %1 kayıp
+  - ☐ 3-4 oyuncu; "Ayrıl" ağda; host çıkınca herkes menüye dönüyor
+  - ☐ Ağ fizik kararını "kesin" yap → deneme (`Spike`) kodunu kalıcı klasöre taşı → seçilmeyen yöntemi sil
+- **F01.3 Gerçek internet testi**
+  - ☐ Basit Windows build → arkadaşla farklı evlerden oda kur/katıl (👤)
+- **F01.4 Dal düzeni ve kapanış**
+  - ☐ Zincir dalların (`faz-01` → … → `faz-08` → `faz-01b-fusion`) `main`'e nasıl birleşeceğine karar (önerim: tek PR, sonra her faz için ayrı etiket)
+  - ☐ PR → `main`, etiket `v0.1-faz01` (👤 onay)
+
+### AŞAMA B — ÇEKİRDEK OYNANIŞ (ağırlık 13) → **M1**
+
+#### F02 Karakter hissi 🔶 %75 (4)
+- **F02.1** ✅ KCC gövdesi, Cinemachine eğik kamera, `CharacterVisual` (öne eğilme)
+- **F02.2 His ayarı**
+  - ☐ Test parkurunda 10 dk oyna → hız, ivme, kayganlık, zıplama yüksekliği ve havada kontrol sayılarını ayarla (👤 yorum)
+  - ☐ 120 ms gecikmede his korunuyor mu
+  - ☐ Ayar değerlerini tek bir ScriptableObject'te topla, böylece kod değişmeden ayar yapılabilir
+- **F02.3 Temizlik**
+  - ☐ Kullanılmayan CharacterController karakterini ve `SpikePusher`'ı kaldır (F01.2 kararından sonra)
+
+#### F03 Tut-fırlat 🔶 %70 (4)
+- **F03.1** ✅ `GrabbableProp`, oyuncu tut/fırlat/kurtul, uçuş, sersemleme, güç halkası
+- **F03.2 Gecikmeye dayanıklılık**
+  - ☐ Gecikme telafili tutma (`LagCompensation` + Hitbox): yüksek ping'deki oyuncu "tuttum sandım ama tutmadım" yaşamasın
+  - ☐ 2-4 oyunculu gecikme testi
+- **F03.3 Uç durumlar**
+  - ☐ İki oyuncu aynı anda birbirini tutarsa
+  - ☐ Tutulan oyuncu duvara/engele çarparsa
+  - ☐ Tutan oyuncu tutarken düşer ya da elenirse
+  - ☐ Tutulan oyuncu ring dışına taşınırsa
+  - ☐ Her durum için EditMode testi
+
+#### F04 Maç çerçevesi 🔶 %75 (5)
+- **F04.1** ✅ `MatchManager`, `MinigameBase`, Boş Arena, puanlama, final düellosu, bot girdisi, kopunca bot devralma
+- **F04.2 Ağ lobisi** (F04 Adım 7)
+  - ☐ Oda sahibi tur sayısını (5/10/15) ve bot zorluğunu seçer, isteğe bağlı botla doldurur; istekler host'a gider
+  - ☐ Herkes "Hazır" deyince maç başlar; `LobbyScreen` ağa bağlanır
+- **F04.3 Maç kuralları**
+  - ☐ Mini oyun rastgele seçilir; hepsi oynanmadan aynısı tekrar gelmez (3 oyun hazır olunca)
+  - ☐ Maç sürerken odaya katılımı kapat; oda doluysa (4) "oda dolu" mesajı
+  - ☐ Sürüm uyumsuzluğu: farklı sürümdeki oyuncular aynı odaya giremez
+- **F04.4 Testler** (👤 son testler)
+  - ☐ 2 oyunculu MPPM: kopunca bot devralma, host ayrılması
+
+### AŞAMA C — MVP İÇERİK (ağırlık 13)
+
+> **Her mini oyun için standart iş hattı (F15'te de aynı):** ① tasarım kartı → ② kurallar + EditMode testleri → ③ gri kutu harita →
+> ④ ağ sürümü → ⑤ bot beyni → ⑥ oyun testi + denge → ⑦ tanıtım metni (TR/EN) → ⑧ görsel (F11) → ⑨ ses (F11) → ⑩ önizleme sahnesini sil.
+
+#### F05 İtiş Ringi 🔶 %80 (3)
+- ✅ ①-⑤, elenme yazısı, izleyici Target Group
+- ☐ ⑥ Denge: ring küçülme hızı, tur süresi, ani ölüm (karar #2, 👤 oyna ve yorum yap)
+- ☐ ⑦ Tanıtım kartı metni · ☐ ⑩ `ItisRingi_Preview` ve yerel deneme sahnesini sil (testler yeni sahneye taşınır)
+
+#### F06 Çöken Zemin 🔶 %40 (3)
+- ✅ ① ② ③ (yerel), Kolay/Orta/Zor `FloorBot`
+- **F06.4 Ağ sürümü**
+  - ☐ Karo durumları ağda tek dizi olarak eşlenir (bant genişliği az olsun diye)
+  - ☐ `CokenZeminMinigame : MinigameBase`, ağ sahnesi, Build listesi, maç listesine ekleme
+  - ☐ Titreme → 1 sn → çökme herkeste aynı anda
+- ☐ **F06.5** `FloorBot`'u ağ karakterine bağla
+- ☐ **F06.6** Oyun testi: rakibi çökecek karoya fırlatma taktiği çalışıyor mu; tur süresi (karar #3); çok katlı olsun mu (❓)
+- ☐ ⑦ ⑩
+
+#### F07 Sıcak Bomba 🔶 %40 (3)
+- ✅ ① ② (yerel), `BombBot`
+- **F07.3** ☐ Küçük, engelli arena (gri kutu)
+- **F07.4 Ağ sürümü**
+  - ☐ Bomba ağ nesnesi; gizli süre yalnızca host'ta (hile yapılmasın)
+  - ☐ Aktarım: çarpma ve fırlatma; patlayınca eleme, yeni bomba, son kalan kazanır
+  - ☐ Yer tutucu "tik tak" sesi ve hızlanan kırmızı yanıp sönme
+- ☐ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ ⑦ ⑩
+
+#### F08 Botlar 🔶 %50 (4)
+- ✅ Zorluk seviyeleri, otomatik bot maçları, İtiş Ringi botu ağda
+- ☐ **F08.1** NavMesh pişirme (AI Navigation) ve engel dolaşma (Sıcak Bomba arenası için şart)
+- ☐ **F08.2** 3 oyun × 3 zorluk ayarı: Kolay yeni başlayana keyifli, Zor deneyimliyi zorlasın
+- ☐ **F08.3** Bot isimleri çeviri tablosundan; botlar insan gibi küçük hatalar yapsın (tepki gecikmesi)
+- ☐ **F08.4** 1 insan + 3 bot, 15 turluk tam maç sorunsuz
+
+### AŞAMA D — OYNANABİLİR KABUK (ağırlık 9) → **M2 MVP**
+
+#### F09 Arayüz 🔶 %10 (6)
+Bu fazda ekranlar **işlevsel** yapılır. Görsel kaplama F11.7'de gelir.
+- ☐ F09.1 Ekran yöneticisi (`UIScreenManager`: aç, kapat, geri), ortak düğme ve panel prefab'ları
+- ☐ F09.2 Türkçe destekli font (açık lisanslı; lisans `docs/lisanslar.md`'ye yazılır) + **sabit font atlası** (HATIRLATMALAR #6)
+- ☐ F09.3 Ana menü + Oda Kur / Katıl (geliştirici menüsünün yerine)
+- ☐ F09.4 Lobi: oyuncu kartları, oda kodunu kopyalama, sahip ayarları, hazır durumu
+- ☐ F09.5 Mini oyun tanıtımı + 3-2-1 · ☐ F09.6 Tur sonucu + skor tablosu animasyonları
+- ☐ F09.7 Final kürsüsü (konfeti) + Tekrar Oyna / Lobiye Dön
+- ☐ F09.8 İzleyici modu: oyuncular arasında geçiş, ortak görünüm
+- ☐ F09.9 Oyun içi HUD: isim/renk işaretleri, güç halkası, kalan süre
+- ☐ F09.10 Duraklatma menüsü (online'da oyun durmaz), "Odadan çık" onayı
+- ☐ F09.11 Hata ekranları: bağlantı koptu, oda bulunamadı, sürüm uyumsuz, oda dolu
+- ☐ F09.12 Fare kullanmadan, yalnızca gamepad ile menüden finale tam tur
+
+#### F10 Yerelleştirme + ayarlar 🔶 %15 (3)
+- ✅ Localization paketi ve TR/EN tablo iskeleti (Faz 0)
+- ☐ F10.1 Koda gömülü metin taraması → tablolara taşıma; Smart String'ler ("{place}. sıra")
+- ☐ F10.2 Dil seçimi + ilk açılışta sistem diline göre otomatik seçim
+- ☐ F10.3 Ayar kayıt sistemi (JSON, `persistentDataPath`)
+- ☐ F10.4 Ses (Genel/Müzik/Efekt) ve grafik (çözünürlük, tam ekran, V-Sync, kalite) ayarları
+- ☐ F10.5 Tuş atama (klavye ve gamepad ayrı, varsayılana dön)
+- ☐ F10.6 **MVP kontrolü:** iki dilde tam maç (1 insan + 3 bot; 4 insan MPPM) → etiket `v0.10` = **M2**
+
+### AŞAMA E — KİMLİK VE GÖRSEL (ağırlık 16) → **M3 Görsel dilim**
+
+#### F14 Kimlik, sanat yönü, asset planı 🆕 ⬜ (3)
+Görsel işe başlamadan önce "neyi, nereden, kaça" alacağımızı belirler. Böylece para ve zaman boşa gitmez.
+- **F14.1 Kimlik** (👤)
+  - ☐ Karakter teması (K2) ve oyunun adı
+  - ☐ Ad kontrolü: Steam'de aynı adda oyun var mı, marka sicilinde (TÜRKPATENT/EUIPO) kayıtlı mı, alan adı ve sosyal medya adları boş mu
+  - ☐ Logo: önce geçici, M3'te son hali (kendin / tasarımcı 💰)
+- **F14.2 Sanat yönü belgesi** (`docs/kararlar/sanat_yonu.md`)
+  - ☐ Renk paleti (pastel + doygun), oyuncu renkleri (renk körü dostu, bkz. F17), ışık, malzeme ("vinil oyuncak")
+  - ☐ Şekil dili, ölçek kuralları (karakter boyu, kapı/engel boyu), poligon ve doku bütçesi
+  - ☐ Hedef görüntü panosu (`docs/referans/`): yalnızca ilham, kopyalama yok
+- **F14.3 Asset stratejisi**
+  - ☐ Parça listesi: karakter gövdesi, kostüm parçaları, 3 harita dekoru, efektler, arayüz simgeleri, sesler, müzik
+  - ☐ Her parça için kaynak kararı: satın al (Asset Store 💰) / yaptır (tasarımcı 💰) / kendimiz yapalım
+  - ☐ Asset Store aday listesi: fiyat, lisans, **URP uyumu**, stile uyum. Tutarlı görünüm için olabildiğince **tek stil ailesinden** alınır
+  - ☐ **Lisans defteri** `docs/lisanslar.md`: her asset/font/ses için kaynak, lisans türü, fiyat, tarih. Ticari satışta şart
+  - ☐ Bütçe tablosu (K11) 👤 onayı → alımlar 👤 yapar
+
+#### F11 Görsel/ses cila ⬜ (8)
+Oynanış kodu değişmez; görsel katman ayrıdır.
+- **F11.1 Görüntü altyapısı**
+  - ☐ Toon shader (karakter + çevre), kenar çizgisi (renderer feature), post-processing profilleri
+  - ☐ `PC_RPAsset` Volume Profile düzeltmesi (HATIRLATMALAR #5)
+  - ☐ Işık ve ortam: gökyüzü, ışık pişirme, gölge kalitesi
+- **F11.2 Asset'leri yerleştirme**
+  - ☐ Satın alınan paketleri içe aktarma, URP'ye çevirme (`migrate-birp-to-urp`), ortak materyal
+  - ☐ 3 MVP haritası dekore edilir; çarpışma kutuları oynanış ölçülerini korur
+- **F11.3 Oyun hissi**
+  - ☐ Ekran sarsıntısı, vuruşta donma (yalnızca görsel), basılıp uzama (squash & stretch)
+  - ☐ Önemli anlarda görsel ağır çekim (`Time.timeScale` kullanılmaz, ağ bozulur)
+- **F11.4 Efektler:** ☐ toz, yıldız, patlama, konfeti, karo çatlama, elenme efekti (F05'ten devreden)
+- **F11.5 Animasyon:** ☐ koşma, zıplama, tutma, fırlatılma, sersemleme, kutlama, elenme (karakter modeline göre, F12 ile birlikte)
+- **F11.6 Ses**
+  - ☐ Audio Mixer (Master/Music/SFX) + F10 kaydırıcılarına bağlama
+  - ☐ Karakter, menü ve mini oyun sesleri; müzik (**yayıncılar için telif sorunu çıkarmayan** lisans)
+  - ☐ Ses dosyası optimizasyonu
+- **F11.7 Arayüz görsel kaplaması:** ☐ F09 ekranlarına oyunun stili (paneller, simgeler, geçiş animasyonları, menü arka planı)
+- **F11.8 Kontrol:** ☐ 60 FPS korunuyor · ☐ 👤 "vizyondaki tarza yakın" onayı
+
+#### F12 Modüler karakter ⬜ (5)
+- ☐ F12.1 Model kuralları (ölçek, pivot, iskelet, bağlantı noktaları)
+- ☐ F12.2 Veri yapıları (`CosmeticItem`, `CosmeticCatalog`, `CharacterLoadout`)
+- ☐ F12.3 Takma sistemi (`CharacterAppearance`; kozmetikte çarpışma kutusu yasak)
+- ☐ F12.4 Yüz ifadeleri (normal, mutlu, şaşkın, kızgın, sersem, elenmiş) → oyun olaylarına bağlı
+- ☐ F12.5 Ağda eşleme + geç katılım testi
+- ☐ F12.6 Lobide kostüm/renk seçimi + önizleme + yerel kayıt
+- ☐ F12.7 Kilit altyapısı (`IUnlockProvider`, K4'e göre)
+- ☐ F12.8 Yayın için başlangıç kostüm seti (ör. slot başına 4-6 parça) → **M3**
+
+### AŞAMA F — İÇERİK VE OYUNCU DENEYİMİ (ağırlık 20) → **M4 Beta**
+
+#### F15 Yeni mini oyunlar 🆕 ⬜ (10)
+Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 kararına göre toplam 10-12 mini oyun.
+- **F15.1 Çerçeveyi genişletme**
+  - ☐ Elemeli olmayan, **puanlı** mini oyun desteği (ör. "en çok renk kapan kazanır")
+  - ☐ Oyuncu sayısına uygunluk (bazı oyunlar 2 kişide çalışmaz) ve seçim ağırlığı
+  - ☐ Lobide mini oyun listesi ayarı: hepsi / seçilenler
+- **F15.2 Aday havuzu** (vizyon 7.4): Renk Kapma, Dönen Çubuk, Kral Tepesi, Yumurta Kapma, Mayın Tarlası, Yarış Parkuru, Hazine Kapma, Buz Pisti
+  - ☐ Her aday için tasarım kartı (amaç, kural, sıralama, tut-fırlat nasıl kullanılıyor, harita) → 👤 seçer
+  - ☐ Çeşitlilik kontrolü: eleme / puan / yarış / hayatta kalma türleri dengeli mi
+- **F15.3-F15.11 Her yeni mini oyun = bir iş paketi**, standart iş hattıyla (①-⑩, Aşama C başı)
+- **F15.12** İtiş Ringi'ne dönen engeller (vizyon 7.3 "Ek")
+- **F15.13** Tüm oyunların birlikte dengesi: tur süreleri benzer mi, herhangi bir oyun hep aynı kişiyi mi kazandırıyor
+
+#### F16 İlerleme ve kayıt 🆕 ⬜ (4)
+- ☐ F16.1 Oyuncu profili + kayıt dosyası (sürüm numaralı; güncellemede bozulmaz)
+- ☐ F16.2 Seviye/XP: maç oynadıkça kazanılır (yalnızca görünüş açar, avantaj vermez)
+- ☐ F16.3 Kostüm açma (K4'e göre seviye / oyun içi para / satın alma)
+- ☐ F16.4 Kişisel istatistikler (oynanan maç, galibiyet, en iyi mini oyun)
+- ☐ F16.5 Steam Cloud ile yedekleme (F20 ile birlikte)
+
+#### F17 Eğitim ve erişilebilirlik 🆕 ⬜ (3)
+- ☐ F17.1 İlk açılışta kısa antrenman sahnesi: koş, zıpla, tut, fırlat, kurtul
+- ☐ F17.2 Kontrol simgeleri cihaza göre değişir (klavye / Xbox / PlayStation)
+- ☐ F17.3 Renk körü dostu oyuncu renkleri + renge ek olarak şekil/desen işaretleri
+- ☐ F17.4 Ekran sarsıntısı ve yanıp sönme azaltma ayarı (ışığa duyarlılık), yazı boyutu
+- ☐ F17.5 AFK uyarısı (hareketsiz oyuncu) · ☐ F17.6 Steam Deck uyumu (K8): okunabilir yazı, performans
+
+#### F18 Yerel oyun + Remote Play Together 🆕 🔶 %5 (3)
+- ✅ Girdi baştan oyuncu başına kuruldu
+- ☐ F18.1 Aynı bilgisayarda 2-4 gamepad: cihaz → oyuncu eşleme, "katılmak için A'ya bas"
+- ☐ F18.2 Yerel maç (Fusion Single modunda birden çok yerel oyuncu)
+- ☐ F18.3 Karışık maç (yerel + online) yapılacak mı (❓)
+- ☐ F18.4 Steam Remote Play Together testi (F20'den sonra)
+
+### AŞAMA G — TİCARİ HAZIRLIK (ağırlık 13)
+
+#### F19 Online altyapı ölçekleme 🆕 ⬜ (4)
+Binlerce oyuncu = arkadaşı olmayanlar da oynayabilmeli, sistem kalabalığı kaldırabilmeli.
+- **F19.1 Eşleşme**
+  - ☐ Hızlı oyun: açık odalara otomatik katılma, bulunamazsa oda kurup botlarla başlatma (K9)
+  - ☐ Bölge: tek `eu` yerine en yakın bölge / bölge seçimi
+  - ☐ Oda sahibi oyuncu atabilir; oyuncu adı küfür filtresi
+- **F19.2 Bağlantı dayanıklılığı**
+  - ☐ Kopan oyuncu aynı maça geri dönebilir (bot ona yerini bırakır)
+  - ☐ Host göçü kararı (HATIRLATMALAR #4): host çıkınca maç bitmesin mi
+- **F19.3 Kapasite ve maliyet** 💰
+  - ☐ Photon CCU hesabı (aynı anda bağlı oyuncu): ücretsiz 100 CCU binlerce oyuncuya yetmez; güncel fiyatlar o gün doğrulanır
+  - ☐ Bant genişliği ölçümü (oyuncu başına saatte kaç MB) → aylık maliyet tahmini
+- **F19.4 Gözlem** (K10)
+  - ☐ Çökme raporlama: hata olunca otomatik rapor gelir
+  - ☐ Anonim, izinli analitik: hangi mini oyun ne kadar oynanıyor, maçlar nerede bırakılıyor
+- **F19.5 Güvenlik:** ☐ host yetkisinin kötüye kullanımı sınırlı (kozmetikler/ilerleme host'tan gelmez) · ☐ App ID'nin build'de korunması
+
+#### F20 Steamworks entegrasyonu 🆕 ⬜ (3)
+(Eski F13 adım 6-7 buraya taşındı.)
+- ☐ F20.1 Kütüphane seçimi (Steamworks.NET / Facepunch, gerekçeli karar kaydı) + başlatma + overlay
+- ☐ F20.2 Arkadaş daveti → Photon odasına doğrudan katılma; Rich Presence ("Lobide", "Çöken Zemin oynuyor")
+- ☐ F20.3 Başarımlar: 20-30 başarımlık liste tasarımı + kodlama
+- ☐ F20.4 Steam Cloud (F16), Steam Input (gamepad'ler), Steam adı → oyuncu adı
+- ☐ F20.5 Mağaza içi kozmetik (yalnızca K1 kozmetik satışı içerirse) 💰
+- ☐ F20.6 Steam dalları (`beta`, `demo`) ve yükleme betiği
+
+#### F21 Pazarlama ve topluluk 🆕 ⬜ (4) — M3'ten itibaren paralel
+Steam'de görünürlük **istek listesine (wishlist)** bağlıdır. Sayfa yayından aylar önce açılmalıdır.
+- **F21.1 Steam mağaza sayfası** ("Yakında")
+  - ☐ Kapsül görselleri (tüm boyutlar), logo, ekran görüntüleri, kısa ve uzun açıklama (TR/EN), etiketler
+  - ☐ Fragman (30-60 sn, ilk 5 saniyede kaos ve gülme anı) 💰 isteğe bağlı
+  - ☐ Steam Direct ücreti (100 USD) ve Steamworks hesabı 💰 👤
+- **F21.2 Topluluk**
+  - ☐ Discord sunucusu, oyunun sosyal medya hesapları
+  - ☐ Düzenli kısa klipler (komik fırlatma anları; parti oyunları kısa videoda iyi yayılır)
+- **F21.3 Yayıncılar ve basın:** ☐ basın kiti · ☐ yayıncı/YouTuber listesi · ☐ anahtar dağıtımı
+- **F21.4 Demo ve festival:** ☐ 2-3 mini oyunluk demo · ☐ Steam Next Fest başvurusu (M5)
+- **F21.5 Yayın takvimi:** ☐ duyuru tarihleri, yayın günü, ilk indirim
+- **F21.6 Ek diller** (K6) 💰
+
+#### F22 Hukuk, mali, ticari 🆕 ⬜ (2) — M3'ten itibaren paralel
+- ☐ F22.1 Mali müşavir: şirket/şahıs kaydı, Steam gelirinin vergilendirmesi, Steamworks vergi formu (vizyon 13) 👤
+- ☐ F22.2 Fiyat ve bölgesel fiyatlandırma (K1)
+- ☐ F22.3 Son kullanıcı sözleşmesi (EULA) + gizlilik politikası (KVKK/GDPR; analitik ve çökme raporu varsa şart)
+- ☐ F22.4 Lisans denetimi: `docs/lisanslar.md` eksiksiz mi; font, müzik, asset ticari kullanıma uygun mu
+- ☐ F22.5 Steam içerik/yaş anketi; marka tescili kararı (K2 sonrası)
+- ☐ F22.6 Unity lisans koşulu: Unity Personal'ın gelir sınırı o gün kontrol edilir
+
+### AŞAMA H — KALİTE VE YAYIN (ağırlık 8) → **M5, M6, M7, M8**
+
+#### F13 Test, optimizasyon, yayın adayı ⬜ (6)
+- **F13.1 Teknik borç**
+  - ☐ **Unity yamasını yükselt** (HATIRLATMALAR #1, güvenlik; yayın build'inden önce şart) 👤 onay, ~10-15 GB
+  - ☐ Kullanılmayan deneme kodu, sahne ve asset temizliği
+- **F13.2 Test**
+  - ☐ Test matrisi: tüm mini oyunlar × 2/3/4 oyuncu × bot zorlukları × iki dil × klavye/gamepad
+  - ☐ Otomatik testleri genişletme (EditMode + PlayMode)
+  - ☐ Hata takibi: GitHub Issues etiketleri (`hata`, `kritik`, `his`)
+- **F13.3 Performans**
+  - ☐ Hedef: orta seviye PC'de 60 FPS, 4 oyuncu, 150 ms gecikmede oynanabilir
+  - ☐ Bellek ve uzun oturum (2 saat oyunda yavaşlama olmuyor) · ☐ en düşük sistem gereksinimi ölçümü
+- **F13.4 Oyun testleri**
+  - ☐ Kapalı alfa (arkadaş grubu, M2 sonrası) → geri bildirim → Issues
+  - ☐ Steam Playtest / açık beta (M4 sonrası)
+- **F13.5 Build:** ☐ Windows IL2CPP build profili, sürüm numarası, simge, açılış ekranı
+- **F13.6 Yayın adayı:** ☐ Steam build ve mağaza incelemesi (birkaç gün sürer) → `v1.0-rc1` = **M6**
+
+#### F23 Yayın günü ve sonrası 🆕 ⬜ (2)
+- ☐ F23.1 Yayın günü kontrol listesi (build, mağaza, fiyat, Discord duyurusu, sosyal medya)
+- ☐ F23.2 Hızlı yama süreci: kritik hata 24-48 saatte düzeltilir
+- ☐ F23.3 Oyuncu incelemelerine yanıt, Discord desteği
+- ☐ F23.4 Yayın sonrası yol haritası: yeni mini oyunlar, sezonluk kostümler, etkinlikler, indirim takvimi
+- ☐ F23.5 Metrik takibi: satış, iade oranı, eşzamanlı oyuncu, ortalama oyun süresi
+
+---
+
+## 5. Her fazda tekrarlanan işler (kalite kuralları)
+
+| Kural | Ne demek |
+|---|---|
+| Test | Her görevden sonra derleme temiz, EditMode/PlayMode testleri geçiyor, MCP ile Play denemesi |
+| Commit | Her çalışan görevden sonra commit önerisi (👤 onay); faz sonunda PR + etiket |
+| Metin | Oyuncunun gördüğü her yazı çeviri tablosundan gelir |
+| Lisans | Projeye giren her dış dosya `docs/lisanslar.md`'ye yazılır |
+| Performans | Yeni içerik 60 FPS bütçesini aşmamalı |
+| Görsel/kod ayrımı | Görsel değişince oynanış kodu değişmez |
+| Plan güncelleme | Görev bitince ☐ → ☑; faz ilerleyince Bölüm 1; sıradaki adım `DEVAM_PLANI.md` |
+| İndirme/para | Her indirme ve ödeme önce 👤 onayı |
+
+---
+
+## 6. Bütçe kalemleri (💰, tutarlar F14'te netleşir)
+
+| Kalem | Zorunlu mu | Not |
+|---|---|---|
+| Steam Direct ücreti | Evet | Uygulama başına 100 USD (demo ayrı ücretsiz) |
+| Photon ücretli plan | Yayında evet | Ücretsiz 100 CCU geliştirme ve küçük testlere yeter |
+| 3D karakter/harita asset'leri | Büyük olasılıkla | Asset Store paketleri ya da tasarımcı |
+| Ses efekti ve müzik | Evet (ücretsiz kaynak da olabilir) | Ticari ve yayıncı dostu lisans |
+| Logo / kapsül görselleri | Önerilir | Mağaza sayfası satışı doğrudan etkiler |
+| Fragman | İsteğe bağlı | Kendimiz de yapabiliriz |
+| Çeviri (ek diller) | İsteğe bağlı | K6 |
+| Mali müşavir / hukuk | Evet | Vizyon Bölüm 13 |
+
+---
+
+## 7. Kalan iş tahmini
+
+Haftada 20+ saat ve oturum başına birkaç saat varsayımıyla, kaba tahmin:
+
+| Aşama | Kalan oturum |
+|---|---|
+| A-B (M1'e kadar) | 4-6 |
+| C-D (M2 MVP'ye kadar) | 14-20 |
+| E (M3) | 12-18 |
+| F (M4) | 25-40 (yeni mini oyun başına 2-4 oturum) |
+| G (paralel) | 10-15 |
+| H (yayına kadar) | 8-12 |
+
+Bu tahmin her kilometre taşında yeniden yapılır. En büyük belirsizlik mini oyun sayısı (K3) ve asset kaynağıdır (F14).

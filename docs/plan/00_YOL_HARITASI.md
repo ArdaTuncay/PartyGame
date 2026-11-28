@@ -4,6 +4,7 @@
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
 > Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-27 (Fusion kuruldu, oda kur/katıl çalışıyor) · Durum: **Faz 1'in ağ adımları sürüyor**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
+> **2026-11-28: Yayına kadar ana plan → [01_ANA_PLAN.md](01_ANA_PLAN.md)** (aşamalar A-H, kilometre taşları M1-M8, yeni fazlar F14-F23, yüzde hesabı). Bu dosyadaki tablo F00-F13 içindir.
 > **Nerede kaldık? Sırada ne var?** → [DEVAM_PLANI.md](DEVAM_PLANI.md) (2026-11-27'den beri tek kaynak; `GUNCEL_DURUM.md` donduruldu).
 > **Öncelik (2026-11-25 kararı):** önce oynanış mantığı; arayüz ve güzelleştirme oynanış oturduktan sonra → [docs/kararlar/2026-11-25_oncelik_oynanis.md](../kararlar/2026-11-25_oncelik_oynanis.md)
 > **2026-11-24'ten beri indirmesiz çalışılıyor:** ne yapıldı / ne bekliyor → [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md) (en güncel hâli en son faz dalında)

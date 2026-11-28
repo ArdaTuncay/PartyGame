@@ -2,6 +2,7 @@
 
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.
+> **Yayına kadar tüm kapsam, katmanlar ve ilerleme yüzdesi:** [01_ANA_PLAN.md](01_ANA_PLAN.md) (2026-11-28; yeni fazlar F14-F23).
 > `GUNCEL_DURUM.md` ve `INDIRMESIZ_CALISMA.md` donduruldu; 2026-11-27'ye kadarki ayrıntılı geçmiş oradadır.
 
 **İşaretler:** ✅ bitti · 🔶 kısmen (ağsız mantık hazır, ağ/karakter tarafı eksik) · ⬜ başlanmadı · 👤 proje sahibinin işi
