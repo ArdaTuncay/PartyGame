@@ -36,7 +36,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
 | 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · lobi isteklerinin host'a gitmesi (Adım 7) |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme + "Elendin — X. sıra" + izleyici Target Group ✅ · bot beyni ✅ · elenme efekti (Faz 11) · oyun testi + denge (karar #2, 👤) · önizlemeyi silme |
-| 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
+| 6 Çöken Zemin | 🔶 | Ağ sürümü ✅ (karo dizisi, `CokenZeminMinigame`, sahne, Build + maç listesi) · FloorBot ağda ✅ · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3, 👤) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Bomba ağ nesnesi (gizli süre yalnızca host'ta) · `SicakBombaMinigame` · oyun testi · önizlemeyi silme |
 | 8 Botlar | 🔶 | Bot beyni → ağ karakteri ✅ (İtiş Ringi) · Çöken Zemin/Sıcak Bomba botlarını bağlama · NavMesh ve engel dolaşma · kopunca bot devralma · gerçek karakterle bot ayarı |
 | 9 Arayüz | ⬜ | Ana menü, lobi, tanıtım, sonuç, skor, final, izleyici ekranları (geçici ekranların yerine) |
@@ -102,10 +102,14 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
     Elenen oyuncu "Elendin — X. sıra" görür (`match.eliminated`, `MinigameBase.AnnounceElimination`, aynı adımda düşenler aynı sıra);
     kamerası ayakta kalanları izleyen `SpectatorTargetGroup`'a geçer. MCP testi (tek kişilik): 3. sıra yazısı ve sonuç aynı, kamera 2 kişilik
     gruba geçti, sonraki turda kendi karakterine döndü. Bot devralma 2 oyuncu gerektirir → son testler.
-12. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
+12. ✅ **Çöken Zemin ağda (F06.4-F06.5, 2026-11-28):** `CokenZeminMinigame` (CokenZeminRules + TileFloor; karo başına titreme tick'i
+    tek `[Networked]` dizide, istemci kendi ızgarasını bundan kurar). Sahne ağ sahnesine çevrildi, eski hâli `CokenZemin_Preview`
+    (TileFloorTests oraya bakar). Maç listesinde artık İtiş Ringi + Çöken Zemin. Botlar `FloorBot`. MCP testi (tek kişilik, Orta):
+    karolar çöküyor, botlar alt kata düşüp devam ediyor, hareketsiz kalan ben 3. oldum, sıralama doğru, izleyici kamerası çalıştı.
+13. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
     Çöken Zemin (F06) ya da Sıcak Bomba (F07) ağ sürümü (FloorBot/BombBot hazır).
    → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-13. **MVP ekranları (F09-F10).**
+14. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 

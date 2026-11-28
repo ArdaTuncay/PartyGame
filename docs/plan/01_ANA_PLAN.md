@@ -38,9 +38,9 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F03 Tut-fırlat | 4 | %70 | 2,8 |
 | | F04 Maç çerçevesi | 5 | %75 | 3,8 |
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
-| | F06 Çöken Zemin | 3 | %40 | 1,2 |
+| | F06 Çöken Zemin | 3 | %75 | 2,3 |
 | | F07 Sıcak Bomba | 3 | %40 | 1,2 |
-| | F08 Botlar | 4 | %50 | 2,0 |
+| | F08 Botlar | 4 | %55 | 2,2 |
 | **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
 | | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
 | **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
@@ -56,10 +56,10 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F22 Hukuk, mali, ticari 🆕 | 2 | %0 | 0 |
 | **H Kalite ve yayın** | F13 Test, optimizasyon, yayın adayı | 6 | %0 | 0 |
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
-| | **TOPLAM** | **100** | | **≈ %25** |
+| | **TOPLAM** | **100** | | **≈ %26** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 25,2 / 43 ≈ **%58**.
-- **Steam'de ticari yayına göre:** **≈ %25**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 26,5 / 43 ≈ **%62** (2026-11-28: F06 ağ sürümü ve bot bağlantısı bitti).
+- **Steam'de ticari yayına göre:** **≈ %26**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
 ---
@@ -175,13 +175,13 @@ Bitti (2026-11-24, `v0.0-faz00`).
 - ☐ ⑥ Denge: ring küçülme hızı, tur süresi, ani ölüm (karar #2, 👤 oyna ve yorum yap)
 - ☐ ⑦ Tanıtım kartı metni · ☐ ⑩ `ItisRingi_Preview` ve yerel deneme sahnesini sil (testler yeni sahneye taşınır)
 
-#### F06 Çöken Zemin 🔶 %40 (3)
+#### F06 Çöken Zemin 🔶 %75 (3)
 - ✅ ① ② ③ (yerel), Kolay/Orta/Zor `FloorBot`
 - **F06.4 Ağ sürümü**
-  - ☐ Karo durumları ağda tek dizi olarak eşlenir (bant genişliği az olsun diye)
-  - ☐ `CokenZeminMinigame : MinigameBase`, ağ sahnesi, Build listesi, maç listesine ekleme
-  - ☐ Titreme → 1 sn → çökme herkeste aynı anda
-- ☐ **F06.5** `FloorBot`'u ağ karakterine bağla
+  - ☑ Karo durumları ağda tek dizi olarak eşlenir (karo başına titreme tick'i, `[Networked] NetworkArray<int>`)
+  - ☑ `CokenZeminMinigame : MinigameBase`, ağ sahnesi, Build listesi, maç listesine ekleme (eski sahne testler için `CokenZemin_Preview`)
+  - ☑ Titreme → 1 sn → çökme herkeste aynı anda (tick'ten hesaplanır; tek kişilik MCP testi geçti, 2 oyunculu test son testlerde 👤)
+- ☑ **F06.5** `FloorBot`'u ağ karakterine bağla (üst kattan düşen alt katta devam ediyor, en alttan düşen eleniyor)
 - ☐ **F06.6** Oyun testi: rakibi çökecek karoya fırlatma taktiği çalışıyor mu; tur süresi (karar #3); çok katlı olsun mu (❓)
 - ☐ ⑦ ⑩
 
@@ -195,7 +195,7 @@ Bitti (2026-11-24, `v0.0-faz00`).
 - ☐ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ ⑦ ⑩
 
 #### F08 Botlar 🔶 %50 (4)
-- ✅ Zorluk seviyeleri, otomatik bot maçları, İtiş Ringi botu ağda
+- ✅ Zorluk seviyeleri, otomatik bot maçları, İtiş Ringi ve Çöken Zemin botları ağda
 - ☐ **F08.1** NavMesh pişirme (AI Navigation) ve engel dolaşma (Sıcak Bomba arenası için şart)
 - ☐ **F08.2** 3 oyun × 3 zorluk ayarı: Kolay yeni başlayana keyifli, Zor deneyimliyi zorlasın
 - ☐ **F08.3** Bot isimleri çeviri tablosundan; botlar insan gibi küçük hatalar yapsın (tepki gecikmesi)

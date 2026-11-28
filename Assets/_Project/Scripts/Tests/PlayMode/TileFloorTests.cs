@@ -14,7 +14,7 @@ namespace Kaos.Tests.PlayMode
     /// </summary>
     public sealed class TileFloorTests
     {
-        private const string ScenePath = "Assets/_Project/Scenes/Minigames/CokenZemin.unity";
+        private const string ScenePath = "Assets/_Project/Scenes/Minigames/CokenZemin_Preview.unity";
 
         private TileFloor _floor;
         private TileGrid _grid;
