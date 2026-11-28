@@ -32,13 +32,41 @@ namespace Kaos.Tests.PlayMode
             Assert.Ignore("Bu test sahneyi editör yoluyla açar; yalnızca editörde çalışır.");
 #endif
             yield return LocalizationSettings.InitializationOperation;
-            yield return null; // DevLobbyMenu.Start() çalışsın
+
+            // Sahnedeki gerçek bağlantı parçalarını kapat: bu testler menüyü ağsız denetler ve internete çıkmamalı
+            // (yoksa "Oda Kur" gerçek Photon odası açar, arkada kalan bağlantı sonraki testleri bozar).
+            RemoveNetworkComponents();
+            yield return null; // DevLobbyMenu.Start() çalışsın, silinenler gitsin
 
             _menu = Object.FindFirstObjectByType<DevLobbyMenu>();
             Assert.That(_menu, Is.Not.Null, "Sahnede DevLobbyMenu yok");
             _hostButton = GameObject.Find("HostButton").GetComponent<UnityEngine.UI.Button>();
             _joinButton = GameObject.Find("JoinButton").GetComponent<UnityEngine.UI.Button>();
             _codeInput = GameObject.Find("CodeInput").GetComponent<TMP_InputField>();
+        }
+
+        [TearDown]
+        public void CleanUp()
+        {
+            // ConnectionManager sahneler arası yaşar (DontDestroyOnLoad); sonraki testlere kalmasın.
+            RemoveNetworkComponents();
+        }
+
+        // Test derlemesi Fusion'a bağlı değil; ağ bileşenleri tür adıyla bulunur.
+        private static readonly string[] NetworkComponentNames = { "DevLobbyConnector", "ConnectionManager" };
+
+        private static void RemoveNetworkComponents()
+        {
+            foreach (MonoBehaviour behaviour in Object.FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+            {
+                if (System.Array.IndexOf(NetworkComponentNames, behaviour.GetType().Name) < 0)
+                {
+                    continue;
+                }
+
+                behaviour.enabled = false; // OnDisable hemen çalışır: menü olaylarından ayrılır
+                Object.Destroy(behaviour.GetType().Name == "ConnectionManager" ? (Object)behaviour.gameObject : behaviour);
+            }
         }
 
         [UnityTest]

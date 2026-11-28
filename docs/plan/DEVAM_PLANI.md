@@ -30,7 +30,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | Faz | Durum | Kalan işler (sırayla) |
 |---|---|---|
 | 0 Kurulum | ✅ | — |
-| 1 Photon Fusion | 🔶 | Adım 7 ağ girdisi (`NetworkInputData`, `OnInput`) · Adım 8 ağ karakteri + `PlayerSpawner` (doğma noktaları, renkler) · Adım 9 ağ fizik denemesi (Physics Addon vs KCC) → karar kaydı · Tick hızı 60 · Adım 10 2-4 oyuncu senkron + 120 ms gecikme testi · "Ayrıl" düğmesi · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
+| 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi + yer algılayıcı (SphereCast) · Cinemachine eğik kamera (paket kurulu) · `CharacterVisual`'ı gerçek karaktere takma · test parkurunda 10 dk oynayıp ayar · 120 ms testi |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ağ nesnesi · gecikme telafili oyuncu tutma · fırlatma uçuşu + sersemleme yıldızları · güç halkası görseli · uç durumların ağ sırası · gecikme testi |
 | 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` (NetworkBehaviour) + `EmptyArena` sahnesi · `MatchManager` ağ sarmalayıcısı · sahneler arası karakter taşıma kararı · lobi isteklerinin host'a gitmesi · bot girdisini host'ta karaktere bağlama · kopunca bot devralma |
@@ -56,17 +56,29 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    Not: Unity penceresi odakta değilken klavye oyuna gitmez; MCP testlerinde girdi doğrudan ağ girdisine verildi.
    - ✅ 2 oyunculu ağ testi (2026-11-27): Player 2 kodla katıldı, iki yönde akıcı hareket, kapsüller çarpışıyor, tuşlara anında tepki.
    - ✅ Renk/doğma sırası düzeltildi (`PlayerSlot`: Fusion oyuncu numarası 1'den başlıyor).
-3. **⏭️ SIRADAKİ — Ağ fizik denemesi (F01 Adım 9):** Simple KCC 2.1.1 kuruldu. Şu anki yöntem (Unity CharacterController +
-   NetworkCharacterController) ile Simple KCC'yi karşılaştır; itme/fırlatma için Physics Addon (NetworkRigidbody3D) ile bomba/kutu dene.
-   Eski metin: küçük deneme sahnesinde iki yöntem, 1 saat sınırı → `docs/kararlar/` kaydı. Gerekirse 👤'e sorulur.
-4. **Senkron testi (F01 Adım 10):** MPPM ile 2-4 oyuncu, 120 ms gecikme simülasyonu. 👤 Player 2 penceresinden oynar.
-5. **Faz 1'i kapat:** "Ayrıl" düğmesi, plan güncellemesi, PR → `main`, etiket `v0.1-faz01`. (👤 push/PR onayı)
-6. **Kamera ve his (F02):** Cinemachine eğik kamera, görsel esneme, parkurda ayar. 👤 "10 dk oyna" geri bildirimi.
+3. ✅ **Ağ fizik denemesi (F01 Adım 9) — GEÇİCİ KARAR (2026-11-28):** oyuncu = **Simple KCC** (`Spike/PlayerCharacterKcc`),
+   nesneler = **NetworkRigidbody** (Physics Addon 2.1; runner'da `RunnerSimulatePhysics`). Kayıt: `docs/kararlar/2026-11-28_ag_fizik_yontemi.md`.
+   Tek kişilik modda iki yöntem de denendi (savrulma 4,08 m ikisinde aynı, kutu itme çalışıyor); 2 oyunculu bağlantı 👤 "başarılı".
+   `E` = deneme itişi (`SpikePusher`). `PlayerSpawner > useKccPrefab` açık; host Sandbox'a 4 deneme kutusu doğurur.
+   - ✅ "Ayrıl" düğmesi (`LeaveRoomOverlay` prefab'ı Sandbox'ta, `LeaveRoomButton`), tek kişilik modda menüye dönüş denendi.
+   - ✅ `DevLobbyMenuTests` artık gerçek Photon bağlantısı açmıyor (eskiden açıyordu ve 4 PlayMode testini bozuyordu). PlayMode 37/37.
+   - Tick hızı: Fusion varsayılanı 64/sn (60 seçeneği yok) — böyle kalıyor.
+4. **👤 ERTELENDİ → "Son testler" (aşağıda Bölüm 3b):** 👤 elle testleri en sona bıraktı.
+5. **Faz 1'i kapat:** plan güncellemesi, PR → `main`, etiket `v0.1-faz01`. (👤 push/PR onayı; son testlerden sonra)
+6. **⏭️ SIRADAKİ — Kamera ve his (F02):** Cinemachine eğik kamera, görsel esneme, parkurda ayar. 👤 "10 dk oyna" geri bildirimi (son testlerde).
 7. **Tut-fırlat ağda (F03).**
 8. **Mini oyun çerçevesi ağda (F04)** → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
 9. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
+
+### 3b. Son testler (👤 en sona bıraktı — 2026-11-28)
+Hazırlık: `NetworkProjectConfig.fusion` → `NetworkConditions.Enabled = true` (60 ms + 60 ms, %1 kayıp; değerler dosyada hazır).
+Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB (👤'e söylenir).
+1. **F01 Adım 9-10:** MPPM Player 2 ile KCC turu ve CharacterController turu (`useKccPrefab` kapat). Kendi hareketin, diğer oyuncu,
+   itilince titreme/ışınlanma, kutular. Sonuca göre karar kaydı "kesin" yapılır, deneme kodu kalıcı yere taşınır, diğer yöntem silinir.
+2. 3-4 oyuncu (Player 3/4), bir oyuncu çıkınca karakterinin kaybolması, "Ayrıl" düğmesi ağda.
+3. F02 his testi (10 dk parkur).
 
 ---
 

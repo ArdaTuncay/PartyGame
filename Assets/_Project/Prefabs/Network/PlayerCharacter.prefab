@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1582895282610347335}
   - component: {fileID: 8966372177861720979}
   - component: {fileID: 4624278768856816621}
+  - component: {fileID: 1753452060937908216}
   m_Layer: 9
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -81,6 +82,7 @@ MonoBehaviour:
   NetworkedBehaviours:
   - {fileID: 8966372177861720979}
   - {fileID: 4624278768856816621}
+  - {fileID: 1753452060937908216}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &8966372177861720979
 MonoBehaviour:
@@ -122,6 +124,25 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 4d5c749d6f7c644418d06c877f9f2cbf, type: 2}
   groundStickSpeed: 2
   respawnBelowY: -10
+  knockbackControlLock: 0.35
+--- !u!114 &1753452060937908216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634765931030620164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337e6c4a2174d094eb69136ed18a4efe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Spike.SpikePusher
+  reach: 1.2
+  radius: 0.9
+  playerPushSpeed: 12
+  playerPushLift: 4
+  propPushSpeed: 9
+  cooldown: 0.4
 --- !u!1 &4318308868998900676
 GameObject:
   m_ObjectHideFlags: 0

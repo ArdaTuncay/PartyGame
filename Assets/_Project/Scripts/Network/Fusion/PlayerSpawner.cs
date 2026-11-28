@@ -14,6 +14,22 @@ namespace Kaos.Network
         [SerializeField] private ConnectionManager connection;
         [SerializeField] private NetworkPrefabRef playerPrefab;
 
+        [Header("F01 Adım 9 denemesi (karar sonrası kaldırılacak)")]
+        [Tooltip("İşaretliyse oyuncular Simple KCC karakteriyle doğar; değilse CharacterController karakteriyle.")]
+        [SerializeField] private bool useKccPrefab;
+        [SerializeField] private NetworkPrefabRef kccPlayerPrefab;
+
+        [Tooltip("Oyun sahnesi yüklenince host'un doğurduğu fizik kutusu (NetworkRigidbody denemesi).")]
+        [SerializeField] private NetworkPrefabRef cratePrefab;
+
+        [SerializeField] private Vector3[] cratePoints =
+        {
+            new Vector3(0f, 1f, 3f),
+            new Vector3(-3f, 1f, 0f),
+            new Vector3(3f, 1f, 0f),
+            new Vector3(0f, 2.5f, 3f),
+        };
+
         [Tooltip("Doğma noktaları (oyuncu sırasına göre). Faz 4'te mini oyun sahnesindeki noktalar kullanılacak.")]
         [SerializeField] private Vector3[] spawnPoints =
         {
@@ -72,6 +88,14 @@ namespace Kaos.Network
             {
                 Spawn(runner, player);
             }
+
+            if (cratePrefab.IsValid)
+            {
+                foreach (Vector3 point in cratePoints)
+                {
+                    runner.Spawn(cratePrefab, point, Quaternion.identity);
+                }
+            }
         }
 
         private void Spawn(NetworkRunner runner, PlayerRef player)
@@ -82,7 +106,8 @@ namespace Kaos.Network
             }
 
             Vector3 position = spawnPoints[PlayerSlot.Of(player, spawnPoints.Length)];
-            NetworkObject character = runner.Spawn(playerPrefab, position, Quaternion.identity, player);
+            NetworkPrefabRef prefab = useKccPrefab && kccPlayerPrefab.IsValid ? kccPlayerPrefab : playerPrefab;
+            NetworkObject character = runner.Spawn(prefab, position, Quaternion.identity, player);
             runner.SetPlayerObject(player, character);
             _characters[player] = character;
         }

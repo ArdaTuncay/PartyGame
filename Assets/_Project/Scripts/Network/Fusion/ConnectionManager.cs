@@ -150,6 +150,10 @@ namespace Kaos.Network
             DontDestroyOnLoad(runnerObject);
             NetworkRunner runner = runnerObject.AddComponent<NetworkRunner>();
             NetworkSceneManagerDefault sceneManager = runnerObject.AddComponent<NetworkSceneManagerDefault>();
+
+            // Fizik adımını Fusion'ın ağ adımına bağlar; ağdaki fizik nesneleri (NetworkRigidbody) bunu gerektirir.
+            var physics = runnerObject.AddComponent<Fusion.Addons.Physics.RunnerSimulatePhysics>();
+            physics.Update3DPhysicsScene = true;
             runner.ProvideInput = true;
             runner.AddCallbacks(this);
             Runner = runner;

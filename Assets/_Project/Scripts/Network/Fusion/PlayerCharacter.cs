@@ -11,7 +11,7 @@ namespace Kaos.Network
     /// Konum ve dönüşü Fusion'ın NetworkCharacterController'ı eşler ve geri sarar (resimülasyon).
     /// </summary>
     [RequireComponent(typeof(NetworkCharacterController))]
-    public sealed class PlayerCharacter : NetworkBehaviour, ICharacterMotionSource
+    public sealed class PlayerCharacter : NetworkBehaviour, ICharacterMotionSource, Spike.IKnockbackTarget
     {
         [SerializeField] private CharacterMovementSettings movement;
 
@@ -27,6 +27,10 @@ namespace Kaos.Network
         [Tooltip("Bu yüksekliğin altına düşen karakter doğduğu yere geri konur (Faz 1 test kolaylığı).")]
         [SerializeField] private float respawnBelowY = -10f;
 
+        [Tooltip("İtildikten sonra girdinin yok sayıldığı süre (sn): oyuncu savrulmayı hemen iptal edemesin. (F01 Adım 9 denemesi)")]
+        [SerializeField] private float knockbackControlLock = 0.35f;
+
+        [Networked] private TickTimer KnockbackLock { get; set; }
         [Networked] private NetworkButtons PreviousButtons { get; set; }
         [Networked] private float Yaw { get; set; }
         [Networked] private float SinceGrounded { get; set; }
@@ -71,10 +75,17 @@ namespace Kaos.Network
                 PreviousButtons = input.Buttons;
             }
 
+            bool locked = !KnockbackLock.ExpiredOrNotRunning(Runner);
+            if (locked)
+            {
+                move = Vector2.zero;
+                jumpPressed = false;
+            }
+
             float dt = Runner.DeltaTime;
             bool wasGrounded = _network.Grounded;
 
-            Vector3 velocity = _motor.StepVelocity(_network.Velocity, move, wasGrounded, dt);
+            Vector3 velocity = _motor.StepVelocity(_network.Velocity, move, wasGrounded && !locked, dt);
 
             var jump = new JumpState
             {
@@ -111,6 +122,13 @@ namespace Kaos.Network
                 _network.Teleport(SpawnPosition);
                 _network.Velocity = Vector3.zero;
             }
+        }
+
+        public void ApplyKnockback(Vector3 velocity)
+        {
+            _network.Velocity = velocity;
+            _network.Grounded = false;
+            KnockbackLock = TickTimer.CreateFromSeconds(Runner, knockbackControlLock);
         }
 
         private void ApplyPlayerColor()

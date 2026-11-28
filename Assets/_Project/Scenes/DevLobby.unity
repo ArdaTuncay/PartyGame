@@ -2302,6 +2302,16 @@ MonoBehaviour:
   connection: {fileID: 1913618531}
   playerPrefab:
     RawGuidValue: 183859587249e6f49ab05ee2e63b8046
+  useKccPrefab: 1
+  kccPlayerPrefab:
+    RawGuidValue: 39f1b1861bd5275429c1a2aaa3bfd516
+  cratePrefab:
+    RawGuidValue: b1447bef130b26d469924ce0c5dfae4f
+  cratePoints:
+  - {x: 0, y: 1, z: 3}
+  - {x: -3, y: 1, z: 0}
+  - {x: 3, y: 1, z: 0}
+  - {x: 0, y: 2.5, z: 3}
   spawnPoints:
   - {x: -2, y: 1, z: -2}
   - {x: 2, y: 1, z: -2}
