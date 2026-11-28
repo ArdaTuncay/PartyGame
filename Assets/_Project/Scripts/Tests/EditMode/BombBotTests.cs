@@ -170,6 +170,25 @@ namespace Kaos.Tests.EditMode
             }
         }
 
+        [Test]
+        public void WithRoute_WalksTowardNextCorner_InsteadOfStraight()
+        {
+            // Bomba bende, rakip tam doğuda; yol bulucu kuzeydeki bir köşeden dolaştırıyor (araya sütun girmiş gibi).
+            _hasBomb = true;
+            _canPass = false; // Fırlatmasın, yürüsün.
+            _rivals.Add(new Vector2(5f, 0f));
+            Vector2 corner = new Vector2(1f, 2f);
+            var bot = new BombBot(3, Step, _difficulty,
+                () => new BotSnapshot(_self, _action, _rivals, 7f),
+                () => new BombView(_active, _hasBomb, false, _self),
+                (from, to) => corner);
+
+            List<InputFrame> frames = Run(bot, 2f);
+            Vector2 move = frames.Last().Move;
+            Assert.That(move.magnitude, Is.GreaterThan(0.5f));
+            Assert.That(Vector2.Angle(move, corner), Is.LessThan(1f), "Bot köşeye yönelmeli");
+        }
+
         private static Vector2 Clamp(Vector2 p) => new Vector2(Mathf.Clamp(p.x, -7f, 7f), Mathf.Clamp(p.y, -7f, 7f));
     }
 }

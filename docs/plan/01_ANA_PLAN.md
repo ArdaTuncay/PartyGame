@@ -40,7 +40,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
 | | F06 Çöken Zemin | 3 | %75 | 2,3 |
 | | F07 Sıcak Bomba | 3 | %75 | 2,3 |
-| | F08 Botlar | 4 | %60 | 2,4 |
+| | F08 Botlar | 4 | %65 | 2,6 |
 | **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
 | | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
 | **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
@@ -58,7 +58,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
 | | **TOPLAM** | **100** | | **≈ %29** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 28,3 / 43 ≈ **%66** (2026-11-28: F06 ve F07 ağ sürümleri, ağ lobisi, oda kuralları bitti).
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 28,5 / 43 ≈ **%66** (2026-11-28: F06 ve F07 ağ sürümleri, ağ lobisi, oda kuralları, bot yol bulma bitti).
 - **Steam'de ticari yayına göre:** **≈ %29**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
@@ -199,7 +199,9 @@ Bitti (2026-11-24, `v0.0-faz00`).
 
 #### F08 Botlar 🔶 %50 (4)
 - ✅ Zorluk seviyeleri, otomatik bot maçları, üç mini oyunun botları ağda
-- ☐ **F08.1** NavMesh pişirme (AI Navigation) ve engel dolaşma (Sıcak Bomba arenası için şart)
+- ☑ **F08.1** NavMesh pişirme (AI Navigation) ve engel dolaşma: Sıcak Bomba arenasında `NavMeshSurface` (Humanoid), host `NavMesh.CalculatePath`
+  ile bir sonraki köşeyi `BombBot`'a verir (bot NavMeshAgent kullanmaz). Ölçüm: 57 bot-saniyede sütun dibinde takılma 0,5 sn.
+  (İtiş Ringi'nde engel yok; Çöken Zemin `FloorBot` karo ızgarasını kendisi okur.)
 - ☐ **F08.2** 3 oyun × 3 zorluk ayarı: Kolay yeni başlayana keyifli, Zor deneyimliyi zorlasın
 - ☐ **F08.3** Bot isimleri çeviri tablosundan; botlar insan gibi küçük hatalar yapsın (tepki gecikmesi)
 - ☐ **F08.4** 1 insan + 3 bot, 15 turluk tam maç sorunsuz

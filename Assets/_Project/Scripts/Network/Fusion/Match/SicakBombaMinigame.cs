@@ -281,7 +281,33 @@ namespace Kaos.Network.Match
             }
 
             int seed = unchecked(botId * 7919 + Runner.Tick.Raw);
-            return new BombBot(seed, Runner.DeltaTime, difficulty, () => See(body, grab), () => SeeBomb(body));
+            return new BombBot(seed, Runner.DeltaTime, difficulty, () => See(body, grab), () => SeeBomb(body), Route);
+        }
+
+        private UnityEngine.AI.NavMeshPath _path; // İlk kullanımda kurulur (Unity alan tanımında izin vermez).
+
+        /// <summary>
+        /// Host: NavMesh üzerinde (sahnedeki NavMeshSurface, F08.1) bir sonraki yol köşesi. Bot hareketi yine karakter
+        /// fiziğinden geçer; NavMesh yalnızca yönü söyler. Yol bulunamazsa hedefin kendisi.
+        /// </summary>
+        private Vector2 Route(Vector2 from, Vector2 to)
+        {
+            _path ??= new UnityEngine.AI.NavMeshPath();
+            var start = new Vector3(from.x, 0f, from.y);
+            var goal = new Vector3(to.x, 0f, to.y);
+            if (UnityEngine.AI.NavMesh.SamplePosition(goal, out UnityEngine.AI.NavMeshHit hit, 2f, UnityEngine.AI.NavMesh.AllAreas))
+            {
+                goal = hit.position;
+            }
+
+            if (!UnityEngine.AI.NavMesh.SamplePosition(start, out hit, 1f, UnityEngine.AI.NavMesh.AllAreas) ||
+                !UnityEngine.AI.NavMesh.CalculatePath(hit.position, goal, UnityEngine.AI.NavMesh.AllAreas, _path) ||
+                _path.corners.Length < 2)
+            {
+                return to;
+            }
+
+            return Flat(_path.corners[1]);
         }
 
         /// <summary>Botun gördüğü dünya: kendisi, ayaktaki rakipler, arena yarı genişliği.</summary>

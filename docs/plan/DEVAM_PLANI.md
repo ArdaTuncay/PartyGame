@@ -121,10 +121,13 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 15. ✅ **Oda kuralları (F04.3, 2026-11-28):** maç sürerken host odayı kapatır (`MatchManager.SetRoomOpen`), lobide açar; kapalı odaya
     katılan "Bu odada maç sürüyor" görür (`devlobby.error.match_in_progress`). Photon `AppVersion` = `Application.version` (0.1.0):
     farklı sürüm odayı bulamaz. `Kaos.Network` artık `Photon.Realtime`'a da bağlı. Gerçek odada deneme son testlerde.
-16. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):**
-    F08.1 NavMesh ve engel dolaşma (Sıcak Bomba sütunları) · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
+16. ✅ **Bot yol bulma (F08.1, 2026-11-28):** Sıcak Bomba `Arena`'da `NavMeshSurface` (Humanoid, fizik çarpışmaları, çocuklar),
+    pişmiş veri `Scenes/Minigames/SicakBomba/NavMesh-Arena.asset`. `BombBot` isteğe bağlı `route` alır; host `SicakBombaMinigame.Route`
+    NavMesh yolunun bir sonraki köşesini verir. Fırlatırken yol izlenmez (nişan bozulmasın). Yeni EditMode testi (351).
+17. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):**
+    F08.2-F08.4 bot ayarı ve 15 turluk tam maç · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
     👤 son testler (2 oyunculu MPPM, oyun testi + denge).
-17. **MVP ekranları (F09-F10).**
+18. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 

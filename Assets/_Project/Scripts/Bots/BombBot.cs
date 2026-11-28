@@ -46,12 +46,14 @@ namespace Kaos.Bots
         private const float WallMargin = 2f;             // Duvara bu kadar yaklaşınca içeri yönelir.
         private const float CorneredBonus = 2f;          // Taktik: duvar dibindeki rakip bu kadar metre "daha yakın" sayılır.
         private const float CenterPull = 0.35f;          // Taktik: kaçarken merkeze doğru hafif çekim (köşeye sıkışmamak için).
+        private const float RouteLookAhead = 3f;         // Yol bulmada gidilmek istenen nokta bu kadar ileride (m).
 
         private readonly Random _random;
         private readonly float _step;
         private readonly BotDifficulty _difficulty;
         private readonly Func<BotSnapshot> _see;
         private readonly Func<BombView> _bomb;
+        private readonly Func<Vector2, Vector2, Vector2> _route;
 
         private float _thinkTimer;
         private Vector2 _direction;
@@ -61,7 +63,12 @@ namespace Kaos.Bots
         private bool _grabWasHeld;
         private float _escapeTimer;
 
-        public BombBot(int seed, float stepSeconds, BotDifficulty difficulty, Func<BotSnapshot> see, Func<BombView> bomb)
+        /// <param name="route">
+        /// İsteğe bağlı yol bulucu (F08.1): (bulunulan yer, gidilmek istenen yer) → yoldaki bir sonraki köşe. Ağda host
+        /// NavMesh ile hesaplar; böylece bot sütunların etrafından dolaşır. Yoksa bot dümdüz yürür.
+        /// </param>
+        public BombBot(int seed, float stepSeconds, BotDifficulty difficulty, Func<BotSnapshot> see, Func<BombView> bomb,
+            Func<Vector2, Vector2, Vector2> route = null)
         {
             if (stepSeconds <= 0f)
             {
@@ -73,6 +80,7 @@ namespace Kaos.Bots
             _difficulty = difficulty != null ? difficulty : throw new ArgumentNullException(nameof(difficulty));
             _see = see ?? throw new ArgumentNullException(nameof(see));
             _bomb = bomb ?? throw new ArgumentNullException(nameof(bomb));
+            _route = route;
         }
 
         public InputFrame ReadFrame()
@@ -108,6 +116,10 @@ namespace Kaos.Bots
             }
 
             Vector2 move = Steer(world, _direction);
+            if (!_charging && !_wantsThrow)
+            {
+                move = FollowRoute(world.SelfPosition, move); // Atış nişanı bozulmasın diye fırlatırken yol izlenmez.
+            }
 
             if (!bomb.SelfHasBomb || !bomb.CanPass)
             {
@@ -233,6 +245,19 @@ namespace Kaos.Bots
         }
 
         /// <summary>Duvara yaklaşınca dışarı doğru bileşeni kaldırıp içeri doğru iter (köşeye sıkışmasın).</summary>
+        /// <summary>İstenen yönü, engelin etrafından dolaşan yolun bir sonraki köşesine çevirir (hız aynı kalır).</summary>
+        private Vector2 FollowRoute(Vector2 self, Vector2 move)
+        {
+            if (_route == null || move.sqrMagnitude < 0.01f)
+            {
+                return move;
+            }
+
+            Vector2 next = _route(self, self + move.normalized * RouteLookAhead);
+            Vector2 toNext = next - self;
+            return toNext.sqrMagnitude > 0.0025f ? toNext.normalized * move.magnitude : move;
+        }
+
         private static Vector2 Steer(BotSnapshot world, Vector2 desired)
         {
             float half = world.SafeRadius;
