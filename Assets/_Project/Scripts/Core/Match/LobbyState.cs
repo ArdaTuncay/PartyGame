@@ -12,7 +12,7 @@ namespace Kaos.Match
     /// Botlar (F08 Adım 6): oda sahibi boş koltukları botla doldurur ve bot zorluğunu seçer; botlar hep hazırdır.
     /// Lobi botlarla doluyken bir insan katılırsa son eklenen bot ona yer açar.
     /// </summary>
-    public sealed class LobbyState
+    public sealed class LobbyState : ILobbyView
     {
         private readonly List<int> _players = new List<int>();
         private readonly HashSet<int> _ready = new HashSet<int>();

@@ -63,6 +63,18 @@ namespace Kaos.Network.Match
 
         [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotInRound => default;
 
+        // ---- Lobi aynası (F04 Adım 7): host'un LobbyState'i, herkes okur (NetworkLobbyView). ----
+        [Networked] public int LobbyHostId { get; private set; }
+        [Networked] public int LobbyRoundCount { get; private set; }
+        [Networked] public BotLevel LobbyBotLevel { get; private set; }
+        [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotReady => default;
+
+        /// <summary>Koltuktaki oyuncu (0 = boş). Lobide lobi sırası, maçta puan tablosu sırası.</summary>
+        public int PlayerInSlot(int slot) => slot >= 0 && slot < MaxSlots ? SlotPlayer[slot] : 0;
+
+        /// <summary>Koltuktaki oyuncu lobide hazır mı?</summary>
+        public bool IsSlotReady(int slot) => slot >= 0 && slot < MaxSlots && SlotReady[slot];
+
         public IReadOnlyList<MinigameDefinition> Minigames => minigames;
 
         /// <summary>Bu turun oyuncuları (normal turda herkes, düelloda berabere kalan birinciler).</summary>
@@ -202,6 +214,62 @@ namespace Kaos.Network.Match
             return TryStartMatch();
         }
 
+        // ---------------- Lobi istekleri (herkes gönderir, host karar verir) ----------------
+
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_SetRoundCount(int roundCount, RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetRoundCount(SenderId(info), roundCount);
+            }
+        }
+
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_SetReady(NetworkBool ready, RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.SetReady(SenderId(info), ready);
+            }
+        }
+
+        /// <summary>Oda sahibi: botlar varsa çıkarır, yoksa boş koltukları botla doldurur.</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_ToggleBots(RpcInfo info = default)
+        {
+            if (!InLobby)
+            {
+                return;
+            }
+
+            int id = SenderId(info);
+            if (_lobby.BotCount > 0)
+            {
+                _lobby.TryRemoveBots(id);
+            }
+            else
+            {
+                _lobby.TryFillWithBots(id);
+            }
+        }
+
+        /// <summary>Oda sahibi: bot zorluğunu Kolay → Orta → Zor sırasıyla değiştirir.</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_CycleBotLevel(RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetBotLevel(SenderId(info), (BotLevel)(((int)_lobby.BotLevel + 1) % 3));
+            }
+        }
+
+        private bool InLobby => HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby;
+
+        /// <summary>İsteği gönderen oyuncu (host kendi isteğini yerelde çalıştırınca kaynak boş gelebilir).</summary>
+        private int SenderId(RpcInfo info) =>
+            info.Source.IsRealPlayer ? info.Source.PlayerId : Runner.LocalPlayer.PlayerId;
+
         void IPlayerJoined.PlayerJoined(PlayerRef player)
         {
             if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby)
@@ -241,6 +309,7 @@ namespace Kaos.Network.Match
 
             _departed.Clear();
             RefillBots();
+            _lobby.ResetReady(); // Lobiye dönünce herkes yeniden "Hazırım" der (botlar hazır kalır).
         }
 
         private void AddToLobby(PlayerRef player)
@@ -273,6 +342,12 @@ namespace Kaos.Network.Match
                 _activeMinigame.TryTakeResult(out IReadOnlyList<PlayerPlacement> result))
             {
                 _flow.ReportRoundResult(result);
+            }
+
+            // Lobide herkes hazırsa maç kendiliğinden başlar (F04 Adım 7).
+            if (_flow.State == MatchState.Lobby && _lobby.CanStart && !Runner.IsSceneManagerBusy)
+            {
+                TryStartMatch();
             }
 
             // Sahne yüklenirken saat durur: tanıtım ekranının süresi yüklemeye harcanmasın.
@@ -326,7 +401,12 @@ namespace Kaos.Network.Match
             CurrentMinigame = _flow.CurrentMinigame;
             IsTiebreakerRound = _flow.IsTiebreakerRound;
 
-            IReadOnlyList<int> players = _flow.Scoreboard != null ? _flow.Scoreboard.Players : _lobby.Players;
+            IReadOnlyList<int> players = _flow.State != MatchState.Lobby && _flow.Scoreboard != null
+                ? _flow.Scoreboard.Players
+                : _lobby.Players;
+            LobbyHostId = _lobby.HostId;
+            LobbyRoundCount = _lobby.RoundCount;
+            LobbyBotLevel = _lobby.BotLevel;
             Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
             Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);
             var inRound = new HashSet<int>(_flow.Participants);
@@ -339,6 +419,7 @@ namespace Kaos.Network.Match
                 SlotStandingPlace.Set(i, standings.TryGetValue(id, out s) ? s.Place : 0);
                 SlotRoundPlace.Set(i, round.TryGetValue(id, out PlayerPlacement p) ? p.Place : 0);
                 SlotInRound.Set(i, id != 0 && inRound.Contains(id));
+                SlotReady.Set(i, id != 0 && _lobby.IsReady(id));
             }
         }
 

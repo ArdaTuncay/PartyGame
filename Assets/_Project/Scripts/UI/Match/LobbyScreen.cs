@@ -10,7 +10,7 @@ namespace Kaos.UI
     /// <summary>
     /// Geçici lobi ekranı (F04 Adım 7; Faz 9'da gerçek lobiyle değişir): tur sayısı seçimi (yalnızca oda sahibi),
     /// oyuncu listesi ve "Hazırım" düğmesi. Kararları kendisi vermez: istekleri olay olarak yayınlar
-    /// (ağda bu istekler host'a gider), gösterdiğini LobbyState'ten okur.
+    /// (ağda bu istekler host'a gider), gösterdiğini ILobbyView'dan okur (ağsızda LobbyState, ağda host'un lobisinin aynası).
     /// </summary>
     public sealed class LobbyScreen : MonoBehaviour
     {
@@ -38,7 +38,7 @@ namespace Kaos.UI
         [Tooltip("Seçili tur sayısı düğmesinin rengi.")]
         [SerializeField] private Color selectedRoundColor = new Color(1f, 0.83f, 0.35f);
 
-        private LobbyState _lobby;
+        private ILobbyView _lobby;
         private int _localPlayerId;
         private UnityEngine.Events.UnityAction[] _roundHandlers;
 
@@ -111,7 +111,7 @@ namespace Kaos.UI
         }
 
         /// <summary>Lobiyi gösterir ve değiştikçe günceller.</summary>
-        public void Show(LobbyState lobby, int localPlayerId)
+        public void Show(ILobbyView lobby, int localPlayerId)
         {
             Unbind();
             _lobby = lobby ?? throw new ArgumentNullException(nameof(lobby));

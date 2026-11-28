@@ -36,7 +36,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F01 Photon Fusion (ağ) | 5 | %90 | 4,5 |
 | **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %75 | 3,0 |
 | | F03 Tut-fırlat | 4 | %70 | 2,8 |
-| | F04 Maç çerçevesi | 5 | %75 | 3,8 |
+| | F04 Maç çerçevesi | 5 | %85 | 4,3 |
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
 | | F06 Çöken Zemin | 3 | %75 | 2,3 |
 | | F07 Sıcak Bomba | 3 | %75 | 2,3 |
@@ -58,7 +58,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
 | | **TOPLAM** | **100** | | **≈ %28** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 27,6 / 43 ≈ **%64** (2026-11-28: F06 ve F07 ağ sürümleri ve bot bağlantıları bitti).
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 28,1 / 43 ≈ **%65** (2026-11-28: F06 ve F07 ağ sürümleri, ağ lobisi bitti).
 - **Steam'de ticari yayına göre:** **≈ %28**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
@@ -153,13 +153,14 @@ Bitti (2026-11-24, `v0.0-faz00`).
   - ☐ Tutulan oyuncu ring dışına taşınırsa
   - ☐ Her durum için EditMode testi
 
-#### F04 Maç çerçevesi 🔶 %75 (5)
+#### F04 Maç çerçevesi 🔶 %85 (5)
 - **F04.1** ✅ `MatchManager`, `MinigameBase`, Boş Arena, puanlama, final düellosu, bot girdisi, kopunca bot devralma
 - **F04.2 Ağ lobisi** (F04 Adım 7)
-  - ☐ Oda sahibi tur sayısını (5/10/15) ve bot zorluğunu seçer, isteğe bağlı botla doldurur; istekler host'a gider
-  - ☐ Herkes "Hazır" deyince maç başlar; `LobbyScreen` ağa bağlanır
+  - ☑ Oda sahibi tur sayısını (5/10/15) ve bot zorluğunu seçer, isteğe bağlı botla doldurur; istekler host'a gider (RPC)
+  - ☑ Herkes "Hazır" deyince maç başlar; `LobbyScreen` ağa bağlandı (`NetworkLobbyView/Presenter`), geçici "Maçı Başlat" kaldırıldı
+    (istemciden istek gönderme 2 oyunculu testte denenecek 👤)
 - **F04.3 Maç kuralları**
-  - ☐ Mini oyun rastgele seçilir; hepsi oynanmadan aynısı tekrar gelmez (3 oyun hazır olunca)
+  - ☑ Mini oyun rastgele seçilir; hepsi oynanmadan aynısı tekrar gelmez (`MinigameSelector` torbası; maç listesinde 3 oyun)
   - ☐ Maç sürerken odaya katılımı kapat; oda doluysa (4) "oda dolu" mesajı
   - ☐ Sürüm uyumsuzluğu: farklı sürümdeki oyuncular aynı odaya giremez
 - **F04.4 Testler** (👤 son testler)

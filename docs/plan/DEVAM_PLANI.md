@@ -34,7 +34,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
-| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · lobi isteklerinin host'a gitmesi (Adım 7) |
+| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · ağ lobisi ✅ (Adım 7) · maç sırasında katılımı kapatma, oda dolu, sürüm uyumu |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme + "Elendin — X. sıra" + izleyici Target Group ✅ · bot beyni ✅ · elenme efekti (Faz 11) · oyun testi + denge (karar #2, 👤) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Ağ sürümü ✅ (karo dizisi, `CokenZeminMinigame`, sahne, Build + maç listesi) · FloorBot ağda ✅ · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3, 👤) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Ağ sürümü ✅ (`SicakBombaMinigame`, gizli süre host'ta, sahne, Build + maç listesi) · BombBot ağda ✅ · tik-tak sesi (F11) · oyun testi (👤) · önizlemeyi silme |
@@ -112,10 +112,16 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
     F07 tasarım soruları önerilerle uygulandı (0,5 sn geri verme koruması, yerden kapılır / 3 sn sonra en yakına, +%10 hız).
     Sahne ağ sahnesine çevrildi (eski hâli `SicakBomba_Preview`), duvar çarpışması 6 m. Maç listesinde artık üç mini oyun.
     MCP testi (tek kişilik, Orta): botlar çarpıp fırlatarak aktarıyor, patlayan elendi, insan fırlatması ve 3 sn kuralı çalıştı, 3 tur sorunsuz.
-14. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
-    Çöken Zemin (F06) ya da Sıcak Bomba (F07) ağ sürümü (FloorBot/BombBot hazır).
-   → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-15. **MVP ekranları (F09-F10).**
+14. ✅ **Ağ lobisi (F04 Adım 7, 2026-11-28):** `ILobbyView` (LobbyState ve ağ aynası ortak), MatchManager'da [Networked] lobi alanları
+    (oda sahibi, tur sayısı, bot zorluğu, koltuk başına hazır) + istek RPC'leri (tur, hazır, bot doldur/çıkar, zorluk).
+    `NetworkLobbyPresenter` + `LobbyScreen` MatchManager prefab'ının tuvalinde; merkez sahnede lobideyken herkeste görünür.
+    Herkes hazır → host maçı kendisi başlatır; lobiye dönünce hazırlar sıfırlanır. Geçici `StartMatchButton` silindi.
+    MCP testi (tek kişilik): 10 tur + Zor seç, Hazırım → maç 10 turla, Zor botlarla başladı. MCP girdisinde maç artık `TryStartMatch()` ya da
+    lobi düğmesi (`readyButton.onClick.Invoke()`) ile başlatılır.
+15. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):** F04.3 kalan (maç sırasında katılımı kapat, oda dolu, sürüm uyumu) ·
+    F08.1 NavMesh ve engel dolaşma (Sıcak Bomba sütunları) · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
+    👤 son testler (2 oyunculu MPPM, oyun testi + denge).
+16. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 

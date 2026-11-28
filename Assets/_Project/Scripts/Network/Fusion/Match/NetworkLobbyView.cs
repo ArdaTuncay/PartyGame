@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using Kaos.Bots;
+using Kaos.Match;
+
+namespace Kaos.Network.Match
+{
+    /// <summary>
+    /// Host'un lobisinin herkesteki aynası (F04 Adım 7): MatchManager'ın [Networked] lobi alanlarından okur.
+    /// LobbyScreen bunu ağsız LobbyState gibi gösterir. Refresh her karede çağrılır; bir şey değiştiyse Changed yayınlanır.
+    /// </summary>
+    public sealed class NetworkLobbyView : ILobbyView
+    {
+        private readonly List<int> _players = new List<int>();
+        private readonly HashSet<int> _ready = new HashSet<int>();
+        private int _signature = int.MinValue;
+
+        public event Action Changed;
+
+        public int HostId { get; private set; }
+        public int RoundCount { get; private set; } = MatchFlowSettings.AllowedRoundCounts[0];
+        public IReadOnlyList<int> Players => _players;
+        public int BotCount { get; private set; }
+        public BotLevel BotLevel { get; private set; } = BotLevel.Medium;
+
+        public bool IsReady(int playerId) => _ready.Contains(playerId);
+
+        /// <summary>Ağ alanlarını okur; değişiklik varsa Changed.</summary>
+        public void Refresh(MatchManager match)
+        {
+            int signature = Hash(match);
+            if (signature == _signature)
+            {
+                return;
+            }
+
+            _signature = signature;
+            HostId = match.LobbyHostId;
+            RoundCount = match.LobbyRoundCount;
+            BotLevel = match.LobbyBotLevel;
+            _players.Clear();
+            _ready.Clear();
+            BotCount = 0;
+            for (int i = 0; i < MatchManager.MaxSlots; i++)
+            {
+                int id = match.PlayerInSlot(i);
+                if (id == 0)
+                {
+                    continue;
+                }
+
+                _players.Add(id);
+                if (match.IsSlotReady(i))
+                {
+                    _ready.Add(id);
+                }
+
+                if (id >= LobbyState.FirstBotId)
+                {
+                    BotCount++;
+                }
+            }
+
+            Changed?.Invoke();
+        }
+
+        private static int Hash(MatchManager match)
+        {
+            unchecked
+            {
+                int h = match.LobbyHostId * 31 + match.LobbyRoundCount;
+                h = h * 31 + (int)match.LobbyBotLevel;
+                for (int i = 0; i < MatchManager.MaxSlots; i++)
+                {
+                    h = h * 31 + match.PlayerInSlot(i);
+                    h = h * 2 + (match.IsSlotReady(i) ? 1 : 0);
+                }
+
+                return h;
+            }
+        }
+    }
+}

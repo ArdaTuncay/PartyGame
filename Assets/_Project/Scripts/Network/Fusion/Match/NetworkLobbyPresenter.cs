@@ -1,0 +1,78 @@
+using Kaos.Match;
+using Kaos.UI;
+using UnityEngine;
+
+namespace Kaos.Network.Match
+{
+    /// <summary>
+    /// Lobi ekranını (LobbyScreen) ağa bağlar (F04 Adım 7). Maç lobideyken ve merkez sahnede herkesin ekranında görünür;
+    /// tur sayısı, hazır, bot düğmeleri istek olarak host'a gider (RPC), host karar verip aynalar.
+    /// Herkes hazır olunca maçı host başlatır. Oda sahibi olmayanın sahip düğmeleri kapalıdır (LobbyScreen).
+    /// </summary>
+    public sealed class NetworkLobbyPresenter : MonoBehaviour
+    {
+        [SerializeField] private LobbyScreen screen;
+
+        private readonly NetworkLobbyView _view = new NetworkLobbyView();
+
+        private void Awake()
+        {
+            if (screen == null)
+            {
+                Debug.LogError("NetworkLobbyPresenter: Inspector'da bağlanmamış alan var.", this);
+                enabled = false;
+            }
+        }
+
+        private void OnEnable()
+        {
+            screen.RoundCountChosen += OnRoundCountChosen;
+            screen.ReadyToggled += OnReadyToggled;
+            screen.BotsToggled += OnBotsToggled;
+            screen.BotLevelCycled += OnBotLevelCycled;
+        }
+
+        private void OnDisable()
+        {
+            screen.RoundCountChosen -= OnRoundCountChosen;
+            screen.ReadyToggled -= OnReadyToggled;
+            screen.BotsToggled -= OnBotsToggled;
+            screen.BotLevelCycled -= OnBotLevelCycled;
+        }
+
+        private void LateUpdate()
+        {
+            MatchManager match = ReadyMatch();
+            bool show = match != null && match.State == MatchState.Lobby && !match.Runner.IsSceneManagerBusy;
+            if (!show)
+            {
+                if (screen.IsVisible)
+                {
+                    screen.Hide();
+                }
+
+                return;
+            }
+
+            _view.Refresh(match);
+            if (!screen.IsVisible)
+            {
+                screen.Show(_view, match.Runner.LocalPlayer.PlayerId);
+            }
+        }
+
+        private static MatchManager ReadyMatch()
+        {
+            MatchManager match = MatchManager.Instance;
+            return match != null && match.Object != null && match.Object.IsValid && match.Runner != null ? match : null;
+        }
+
+        private static void OnRoundCountChosen(int rounds) => ReadyMatch()?.RPC_SetRoundCount(rounds);
+
+        private static void OnReadyToggled(bool ready) => ReadyMatch()?.RPC_SetReady(ready);
+
+        private static void OnBotsToggled() => ReadyMatch()?.RPC_ToggleBots();
+
+        private static void OnBotLevelCycled() => ReadyMatch()?.RPC_CycleBotLevel();
+    }
+}
