@@ -25,6 +25,7 @@ namespace Kaos.UI
         public const string ErrorInvalidCode = "devlobby.error.invalid_code";
         public const string ErrorRoomNotFound = "devlobby.error.room_not_found";
         public const string ErrorRoomFull = "devlobby.error.room_full";
+        public const string ErrorMatchInProgress = "devlobby.error.match_in_progress";
         public const string ErrorNoConnection = "devlobby.error.no_connection";
 
         /// <summary>Tüm anahtarlar (testler için).</summary>
@@ -32,7 +33,7 @@ namespace Kaos.UI
         {
             Title, Host, Join, Leave, StartMatch, CodePlaceholder, RoomCodeLabel,
             StatusIdle, StatusConnecting, StatusInRoom, StatusNetworkMissing, StatusHostLeft,
-            ErrorInvalidCode, ErrorRoomNotFound, ErrorRoomFull, ErrorNoConnection,
+            ErrorInvalidCode, ErrorRoomNotFound, ErrorRoomFull, ErrorMatchInProgress, ErrorNoConnection,
         };
     }
 }

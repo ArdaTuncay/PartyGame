@@ -11,7 +11,7 @@ namespace Kaos.Tests.EditMode
     public sealed class ConnectionMessagesTests
     {
         [TestCase(ShutdownReason.GameNotFound, DevLobbyTexts.ErrorRoomNotFound)]
-        [TestCase(ShutdownReason.GameClosed, DevLobbyTexts.ErrorRoomNotFound)]
+        [TestCase(ShutdownReason.GameClosed, DevLobbyTexts.ErrorMatchInProgress)]
         [TestCase(ShutdownReason.GameIsFull, DevLobbyTexts.ErrorRoomFull)]
         [TestCase(ShutdownReason.ConnectionRefused, DevLobbyTexts.ErrorNoConnection)]
         [TestCase(ShutdownReason.InvalidAuthentication, DevLobbyTexts.ErrorNoConnection)]

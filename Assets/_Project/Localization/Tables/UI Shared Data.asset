@@ -243,6 +243,10 @@ MonoBehaviour:
     m_Key: match.eliminated
     m_Metadata:
       m_Items: []
+  - m_Id: 1751564111831040
+    m_Key: devlobby.error.match_in_progress
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

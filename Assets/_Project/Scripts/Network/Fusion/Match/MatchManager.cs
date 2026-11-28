@@ -362,6 +362,7 @@ namespace Kaos.Network.Match
         private void OnFlowStateChanged(MatchState previous, MatchState next)
         {
             Debug.Log($"[Maç] {previous} → {next} (tur {_flow.RoundIndex + 1}/{_flow.RoundCount})");
+            SetRoomOpen(next == MatchState.Lobby);
             switch (next)
             {
                 case MatchState.Intro:
@@ -375,6 +376,15 @@ namespace Kaos.Network.Match
                     }
 
                     break;
+            }
+        }
+
+        /// <summary>Maç sürerken odaya yeni oyuncu katılamaz (F04.3); lobiye dönünce yeniden açılır.</summary>
+        private void SetRoomOpen(bool open)
+        {
+            if (Runner.GameMode != GameMode.Single && Runner.SessionInfo.IsValid && Runner.SessionInfo.IsOpen != open)
+            {
+                Runner.SessionInfo.IsOpen = open;
             }
         }
 

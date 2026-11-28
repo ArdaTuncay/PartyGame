@@ -4,6 +4,7 @@
     "references": [
         "Kaos.Runtime",
         "Fusion.Unity",
+        "Photon.Realtime",
         "Fusion.Addons.Physics",
         "Unity.Cinemachine",
         "Unity.InputSystem"

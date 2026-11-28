@@ -68,7 +68,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103050
-    m_Localized: "Bu kodla bir oda bulunamad\u0131."
+    m_Localized: "Bu kodla bir oda bulunamad\u0131. Kodu ve iki taraf\u0131n da ayn\u0131
+      oyun s\xFCr\xFCm\xFCn\xFC kulland\u0131\u011F\u0131n\u0131 kontrol et."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103051
@@ -254,6 +255,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1729745208205312
     m_Localized: "Elendin \u2014 {0}. s\u0131ra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1751564111831040
+    m_Localized: "Bu odada ma\xE7 s\xFCr\xFCyor. Ma\xE7 bitince tekrar dene."
     m_Metadata:
       m_Items: []
   references:

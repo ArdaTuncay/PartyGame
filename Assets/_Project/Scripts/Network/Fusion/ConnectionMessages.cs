@@ -15,8 +15,9 @@ namespace Kaos.Network
             switch (reason)
             {
                 case ShutdownReason.GameNotFound:
+                    return DevLobbyTexts.ErrorRoomNotFound; // Farklı oyun sürümü de buraya düşer (Photon ayrı tutar).
                 case ShutdownReason.GameClosed:
-                    return DevLobbyTexts.ErrorRoomNotFound;
+                    return DevLobbyTexts.ErrorMatchInProgress; // Host maç sürerken odayı kapatır (MatchManager).
                 case ShutdownReason.GameIsFull:
                     return DevLobbyTexts.ErrorRoomFull;
                 default:

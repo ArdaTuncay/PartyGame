@@ -168,6 +168,14 @@ namespace Kaos.Network
                 EnableClientSessionCreation = false,
             };
 
+            // Sürüm uyumu (F04.3): Photon aynı sürümdekileri eşleştirir; farklı sürümdeki oyuncu odayı bulamaz.
+            if (mode != GameMode.Single && Fusion.Photon.Realtime.PhotonAppSettings.Global != null)
+            {
+                Fusion.Photon.Realtime.FusionAppSettings app = Fusion.Photon.Realtime.PhotonAppSettings.Global.AppSettings.GetCopy();
+                app.AppVersion = Application.version;
+                args.CustomPhotonAppSettings = app;
+            }
+
             // Odayı kuran oyun sahnesini açar; katılan oyuncu sahneyi host'tan alır (Scene vermez).
             if (mode != GameMode.Client && gameplaySceneBuildIndex >= 0)
             {

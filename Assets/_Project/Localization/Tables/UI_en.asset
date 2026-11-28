@@ -67,7 +67,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103050
-    m_Localized: No room found with this code.
+    m_Localized: No room found with this code. Check the code and that you both have
+      the same game version.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103051
@@ -249,6 +250,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1729745208205312
     m_Localized: "Eliminated \u2014 place {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1751564111831040
+    m_Localized: A match is in progress in this room. Try again when it ends.
     m_Metadata:
       m_Items: []
   references:

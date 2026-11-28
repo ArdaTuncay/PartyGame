@@ -34,7 +34,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
-| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · ağ lobisi ✅ (Adım 7) · maç sırasında katılımı kapatma, oda dolu, sürüm uyumu |
+| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · bot girdisi ✅ · kopunca bot devralma ✅ (👤 2 oyunculu test) · ağ lobisi ✅ (Adım 7) · maç sırasında oda kapalı, oda dolu, sürüm uyumu ✅ (👤 2 oyunculu test) |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme + "Elendin — X. sıra" + izleyici Target Group ✅ · bot beyni ✅ · elenme efekti (Faz 11) · oyun testi + denge (karar #2, 👤) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Ağ sürümü ✅ (karo dizisi, `CokenZeminMinigame`, sahne, Build + maç listesi) · FloorBot ağda ✅ · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3, 👤) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Ağ sürümü ✅ (`SicakBombaMinigame`, gizli süre host'ta, sahne, Build + maç listesi) · BombBot ağda ✅ · tik-tak sesi (F11) · oyun testi (👤) · önizlemeyi silme |
@@ -118,10 +118,13 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
     Herkes hazır → host maçı kendisi başlatır; lobiye dönünce hazırlar sıfırlanır. Geçici `StartMatchButton` silindi.
     MCP testi (tek kişilik): 10 tur + Zor seç, Hazırım → maç 10 turla, Zor botlarla başladı. MCP girdisinde maç artık `TryStartMatch()` ya da
     lobi düğmesi (`readyButton.onClick.Invoke()`) ile başlatılır.
-15. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):** F04.3 kalan (maç sırasında katılımı kapat, oda dolu, sürüm uyumu) ·
+15. ✅ **Oda kuralları (F04.3, 2026-11-28):** maç sürerken host odayı kapatır (`MatchManager.SetRoomOpen`), lobide açar; kapalı odaya
+    katılan "Bu odada maç sürüyor" görür (`devlobby.error.match_in_progress`). Photon `AppVersion` = `Application.version` (0.1.0):
+    farklı sürüm odayı bulamaz. `Kaos.Network` artık `Photon.Realtime`'a da bağlı. Gerçek odada deneme son testlerde.
+16. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):**
     F08.1 NavMesh ve engel dolaşma (Sıcak Bomba sütunları) · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
     👤 son testler (2 oyunculu MPPM, oyun testi + denge).
-16. **MVP ekranları (F09-F10).**
+17. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 
@@ -133,6 +136,7 @@ Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB 
 2. 3-4 oyuncu (Player 3/4), "Ayrıl" düğmesi ağda. Lobide çıkanın karakteri kaybolur; **İtiş Ringi sırasında** Player 2 "Ayrıl" deyince
    karakteri yerinde kalıp bot gibi oynamalı, sonraki turda da bot olarak doğmalı, lobiye dönünce koltuğu "Bot" olmalı.
 3. F02 his testi (10 dk parkur).
+4. Oda kuralları: maç sürerken Player 2 kodla katılmayı denesin → "Bu odada maç sürüyor"; lobiye dönünce katılabilsin.
 
 ---
 
