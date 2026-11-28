@@ -41,7 +41,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F06 Çöken Zemin | 3 | %80 | 2,4 |
 | | F07 Sıcak Bomba | 3 | %80 | 2,4 |
 | | F08 Botlar | 4 | %70 | 2,8 |
-| **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
+| **D Oynanabilir kabuk** | F09 Arayüz | 6 | %15 | 0,9 |
 | | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
 | **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
 | | F11 Görsel/ses cila | 8 | %0 | 0 |
@@ -58,7 +58,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
 | | **TOPLAM** | **100** | | **≈ %30** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,9 / 43 ≈ **%70** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri, tut-fırlat uç durumları).
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 30,2 / 43 ≈ **%70** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri, tut-fırlat uç durumları).
 - **Steam'de ticari yayına göre:** **≈ %30**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
@@ -210,9 +210,10 @@ Bitti (2026-11-24, `v0.0-faz00`).
 
 ### AŞAMA D — OYNANABİLİR KABUK (ağırlık 9) → **M2 MVP**
 
-#### F09 Arayüz 🔶 %10 (6)
+#### F09 Arayüz 🔶 %15 (6)
 Bu fazda ekranlar **işlevsel** yapılır. Görsel kaplama F11.7'de gelir.
-- ☐ F09.1 Ekran yöneticisi (`UIScreenManager`: aç, kapat, geri), ortak düğme ve panel prefab'ları
+- ☑ F09.1 Ekran yöneticisi (`ScreenStack` + `UIScreen` + `UIScreenManager`: aç, geri = Esc/B, kök), `UITheme` (renk/boyut tek yerde),
+  ortak prefab'lar `UI/Common/` (UIPanel, UIButton, UITitle, UIBodyText; `UIThemed` ile boyanır). İlk ekranlar F09.3'te bağlanır.
 - ☐ F09.2 Türkçe destekli font (açık lisanslı; lisans `docs/lisanslar.md`'ye yazılır) + **sabit font atlası** (HATIRLATMALAR #6)
 - ☐ F09.3 Ana menü + Oda Kur / Katıl (geliştirici menüsünün yerine)
 - ☐ F09.4 Lobi: oyuncu kartları, oda kodunu kopyalama, sahip ayarları, hazır durumu
