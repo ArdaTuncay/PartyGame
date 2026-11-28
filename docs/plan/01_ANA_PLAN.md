@@ -35,7 +35,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | **A Temel** | F00 Kurulum | 3 | %100 | 3,0 |
 | | F01 Photon Fusion (ağ) | 5 | %90 | 4,5 |
 | **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %75 | 3,0 |
-| | F03 Tut-fırlat | 4 | %70 | 2,8 |
+| | F03 Tut-fırlat | 4 | %85 | 3,4 |
 | | F04 Maç çerçevesi | 5 | %90 | 4,5 |
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %85 | 2,6 |
 | | F06 Çöken Zemin | 3 | %80 | 2,4 |
@@ -56,10 +56,10 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F22 Hukuk, mali, ticari 🆕 | 2 | %0 | 0 |
 | **H Kalite ve yayın** | F13 Test, optimizasyon, yayın adayı | 6 | %0 | 0 |
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
-| | **TOPLAM** | **100** | | **≈ %29** |
+| | **TOPLAM** | **100** | | **≈ %30** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,1 / 43 ≈ **%68** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri).
-- **Steam'de ticari yayına göre:** **≈ %29**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,7 / 43 ≈ **%69** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri, tut-fırlat uç durumları).
+- **Steam'de ticari yayına göre:** **≈ %30**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
 ---
@@ -141,17 +141,17 @@ Bitti (2026-11-24, `v0.0-faz00`).
 - **F02.3 Temizlik**
   - ☐ Kullanılmayan CharacterController karakterini ve `SpikePusher`'ı kaldır (F01.2 kararından sonra)
 
-#### F03 Tut-fırlat 🔶 %70 (4)
+#### F03 Tut-fırlat 🔶 %85 (4)
 - **F03.1** ✅ `GrabbableProp`, oyuncu tut/fırlat/kurtul, uçuş, sersemleme, güç halkası
 - **F03.2 Gecikmeye dayanıklılık**
   - ☐ Gecikme telafili tutma (`LagCompensation` + Hitbox): yüksek ping'deki oyuncu "tuttum sandım ama tutmadım" yaşamasın
   - ☐ 2-4 oyunculu gecikme testi
 - **F03.3 Uç durumlar**
-  - ☐ İki oyuncu aynı anda birbirini tutarsa
-  - ☐ Tutulan oyuncu duvara/engele çarparsa
-  - ☐ Tutan oyuncu tutarken düşer ya da elenirse
-  - ☐ Tutulan oyuncu ring dışına taşınırsa
-  - ☐ Her durum için EditMode testi
+  - ☑ İki oyuncu aynı anda birbirini tutarsa: host sırayla işler, ilk işlenen tutar; tutulan tutmaya başlayamaz
+  - ☑ Fırlatılan oyuncu duvara/engele çarparsa: duvara doğru hız silinir, duvar boyunca kayar (`ThrowMath.RemoveBlocked`)
+  - ☑ Tutan oyuncu tutarken düşer ya da elenirse: karakter kalkınca tutulan serbest kalır (ortak yok → Normal)
+  - ☑ Tutulan oyuncu ring dışına taşınırsa: tutanın başında taşınır; tutan düşerse ikisi aynı adımda elenir, kenarda bırakılan düşer
+  - ☑ Her durum için EditMode testi (GrabRulesTests, 358/358; ağda deneme son testlerde 👤)
 
 #### F04 Maç çerçevesi 🔶 %90 (5)
 - **F04.1** ✅ `MatchManager`, `MinigameBase`, Boş Arena, puanlama, final düellosu, bot girdisi, kopunca bot devralma

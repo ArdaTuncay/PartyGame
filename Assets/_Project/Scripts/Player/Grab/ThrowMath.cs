@@ -32,5 +32,26 @@ namespace Kaos.Player.Grab
         {
             return Velocity(facing, charge01, settings.MinThrowSpeed, settings.MaxThrowSpeed, settings.ThrowUpAngle);
         }
-    }
+    
+        /// <summary>
+        /// Uçan/savrulan karakter duvara çarptı mı (F03.3)? Geçen adımda istenen yatay hızla fiziğin gerçekte verdiği
+        /// hız karşılaştırılır; fark (duvarın engellediği yön) belirginse şimdiki hızın o yöndeki kısmı silinir.
+        /// Duvar boyunca kayma korunur; engel yoksa hız hiç değişmez.
+        /// </summary>
+        public static Vector3 RemoveBlocked(Vector3 current, Vector3 requestedLast, Vector3 actualLast, float threshold = 0.5f)
+        {
+            current.y = 0f;
+            requestedLast.y = 0f;
+            actualLast.y = 0f;
+            Vector3 lost = requestedLast - actualLast;
+            if (lost.magnitude < threshold)
+            {
+                return current;
+            }
+
+            Vector3 normal = lost.normalized;
+            float into = Vector3.Dot(current, normal);
+            return into > 0f ? current - normal * into : current;
+        }
+}
 }

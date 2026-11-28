@@ -158,5 +158,80 @@ namespace Kaos.Tests.EditMode
             Assert.That(state.Action, Is.EqualTo(CharacterAction.Eliminated));
             Assert.That(GrabRules.CanBeGrabbed(state.Action), Is.False);
         }
+
+        // ---------------- Uç durumlar (F03.3) ----------------
+
+        [Test]
+        public void MutualGrab_SameStep_FirstWins_SecondFails()
+        {
+            // Host oyuncuları sırayla işler: A önce B'yi tutar; aynı adımda B, A'yı tutmayı dener.
+            CharacterActionState a = S(CharacterAction.Normal), b = S(CharacterAction.Normal);
+            Assert.That(_rules.TryGrab(ref a, ref b, out _), Is.True);
+            Assert.That(_rules.TryGrab(ref b, ref a, out _), Is.False, "Tutulan biri tutmaya başlayamaz");
+            Assert.That(a.Action, Is.EqualTo(CharacterAction.Holding));
+            Assert.That(b.Action, Is.EqualTo(CharacterAction.Held));
+        }
+
+        [Test]
+        public void HolderEliminated_HeldIsFreed()
+        {
+            CharacterActionState holder = S(CharacterAction.Normal), held = S(CharacterAction.Normal);
+            _rules.TryGrab(ref holder, ref held, out _);
+
+            GrabRules.Eliminate(ref holder);
+            _rules.Release(ref holder, ref held);
+
+            Assert.That(holder.Action, Is.EqualTo(CharacterAction.Eliminated), "Elenen elenmiş kalır");
+            Assert.That(held.Action, Is.EqualTo(CharacterAction.Normal), "Tutulan serbest kalır");
+        }
+
+        [Test]
+        public void HeldEliminated_HolderHandsFree()
+        {
+            CharacterActionState holder = S(CharacterAction.Normal), held = S(CharacterAction.Normal);
+            _rules.TryGrab(ref holder, ref held, out _);
+
+            GrabRules.Eliminate(ref held);
+            _rules.Release(ref holder, ref held);
+
+            Assert.That(holder.Action, Is.EqualTo(CharacterAction.Normal));
+            Assert.That(held.Action, Is.EqualTo(CharacterAction.Eliminated));
+        }
+
+        [Test]
+        public void HeldPlayer_CannotBeStolen_ByThirdPlayer()
+        {
+            CharacterActionState a = S(CharacterAction.Normal), b = S(CharacterAction.Normal), c = S(CharacterAction.Normal);
+            _rules.TryGrab(ref a, ref b, out _);
+            Assert.That(_rules.TryGrab(ref c, ref b, out _), Is.False);
+        }
+
+        [Test]
+        public void WallHit_RemovesVelocityIntoWall_KeepsSliding()
+        {
+            // Doğuya ve kuzeye uçuyor; doğudaki duvar x hızını tamamen kesti.
+            var requested = new Vector3(10f, 0f, 4f);
+            var actual = new Vector3(0f, 0f, 4f);
+            Vector3 result = ThrowMath.RemoveBlocked(requested, requested, actual);
+            Assert.That(result.x, Is.EqualTo(0f).Within(1e-4f));
+            Assert.That(result.z, Is.EqualTo(4f).Within(1e-4f));
+        }
+
+        [Test]
+        public void NoObstacle_VelocityUnchanged()
+        {
+            var v = new Vector3(6f, 0f, -3f);
+            Assert.That(ThrowMath.RemoveBlocked(v, v, v + new Vector3(0.1f, 0f, 0f)), Is.EqualTo(v));
+        }
+
+        [Test]
+        public void WallHit_MovingAwayFromWall_Unchanged()
+        {
+            // Duvar doğuda; şimdiki hız zaten batıya (geri sekme gibi): dokunulmaz.
+            var requested = new Vector3(8f, 0f, 0f);
+            var actual = Vector3.zero;
+            var current = new Vector3(-3f, 0f, 1f);
+            Assert.That(ThrowMath.RemoveBlocked(current, requested, actual), Is.EqualTo(current));
+        }
     }
 }

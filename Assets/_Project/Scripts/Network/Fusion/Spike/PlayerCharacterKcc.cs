@@ -37,6 +37,8 @@ namespace Kaos.Network.Spike
         [Networked] private Vector3 SpawnPosition { get; set; }
         [Networked] private TickTimer KnockbackLock { get; set; }
         [Networked] private float PendingLift { get; set; }
+        [Networked] private Vector3 RequestedHorizontal { get; set; } // Geçen adımda KCC'ye verilen yatay hız (duvar algısı).
+        [Networked] private NetworkBool SkipBlockCheck { get; set; }   // Savrulmanın ilk adımı: karşılaştıracak önceki hız yok.
 
         /// <summary>Maçtaki oyuncu kimliği: insanlar Fusion oyuncu numarası, botlar 1001+ (spawner doğururken verir).</summary>
         [Networked] public int PlayerId { get; private set; }
@@ -145,9 +147,13 @@ namespace Kaos.Network.Spike
 
             // Yatay hız bizim hesabımız; dikey hızı KCC kendi yerçekimiyle yürütür.
             // Fırlatılan ya da itilen oyuncu (kilit süresince) yavaşlamaz: savrulma mesafesi tutarlı olsun.
+            // Uçarken duvara çarptıysa (F03.3) o yöndeki hız silinir: duvara yapışık kalmaz, duvar boyunca kayar.
             Vector3 horizontal = grab.Ballistic || knockedBack
-                ? HorizontalVelocity
+                ? SkipBlockCheck
+                    ? HorizontalVelocity
+                    : Kaos.Player.Grab.ThrowMath.RemoveBlocked(HorizontalVelocity, RequestedHorizontal, _kcc.RealVelocity)
                 : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt, speedScale);
+            SkipBlockCheck = false;
             horizontal.y = 0f;
             HorizontalVelocity = horizontal;
 
@@ -164,6 +170,7 @@ namespace Kaos.Network.Spike
             impulse += PendingLift;
             PendingLift = 0f;
             _kcc.Move(horizontal, impulse);
+            RequestedHorizontal = horizontal;
 
             if (transform.position.y < respawnBelowY && respawnWhenFallen)
             {
@@ -210,6 +217,7 @@ namespace Kaos.Network.Spike
         {
             HorizontalVelocity = Vector3.zero;
             PendingLift = 0f;
+            SkipBlockCheck = true;
             _kcc.Move(Vector3.zero, 0f);
             _kcc.ResetVelocity();
             _kcc.SetPosition(anchor, false);
@@ -220,6 +228,7 @@ namespace Kaos.Network.Spike
             // Yatay savrulma bizim hızımıza; yukarı savrulma bir sonraki adımda KCC'ye zıplama itkisi olarak verilir
             // (Simple KCC dikey hızı dışarıdan ayarlatmıyor).
             HorizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+            SkipBlockCheck = true;
             PendingLift = Mathf.Max(0f, velocity.y);
             KnockbackLock = TickTimer.CreateFromSeconds(Runner, knockbackControlLock);
         }
