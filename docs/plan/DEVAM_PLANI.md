@@ -31,7 +31,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 |---|---|---|
 | 0 Kurulum | ✅ | — |
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
-| 2 Karakter hissi | 🔶 | Ağ gövdesi + yer algılayıcı (SphereCast) · Cinemachine eğik kamera (paket kurulu) · `CharacterVisual`'ı gerçek karaktere takma · test parkurunda 10 dk oynayıp ayar · 120 ms testi |
+| 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ağ nesnesi · gecikme telafili oyuncu tutma · fırlatma uçuşu + sersemleme yıldızları · güç halkası görseli · uç durumların ağ sırası · gecikme testi |
 | 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` (NetworkBehaviour) + `EmptyArena` sahnesi · `MatchManager` ağ sarmalayıcısı · sahneler arası karakter taşıma kararı · lobi isteklerinin host'a gitmesi · bot girdisini host'ta karaktere bağlama · kopunca bot devralma |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` · Build listesine ekleme · elenme/izleyici · Cinemachine Target Group · gerçek karakterle oyun testi + denge (karar #2) · önizlemeyi silme |
@@ -65,8 +65,11 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    - Tick hızı: Fusion varsayılanı 64/sn (60 seçeneği yok) — böyle kalıyor.
 4. **👤 ERTELENDİ → "Son testler" (aşağıda Bölüm 3b):** 👤 elle testleri en sona bıraktı.
 5. **Faz 1'i kapat:** plan güncellemesi, PR → `main`, etiket `v0.1-faz01`. (👤 push/PR onayı; son testlerden sonra)
-6. **⏭️ SIRADAKİ — Kamera ve his (F02):** Cinemachine eğik kamera, görsel esneme, parkurda ayar. 👤 "10 dk oyna" geri bildirimi (son testlerde).
-7. **Tut-fırlat ağda (F03).**
+6. ✅ **Kamera ve his (F02, 2026-11-28):** Sandbox'ta `PlayerFollowCam` (CinemachineCamera + CinemachineFollow, dünya ekseni,
+   ofset 0/12/-9, 55°, FOV 50, sönüm 0,5 sn) + Main Camera'da `CinemachineBrain`. `LocalPlayerCamera` yalnızca kendi karakterini bağlar.
+   İki karakter prefab'ı: kök → `Visual` (`CharacterVisual`) → `Body`; kökte `CameraTarget` (y=1). MCP ile denendi: takip, zıplama,
+   koşarken 7,8° öne eğilme. 👤 "10 dk oyna" ve sayı ayarı son testlerde.
+7. **⏭️ SIRADAKİ — Tut-fırlat ağda (F03).**
 8. **Mini oyun çerçevesi ağda (F04)** → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
 9. **MVP ekranları (F09-F10).**
 

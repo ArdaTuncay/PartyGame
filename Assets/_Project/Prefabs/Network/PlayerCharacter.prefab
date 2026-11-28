@@ -1,5 +1,93 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &764224726941286029
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5779031781279718613}
+  m_Layer: 0
+  m_Name: CameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5779031781279718613
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764224726941286029}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7216477394648662660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1108201778338084718
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5564672847088308803}
+  - component: {fileID: 3669993269055576347}
+  m_Layer: 9
+  m_Name: Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5564672847088308803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108201778338084718}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5978542527743720769}
+  m_Father: {fileID: 7216477394648662660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3669993269055576347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108201778338084718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98fde2f7cd4775b4cae7c4696fa9b8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Player.CharacterVisual
+  tuning:
+    airStretch: 1.1
+    stretchSpeed: 10
+    landSquash: 0.85
+    landSquashDuration: 0.12
+    hardLandingSpeed: 12
+    maxLean: 8
+    leanDamping: 10
+    bobAmplitude: 0.05
+    stepFrequency: 2.5
+    breatheAmplitude: 0.015
+    breathePeriod: 2
 --- !u!1 &1634765931030620164
 GameObject:
   m_ObjectHideFlags: 0
@@ -14,6 +102,7 @@ GameObject:
   - component: {fileID: 8966372177861720979}
   - component: {fileID: 4624278768856816621}
   - component: {fileID: 1753452060937908216}
+  - component: {fileID: 5407694306386270035}
   m_Layer: 9
   m_Name: PlayerCharacter
   m_TagString: Untagged
@@ -34,7 +123,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5978542527743720769}
+  - {fileID: 5564672847088308803}
+  - {fileID: 5779031781279718613}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &6754183934190977211
@@ -83,6 +173,7 @@ MonoBehaviour:
   - {fileID: 8966372177861720979}
   - {fileID: 4624278768856816621}
   - {fileID: 1753452060937908216}
+  - {fileID: 5407694306386270035}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &8966372177861720979
 MonoBehaviour:
@@ -143,6 +234,19 @@ MonoBehaviour:
   playerPushLift: 4
   propPushSpeed: 9
   cooldown: 0.4
+--- !u!114 &5407694306386270035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634765931030620164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 244364ec257f8fc49894603286e9dab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.LocalPlayerCamera
+  cameraTarget: {fileID: 5779031781279718613}
 --- !u!1 &4318308868998900676
 GameObject:
   m_ObjectHideFlags: 0
@@ -175,7 +279,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2294489040555352551}
-  m_Father: {fileID: 7216477394648662660}
+  m_Father: {fileID: 5564672847088308803}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1060963438110446008
 MeshFilter:

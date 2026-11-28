@@ -5,6 +5,7 @@
         "Kaos.Runtime",
         "Fusion.Unity",
         "Fusion.Addons.Physics",
+        "Unity.Cinemachine",
         "Unity.InputSystem"
     ],
     "includePlatforms": [],

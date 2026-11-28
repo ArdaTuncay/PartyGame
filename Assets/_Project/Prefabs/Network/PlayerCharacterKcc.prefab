@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3115187210856936834}
   - component: {fileID: 2374497744953051772}
   - component: {fileID: 4493480297418847593}
+  - component: {fileID: 1799333497377967056}
   m_Layer: 9
   m_Name: PlayerCharacterKcc
   m_TagString: Untagged
@@ -34,7 +35,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5978542527743720769}
+  - {fileID: 4955848941741872985}
+  - {fileID: 7956299870230463407}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1582895282610347335
@@ -58,6 +60,7 @@ MonoBehaviour:
   - {fileID: 3115187210856936834}
   - {fileID: 2374497744953051772}
   - {fileID: 4493480297418847593}
+  - {fileID: 1799333497377967056}
   ForceRemoteRenderTimeframe: 0
 --- !u!54 &2818158192339916787
 Rigidbody:
@@ -162,6 +165,76 @@ MonoBehaviour:
   playerPushLift: 4
   propPushSpeed: 9
   cooldown: 0.4
+--- !u!114 &1799333497377967056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634765931030620164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 244364ec257f8fc49894603286e9dab6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.LocalPlayerCamera
+  cameraTarget: {fileID: 7956299870230463407}
+--- !u!1 &1925222528960216030
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4955848941741872985}
+  - component: {fileID: 5876036473673232302}
+  m_Layer: 9
+  m_Name: Visual
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4955848941741872985
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925222528960216030}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5978542527743720769}
+  m_Father: {fileID: 7216477394648662660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5876036473673232302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925222528960216030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98fde2f7cd4775b4cae7c4696fa9b8c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Player.CharacterVisual
+  tuning:
+    airStretch: 1.1
+    stretchSpeed: 10
+    landSquash: 0.85
+    landSquashDuration: 0.12
+    hardLandingSpeed: 12
+    maxLean: 8
+    leanDamping: 10
+    bobAmplitude: 0.05
+    stepFrequency: 2.5
+    breatheAmplitude: 0.015
+    breathePeriod: 2
 --- !u!1 &4318308868998900676
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,7 +267,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2294489040555352551}
-  m_Father: {fileID: 7216477394648662660}
+  m_Father: {fileID: 4955848941741872985}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1060963438110446008
 MeshFilter:
@@ -253,6 +326,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &4399229600118293284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7956299870230463407}
+  m_Layer: 0
+  m_Name: CameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7956299870230463407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4399229600118293284}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7216477394648662660}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7605367902009995415
 GameObject:
   m_ObjectHideFlags: 0
