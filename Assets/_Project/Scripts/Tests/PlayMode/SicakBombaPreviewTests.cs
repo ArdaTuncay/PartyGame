@@ -15,7 +15,7 @@ namespace Kaos.Tests.PlayMode
     /// </summary>
     public sealed class SicakBombaPreviewTests
     {
-        private const string ScenePath = "Assets/_Project/Scenes/Minigames/SicakBomba.unity";
+        private const string ScenePath = "Assets/_Project/Scenes/Minigames/SicakBomba_Preview.unity";
 
         private SicakBombaPreview _preview;
 

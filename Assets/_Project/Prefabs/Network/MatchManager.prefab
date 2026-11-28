@@ -755,6 +755,7 @@ MonoBehaviour:
   minigames:
   - {fileID: 11400000, guid: ffa4401bd8b9e0b4891361ab34d2dbe0, type: 2}
   - {fileID: 11400000, guid: 506001a07fc763848b9e2a7aabcfba3a, type: 2}
+  - {fileID: 11400000, guid: 9e9d1aed1e6913d4fb397c7de55a68a4, type: 2}
   hubSceneName: Sandbox
   fillWithBots: 1
   botDifficulties:

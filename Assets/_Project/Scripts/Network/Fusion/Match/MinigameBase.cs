@@ -45,6 +45,18 @@ namespace Kaos.Network.Match
         /// </summary>
         public virtual ICharacterInputSource CreateBotBrain(int botId, PlayerCharacterKcc body) => null;
 
+        /// <summary>
+        /// Bu oyuncunun Tut tuşunu mini oyun mu kullanıyor (ör. Sıcak Bomba'da bombayı taşıyan fırlatır)?
+        /// Host ve istemcide aynı sonucu vermeli (ağ durumundan okunur); true ise tut-fırlat bu tuşu görmez.
+        /// </summary>
+        public virtual bool CapturesGrab(int playerId) => false;
+
+        /// <summary>Host: mini oyunun kullandığı Tut tuşunun bu adımdaki durumu (basılı mı).</summary>
+        public virtual void OnCapturedGrab(PlayerCharacterKcc body, bool grabHeld) { }
+
+        /// <summary>Koşma hızı çarpanı (ör. bombayı taşıyan biraz hızlı). Host ve istemcide aynı olmalı.</summary>
+        public virtual float SpeedMultiplier(int playerId) => 1f;
+
         /// <summary>Dünya konumunu bot düzlemine (x, z) çevirir.</summary>
         protected static Vector2 Flat(Vector3 position) => new Vector2(position.x, position.z);
 

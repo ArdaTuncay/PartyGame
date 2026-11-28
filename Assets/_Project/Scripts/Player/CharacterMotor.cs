@@ -28,11 +28,12 @@ namespace Kaos.Player
         /// <param name="move">InputFrame.Move: dünya düzleminde istenen yön (uzunluğu en fazla 1).</param>
         /// <param name="isGrounded">Karakter yerde mi? Havadaysa hızlanma ve yavaşlama azalır.</param>
         /// <param name="deltaTime">Adım süresi (saniye). Fusion'da sabit ağ adımı.</param>
-        public Vector3 StepVelocity(Vector3 velocity, Vector2 move, bool isGrounded, float deltaTime)
+        /// <param name="speedScale">En yüksek hız çarpanı (ör. Sıcak Bomba'da bombayı taşıyan 1,1).</param>
+        public Vector3 StepVelocity(Vector3 velocity, Vector2 move, bool isGrounded, float deltaTime, float speedScale = 1f)
         {
             Vector2 input = Vector2.ClampMagnitude(move, 1f);
             var horizontal = new Vector3(velocity.x, 0f, velocity.z);
-            Vector3 target = new Vector3(input.x, 0f, input.y) * _settings.MaxSpeed;
+            Vector3 target = new Vector3(input.x, 0f, input.y) * (_settings.MaxSpeed * speedScale);
 
             bool hasInput = input.sqrMagnitude > InputDeadZoneSqr;
             float rate = hasInput ? _settings.Acceleration : _settings.Deceleration;

@@ -100,6 +100,23 @@ namespace Kaos.Network.Spike
                 PreviousButtons = input.Buttons;
             }
 
+            // Mini oyun Tut tuşunu kendisi kullanıyorsa (ör. bombayı fırlatmak) tut-fırlat onu görmez.
+            Match.MinigameBase minigame = Match.MatchManager.ActiveMinigame;
+            float speedScale = 1f;
+            if (minigame != null && PlayerId != 0)
+            {
+                speedScale = minigame.SpeedMultiplier(PlayerId);
+                if (hasInput && minigame.CapturesGrab(PlayerId))
+                {
+                    if (HasStateAuthority)
+                    {
+                        minigame.OnCapturedGrab(this, input.Buttons.IsSet(InputButton.Grab));
+                    }
+
+                    input.Buttons.Set(InputButton.Grab, false);
+                }
+            }
+
             float dt = Runner.DeltaTime;
             bool grounded = _kcc.IsGrounded;
             Vector3 facing = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
@@ -130,7 +147,7 @@ namespace Kaos.Network.Spike
             // Fırlatılan ya da itilen oyuncu (kilit süresince) yavaşlamaz: savrulma mesafesi tutarlı olsun.
             Vector3 horizontal = grab.Ballistic || knockedBack
                 ? HorizontalVelocity
-                : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt);
+                : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt, speedScale);
             horizontal.y = 0f;
             HorizontalVelocity = horizontal;
 

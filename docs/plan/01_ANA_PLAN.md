@@ -39,8 +39,8 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F04 Maç çerçevesi | 5 | %75 | 3,8 |
 | **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
 | | F06 Çöken Zemin | 3 | %75 | 2,3 |
-| | F07 Sıcak Bomba | 3 | %40 | 1,2 |
-| | F08 Botlar | 4 | %55 | 2,2 |
+| | F07 Sıcak Bomba | 3 | %75 | 2,3 |
+| | F08 Botlar | 4 | %60 | 2,4 |
 | **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
 | | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
 | **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
@@ -56,10 +56,10 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F22 Hukuk, mali, ticari 🆕 | 2 | %0 | 0 |
 | **H Kalite ve yayın** | F13 Test, optimizasyon, yayın adayı | 6 | %0 | 0 |
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
-| | **TOPLAM** | **100** | | **≈ %26** |
+| | **TOPLAM** | **100** | | **≈ %28** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 26,5 / 43 ≈ **%62** (2026-11-28: F06 ağ sürümü ve bot bağlantısı bitti).
-- **Steam'de ticari yayına göre:** **≈ %26**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 27,6 / 43 ≈ **%64** (2026-11-28: F06 ve F07 ağ sürümleri ve bot bağlantıları bitti).
+- **Steam'de ticari yayına göre:** **≈ %28**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
 ---
@@ -185,17 +185,18 @@ Bitti (2026-11-24, `v0.0-faz00`).
 - ☐ **F06.6** Oyun testi: rakibi çökecek karoya fırlatma taktiği çalışıyor mu; tur süresi (karar #3); çok katlı olsun mu (❓)
 - ☐ ⑦ ⑩
 
-#### F07 Sıcak Bomba 🔶 %40 (3)
+#### F07 Sıcak Bomba 🔶 %75 (3)
 - ✅ ① ② (yerel), `BombBot`
-- **F07.3** ☐ Küçük, engelli arena (gri kutu)
+- **F07.3** ☑ Küçük, engelli arena (gri kutu, 4 sütun; duvarların çarpışması görünmez biçimde 6 m, fırlatılan arenadan çıkmasın)
 - **F07.4 Ağ sürümü**
-  - ☐ Bomba ağ nesnesi; gizli süre yalnızca host'ta (hile yapılmasın)
-  - ☐ Aktarım: çarpma ve fırlatma; patlayınca eleme, yeni bomba, son kalan kazanır
-  - ☐ Yer tutucu "tik tak" sesi ve hızlanan kırmızı yanıp sönme
-- ☐ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ ⑦ ⑩
+  - ☑ Bomba ağda; gizli süre yalnızca host'ta (ağa yalnızca tutan, serbest bomba konumu, 0-3 tehlike gider).
+    Not: bomba ayrı NetworkObject/NetworkRigidbody değil, `SicakBombaMinigame`'in ağ durumu; fırlatılınca basit yay çizer.
+  - ☑ Aktarım: çarpma ve fırlatma (taşıyanın Tut tuşu fırlatır, taşıyan %10 hızlı); patlayınca eleme, yeni bomba, son kalan kazanır
+  - ☑ Hızlanan kırmızı yanıp sönme · ☐ yer tutucu "tik tak" sesi (F11 ses işiyle)
+- ☑ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ ⑦ ⑩
 
 #### F08 Botlar 🔶 %50 (4)
-- ✅ Zorluk seviyeleri, otomatik bot maçları, İtiş Ringi ve Çöken Zemin botları ağda
+- ✅ Zorluk seviyeleri, otomatik bot maçları, üç mini oyunun botları ağda
 - ☐ **F08.1** NavMesh pişirme (AI Navigation) ve engel dolaşma (Sıcak Bomba arenası için şart)
 - ☐ **F08.2** 3 oyun × 3 zorluk ayarı: Kolay yeni başlayana keyifli, Zor deneyimliyi zorlasın
 - ☐ **F08.3** Bot isimleri çeviri tablosundan; botlar insan gibi küçük hatalar yapsın (tepki gecikmesi)
