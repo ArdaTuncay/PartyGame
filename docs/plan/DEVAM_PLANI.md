@@ -34,7 +34,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
 | 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · lobi isteklerinin host'a gitmesi (Adım 7) · bot girdisini karaktere bağlama · kopunca bot devralma |
-| 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` · Build listesine ekleme · elenme/izleyici · Cinemachine Target Group · gerçek karakterle oyun testi + denge (karar #2) · önizlemeyi silme |
+| 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme ✅ (izleyici yazısı/kamera kaldı) · Target Group · bot beyni · oyun testi + denge (karar #2) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Bomba ağ nesnesi (gizli süre yalnızca host'ta) · `SicakBombaMinigame` · oyun testi · önizlemeyi silme |
 | 8 Botlar | 🔶 | NavMesh pişirme (paket kurulu) ve Sıcak Bomba'da engel etrafından dolaşma · kopunca bot devralma (ağ) · gerçek karakterle bot ayarı |
@@ -82,9 +82,18 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    MCP ile tek kişilik modda (3 bot kimliğiyle) baştan sona denendi: 5 tur → beraberlik → final düellosu → Final → Lobiye Dön.
    **Kalan:** Adım 7 ağ lobisi (tur seçimi, hazır olma; LobbyScreen'i ağa bağlama), Adım 8 bot girdisinin karaktere bağlanması (F08 ile),
    Adım 9 kopunca bot devralma, 2 oyunculu MPPM testi (👤 son testler).
-9. **⏭️ SIRADAKİ — F04 Adım 7 (ağ lobisi) ya da İtiş Ringi ağ sürümü (F05).**
+9. 🔶 **İtiş Ringi ağda (F05, 2026-11-28):** `ItisRingiMinigame : MinigameBase` (ItisRingiRules + RingPlatform; geçen süre [Networked],
+   halkalar herkeste aynı anda düşer; elenen karakter kaldırılır; ani ölüm). `Scenes/Minigames/ItisRingi` ağ sahnesine çevrildi
+   (takip kamerası, Ayrıl/Başlat, SpawnPoints), Build'de; maç listesinde şimdilik yalnızca İtiş Ringi.
+   Karakterlere kimlik (`PlayerCharacterKcc.PlayerId/Slot`): renk ve doğma noktası koltuğa göre. Mini oyunda **botlar için de karakter doğar**
+   (şimdilik hareketsiz; tutulup atılabilir). Mini oyunda düşen yeniden doğmaz.
+   MCP testi: botu tutup ringden attım (elendi), halka düşünce iki bot aynı anda düştü → ortak 2.; ben 1. (3/2/2/0 puan doğru).
+   Eski önizlemeli sahne testler için `ItisRingi_Preview.unity` (önizleme silinince birlikte gider).
+   **Kalan:** bot beyni (RingBot) karaktere bağlama (F08 / F04 Adım 8), elenince "X. oldun" yazısı + izleyici kamerası,
+   Cinemachine Target Group, önizleme sahnelerini silme, 👤 oyun testi ve denge (son testler).
+10. **⏭️ SIRADAKİ — Bot beyinlerini karakterlere bağlamak (F04 Adım 8 + F08)** ya da F04 Adım 7 (ağ lobisi).
    → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-10. **MVP ekranları (F09-F10).**
+11. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 

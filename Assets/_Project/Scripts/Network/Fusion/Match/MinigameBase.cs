@@ -29,6 +29,12 @@ namespace Kaos.Network.Match
 
         protected bool IsRunning => _begun && _result == null;
 
+        /// <summary>
+        /// Varsayılan bitiş (son kalan / tanımdaki süre) kullanılsın mı? Kendi kural sınıfı olan mini oyun (ör. ani ölümlü
+        /// İtiş Ringi) false verip Finish'i kendisi çağırır.
+        /// </summary>
+        protected virtual bool UsesDefaultEndCondition => true;
+
         public override void Spawned()
         {
             MatchManager.RegisterMinigame(this);
@@ -66,6 +72,11 @@ namespace Kaos.Network.Match
             if (_result != null)
             {
                 return; // OnTick içinde Finish çağrıldı.
+            }
+
+            if (!UsesDefaultEndCondition)
+            {
+                return;
             }
 
             bool timeUp = definition != null && definition.HasTimeLimit && Elapsed >= definition.TimeLimitSeconds;

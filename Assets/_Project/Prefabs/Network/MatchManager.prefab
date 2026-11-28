@@ -753,7 +753,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Match.MatchManager
   settings: {fileID: 11400000, guid: 9799e894b6c033f44b0763ae8be4bf9f, type: 2}
   minigames:
-  - {fileID: 11400000, guid: 2a3d2061145a1b840827179f83cde80e, type: 2}
+  - {fileID: 11400000, guid: ffa4401bd8b9e0b4891361ab34d2dbe0, type: 2}
   hubSceneName: Sandbox
   fillWithBots: 1
   _State: 0

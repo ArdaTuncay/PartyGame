@@ -38,9 +38,25 @@ namespace Kaos.Network.Spike
         [Networked] private TickTimer KnockbackLock { get; set; }
         [Networked] private float PendingLift { get; set; }
 
+        /// <summary>Maçtaki oyuncu kimliği: insanlar Fusion oyuncu numarası, botlar 1001+ (spawner doğururken verir).</summary>
+        [Networked] public int PlayerId { get; private set; }
+
+        /// <summary>Maçtaki koltuk sırası (0-3): renk ve doğma noktası.</summary>
+        [Networked] private int Slot { get; set; }
+
+        /// <summary>Doğmadan hemen önce host çağırır (Runner.Spawn onBeforeSpawned).</summary>
+        public void InitIdentity(int playerId, int slot)
+        {
+            PlayerId = playerId;
+            Slot = slot;
+        }
+
         private SimpleKCC _kcc;
         private CharacterMotor _motor;
         private PlayerGrab _grab;
+
+        /// <summary>Düşünce doğduğu yere geri gelsin mi? Merkez sahnede evet; mini oyunda hayır (düşen elenir).</summary>
+        private bool respawnWhenFallen => FindFirstObjectByType<SpawnPoints>() == null;
 
         public Vector3 Velocity => _kcc != null ? _kcc.RealVelocity : Vector3.zero;
         public bool IsGrounded => _kcc != null && _kcc.IsGrounded;
@@ -126,7 +142,7 @@ namespace Kaos.Network.Spike
             PendingLift = 0f;
             _kcc.Move(horizontal, impulse);
 
-            if (transform.position.y < respawnBelowY)
+            if (transform.position.y < respawnBelowY && respawnWhenFallen)
             {
                 _kcc.SetPosition(SpawnPosition, true);
                 _kcc.ResetVelocity();
@@ -162,7 +178,7 @@ namespace Kaos.Network.Spike
                 return;
             }
 
-            bodyRenderer.sharedMaterial = playerMaterials[PlayerSlot.Of(Object.InputAuthority, playerMaterials.Length)];
+            bodyRenderer.sharedMaterial = playerMaterials[Mathf.Abs(Slot) % playerMaterials.Length];
         }
     }
 }

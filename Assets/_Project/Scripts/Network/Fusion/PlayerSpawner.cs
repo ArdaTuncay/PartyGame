@@ -101,6 +101,8 @@ namespace Kaos.Network
                 Spawn(runner, player);
             }
 
+            SpawnBots(runner);
+
             // Deneme kutuları yalnızca kendi doğma noktası olmayan merkez sahnede (Sandbox).
             if (cratePrefab.IsValid && _scenePoints == null)
             {
@@ -118,23 +120,79 @@ namespace Kaos.Network
                 return;
             }
 
+            int id = player.PlayerId;
+            if (InMinigame && !IsParticipant(id))
+            {
+                return; // Bu turda oynamıyor (ör. düelloya kalmadı ya da maç sırasında katıldı).
+            }
+
+            NetworkObject character = SpawnCharacter(runner, player, id, SlotOf(id, PlayerSlot.Of(player, MaxSlots)));
+            runner.SetPlayerObject(player, character);
+            _characters[player] = character;
+        }
+
+        /// <summary>
+        /// Mini oyun sahnesinde, bu turdaki botlar için de karakter doğar (girdisi yok; host'ta bot beyni F08'de bağlanacak).
+        /// Şimdilik hareketsiz dururlar ama tutulup fırlatılabilir, düşünce elenirler.
+        /// </summary>
+        private void SpawnBots(NetworkRunner runner)
+        {
+            if (!InMinigame)
+            {
+                return;
+            }
+
+            foreach (int id in Match.MatchManager.Instance.Participants)
+            {
+                if (id >= Kaos.Match.LobbyState.FirstBotId)
+                {
+                    SpawnCharacter(runner, PlayerRef.None, id, SlotOf(id, 0));
+                }
+            }
+        }
+
+        private NetworkObject SpawnCharacter(NetworkRunner runner, PlayerRef inputAuthority, int playerId, int slot)
+        {
             Vector3 position;
             Quaternion rotation = Quaternion.identity;
             if (_scenePoints != null && _scenePoints.Count > 0)
             {
-                Transform point = _scenePoints.Get(PlayerSlot.Of(player, _scenePoints.Count));
+                Transform point = _scenePoints.Get(slot);
                 position = point.position;
                 rotation = Quaternion.Euler(0f, point.eulerAngles.y, 0f);
             }
             else
             {
-                position = spawnPoints[PlayerSlot.Of(player, spawnPoints.Length)];
+                position = spawnPoints[slot % spawnPoints.Length];
             }
 
             NetworkPrefabRef prefab = useKccPrefab && kccPlayerPrefab.IsValid ? kccPlayerPrefab : playerPrefab;
-            NetworkObject character = runner.Spawn(prefab, position, rotation, player);
-            runner.SetPlayerObject(player, character);
-            _characters[player] = character;
+            return runner.Spawn(prefab, position, rotation, inputAuthority, (r, obj) =>
+            {
+                if (obj.TryGetComponent(out Spike.PlayerCharacterKcc kcc))
+                {
+                    kcc.InitIdentity(playerId, slot);
+                }
+            });
+        }
+
+        private const int MaxSlots = 4;
+
+        /// <summary>Mini oyun sahnesinde miyiz (sahnede doğma noktaları var ve maç sürüyor)?</summary>
+        private bool InMinigame => _scenePoints != null && Match.MatchManager.Instance != null &&
+                                   Match.MatchManager.Instance.State != Kaos.Match.MatchState.Lobby;
+
+        private static bool IsParticipant(int playerId)
+        {
+            Match.MatchManager match = Match.MatchManager.Instance;
+            return match != null && System.Linq.Enumerable.Contains(match.Participants, playerId);
+        }
+
+        private static int SlotOf(int playerId, int fallback)
+        {
+            Match.MatchManager match = Match.MatchManager.Instance;
+            int slot = match != null ? match.SlotOf(playerId) : -1;
+            return slot >= 0 ? slot : fallback;
         }
 
         private void OnPlayerLeft(NetworkRunner runner, PlayerRef player)

@@ -14,7 +14,8 @@ namespace Kaos.Tests.PlayMode
     /// </summary>
     public sealed class RingPlatformTests
     {
-        private const string ScenePath = "Assets/_Project/Scenes/Minigames/ItisRingi.unity";
+        // ItisRingi.unity artık ağ sahnesi (F05); eski önizlemeli hali testler için ayrı sahnede (önizleme silinince bu da gider).
+        private const string ScenePath = "Assets/_Project/Scenes/Minigames/ItisRingi_Preview.unity";
 
         private RingPlatform _platform;
 

@@ -75,6 +75,20 @@ namespace Kaos.Network.Match
             }
         }
 
+        /// <summary>Oyuncunun koltuk sırası (0-3); maçta değilse -1. Renk ve doğma noktası buna göre.</summary>
+        public int SlotOf(int playerId)
+        {
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                if (SlotPlayer[i] == playerId)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
         public MinigameDefinition CurrentDefinition =>
             CurrentMinigame >= 0 && CurrentMinigame < minigames.Length ? minigames[CurrentMinigame] : null;
 
