@@ -248,6 +248,10 @@ MonoBehaviour:
     m_Localized: "Odadas\u0131n. Di\u011Fer oyuncular bu kodla kat\u0131labilir."
     m_Metadata:
       m_Items: []
+  - m_Id: 1701139698409472
+    m_Localized: "Ma\xE7\u0131 Ba\u015Flat"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

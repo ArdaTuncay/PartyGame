@@ -1,0 +1,312 @@
+using System.Collections.Generic;
+using System.Linq;
+using Fusion;
+using Kaos.Match;
+using Kaos.Minigames;
+using UnityEngine;
+
+namespace Kaos.Network.Match
+{
+    /// <summary>
+    /// Maçın ağdaki yöneticisi (F04 Adım 5). Kuralları host'ta MatchFlow (durum makinesi) ve LobbyState işletir;
+    /// bu sınıf sonuçlarını [Networked] alanlara yazar, istemciler ekranlarını bunlara göre değiştirir.
+    /// Puanı ve sıralamayı yalnızca host hesaplar (F04 sık hatalar). Sahneler arasında kalıcıdır.
+    /// Tanıtım başlarken mini oyun sahnesini, maç bitip lobiye dönülünce merkez sahneyi host yükler; herkes takip eder.
+    /// Karakterler her sahnede yeniden doğar (PlayerSpawner). Karar: docs/kararlar/2026-11-28_mac_akisi_ag.md
+    /// </summary>
+    public sealed class MatchManager : NetworkBehaviour, IPlayerJoined, IPlayerLeft
+    {
+        public const int MaxSlots = MatchFlowSettings.MaxPlayers;
+
+        [SerializeField] private MatchFlowSettings settings;
+
+        [Tooltip("Maçta oynanabilen mini oyunlar. Sıra numarası ağda gönderilir; listeyi herkes aynı tutar.")]
+        [SerializeField] private MinigameDefinition[] minigames;
+
+        [Tooltip("Lobi/merkez sahnesi (Build listesinde olmalı). Maç bitip lobiye dönülünce yüklenir.")]
+        [SerializeField] private string hubSceneName = "Sandbox";
+
+        [Tooltip("Boş koltuklar botla doldurulsun mu (lobi varsayılanı). Botların karakteri F08'de gelecek.")]
+        [SerializeField] private bool fillWithBots = true;
+
+        private static MinigameBase _activeMinigame;
+
+        // Yalnızca host'ta.
+        private MatchFlow _flow;
+        private LobbyState _lobby;
+        private bool _skipHubLoad;
+
+        public static MatchManager Instance { get; private set; }
+
+        [Networked] public MatchState State { get; private set; }
+        [Networked] public float StateTimeRemaining { get; private set; }
+        [Networked] public int RoundIndex { get; private set; }
+        [Networked] public int RoundCount { get; private set; }
+        [Networked] public int CurrentMinigame { get; private set; }
+        [Networked] public NetworkBool IsTiebreakerRound { get; private set; }
+
+        /// <summary>Koltuktaki oyuncu kimliği (0 = boş). İnsanlar Fusion oyuncu numarası, botlar 1001+.</summary>
+        [Networked, Capacity(MaxSlots)] private NetworkArray<int> SlotPlayer => default;
+        [Networked, Capacity(MaxSlots)] private NetworkArray<int> SlotTotalPoints => default;
+        [Networked, Capacity(MaxSlots)] private NetworkArray<int> SlotStandingPlace => default;
+
+        /// <summary>Son turdaki sıra (0 = son turda oynamadı).</summary>
+        [Networked, Capacity(MaxSlots)] private NetworkArray<int> SlotRoundPlace => default;
+
+        [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotInRound => default;
+
+        public IReadOnlyList<MinigameDefinition> Minigames => minigames;
+
+        /// <summary>Bu turun oyuncuları (normal turda herkes, düelloda berabere kalan birinciler).</summary>
+        public IReadOnlyList<int> Participants
+        {
+            get
+            {
+                var list = new List<int>();
+                for (int i = 0; i < MaxSlots; i++)
+                {
+                    if (SlotPlayer[i] != 0 && SlotInRound[i])
+                    {
+                        list.Add(SlotPlayer[i]);
+                    }
+                }
+
+                return list;
+            }
+        }
+
+        public MinigameDefinition CurrentDefinition =>
+            CurrentMinigame >= 0 && CurrentMinigame < minigames.Length ? minigames[CurrentMinigame] : null;
+
+        internal static void RegisterMinigame(MinigameBase minigame) => _activeMinigame = minigame;
+
+        internal static void UnregisterMinigame(MinigameBase minigame)
+        {
+            if (_activeMinigame == minigame)
+            {
+                _activeMinigame = null;
+            }
+        }
+
+        public override void Spawned()
+        {
+            Instance = this;
+            Runner.MakeDontDestroyOnLoad(gameObject);
+
+            if (!HasStateAuthority)
+            {
+                return;
+            }
+
+            _flow = new MatchFlow(settings, minigames.Length, Random.Range(int.MinValue, int.MaxValue));
+            _flow.StateChanged += OnFlowStateChanged;
+            _lobby = new LobbyState(Runner.LocalPlayer.PlayerId);
+            foreach (PlayerRef player in Runner.ActivePlayers)
+            {
+                AddToLobby(player);
+            }
+
+            RefillBots();
+            Mirror();
+        }
+
+        public override void Despawned(NetworkRunner runner, bool hasState)
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        // ---------------- Host komutları ----------------
+
+        /// <summary>Lobiden maçı başlatır (yalnızca host). Tur sayısı lobideki seçimdir.</summary>
+        public bool TryStartMatch()
+        {
+            if (!HasStateAuthority || _flow.State != MatchState.Lobby || _lobby.Players.Count < MatchFlowSettings.MinPlayers)
+            {
+                return false;
+            }
+
+            _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
+            Mirror();
+            return true;
+        }
+
+        /// <summary>Final ekranından lobiye döner (yalnızca host).</summary>
+        public bool TryReturnToLobby()
+        {
+            if (!HasStateAuthority || _flow.State != MatchState.Final)
+            {
+                return false;
+            }
+
+            _flow.ReturnToLobby();
+            Mirror();
+            return true;
+        }
+
+        /// <summary>Final ekranından aynı oyuncularla yeni maç (yalnızca host). Lobi sahnesine uğramaz.</summary>
+        public bool TryPlayAgain()
+        {
+            if (!HasStateAuthority || _flow.State != MatchState.Final)
+            {
+                return false;
+            }
+
+            _skipHubLoad = true;
+            _flow.ReturnToLobby();
+            _skipHubLoad = false;
+            _lobby.ResetReady();
+            return TryStartMatch();
+        }
+
+        void IPlayerJoined.PlayerJoined(PlayerRef player)
+        {
+            if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby)
+            {
+                AddToLobby(player);
+            }
+        }
+
+        void IPlayerLeft.PlayerLeft(PlayerRef player)
+        {
+            // Maç sırasında çıkanın puanı korunur (F04 Adım 9); lobideyse koltuğu boşalır, bot doldurur.
+            if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby && player.PlayerId != _lobby.HostId)
+            {
+                _lobby.RemovePlayer(player.PlayerId);
+                RefillBots();
+            }
+        }
+
+        private void AddToLobby(PlayerRef player)
+        {
+            int id = player.PlayerId;
+            if (!_lobby.Players.Contains(id) && _lobby.HasRoomForHuman)
+            {
+                _lobby.AddPlayer(id);
+            }
+        }
+
+        private void RefillBots()
+        {
+            if (fillWithBots)
+            {
+                _lobby.TryFillWithBots(_lobby.HostId);
+            }
+        }
+
+        // ---------------- Ağ adımı ----------------
+
+        public override void FixedUpdateNetwork()
+        {
+            if (!HasStateAuthority)
+            {
+                return;
+            }
+
+            if (_flow.State == MatchState.Playing && _activeMinigame != null &&
+                _activeMinigame.TryTakeResult(out IReadOnlyList<PlayerPlacement> result))
+            {
+                _flow.ReportRoundResult(result);
+            }
+
+            // Sahne yüklenirken saat durur: tanıtım ekranının süresi yüklemeye harcanmasın.
+            if (!Runner.IsSceneManagerBusy)
+            {
+                _flow.Update(Runner.DeltaTime);
+            }
+
+            Mirror();
+        }
+
+        private void OnFlowStateChanged(MatchState previous, MatchState next)
+        {
+            Debug.Log($"[Maç] {previous} → {next} (tur {_flow.RoundIndex + 1}/{_flow.RoundCount})");
+            switch (next)
+            {
+                case MatchState.Intro:
+                    LoadScene(minigames[_flow.CurrentMinigame].SceneName);
+                    break;
+                case MatchState.Lobby:
+                    if (!_skipHubLoad)
+                    {
+                        LoadScene(hubSceneName);
+                    }
+
+                    break;
+            }
+        }
+
+        private void LoadScene(string sceneName)
+        {
+            SceneRef scene = Runner.GetSceneRef(sceneName);
+            if (!scene.IsValid)
+            {
+                Debug.LogError($"MatchManager: '{sceneName}' sahnesi Build listesinde yok.", this);
+                return;
+            }
+
+            _activeMinigame = null;
+            Runner.LoadScene(scene);
+        }
+
+        /// <summary>Host'taki akışın durumunu ağ alanlarına yazar.</summary>
+        private void Mirror()
+        {
+            State = _flow.State;
+            StateTimeRemaining = _flow.StateTimeRemaining;
+            RoundIndex = _flow.RoundIndex;
+            RoundCount = _flow.RoundCount;
+            CurrentMinigame = _flow.CurrentMinigame;
+            IsTiebreakerRound = _flow.IsTiebreakerRound;
+
+            IReadOnlyList<int> players = _flow.Scoreboard != null ? _flow.Scoreboard.Players : _lobby.Players;
+            Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
+            Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);
+            var inRound = new HashSet<int>(_flow.Participants);
+
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                int id = i < players.Count ? players[i] : 0;
+                SlotPlayer.Set(i, id);
+                SlotTotalPoints.Set(i, standings.TryGetValue(id, out MatchStanding s) ? s.TotalPoints : 0);
+                SlotStandingPlace.Set(i, standings.TryGetValue(id, out s) ? s.Place : 0);
+                SlotRoundPlace.Set(i, round.TryGetValue(id, out PlayerPlacement p) ? p.Place : 0);
+                SlotInRound.Set(i, id != 0 && inRound.Contains(id));
+            }
+        }
+
+        // ---------------- Ekranlar için okuma (herkes) ----------------
+
+        /// <summary>Son turun sıralaması (ekranda gösterilecek).</summary>
+        public IReadOnlyList<PlayerPlacement> LastRoundResult()
+        {
+            var list = new List<PlayerPlacement>();
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                if (SlotPlayer[i] != 0 && SlotRoundPlace[i] > 0)
+                {
+                    list.Add(new PlayerPlacement(SlotPlayer[i], SlotRoundPlace[i]));
+                }
+            }
+
+            return list;
+        }
+
+        /// <summary>Genel sıralama (düello yapıldıysa kazanan tek başına 1.).</summary>
+        public IReadOnlyList<MatchStanding> Standings()
+        {
+            var list = new List<MatchStanding>();
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                if (SlotPlayer[i] != 0 && SlotStandingPlace[i] > 0)
+                {
+                    list.Add(new MatchStanding(SlotPlayer[i], SlotStandingPlace[i], SlotTotalPoints[i]));
+                }
+            }
+
+            return list;
+        }
+    }
+}

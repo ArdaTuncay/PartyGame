@@ -2317,6 +2317,8 @@ MonoBehaviour:
   - {x: 2, y: 1, z: -2}
   - {x: -2, y: 1, z: 2}
   - {x: 2, y: 1, z: 2}
+  matchManagerPrefab:
+    RawGuidValue: 66cb2db7a822c1d41b0b9505c946b143
 --- !u!114 &1913618534
 MonoBehaviour:
   m_ObjectHideFlags: 0

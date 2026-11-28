@@ -39,7 +39,12 @@ namespace Kaos.Network
             new Vector3(2f, 1f, 2f),
         };
 
+        [Header("Maç (F04)")]
+        [Tooltip("Oturum başında bir kez doğan maç yöneticisi (sahneler arasında kalır).")]
+        [SerializeField] private NetworkPrefabRef matchManagerPrefab;
+
         private readonly Dictionary<PlayerRef, NetworkObject> _characters = new Dictionary<PlayerRef, NetworkObject>();
+        private SpawnPoints _scenePoints;
 
         private void OnEnable()
         {
@@ -84,12 +89,20 @@ namespace Kaos.Network
                 return;
             }
 
+            // Maç yöneticisi oturum başına bir kez doğar ve sahneler arasında kalır.
+            if (matchManagerPrefab.IsValid && Match.MatchManager.Instance == null)
+            {
+                runner.Spawn(matchManagerPrefab);
+            }
+
+            _scenePoints = FindFirstObjectByType<SpawnPoints>();
             foreach (PlayerRef player in runner.ActivePlayers)
             {
                 Spawn(runner, player);
             }
 
-            if (cratePrefab.IsValid)
+            // Deneme kutuları yalnızca kendi doğma noktası olmayan merkez sahnede (Sandbox).
+            if (cratePrefab.IsValid && _scenePoints == null)
             {
                 foreach (Vector3 point in cratePoints)
                 {
@@ -105,9 +118,21 @@ namespace Kaos.Network
                 return;
             }
 
-            Vector3 position = spawnPoints[PlayerSlot.Of(player, spawnPoints.Length)];
+            Vector3 position;
+            Quaternion rotation = Quaternion.identity;
+            if (_scenePoints != null && _scenePoints.Count > 0)
+            {
+                Transform point = _scenePoints.Get(PlayerSlot.Of(player, _scenePoints.Count));
+                position = point.position;
+                rotation = Quaternion.Euler(0f, point.eulerAngles.y, 0f);
+            }
+            else
+            {
+                position = spawnPoints[PlayerSlot.Of(player, spawnPoints.Length)];
+            }
+
             NetworkPrefabRef prefab = useKccPrefab && kccPlayerPrefab.IsValid ? kccPlayerPrefab : playerPrefab;
-            NetworkObject character = runner.Spawn(prefab, position, Quaternion.identity, player);
+            NetworkObject character = runner.Spawn(prefab, position, rotation, player);
             runner.SetPlayerObject(player, character);
             _characters[player] = character;
         }

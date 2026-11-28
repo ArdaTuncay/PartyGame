@@ -33,7 +33,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 1 Photon Fusion | 🔶 | Adım 7-8 ✅ · Adım 9 ✅ geçici karar (KCC + NetworkRigidbody) · "Ayrıl" ✅ · Adım 10 senkron + 120 ms testi (👤 son testler) · Adım 11 fazı kapat (PR, `v0.1-faz01`) |
 | 2 Karakter hissi | 🔶 | Ağ gövdesi ✅ (KCC) · Cinemachine eğik kamera ✅ · `CharacterVisual` ✅ · test parkurunda 10 dk oynayıp ayar (👤 son testler) · 120 ms testi (son testler) |
 | 3 Tut-fırlat | 🔶 | `GrabbableProp` ✅ · oyuncu tut/fırlat/kurtul ✅ · uçuş + sersem yıldızları ✅ · güç halkası ✅ · gecikme telafili tutma · uç durumlar · gecikme testi (son testler) |
-| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` (NetworkBehaviour) + `EmptyArena` sahnesi · `MatchManager` ağ sarmalayıcısı · sahneler arası karakter taşıma kararı · lobi isteklerinin host'a gitmesi · bot girdisini host'ta karaktere bağlama · kopunca bot devralma |
+| 4 Mini oyun çerçevesi | 🔶 | `MinigameBase` + `EmptyArena` ✅ · `MatchManager` ✅ · karakter taşıma kararı ✅ (her sahnede yeniden doğar) · lobi isteklerinin host'a gitmesi (Adım 7) · bot girdisini karaktere bağlama · kopunca bot devralma |
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` · Build listesine ekleme · elenme/izleyici · Cinemachine Target Group · gerçek karakterle oyun testi + denge (karar #2) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Bomba ağ nesnesi (gizli süre yalnızca host'ta) · `SicakBombaMinigame` · oyun testi · önizlemeyi silme |
@@ -75,9 +75,16 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    Bırakılan/kurtulan oyuncu tutanın ~2-3 m önüne düşer. Yalnızca KCC karakterinde (CharacterController karakteri hâlâ `SpikePusher`).
    MCP ile tek kişilik modda (sahneye girdisiz ikinci karakter doğurarak) denendi: kutu ve oyuncu tut/fırlat, sersemleme, kurtulma, otomatik bırakma.
    **Kalan:** gecikme dengelemeli tutma (`LagCompensation` + Hitbox), uç durumlar (karşılıklı tutma, duvara çarpma), 2-4 oyunculu ağ testi (👤 son testler).
-8. **⏭️ SIRADAKİ — Mini oyun çerçevesi ağda (F04).**
+8. 🔶 **Mini oyun çerçevesi ağda (F04, 2026-11-28):** `Scripts/Network/Fusion/Match/`: `MatchManager` (host'ta MatchFlow + LobbyState,
+   [Networked] ayna, sahne yükleme, sahne yüklenirken saat durur), `MinigameBase`, `EmptyArenaMinigame`, `NetworkMatchPresenter`
+   (hazır MatchFlowScreens'i ağa bağlar), `StartMatchButton` (geçici, yalnızca oda sahibi), `SpawnPoints`.
+   Prefab `Prefabs/Network/MatchManager` (ekranlar içinde); sahne `Scenes/Minigames/EmptyArena` (Build'de). Karar: `docs/kararlar/2026-11-28_mac_akisi_ag.md`.
+   MCP ile tek kişilik modda (3 bot kimliğiyle) baştan sona denendi: 5 tur → beraberlik → final düellosu → Final → Lobiye Dön.
+   **Kalan:** Adım 7 ağ lobisi (tur seçimi, hazır olma; LobbyScreen'i ağa bağlama), Adım 8 bot girdisinin karaktere bağlanması (F08 ile),
+   Adım 9 kopunca bot devralma, 2 oyunculu MPPM testi (👤 son testler).
+9. **⏭️ SIRADAKİ — F04 Adım 7 (ağ lobisi) ya da İtiş Ringi ağ sürümü (F05).**
    → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-9. **MVP ekranları (F09-F10).**
+10. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 
@@ -113,5 +120,7 @@ Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB 
 - Ağ kodu `Kaos.Network` derlemesinde (`Scripts/Network/Fusion/`); Fusion'ın weave listesinde olmalı (`NetworkProjectConfig.fusion` → `AssembliesToWeave`).
 - `LobbyScreenTests.StartsInLobby...` (seçili düğme = Ready) Unity arka plandayken ara sıra düşer; tekrar çalıştırınca geçer (kararsız test).
 - MCP ile girdi denemesi: `ConnectionManager.InputRequested`'e geçici dinleyici eklenir; zamanlı basışlar `EditorApplication.update` ile verilir.
-  Konumlu ekran görüntüsü (`view_position`) editörü duraklatabilir; sonra `EditorApplication.isPaused = false`.
+  MCP ekran görüntüsü (`manage_camera screenshot`) Play modunu duraklatır; sonra `EditorApplication.isPaused = false`.
+- Kodla yeni ağ prefab'ı yapınca `Tools > Fusion > Rebuild Prefab Table`. Sahne ağ nesneleri kaydedilince otomatik pişer (SortKey).
+- MCP for Unity test/Play sırasında `ProjectSettings/EditorSettings.asset`'te "domain reload kapalı" ayarını açıyor: commit'e katma.
 - `PhotonAppSettings.asset` git'e girmez; yeni bilgisayarda Fusion Hub'a App ID yeniden girilir, Fixed Region `eu` yapılır.

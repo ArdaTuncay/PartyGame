@@ -243,6 +243,10 @@ MonoBehaviour:
     m_Localized: You're in the room. Others can join with this code.
     m_Metadata:
       m_Items: []
+  - m_Id: 1701139698409472
+    m_Localized: Start Match
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

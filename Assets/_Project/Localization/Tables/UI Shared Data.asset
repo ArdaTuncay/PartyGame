@@ -235,6 +235,10 @@ MonoBehaviour:
     m_Key: devlobby.status.in_room
     m_Metadata:
       m_Items: []
+  - m_Id: 1701139698409472
+    m_Key: devlobby.start_match
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

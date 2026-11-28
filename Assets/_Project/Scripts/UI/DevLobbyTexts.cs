@@ -12,6 +12,7 @@ namespace Kaos.UI
         public const string Host = "devlobby.host";
         public const string Join = "devlobby.join";
         public const string Leave = "devlobby.leave";
+        public const string StartMatch = "devlobby.start_match";
         public const string CodePlaceholder = "devlobby.code_placeholder";
         public const string RoomCodeLabel = "devlobby.room_code_label";
 
@@ -29,7 +30,7 @@ namespace Kaos.UI
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
         {
-            Title, Host, Join, Leave, CodePlaceholder, RoomCodeLabel,
+            Title, Host, Join, Leave, StartMatch, CodePlaceholder, RoomCodeLabel,
             StatusIdle, StatusConnecting, StatusInRoom, StatusNetworkMissing, StatusHostLeft,
             ErrorInvalidCode, ErrorRoomNotFound, ErrorRoomFull, ErrorNoConnection,
         };

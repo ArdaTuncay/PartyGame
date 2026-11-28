@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using Fusion;
+using Kaos.Match;
+using Kaos.Minigames;
+using UnityEngine;
+
+namespace Kaos.Network.Match
+{
+    /// <summary>
+    /// Her mini oyunun ortak tabanı (F04 Bölüm 5): Hazırlık → Başlangıç → Eleme → Bitiş koşulu → Sıralama raporu.
+    /// Mini oyun sahnesinde bir sahne ağ nesnesi olarak durur. Mantığı yalnızca host işletir; sonucu MatchManager alır.
+    /// Yeni mini oyun = yeni sahne + yeni MinigameDefinition + bu sınıftan türeyen bir sınıf.
+    /// Varsayılan bitiş "son kalan kazanır" (EliminationTracker) ve tanımdaki süre sınırıdır; türeyen sınıf değiştirebilir.
+    /// </summary>
+    public abstract class MinigameBase : NetworkBehaviour
+    {
+        [SerializeField] private MinigameDefinition definition;
+
+        private bool _begun;
+        private IReadOnlyList<PlayerPlacement> _result;
+
+        public MinigameDefinition Definition => definition;
+
+        /// <summary>Oyun başladığından beri geçen süre (sn, yalnızca host'ta).</summary>
+        protected float Elapsed { get; private set; }
+
+        /// <summary>Bu turun oyuncuları ve elemeleri (yalnızca host'ta, oyun başlayınca kurulur).</summary>
+        protected EliminationTracker Tracker { get; private set; }
+
+        protected bool IsRunning => _begun && _result == null;
+
+        public override void Spawned()
+        {
+            MatchManager.RegisterMinigame(this);
+            OnSetup();
+        }
+
+        public override void Despawned(NetworkRunner runner, bool hasState)
+        {
+            MatchManager.UnregisterMinigame(this);
+        }
+
+        public override void FixedUpdateNetwork()
+        {
+            if (!HasStateAuthority || _result != null)
+            {
+                return;
+            }
+
+            MatchManager match = MatchManager.Instance;
+            if (match == null || match.State != MatchState.Playing)
+            {
+                return;
+            }
+
+            if (!_begun)
+            {
+                _begun = true;
+                Elapsed = 0f;
+                Tracker = new EliminationTracker(match.Participants);
+                OnBegin(match.Participants);
+            }
+
+            Elapsed += Runner.DeltaTime;
+            OnTick();
+            if (_result != null)
+            {
+                return; // OnTick içinde Finish çağrıldı.
+            }
+
+            bool timeUp = definition != null && definition.HasTimeLimit && Elapsed >= definition.TimeLimitSeconds;
+            if (Tracker.IsFinished(timeUp))
+            {
+                Finish(BuildRanking(timeUp));
+            }
+        }
+
+        /// <summary>Sonuç hazırsa verir (MatchManager host'ta her tick sorar).</summary>
+        public bool TryTakeResult(out IReadOnlyList<PlayerPlacement> result)
+        {
+            result = _result;
+            return result != null;
+        }
+
+        /// <summary>Hazırlık: sahne yüklenince (harita, yerleşim). Host ve istemcide çalışır.</summary>
+        protected virtual void OnSetup() { }
+
+        /// <summary>Başlangıç: geri sayım bitince, yalnızca host'ta.</summary>
+        protected virtual void OnBegin(IReadOnlyList<int> participants) { }
+
+        /// <summary>Oyun sürerken her ağ adımında, yalnızca host'ta.</summary>
+        protected virtual void OnTick() { }
+
+        /// <summary>Sıralama raporu. Varsayılan: ayakta kalanlar ortak 1., sonra en geç elenenden en erkene.</summary>
+        protected virtual IReadOnlyList<PlayerPlacement> BuildRanking(bool timeUp) => Tracker.BuildRanking();
+
+        /// <summary>Oyuncu eleme (aynı tick'te elenenler aynı sırayı paylaşır).</summary>
+        protected bool Eliminate(int playerId)
+        {
+            return Tracker.AcceptsElimination(Runner.Tick, false) && Tracker.Eliminate(playerId, Runner.Tick);
+        }
+
+        /// <summary>Oyunu kendi sıralamasıyla bitirir (bitiş koşulunu kendisi yöneten mini oyunlar için).</summary>
+        protected void Finish(IReadOnlyList<PlayerPlacement> ranking)
+        {
+            _result = ranking;
+        }
+    }
+}
