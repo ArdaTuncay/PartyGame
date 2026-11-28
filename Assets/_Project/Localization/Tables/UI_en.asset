@@ -177,11 +177,13 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34779910103141
     m_Localized: Knock your rivals off the platform and be the last one standing!
-      The platform shrinks from the edges over time.
+      The platform shrinks from the edges, and when time runs out the center crumbles
+      too.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: 'Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A.'
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+      release to throw. If you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
@@ -191,11 +193,12 @@ MonoBehaviour:
   - m_Id: 34779910103151
     m_Localized: Tiles shake when you step on them and crumble a second later. Fall
       from the top floor and you land on the lower one; fall from the bottom and
-      you're out. Last one standing wins!
+      you're out. Throw rivals onto shaking tiles; last one standing wins!
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: 'Move: WASD / left stick. Grab / throw: E / X. Jump: Space / A.'
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+      release to throw. If you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
@@ -204,12 +207,13 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34779910103161
     m_Localized: Don't be holding the bomb when it goes off! Bump into a rival or
-      throw it to get rid of it. Whoever holds it when it explodes is out; last one
-      standing wins.
+      throw it to get rid of it; whoever touches a loose bomb takes it. Whoever holds
+      it when it explodes is out; last one standing wins.
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: 'Move: WASD / left stick. Throw: E / X. Jump: Space / A.'
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. With the bomb, E / X
+      throws it; without it, E / X grabs a rival.'
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608

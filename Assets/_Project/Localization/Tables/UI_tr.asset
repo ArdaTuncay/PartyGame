@@ -179,12 +179,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34779910103141
     m_Localized: "Rakiplerini platformdan d\xFC\u015F\xFCr, son ayakta kalan sen
-      ol! Platform zamanla kenarlardan k\xFC\xE7\xFCl\xFCr."
+      ol! Platform zamanla kenarlardan k\xFC\xE7\xFCl\xFCr; s\xFCre dolunca ortadaki
+      daire de \xE7\xF6ker."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla:
-      Space / A."
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
+      h\u0131zl\u0131 bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
@@ -194,12 +196,13 @@ MonoBehaviour:
   - m_Id: 34779910103151
     m_Localized: "Bast\u0131\u011F\u0131n karo titrer ve bir saniye sonra \xE7\xF6ker.
       \xDCst kattan d\xFC\u015Fen alt kata iner, en alttan d\xFC\u015Fen elenir.
-      Son ayakta kalan kazan\u0131r!"
+      Rakibini titreyen karoya f\u0131rlat; son ayakta kalan kazan\u0131r!"
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: "Hareket: WASD / sol analog. Tut / f\u0131rlat: E / X. Z\u0131pla:
-      Space / A."
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
+      h\u0131zl\u0131 bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
@@ -208,13 +211,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 34779910103161
     m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Rakibine
-      \xE7arparak ya da f\u0131rlatarak ondan kurtul. Patlad\u0131\u011F\u0131nda
-      bombay\u0131 tutan elenir; son kalan kazan\u0131r."
+      \xE7arparak ya da f\u0131rlatarak ondan kurtul; yerdeki bombay\u0131 kapan
+      al\u0131r. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan
+      kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: "Hareket: WASD / sol analog. F\u0131rlat: E / X. Z\u0131pla: Space
-      / A."
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Bomba sendeyse
+      E / X f\u0131rlat\u0131r; de\u011Filse rakibini tutar."
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608

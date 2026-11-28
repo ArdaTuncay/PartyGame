@@ -37,10 +37,10 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | **B Çekirdek oynanış** | F02 Karakter hissi | 4 | %75 | 3,0 |
 | | F03 Tut-fırlat | 4 | %70 | 2,8 |
 | | F04 Maç çerçevesi | 5 | %90 | 4,5 |
-| **C MVP içerik** | F05 İtiş Ringi | 3 | %80 | 2,4 |
-| | F06 Çöken Zemin | 3 | %75 | 2,3 |
-| | F07 Sıcak Bomba | 3 | %75 | 2,3 |
-| | F08 Botlar | 4 | %65 | 2,6 |
+| **C MVP içerik** | F05 İtiş Ringi | 3 | %85 | 2,6 |
+| | F06 Çöken Zemin | 3 | %80 | 2,4 |
+| | F07 Sıcak Bomba | 3 | %80 | 2,4 |
+| | F08 Botlar | 4 | %70 | 2,8 |
 | **D Oynanabilir kabuk** | F09 Arayüz | 6 | %10 | 0,6 |
 | | F10 Yerelleştirme + ayarlar | 3 | %15 | 0,5 |
 | **E Kimlik ve görsel** | F14 Kimlik, sanat yönü, asset planı 🆕 | 3 | %0 | 0 |
@@ -58,7 +58,7 @@ AŞAMA (A-H)          → büyük hedef; sonunda bir "kilometre taşı" (M1-M8) 
 | | F23 Yayın günü ve sonrası 🆕 | 2 | %0 | 0 |
 | | **TOPLAM** | **100** | | **≈ %29** |
 
-- **MVP'ye (F00-F10, ağırlık 43) göre:** 28,5 / 43 ≈ **%66** (2026-11-28: F06 ve F07 ağ sürümleri, ağ lobisi, oda kuralları, bot yol bulma bitti).
+- **MVP'ye (F00-F10, ağırlık 43) göre:** 29,1 / 43 ≈ **%68** (2026-11-28: F06/F07 ağda, ağ lobisi, oda kuralları, bot yol bulma, tanıtım metinleri).
 - **Steam'de ticari yayına göre:** **≈ %29**. Bu, önceki "%30-35" tahmininden düşük. Nedeni ilerlemenin gerilemesi değil,
   yayın kapsamının büyümesi: yeni mini oyunlar, Steam özellikleri, pazarlama ve hukuk işleri plana eklendi.
 
@@ -172,12 +172,12 @@ Bitti (2026-11-24, `v0.0-faz00`).
 > **Her mini oyun için standart iş hattı (F15'te de aynı):** ① tasarım kartı → ② kurallar + EditMode testleri → ③ gri kutu harita →
 > ④ ağ sürümü → ⑤ bot beyni → ⑥ oyun testi + denge → ⑦ tanıtım metni (TR/EN) → ⑧ görsel (F11) → ⑨ ses (F11) → ⑩ önizleme sahnesini sil.
 
-#### F05 İtiş Ringi 🔶 %80 (3)
+#### F05 İtiş Ringi 🔶 %85 (3)
 - ✅ ①-⑤, elenme yazısı, izleyici Target Group
 - ☐ ⑥ Denge: ring küçülme hızı, tur süresi, ani ölüm (karar #2, 👤 oyna ve yorum yap)
-- ☐ ⑦ Tanıtım kartı metni · ☐ ⑩ `ItisRingi_Preview` ve yerel deneme sahnesini sil (testler yeni sahneye taşınır)
+- ☑ ⑦ Tanıtım kartı metni (TR/EN; ani ölüm ve kurtulma eklendi) · ☐ ⑩ `ItisRingi_Preview` ve yerel deneme sahnesini sil (testler yeni sahneye taşınır)
 
-#### F06 Çöken Zemin 🔶 %75 (3)
+#### F06 Çöken Zemin 🔶 %80 (3)
 - ✅ ① ② ③ (yerel), Kolay/Orta/Zor `FloorBot`
 - **F06.4 Ağ sürümü**
   - ☑ Karo durumları ağda tek dizi olarak eşlenir (karo başına titreme tick'i, `[Networked] NetworkArray<int>`)
@@ -185,9 +185,9 @@ Bitti (2026-11-24, `v0.0-faz00`).
   - ☑ Titreme → 1 sn → çökme herkeste aynı anda (tick'ten hesaplanır; tek kişilik MCP testi geçti, 2 oyunculu test son testlerde 👤)
 - ☑ **F06.5** `FloorBot`'u ağ karakterine bağla (üst kattan düşen alt katta devam ediyor, en alttan düşen eleniyor)
 - ☐ **F06.6** Oyun testi: rakibi çökecek karoya fırlatma taktiği çalışıyor mu; tur süresi (karar #3); çok katlı olsun mu (❓)
-- ☐ ⑦ ⑩
+- ☑ ⑦ tanıtım metni (TR/EN; titreyen karoya fırlatma taktiği eklendi) · ☐ ⑩
 
-#### F07 Sıcak Bomba 🔶 %75 (3)
+#### F07 Sıcak Bomba 🔶 %80 (3)
 - ✅ ① ② (yerel), `BombBot`
 - **F07.3** ☑ Küçük, engelli arena (gri kutu, 4 sütun; duvarların çarpışması görünmez biçimde 6 m, fırlatılan arenadan çıkmasın)
 - **F07.4 Ağ sürümü**
@@ -195,7 +195,7 @@ Bitti (2026-11-24, `v0.0-faz00`).
     Not: bomba ayrı NetworkObject/NetworkRigidbody değil, `SicakBombaMinigame`'in ağ durumu; fırlatılınca basit yay çizer.
   - ☑ Aktarım: çarpma ve fırlatma (taşıyanın Tut tuşu fırlatır, taşıyan %10 hızlı); patlayınca eleme, yeni bomba, son kalan kazanır
   - ☑ Hızlanan kırmızı yanıp sönme · ☐ yer tutucu "tik tak" sesi (F11 ses işiyle)
-- ☑ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ ⑦ ⑩
+- ☑ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ · ☑ ⑦ tanıtım metni (TR/EN; Tut tuşunun iki işi, yerden kapma) · ☐ ⑩
 
 #### F08 Botlar 🔶 %50 (4)
 - ✅ Zorluk seviyeleri, otomatik bot maçları, üç mini oyunun botları ağda
@@ -203,8 +203,9 @@ Bitti (2026-11-24, `v0.0-faz00`).
   ile bir sonraki köşeyi `BombBot`'a verir (bot NavMeshAgent kullanmaz). Ölçüm: 57 bot-saniyede sütun dibinde takılma 0,5 sn.
   (İtiş Ringi'nde engel yok; Çöken Zemin `FloorBot` karo ızgarasını kendisi okur.)
 - ☐ **F08.2** 3 oyun × 3 zorluk ayarı: Kolay yeni başlayana keyifli, Zor deneyimliyi zorlasın
-- ☐ **F08.3** Bot isimleri çeviri tablosundan; botlar insan gibi küçük hatalar yapsın (tepki gecikmesi)
-- ☐ **F08.4** 1 insan + 3 bot, 15 turluk tam maç sorunsuz
+- ☑ **F08.3** Bot isimleri çeviri tablosundan (`match.bot_name` "Bot {0}"); insan gibi hatalar zorlukta hazır (tepki gecikmesi + sapma,
+  nişan hatası, hata olasılığı). Komik bot isimleri tema kararına bağlı → F14.
+- ☐ **F08.4** 1 insan + 3 bot, 15 turluk tam maç sorunsuz (2026-11-28 MCP ile başlatıldı, sonucu beklenmedi; son testlerde 👤)
 
 ### AŞAMA D — OYNANABİLİR KABUK (ağırlık 9) → **M2 MVP**
 
