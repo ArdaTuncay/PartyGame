@@ -124,7 +124,11 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 16. ✅ **Bot yol bulma (F08.1, 2026-11-28):** Sıcak Bomba `Arena`'da `NavMeshSurface` (Humanoid, fizik çarpışmaları, çocuklar),
     pişmiş veri `Scenes/Minigames/SicakBomba/NavMesh-Arena.asset`. `BombBot` isteğe bağlı `route` alır; host `SicakBombaMinigame.Route`
     NavMesh yolunun bir sonraki köşesini verir. Fırlatırken yol izlenmez (nişan bozulmasın). Yeni EditMode testi (351).
-17. **⏭️ SIRADAKİ — seçenekler (01_ANA_PLAN):**
+17. ✅ **2026-11-28 akşamı (kısa):** F08.3 (bot isimleri/hatalar zaten vardı) · F05-F07 tanıtım metinleri · F03.3 tut-fırlat uç durumları
+    (duvara çarpınca hız silinir) · F02.2 his ayarları ayar dosyalarında · F09.1 ekran yöneticisi (`Scripts/UI/Framework`, `UI/Common`, `UI/UITheme`)
+    · F09.2 Nunito Bold + sabit atlas (TMP varsayılanı). F08.4 15 turluk maç başlatıldı, sonucu beklenmedi (son testler).
+18. **⏭️ SIRADAKİ: F09.3** ana menü + Oda Kur / Katıl (DevLobbyMenu'nun yerine, `UIScreenManager` ile). Ardından F09.4-F09.12, F10.
+    Diğer seçenekler (01_ANA_PLAN):
     F08.2-F08.4 bot ayarı ve 15 turluk tam maç · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
     👤 son testler (2 oyunculu MPPM, oyun testi + denge).
 18. **MVP ekranları (F09-F10).**

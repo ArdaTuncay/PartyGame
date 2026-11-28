@@ -21,4 +21,4 @@ MonoBehaviour:
   titleSize: 56
   bodySize: 32
   buttonTextSize: 34
-  font: {fileID: 0}
+  font: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
