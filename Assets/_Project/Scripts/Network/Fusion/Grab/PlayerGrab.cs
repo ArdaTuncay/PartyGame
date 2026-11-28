@@ -47,6 +47,8 @@ namespace Kaos.Network.Grab
         private SimpleKCC _kcc;
         private IKnockbackTarget _body;
 
+        public GrabThrowSettings Settings => settings;
+
         /// <summary>Fırlatma gücü (0-1): güç halkası gibi görseller için.</summary>
         public float Charge01 => Action == CharacterAction.Holding && ThrowArmed && settings != null
             ? ThrowMath.Charge01(ChargeSeconds, settings.ChargeTime)

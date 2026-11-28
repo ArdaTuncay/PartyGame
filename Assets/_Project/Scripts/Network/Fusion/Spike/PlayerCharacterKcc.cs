@@ -54,6 +54,7 @@ namespace Kaos.Network.Spike
         private SimpleKCC _kcc;
         private CharacterMotor _motor;
         private PlayerGrab _grab;
+        private ICharacterInputSource _botBrain;
 
         /// <summary>Düşünce doğduğu yere geri gelsin mi? Merkez sahnede evet; mini oyunda hayır (düşen elenir).</summary>
         private bool respawnWhenFallen => FindFirstObjectByType<SpawnPoints>() == null;
@@ -87,6 +88,11 @@ namespace Kaos.Network.Spike
             Vector2 move = Vector2.zero;
             bool jumpPressed = false;
             bool hasInput = GetInput(out NetworkInputData input);
+            if (!hasInput && HasStateAuthority && PlayerId >= Kaos.Match.LobbyState.FirstBotId)
+            {
+                hasInput = TryReadBotInput(out input);
+            }
+
             if (hasInput)
             {
                 move = input.Move;
@@ -150,6 +156,32 @@ namespace Kaos.Network.Spike
                 PendingLift = 0f;
                 _grab?.ResetState();
             }
+        }
+
+        /// <summary>
+        /// Bot karakteri (yalnızca host): girdiyi mini oyunun bot beyninden okur ve insan girdisiyle aynı yapıya çevirir.
+        /// Beyin oyun başlayınca bir kez kurulur; oyun dışında (tanıtım, sonuç) bot durur.
+        /// </summary>
+        private bool TryReadBotInput(out NetworkInputData input)
+        {
+            input = default;
+            Match.MinigameBase minigame = Match.MatchManager.ActiveMinigame;
+            if (minigame == null || !minigame.IsPlaying)
+            {
+                return false;
+            }
+
+            _botBrain ??= minigame.CreateBotBrain(PlayerId, this);
+            if (_botBrain == null)
+            {
+                return false;
+            }
+
+            InputFrame frame = _botBrain.ReadFrame();
+            input.Move = frame.Move;
+            input.Buttons.Set(InputButton.Jump, frame.JumpHeld);
+            input.Buttons.Set(InputButton.Grab, frame.GrabHeld);
+            return true;
         }
 
         /// <summary>Tutulurken: kendi hareketi yok, tutanın başının üstünde durur.</summary>

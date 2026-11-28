@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Fusion;
+using Kaos.Bots;
 using Kaos.Match;
 using Kaos.Minigames;
 using UnityEngine;
@@ -28,6 +29,9 @@ namespace Kaos.Network.Match
 
         [Tooltip("Boş koltuklar botla doldurulsun mu (lobi varsayılanı). Botların karakteri F08'de gelecek.")]
         [SerializeField] private bool fillWithBots = true;
+
+        [Tooltip("Bot zorlukları: Kolay, Orta, Zor sırasıyla (BotLevel ile aynı sıra).")]
+        [SerializeField] private BotDifficulty[] botDifficulties;
 
         private static MinigameBase _activeMinigame;
 
@@ -91,6 +95,19 @@ namespace Kaos.Network.Match
 
         public MinigameDefinition CurrentDefinition =>
             CurrentMinigame >= 0 && CurrentMinigame < minigames.Length ? minigames[CurrentMinigame] : null;
+
+        /// <summary>Şu an yüklü sahnenin mini oyunu (yoksa null).</summary>
+        public static MinigameBase ActiveMinigame => _activeMinigame;
+
+        /// <summary>Lobide seçilen bot zorluğu (yalnızca host'ta anlamlı).</summary>
+        public BotDifficulty CurrentBotDifficulty
+        {
+            get
+            {
+                int level = _lobby != null ? (int)_lobby.BotLevel : (int)BotLevel.Medium;
+                return botDifficulties != null && level < botDifficulties.Length ? botDifficulties[level] : null;
+            }
+        }
 
         internal static void RegisterMinigame(MinigameBase minigame) => _activeMinigame = minigame;
 

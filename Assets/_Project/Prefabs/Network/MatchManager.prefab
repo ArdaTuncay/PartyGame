@@ -756,6 +756,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ffa4401bd8b9e0b4891361ab34d2dbe0, type: 2}
   hubSceneName: Sandbox
   fillWithBots: 1
+  botDifficulties:
+  - {fileID: 11400000, guid: 753ee854ea02dcd42b6b85df83519dfe, type: 2}
+  - {fileID: 11400000, guid: f3817d21d66e97e46990185e8b5300be, type: 2}
+  - {fileID: 11400000, guid: faaa25b42c6724c419f54136a29ac1d3, type: 2}
   _State: 0
   _StateTimeRemaining: 0
   _RoundIndex: 0

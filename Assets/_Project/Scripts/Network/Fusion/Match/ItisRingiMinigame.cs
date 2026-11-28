@@ -1,8 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Fusion;
+using Kaos.Bots;
 using Kaos.Minigames.ItisRingi;
+using Kaos.Network.Grab;
 using Kaos.Network.Spike;
+using Kaos.Player;
 using UnityEngine;
 
 namespace Kaos.Network.Match
@@ -59,6 +62,30 @@ namespace Kaos.Network.Match
             {
                 Finish(_rules.BuildRanking());
             }
+        }
+
+        public override ICharacterInputSource CreateBotBrain(int botId, PlayerCharacterKcc body)
+        {
+            MatchManager match = MatchManager.Instance;
+            var grab = body.GetComponent<PlayerGrab>();
+            BotDifficulty difficulty = match != null ? match.CurrentBotDifficulty : null;
+            if (_rules == null || grab == null || grab.Settings == null || difficulty == null)
+            {
+                return null;
+            }
+
+            int seed = unchecked(botId * 7919 + Runner.Tick.Raw);
+            return new RingBot(seed, Runner.DeltaTime, grab.Settings, difficulty, () => See(body, grab));
+        }
+
+        /// <summary>Botun gördüğü dünya: kendisi, ayaktaki rakipler, güvenli yarıçap (titreyen halkanın içi).</summary>
+        private BotSnapshot See(PlayerCharacterKcc body, PlayerGrab grab)
+        {
+            List<Vector2> rivals = Characters()
+                .Where(c => c != body && _rules.IsAlive(c.PlayerId))
+                .Select(c => Flat(c.transform.position))
+                .ToList();
+            return new BotSnapshot(Flat(body.transform.position), grab.Action, rivals, _rules.SafeRadius(_rules.Elapsed));
         }
 
         public override void Render()

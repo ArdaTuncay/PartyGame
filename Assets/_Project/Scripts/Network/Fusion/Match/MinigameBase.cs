@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using Fusion;
 using Kaos.Match;
 using Kaos.Minigames;
+using Kaos.Network.Spike;
+using Kaos.Player;
 using UnityEngine;
 
 namespace Kaos.Network.Match
@@ -28,6 +30,18 @@ namespace Kaos.Network.Match
         protected EliminationTracker Tracker { get; private set; }
 
         protected bool IsRunning => _begun && _result == null;
+
+        /// <summary>Oyun başladı ve henüz bitmedi mi (botlar yalnızca bu sırada oynar)?</summary>
+        public bool IsPlaying => IsRunning;
+
+        /// <summary>
+        /// Bu mini oyunun bot beyni (F04 Adım 8 / F08). Host'ta bot karakteri her ağ adımında bundan girdi okur;
+        /// insanla aynı InputFrame'i üretir, aynı kurallarla oynar. Bot yoksa null (karakter hareketsiz durur).
+        /// </summary>
+        public virtual ICharacterInputSource CreateBotBrain(int botId, PlayerCharacterKcc body) => null;
+
+        /// <summary>Dünya konumunu bot düzlemine (x, z) çevirir.</summary>
+        protected static Vector2 Flat(Vector3 position) => new Vector2(position.x, position.z);
 
         /// <summary>
         /// Varsayılan bitiş (son kalan / tanımdaki süre) kullanılsın mı? Kendi kural sınıfı olan mini oyun (ör. ani ölümlü

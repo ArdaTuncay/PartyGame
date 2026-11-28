@@ -37,7 +37,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 | 5 İtiş Ringi | 🔶 | `ItisRingiMinigame` ✅ · Build listesi ✅ · elenme ✅ (izleyici yazısı/kamera kaldı) · Target Group · bot beyni · oyun testi + denge (karar #2) · önizlemeyi silme |
 | 6 Çöken Zemin | 🔶 | Karo durumunun ağda tek dizi olarak eşlenmesi · `CokenZeminMinigame` · tut-fırlat taktiği denemesi · oyun testi + tur süresi (karar #3) · önizlemeyi silme |
 | 7 Sıcak Bomba | 🔶 | Bomba ağ nesnesi (gizli süre yalnızca host'ta) · `SicakBombaMinigame` · oyun testi · önizlemeyi silme |
-| 8 Botlar | 🔶 | NavMesh pişirme (paket kurulu) ve Sıcak Bomba'da engel etrafından dolaşma · kopunca bot devralma (ağ) · gerçek karakterle bot ayarı |
+| 8 Botlar | 🔶 | Bot beyni → ağ karakteri ✅ (İtiş Ringi) · Çöken Zemin/Sıcak Bomba botlarını bağlama · NavMesh ve engel dolaşma · kopunca bot devralma · gerçek karakterle bot ayarı |
 | 9 Arayüz | ⬜ | Ana menü, lobi, tanıtım, sonuç, skor, final, izleyici ekranları (geçici ekranların yerine) |
 | 10 Yerelleştirme + ayarlar | ⬜ | Dil seçimi, ses/grafik/tuş ayarları, Türkçe karakterli sabit font atlası (HATIRLATMALAR #6) |
 | 11 Görsel/ses cila | ⬜ | Toon görünüm, efektler, ekran sarsıntısı, sesler, `PC_RPAsset` Volume Profile düzeltmesi (HATIRLATMALAR #5) |
@@ -91,9 +91,14 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
    Eski önizlemeli sahne testler için `ItisRingi_Preview.unity` (önizleme silinince birlikte gider).
    **Kalan:** bot beyni (RingBot) karaktere bağlama (F08 / F04 Adım 8), elenince "X. oldun" yazısı + izleyici kamerası,
    Cinemachine Target Group, önizleme sahnelerini silme, 👤 oyun testi ve denge (son testler).
-10. **⏭️ SIRADAKİ — Bot beyinlerini karakterlere bağlamak (F04 Adım 8 + F08)** ya da F04 Adım 7 (ağ lobisi).
+10. ✅ **Bot beyinleri karakterlerde (F04 Adım 8 + F08, 2026-11-28):** host'ta bot karakteri (PlayerId 1001+) girdiyi
+    `MinigameBase.CreateBotBrain`'den okur (insanla aynı NetworkInputData yolu; yalnızca oyun sürerken). İtiş Ringi → `RingBot`
+    (BotSnapshot: kendisi, ayaktaki rakipler, güvenli yarıçap). Zorluk lobiden (`MatchManager.botDifficulties` = Kolay/Orta/Zor, varsayılan Orta).
+    MCP testi (Orta, ben hareketsiz): botlar birbirini tuttu, biri kurtulup karşısındakini attı, son bot beni attı; tur ~18 sn, sıralama doğru.
+11. **⏭️ SIRADAKİ — seçenekler:** F04 Adım 7 ağ lobisi (tur sayısı, bot zorluğu, hazır) · İtiş Ringi elenme yazısı/izleyici kamerası ·
+    Çöken Zemin (F06) ya da Sıcak Bomba (F07) ağ sürümü (FloorBot/BombBot hazır).
    → ardından üç mini oyunun ağ sürümleri (F05-F07) ve botların karaktere bağlanması (F08).
-11. **MVP ekranları (F09-F10).**
+12. **MVP ekranları (F09-F10).**
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 
