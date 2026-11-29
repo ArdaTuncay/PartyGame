@@ -171,11 +171,49 @@ namespace Kaos.Tests.PlayMode
             yield return null;
 
             Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.RoundResult));
+            _screens.SkipListAnimation();
             Assert.That(TextOf("Row1"), Does.StartWith("1.").And.Contain("3").And.Contain("+3"), "1. satır: Oyuncu 3, +3");
             Assert.That(TextOf("Row4"), Does.StartWith("4.").And.Contain("+0"));
             Assert.That(GameObject.Find("Row1").GetComponent<TMP_Text>().color,
                 Is.Not.EqualTo(GameObject.Find("Row2").GetComponent<TMP_Text>().color), "birinci vurgulu");
             Assert.That(GameObject.Find("FinalButtons"), Is.Null, "düğmeler yalnızca finalde");
+        }
+
+        [UnityTest]
+        public IEnumerator RoundResult_RevealsBottomRowFirst_ThenSettlesWithAllPoints()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            SkipToPlaying();
+            _flow.ReportRoundResult(InOrder(3, 1, 4, 2));
+            yield return null;
+
+            Assert.That(_screens.IsListAnimating, Is.True);
+            Assert.That(GameObject.Find("Row4").GetComponent<TMP_Text>().alpha, Is.GreaterThan(0f), "son sıra ilk gelir");
+            Assert.That(GameObject.Find("Row1").GetComponent<TMP_Text>().alpha, Is.EqualTo(0f), "birinci en son gelir");
+
+            yield return new WaitForSeconds(ListAnimation.RoundResultDuration(4) + 0.3f);
+            Assert.That(_screens.IsListAnimating, Is.False);
+            Assert.That(GameObject.Find("Row1").GetComponent<TMP_Text>().alpha, Is.EqualTo(1f));
+            Assert.That(GameObject.Find("Row1").transform.localScale.x, Is.EqualTo(1f).Within(0.01f));
+            Assert.That(TextOf("Row1"), Does.Contain("+3"));
+        }
+
+        [UnityTest]
+        public IEnumerator Scoreboard_AfterRound_AnimatesThenShowsTotals()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            SkipToPlaying();
+            _flow.ReportRoundResult(InOrder(3, 1, 4, 2));
+            Advance(_settings.RoundResultSeconds + 0.01f);
+            yield return null;
+
+            Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.Scoreboard));
+            Assert.That(_screens.IsListAnimating, Is.True);
+
+            _screens.SkipListAnimation();
+            Assert.That(_screens.IsListAnimating, Is.False);
+            Assert.That(TextOf("Row1"), Does.StartWith("1.").And.Contain("3"), "oyuncu 3, 3 puan");
+            Assert.That(GameObject.Find("Row1").transform.localScale.x, Is.EqualTo(1f).Within(0.01f));
         }
 
         [UnityTest]

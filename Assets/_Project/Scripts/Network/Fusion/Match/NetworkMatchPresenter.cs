@@ -104,7 +104,7 @@ namespace Kaos.Network.Match
                     screens.ShowRoundResult(match.LastRoundResult());
                     break;
                 case MatchState.Scoreboard:
-                    screens.ShowScoreboard(match.Standings());
+                    screens.ShowScoreboard(match.Standings(), match.LastRoundResult());
                     break;
                 case MatchState.Tiebreaker:
                     var tied = new HashSet<int>(match.Participants);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Kaos.Match;
 using Kaos.Minigames;
 using TMPro;
@@ -71,6 +72,9 @@ namespace Kaos.UI
         private float _introLength;
         private float _popStart = -1f;
         private float _goUntil;
+        private Func<float, List<Row>> _listFrame;
+        private float _listStart;
+        private float _listDuration;
 
         /// <summary>Final ekranında "Tekrar Oyna".</summary>
         public event Action PlayAgainRequested;
@@ -135,6 +139,17 @@ namespace Kaos.UI
                 countdownText.rectTransform.localScale = Vector3.one * Mathf.Lerp(popScale, 1f, eased);
             }
 
+            // Tur sonucu / skor animasyonu: her karede satırları yeniden çiz; süre bitince son hali çizip dur.
+            if (_listFrame != null)
+            {
+                bool finished = ListElapsed() >= _listDuration;
+                _redraw?.Invoke();
+                if (finished)
+                {
+                    _listFrame = null;
+                }
+            }
+
             if (_goUntil > 0f && now >= _goUntil)
             {
                 _goUntil = 0f;
@@ -149,6 +164,7 @@ namespace Kaos.UI
         public void HideAll()
         {
             _goUntil = 0f;
+            _listFrame = null;
             introPanel.SetActive(false);
             countdownText.gameObject.SetActive(false);
             playingText.gameObject.SetActive(false);
@@ -220,34 +236,83 @@ namespace Kaos.UI
             Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Eliminated, place));
         }
 
-        /// <summary>Tur sonucu: sıra, oyuncu, kazanılan puan.</summary>
+        /// <summary>
+        /// Tur sonucu: sıra, oyuncu, kazanılan puan. Satırlar sondan başa tek tek büyük gelir, puanlar sayarak yükselir.
+        /// </summary>
         public void ShowRoundResult(IReadOnlyList<PlayerPlacement> result)
         {
-            var rows = new List<Row>();
-            foreach (PlayerPlacement p in SortedByPlace(result))
+            var sorted = SortedByPlace(result);
+            int count = sorted.Count;
+            ShowList(MatchScreen.RoundResult, MatchTexts.TitleRoundResult, ListAnimation.RoundResultDuration(count), elapsed =>
             {
-                rows.Add(new Row(p.Place, p.PlayerId, MatchTexts.PointsGained, p.Points));
-            }
+                var rows = new List<Row>(count);
+                for (int i = 0; i < count; i++)
+                {
+                    PlayerPlacement p = sorted[i];
+                    float t = ListAnimation.RevealProgress(elapsed, count - 1 - i); // En alttaki ilk gelir.
+                    rows.Add(new Row(p.Place, p.PlayerId, MatchTexts.PointsGained, ListAnimation.CountUp(p.Points, t),
+                        alpha: t > 0f ? 1f : 0f, scale: Mathf.Lerp(ListAnimation.RevealScale, 1f, ListAnimation.Ease(t))));
+                }
 
-            ShowList(MatchScreen.RoundResult, MatchTexts.TitleRoundResult, rows);
+                return rows;
+            });
         }
 
-        /// <summary>Genel skor tablosu: genel sıra ve toplam puan.</summary>
+        /// <summary>Genel skor tablosu: genel sıra ve toplam puan (animasyonsuz).</summary>
         public void ShowScoreboard(IReadOnlyList<MatchStanding> standings)
         {
-            ShowList(MatchScreen.Scoreboard, MatchTexts.TitleScoreboard, StandingRows(standings));
+            ShowScoreboard(standings, null);
+        }
+
+        /// <summary>
+        /// Genel skor tablosu. Son turun sonucu verilirse animasyonlu açılır: önce tur öncesi sıra ve puanlar görünür,
+        /// puanlar yeni değere sayar, sonra satırlar yeni sıraya geçer (yer değiştirenler büyük gelir).
+        /// </summary>
+        public void ShowScoreboard(IReadOnlyList<MatchStanding> standings, IReadOnlyList<PlayerPlacement> lastRound)
+        {
+            if (lastRound == null || lastRound.Count == 0)
+            {
+                ShowList(MatchScreen.Scoreboard, MatchTexts.TitleScoreboard, 0f, _ => StandingRows(standings));
+                return;
+            }
+
+            List<ListAnimation.ScoreboardEntry> entries = ListAnimation.BuildScoreboard(standings, lastRound);
+            ShowList(MatchScreen.Scoreboard, MatchTexts.TitleScoreboard, ListAnimation.ScoreboardDuration, elapsed =>
+            {
+                bool reordered = elapsed >= ListAnimation.ScoreboardReorderAt;
+                float count = Mathf.Clamp01((elapsed - ListAnimation.HoldSeconds) / ListAnimation.CountSeconds);
+                float pop = Mathf.Clamp01((elapsed - ListAnimation.ScoreboardReorderAt) / ListAnimation.PopSeconds);
+
+                // OrderBy kararlıdır: eski sırada eşit olanlar yeni sıradaki dizilişini korur.
+                IEnumerable<ListAnimation.ScoreboardEntry> ordered =
+                    reordered ? entries : entries.OrderBy(entry => entry.OldPlace);
+
+                var rows = new List<Row>(entries.Count);
+                foreach (ListAnimation.ScoreboardEntry e in ordered)
+                {
+                    int points = reordered
+                        ? e.NewTotal
+                        : e.OldTotal + ListAnimation.CountUp(e.NewTotal - e.OldTotal, count);
+                    float scale = reordered && e.PlaceChanged
+                        ? Mathf.Lerp(ListAnimation.MoveScale, 1f, ListAnimation.Ease(pop))
+                        : 1f;
+                    rows.Add(new Row(reordered ? e.NewPlace : e.OldPlace, e.PlayerId, MatchTexts.PointsTotal, points, 1f, scale));
+                }
+
+                return rows;
+            });
         }
 
         /// <summary>"Final Düellosu!" duyurusu: berabere kalan birinciler ve puanları.</summary>
         public void ShowTiebreaker(IReadOnlyList<MatchStanding> tiedPlayers)
         {
-            ShowList(MatchScreen.Tiebreaker, MatchTexts.TitleTiebreaker, StandingRows(tiedPlayers));
+            ShowList(MatchScreen.Tiebreaker, MatchTexts.TitleTiebreaker, 0f, _ => StandingRows(tiedPlayers));
         }
 
         /// <summary>Final: maç sonu sıralaması (1-2-3...) ve "Tekrar Oyna" / "Lobiye Dön".</summary>
         public void ShowFinal(IReadOnlyList<MatchStanding> standings)
         {
-            ShowList(MatchScreen.Final, MatchTexts.TitleFinal, StandingRows(standings));
+            ShowList(MatchScreen.Final, MatchTexts.TitleFinal, 0f, _ => StandingRows(standings));
 
             // Gamepad ile de seçilebilsin: ilk düğme seçili gelir (seçiliyken sarı görünür).
             if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -256,16 +321,23 @@ namespace Kaos.UI
             }
         }
 
-        private void ShowList(MatchScreen screen, string titleKey, List<Row> rows)
+        /// <summary>Liste ekranını açar. <paramref name="frame"/>: geçen süreye göre satırları üretir; süre 0 ise animasyonsuz.</summary>
+        private void ShowList(MatchScreen screen, string titleKey, float duration, Func<float, List<Row>> frame)
         {
-            if (rows.Count > listRows.Length)
+            int count = frame(duration).Count;
+            if (count > listRows.Length)
             {
-                throw new ArgumentException($"En fazla {listRows.Length} satır gösterilebilir ({rows.Count} verildi).");
+                throw new ArgumentException($"En fazla {listRows.Length} satır gösterilebilir ({count} verildi).");
             }
+
+            _listFrame = frame;
+            _listDuration = duration;
+            _listStart = Time.unscaledTime;
 
             Show(screen, () =>
             {
                 listTitle.text = Text(titleKey);
+                List<Row> rows = frame(ListElapsed());
                 for (int i = 0; i < listRows.Length; i++)
                 {
                     bool used = i < rows.Count;
@@ -278,11 +350,26 @@ namespace Kaos.UI
                     Row row = rows[i];
                     listRows[i].text = $"{row.Place}.  {PlayerName(row.PlayerId)}    {Text(row.PointsKey, row.Points)}";
                     listRows[i].color = row.Place == 1 ? firstPlaceColor : rowColor;
+                    listRows[i].alpha = row.Alpha;
+                    listRows[i].rectTransform.localScale = Vector3.one * row.Scale;
                 }
 
                 playAgainLabel.text = Text(MatchTexts.PlayAgain);
                 lobbyLabel.text = Text(MatchTexts.BackToLobby);
             });
+        }
+
+        private float ListElapsed() => Time.unscaledTime - _listStart;
+
+        /// <summary>Liste animasyonu sürüyor mu (testler için).</summary>
+        public bool IsListAnimating => _listFrame != null && ListElapsed() < _listDuration;
+
+        /// <summary>Liste animasyonunu atlayıp son hali hemen gösterir (testler için).</summary>
+        public void SkipListAnimation()
+        {
+            _listStart = Time.unscaledTime - _listDuration - 1f;
+            _redraw?.Invoke();
+            _listFrame = null;
         }
 
         private void Show(MatchScreen screen, Action draw)
@@ -293,6 +380,11 @@ namespace Kaos.UI
             bool isList = screen == MatchScreen.RoundResult || screen == MatchScreen.Scoreboard ||
                           screen == MatchScreen.Tiebreaker || screen == MatchScreen.Final;
             listPanel.SetActive(isList);
+            if (!isList)
+            {
+                _listFrame = null;
+            }
+
             finalButtons.SetActive(screen == MatchScreen.Final);
 
             CurrentScreen = screen;
@@ -330,13 +422,17 @@ namespace Kaos.UI
             public readonly int PlayerId;
             public readonly string PointsKey;
             public readonly int Points;
+            public readonly float Alpha;
+            public readonly float Scale;
 
-            public Row(int place, int playerId, string pointsKey, int points)
+            public Row(int place, int playerId, string pointsKey, int points, float alpha = 1f, float scale = 1f)
             {
                 Place = place;
                 PlayerId = playerId;
                 PointsKey = pointsKey;
                 Points = points;
+                Alpha = alpha;
+                Scale = scale;
             }
         }
     }

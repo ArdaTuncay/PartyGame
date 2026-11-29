@@ -74,7 +74,7 @@ namespace Kaos.UI
                     _screens.ShowRoundResult(_flow.LastRoundResult);
                     break;
                 case MatchState.Scoreboard:
-                    _screens.ShowScoreboard(_flow.Scoreboard.Standings());
+                    _screens.ShowScoreboard(_flow.Scoreboard.Standings(), _flow.LastRoundResult);
                     break;
                 case MatchState.Tiebreaker:
                     var tied = new HashSet<int>(_flow.Participants);

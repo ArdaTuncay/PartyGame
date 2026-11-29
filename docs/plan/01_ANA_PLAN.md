@@ -218,7 +218,7 @@ Bu fazda ekranlar **işlevsel** yapılır. Görsel kaplama F11.7'de gelir.
   çeviri tablolarının tüm karakterleri); TMP varsayılanı Nunito, yedek LiberationSans; mevcut ekranlar Nunito'ya geçti
 - ☑ F09.3 Ana menü (Oda Kur, Odaya Katıl kod ekranı, Botlarla Oyna, Çıkış) `UIScreenManager` ile; geliştirici menüsünün yerine (`UI/MainMenu`, `MainMenuConnector`, sahne `DevLobby`)
 - ☑ F09.4 Lobi: renkli oyuncu kartları (hazır = yeşil), oda kodu + Kopyala, sahip ayarları (tur, bot), hazır durumu (`LobbyScreen`; ağda 2 oyunculu görsel deneme 👤)
-- ☑ F09.5 Mini oyun tanıtımı (ad, kural, kontrol, kalan süre şeridi) + 3-2-1 (sayı büyük gelip iner, oyun başlarken "Başla!") · ☐ F09.6 Tur sonucu + skor tablosu animasyonları
+- ☑ F09.5 Mini oyun tanıtımı (ad, kural, kontrol, kalan süre şeridi) + 3-2-1 (sayı büyük gelip iner, oyun başlarken "Başla!") · ☑ F09.6 Tur sonucu (satırlar sondan başa gelir, puan sayar) + skor tablosu (eski sıra → puan sayar → yeni sıraya geçer; `ListAnimation`, `MatchFlowScreens`) — **derleme/test 👤 editörde doğrulanmadı**
 - ☐ F09.7 Final kürsüsü (konfeti) + Tekrar Oyna / Lobiye Dön
 - ☐ F09.8 İzleyici modu: oyuncular arasında geçiş, ortak görünüm
 - ☐ F09.9 Oyun içi HUD: isim/renk işaretleri, güç halkası, kalan süre
