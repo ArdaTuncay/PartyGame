@@ -3,23 +3,32 @@ using Kaos.Network;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization.Components;
+using UnityEngine.UI;
 
 namespace Kaos.UI
 {
     /// <summary>
-    /// Geliştirici menüsü (Faz 1): "Oda Kur" ve "Kodla Katıl".
-    /// Ağ işini kendisi yapmaz; istekleri olay olarak yayınlar. Fusion gelince bağlantı yöneticisi bu olayları
-    /// dinleyip sonucu Show... yöntemleriyle bildirecek. Faz 9'da gerçek ana menü ve lobiyle değiştirilecek.
+    /// Ana menü (F09.3; geliştirici menüsünün yerine): Oda Kur, Odaya Katıl (kod ekranı), Botlarla Oyna, Çıkış.
+    /// Ekranlar UIScreenManager ile açılır; Geri = Esc / B. Ağ işini kendisi yapmaz: istekleri olay olarak yayınlar,
+    /// MainMenuConnector bağlantıyı kurar ve sonucu Show... yöntemleriyle bildirir.
     /// </summary>
-    public sealed class DevLobbyMenu : MonoBehaviour
+    public sealed class MainMenu : MonoBehaviour
     {
-        [SerializeField] private UnityEngine.UI.Button hostButton;
-        [SerializeField] private UnityEngine.UI.Button joinButton;
-        [SerializeField] private TMP_InputField codeInput;
-        [SerializeField] private GameObject roomCodeGroup;
-        [SerializeField] private TMP_Text roomCodeValue;
+        [SerializeField] private UIScreenManager screens;
+        [SerializeField] private UIScreen joinScreen;
 
-        [Tooltip("Durum metni. Tablo: UI; gösterilen anahtarı bu betik değiştirir.")]
+        [Header("Ana ekran")]
+        [SerializeField] private Button hostButton;
+        [SerializeField] private Button openJoinButton;
+        [SerializeField] private Button soloButton;
+        [SerializeField] private Button quitButton;
+
+        [Header("Katıl ekranı")]
+        [SerializeField] private TMP_InputField codeInput;
+        [SerializeField] private Button joinButton;
+        [SerializeField] private Button backButton;
+
+        [Tooltip("Durum metni (her ekranda altta). Tablo: UI; gösterilen anahtarı bu betik değiştirir.")]
         [SerializeField] private LocalizeStringEvent status;
 
         /// <summary>Oda kurma isteği. Dinleyen yoksa ağ henüz kurulmamış demektir.</summary>
@@ -28,15 +37,20 @@ namespace Kaos.UI
         /// <summary>Kodla katılma isteği. Gelen kod denetlenmiştir (6 rakam).</summary>
         public event Action<string> JoinRequested;
 
+        /// <summary>Tek başına, botlarla oynama isteği.</summary>
+        public event Action SoloRequested;
+
         /// <summary>Şu an gösterilen durum metninin çeviri anahtarı.</summary>
         public string StatusKey { get; private set; }
 
+        private Button[] AllButtons => new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
+
         private void Awake()
         {
-            if (hostButton == null || joinButton == null || codeInput == null ||
-                roomCodeGroup == null || roomCodeValue == null || status == null)
+            if (screens == null || joinScreen == null || hostButton == null || openJoinButton == null || soloButton == null ||
+                quitButton == null || codeInput == null || joinButton == null || backButton == null || status == null)
             {
-                Debug.LogError("DevLobbyMenu: Inspector'da bağlanmamış alan var.", this);
+                Debug.LogError("MainMenu: Inspector'da bağlanmamış alan var.", this);
                 enabled = false;
                 return;
             }
@@ -47,14 +61,22 @@ namespace Kaos.UI
         private void OnEnable()
         {
             hostButton.onClick.AddListener(OnHostClicked);
+            openJoinButton.onClick.AddListener(OnOpenJoinClicked);
+            soloButton.onClick.AddListener(OnSoloClicked);
+            quitButton.onClick.AddListener(OnQuitClicked);
             joinButton.onClick.AddListener(OnJoinClicked);
+            backButton.onClick.AddListener(screens.Back);
             codeInput.onSubmit.AddListener(OnCodeSubmitted);
         }
 
         private void OnDisable()
         {
             hostButton.onClick.RemoveListener(OnHostClicked);
+            openJoinButton.onClick.RemoveListener(OnOpenJoinClicked);
+            soloButton.onClick.RemoveListener(OnSoloClicked);
+            quitButton.onClick.RemoveListener(OnQuitClicked);
             joinButton.onClick.RemoveListener(OnJoinClicked);
+            backButton.onClick.RemoveListener(screens.Back);
             codeInput.onSubmit.RemoveListener(OnCodeSubmitted);
         }
 
@@ -63,10 +85,9 @@ namespace Kaos.UI
             ShowIdle();
         }
 
-        /// <summary>Başlangıç durumu: düğmeler açık, oda kodu gizli.</summary>
+        /// <summary>Başlangıç durumu: düğmeler açık.</summary>
         public void ShowIdle()
         {
-            roomCodeGroup.SetActive(false);
             SetControlsInteractable(true);
             SetStatus(DevLobbyTexts.StatusIdle);
         }
@@ -78,15 +99,6 @@ namespace Kaos.UI
             SetStatus(DevLobbyTexts.StatusConnecting);
         }
 
-        /// <summary>Oda kuruldu: kodu büyük yazar (diğer oyuncular bu kodla katılır).</summary>
-        public void ShowRoomCode(string code)
-        {
-            roomCodeValue.text = code;
-            roomCodeGroup.SetActive(true);
-            SetControlsInteractable(false);
-            SetStatus(DevLobbyTexts.StatusInRoom);
-        }
-
         /// <summary>Hata ya da bilgi mesajı gösterir ve düğmeleri yeniden açar. Anahtar: DevLobbyTexts.</summary>
         public void ShowError(string messageKey)
         {
@@ -94,16 +106,26 @@ namespace Kaos.UI
             SetStatus(messageKey);
         }
 
-        private void OnHostClicked()
+        private void OnHostClicked() => Request(HostRequested);
+
+        private void OnSoloClicked() => Request(SoloRequested);
+
+        private void Request(Action request)
         {
-            if (HostRequested == null)
+            if (request == null)
             {
                 ShowError(DevLobbyTexts.StatusNetworkMissing);
                 return;
             }
 
             ShowConnecting();
-            HostRequested.Invoke();
+            request.Invoke();
+        }
+
+        private void OnOpenJoinClicked()
+        {
+            screens.Open(joinScreen);
+            codeInput.text = string.Empty;
         }
 
         private void OnJoinClicked()
@@ -124,9 +146,15 @@ namespace Kaos.UI
             JoinRequested.Invoke(code);
         }
 
-        private void OnCodeSubmitted(string _)
+        private void OnCodeSubmitted(string _) => OnJoinClicked();
+
+        private static void OnQuitClicked()
         {
-            OnJoinClicked();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         private void SetStatus(string key)
@@ -137,8 +165,11 @@ namespace Kaos.UI
 
         private void SetControlsInteractable(bool value)
         {
-            hostButton.interactable = value;
-            joinButton.interactable = value;
+            foreach (Button button in AllButtons)
+            {
+                button.interactable = value;
+            }
+
             codeInput.interactable = value;
         }
     }

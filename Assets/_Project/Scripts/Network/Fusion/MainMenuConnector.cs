@@ -1,17 +1,18 @@
 using System;
+using System.Threading.Tasks;
 using Kaos.UI;
 using UnityEngine;
 
 namespace Kaos.Network
 {
     /// <summary>
-    /// Geliştirici menüsünü (DevLobbyMenu) bağlantı yöneticisine bağlar.
-    /// Menü ağ bilmez, bağlantı yöneticisi arayüz bilmez; aradaki köprü budur (Faz 9'da gerçek menüyle değişecek).
-    /// Menü sahnesiyle birlikte yaşar; bağlantı yöneticisi ise sahneler arasında yaşadığı için ConnectionManager.Instance ile bulunur.
+    /// Ana menüyü (MainMenu) bağlantı yöneticisine bağlar (F09.3). Menü ağ bilmez, bağlantı yöneticisi arayüz bilmez;
+    /// aradaki köprü budur. Menü sahnesiyle birlikte yaşar; bağlantı yöneticisi sahneler arasında yaşadığı için
+    /// ConnectionManager.Instance ile bulunur.
     /// </summary>
-    public sealed class DevLobbyConnector : MonoBehaviour
+    public sealed class MainMenuConnector : MonoBehaviour
     {
-        [SerializeField] private DevLobbyMenu menu;
+        [SerializeField] private MainMenu menu;
 
         private ConnectionManager _connection;
 
@@ -20,13 +21,14 @@ namespace Kaos.Network
             _connection = ConnectionManager.Instance;
             if (menu == null || _connection == null)
             {
-                Debug.LogError("DevLobbyConnector: menü ya da bağlantı yöneticisi bulunamadı.", this);
+                Debug.LogError("MainMenuConnector: menü ya da bağlantı yöneticisi bulunamadı.", this);
                 enabled = false;
                 return;
             }
 
             menu.HostRequested += OnHostRequested;
             menu.JoinRequested += OnJoinRequested;
+            menu.SoloRequested += OnSoloRequested;
             _connection.Disconnected += OnDisconnected;
         }
 
@@ -36,6 +38,7 @@ namespace Kaos.Network
             {
                 menu.HostRequested -= OnHostRequested;
                 menu.JoinRequested -= OnJoinRequested;
+                menu.SoloRequested -= OnSoloRequested;
             }
 
             if (_connection != null)
@@ -54,55 +57,30 @@ namespace Kaos.Network
             }
         }
 
-        private async void OnHostRequested()
+        private void OnHostRequested() => Run(_connection.HostAsync());
+
+        private void OnJoinRequested(string code) => Run(_connection.JoinAsync(code));
+
+        private void OnSoloRequested() => Run(_connection.StartSingleAsync());
+
+        private async void Run(Task<ConnectionResult> connect)
         {
             try
             {
-                Show(await _connection.HostAsync());
+                ConnectionResult result = await connect;
+                // Başarılıysa oyun sahnesi açılır ve bu menü kapanmış olabilir.
+                if (!result.Ok && menu != null)
+                {
+                    menu.ShowError(ConnectionMessages.ForStartFailure(result.Reason));
+                }
             }
             catch (Exception e)
             {
                 Debug.LogException(e, this);
-                ShowError(DevLobbyTexts.ErrorNoConnection);
-            }
-        }
-
-        private async void OnJoinRequested(string code)
-        {
-            try
-            {
-                Show(await _connection.JoinAsync(code));
-            }
-            catch (Exception e)
-            {
-                Debug.LogException(e, this);
-                ShowError(DevLobbyTexts.ErrorNoConnection);
-            }
-        }
-
-        private void Show(ConnectionResult result)
-        {
-            // Başarılıysa oyun sahnesi açılır ve bu menü kapanmış olabilir.
-            if (menu == null)
-            {
-                return;
-            }
-
-            if (result.Ok)
-            {
-                menu.ShowRoomCode(result.RoomCode);
-            }
-            else
-            {
-                menu.ShowError(ConnectionMessages.ForStartFailure(result.Reason));
-            }
-        }
-
-        private void ShowError(string key)
-        {
-            if (menu != null)
-            {
-                menu.ShowError(key);
+                if (menu != null)
+                {
+                    menu.ShowError(DevLobbyTexts.ErrorNoConnection);
+                }
             }
         }
 

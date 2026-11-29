@@ -247,6 +247,38 @@ MonoBehaviour:
     m_Key: devlobby.error.match_in_progress
     m_Metadata:
       m_Items: []
+  - m_Id: 2120870603513856
+    m_Key: menu.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Key: menu.host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Key: menu.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Key: menu.solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Key: menu.join_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Key: menu.join_confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Key: menu.back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

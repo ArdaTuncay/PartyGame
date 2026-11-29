@@ -265,6 +265,38 @@ MonoBehaviour:
     m_Localized: "Bu odada ma\xE7 s\xFCr\xFCyor. Ma\xE7 bitince tekrar dene."
     m_Metadata:
       m_Items: []
+  - m_Id: 2120870603513856
+    m_Localized: KAOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Localized: Oda Kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Localized: "Odaya Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Localized: Botlarla Oyna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Localized: "\xC7\u0131k\u0131\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Localized: Oda Kodu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Localized: "Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

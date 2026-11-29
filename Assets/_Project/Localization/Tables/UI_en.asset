@@ -260,6 +260,38 @@ MonoBehaviour:
     m_Localized: A match is in progress in this room. Try again when it ends.
     m_Metadata:
       m_Items: []
+  - m_Id: 2120870603513856
+    m_Localized: KAOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Localized: Create Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Localized: Join Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Localized: Play with Bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Localized: Room Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
