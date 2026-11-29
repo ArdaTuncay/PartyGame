@@ -36,9 +36,26 @@ namespace Kaos.Network
                 return;
             }
 
+            // Bazı mini oyunlarda (Kalabalık) kimin kim olduğu gizlidir: etiket kapalı.
+            bool hidden = Match.MatchManager.ActiveMinigame != null && Match.MatchManager.ActiveMinigame.HidesNameTags;
+            if (hidden)
+            {
+                if (_label != null)
+                {
+                    _label.gameObject.SetActive(false);
+                }
+
+                return;
+            }
+
             if (_label == null)
             {
                 _label = CreateLabel();
+            }
+
+            if (!_label.gameObject.activeSelf)
+            {
+                _label.gameObject.SetActive(true);
             }
 
             int id = _character.PlayerId;

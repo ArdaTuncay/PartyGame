@@ -508,6 +508,67 @@ MonoBehaviour:
     m_Localized: "Vazge\xE7"
     m_Metadata:
       m_Items: []
+  - m_Id: 2207823097225216
+    m_Localized: "Yank\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Localized: "Ge\xE7mi\u015F pe\u015Fini b\u0131rakmaz! Her 8 saniyede bir, son
+      y\xFCr\xFCy\xFC\u015Flerin hayalet olarak yeniden oynar. Hayalete de\u011Fersen
+      gitti\u011Fi y\xF6ne savrulursun; kendi hayaletin de seni d\xFC\u015F\xFCrebilir.
+      Platformdan d\xFC\u015Fen elenir, son kalan kazan\u0131r. \u0130pucu: rakibini
+      hayaletin yoluna f\u0131rlat!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
+      E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Localized: "Kalabal\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Localized: "Herkes ayn\u0131 g\xF6r\xFCn\xFCr! Kalabal\u0131\u011F\u0131n i\xE7inde
+      ger\xE7ek oyuncular\u0131 bul: ger\xE7ek bir oyuncuyu tutarsan +2 puan, kalabal\u0131ktan
+      birini tutarsan -1 puan ve sersemlersin. Kendi karakterini \xFCst\xFCndeki
+      okla tan\u0131rs\u0131n. S\xFCre dolunca en \xE7ok puanl\u0131 kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Yak\u0131ndakini
+      tut: E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Localized: Gizli Av
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Localized: "Her oyuncunun gizli bir hedefi var; yaln\u0131zca sen kendininkini
+      g\xF6r\xFCrs\xFCn. Hedefin platformdan d\xFC\u015Ferse, kim d\xFC\u015F\xFCr\xFCrse
+      d\xFC\u015F\xFCrs\xFCn, +3 puan kazan\u0131rs\u0131n. Seni kimin avlad\u0131\u011F\u0131n\u0131
+      bilmezsin! S\xFCre dolunca en \xE7ok puanl\u0131 kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
+      E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Localized: "Hedefin: {0} \xB7 Puan\u0131n: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Localized: "Hedefin yok \xB7 Puan\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Localized: "Puan\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -41,6 +41,24 @@ namespace Kaos.Network.Grab
 
         public GrabThrowSettings Settings => settings;
 
+        /// <summary>
+        /// Host: bir karakter (oyuncu, bot ya da NPC) başka bir karakteri tuttu (tutan, tutulan). Mini oyunlar puanlama için dinler
+        /// (ör. Kalabalık). Yalnızca host'ta, tutma tamamlandığında tetiklenir.
+        /// </summary>
+        public static event System.Action<PlayerGrab, PlayerGrab> CharacterGrabbed;
+
+        /// <summary>Host: bu karakter tuttuğunu bırakır ve sersemler (ör. Kalabalık'ta yanlış kişiyi tutmanın cezası).</summary>
+        public void ForceStun()
+        {
+            if (!HasStateAuthority)
+            {
+                return;
+            }
+
+            DropPartner();
+            SetState(CharacterActionState.Of(CharacterAction.Stunned));
+        }
+
         /// <summary>Fırlatma gücü (0-1): güç halkası gibi görseller için.</summary>
         public float Charge01 => Action == CharacterAction.Holding && ThrowArmed && settings != null
             ? ThrowMath.Charge01(ChargeSeconds, settings.ChargeTime)
@@ -245,6 +263,11 @@ namespace Kaos.Network.Grab
             Partner = target.GrabObject;
             ThrowArmed = false;
             ChargeSeconds = 0f;
+
+            if (target is PlayerGrab victim)
+            {
+                CharacterGrabbed?.Invoke(this, victim);
+            }
         }
 
         private void CollectCandidates(Vector3 center)

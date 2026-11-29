@@ -502,6 +502,64 @@ MonoBehaviour:
     m_Localized: Cancel
     m_Metadata:
       m_Items: []
+  - m_Id: 2207823097225216
+    m_Localized: Echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Localized: 'The past keeps chasing you! Every 8 seconds, your recent walks
+      replay as ghosts. Touch a ghost and you are flung the way it moves; your own
+      ghost can knock you off too. Fall off the platform and you are out; last one
+      standing wins. Tip: throw a rival into a ghost''s path!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Localized: Crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Localized: 'Everyone looks the same! Find the real players in the crowd: grabbing
+      a real player earns +2 points, grabbing a crowd member costs -1 point and stuns
+      you. You can spot your own character by the arrow above it. When time is up,
+      the highest score wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab whoever is close:
+      E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Localized: Secret Hunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Localized: Every player has a secret target, and only you can see yours. If
+      your target falls off the platform, no matter who pushed them, you earn +3
+      points. You never know who is hunting you! When time is up, the highest score
+      wins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Localized: "Your target: {0} \xB7 Your score: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Localized: "No target \xB7 Your score: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Localized: 'Your score: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -54,6 +54,18 @@ namespace Kaos.Network.Match
         /// </summary>
         public virtual ICharacterInputSource CreateBotBrain(int botId, PlayerCharacterKcc body) => null;
 
+        /// <summary>Bu kimlik, oyuncu olmayan ve host'ta yönetilen bir NPC mi (ör. Kalabalık'ın kalabalığı)? Yalnızca host sorar.</summary>
+        public virtual bool IsNpc(int playerId) => false;
+
+        /// <summary>NPC karakterinin beyni (host).</summary>
+        public virtual ICharacterInputSource CreateNpcBrain(int npcId, PlayerCharacterKcc body) => null;
+
+        /// <summary>Doluysa bu mini oyunda tüm karakterler (oyuncu, bot, NPC) bu malzemeyle görünür (ör. Kalabalık). Her bilgisayarda aynı.</summary>
+        public virtual Material UniformLook => null;
+
+        /// <summary>Bu mini oyunda karakterlerin başındaki isim etiketleri gizlenir mi?</summary>
+        public virtual bool HidesNameTags => false;
+
         /// <summary>
         /// Bu oyuncunun Tut tuşunu mini oyun mu kullanıyor (ör. Sıcak Bomba'da bombayı taşıyan fırlatır)?
         /// Host ve istemcide aynı sonucu vermeli (ağ durumundan okunur); true ise tut-fırlat bu tuşu görmez.

@@ -487,6 +487,54 @@ MonoBehaviour:
     m_Key: settings.cancel
     m_Metadata:
       m_Items: []
+  - m_Id: 2207823097225216
+    m_Key: minigame.yanki.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Key: minigame.yanki.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Key: minigame.yanki.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Key: minigame.kalabalik.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Key: minigame.kalabalik.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Key: minigame.kalabalik.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Key: minigame.gizli_av.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Key: minigame.gizli_av.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Key: minigame.gizli_av.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Key: minigame.gizli_av.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Key: minigame.gizli_av.hint_no_target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Key: minigame.kalabalik.hint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

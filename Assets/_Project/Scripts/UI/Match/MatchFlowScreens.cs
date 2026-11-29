@@ -118,6 +118,7 @@ namespace Kaos.UI
             lobbyButton.onClick.AddListener(OnLobbyClicked);
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
             SpectatorView.Changed += OnSpectatorChanged;
+            MinigameHint.Changed += OnMinigameHintChanged;
         }
 
         private void OnDisable()
@@ -126,6 +127,7 @@ namespace Kaos.UI
             lobbyButton.onClick.RemoveListener(OnLobbyClicked);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
             SpectatorView.Changed -= OnSpectatorChanged;
+            MinigameHint.Changed -= OnMinigameHintChanged;
         }
 
         /// <summary>Tanıtım şeridinin dolu oranı (0-1); şerit yoksa ya da süre verilmediyse 0. Testler için.</summary>
@@ -301,7 +303,7 @@ namespace Kaos.UI
         {
             bool starting = CurrentScreen == MatchScreen.Countdown;
             _eliminatedPlace = 0;
-            Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Playing));
+            Show(MatchScreen.Playing, () => playingText.text = PlayingLine());
             if (starting)
             {
                 countdownText.text = Text(MatchTexts.Go);
@@ -331,6 +333,21 @@ namespace Kaos.UI
                 ? Text(MatchTexts.SpectatingOverview)
                 : Text(MatchTexts.SpectatingPlayer, PlayerName(SpectatorView.SelectedPlayerId));
             return text + "\n<size=60%>" + watching + "\n" + Text(MatchTexts.SpectateHint) + "</size>";
+        }
+
+        /// <summary>"Oyun sürüyor..." + (mini oyun bir ipucu verdiyse) ikinci satırda ipucu.</summary>
+        private static string PlayingLine()
+        {
+            string hint = MinigameHint.Text;
+            return hint == null ? Text(MatchTexts.Playing) : Text(MatchTexts.Playing) + "\n<size=70%>" + hint + "</size>";
+        }
+
+        private void OnMinigameHintChanged()
+        {
+            if (_eliminatedPlace == 0 && CurrentScreen == MatchScreen.Playing)
+            {
+                _redraw?.Invoke();
+            }
         }
 
         private void OnSpectatorChanged()

@@ -206,7 +206,8 @@ namespace Kaos.Network.Spike
         /// </summary>
         /// <summary>Bot mu oynatıyor (gerçek bot ya da maç sırasında çıkan oyuncu; yalnızca host'ta anlamlı)?</summary>
         private bool IsBotControlled => PlayerId != 0 && Match.MatchManager.Instance != null &&
-                                        Match.MatchManager.Instance.IsBotControlled(PlayerId);
+                                        (Match.MatchManager.Instance.IsBotControlled(PlayerId) ||
+                                         (Match.MatchManager.ActiveMinigame != null && Match.MatchManager.ActiveMinigame.IsNpc(PlayerId)));
 
         private bool TryReadBotInput(out NetworkInputData input)
         {
@@ -217,7 +218,9 @@ namespace Kaos.Network.Spike
                 return false;
             }
 
-            _botBrain ??= minigame.CreateBotBrain(PlayerId, this);
+            _botBrain ??= minigame.IsNpc(PlayerId)
+                ? minigame.CreateNpcBrain(PlayerId, this)
+                : minigame.CreateBotBrain(PlayerId, this);
             if (_botBrain == null)
             {
                 return false;
@@ -251,8 +254,32 @@ namespace Kaos.Network.Spike
             KnockbackLock = TickTimer.CreateFromSeconds(Runner, movement.KnockbackControlLock);
         }
 
+        private bool _lookApplied;
+
+        /// <summary>
+        /// Mini oyun ortak bir görünüm istiyorsa (Kalabalık) onu uygular. Mini oyun nesnesi bu karakterden sonra doğabilir
+        /// (özellikle istemcide); bu yüzden görünüm ilk uygun karede bir kez daha uygulanır.
+        /// </summary>
+        public override void Render()
+        {
+            if (_lookApplied || Match.MatchManager.ActiveMinigame == null)
+            {
+                return;
+            }
+
+            _lookApplied = true;
+            ApplyPlayerColor();
+        }
+
         private void ApplyPlayerColor()
         {
+            Material uniform = Match.MatchManager.ActiveMinigame != null ? Match.MatchManager.ActiveMinigame.UniformLook : null;
+            if (bodyRenderer != null && uniform != null)
+            {
+                bodyRenderer.sharedMaterial = uniform;
+                return;
+            }
+
             if (bodyRenderer == null || playerMaterials == null || playerMaterials.Length == 0)
             {
                 return;
