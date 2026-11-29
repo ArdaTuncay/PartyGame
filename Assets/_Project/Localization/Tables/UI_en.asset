@@ -304,6 +304,10 @@ MonoBehaviour:
     m_Localized: Copied!
     m_Metadata:
       m_Items: []
+  - m_Id: 2124261836709888
+    m_Localized: Go!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -128,6 +128,41 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Intro_ShowsTimeBar_ThatDrains()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            yield return null;
+            float first = _screens.IntroTimeFill;
+            Assert.That(first, Is.GreaterThan(0.9f), "tanıtım yeni başladı: şerit dolu");
+            Assert.That(GameObject.Find("IntroTimeBar"), Is.Not.Null);
+
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(_screens.IntroTimeFill, Is.LessThan(first), "şerit boşalıyor");
+        }
+
+        [UnityTest]
+        public IEnumerator Countdown_NumberPops_ThenGoShownBrieflyWhenPlayingStarts()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            Advance(5f);
+            yield return null;
+            Assert.That(GameObject.Find("CountdownText").transform.localScale.x, Is.GreaterThan(1.05f), "yeni sayı büyük gelir");
+            yield return new WaitForSeconds(0.5f);
+            Assert.That(GameObject.Find("CountdownText").transform.localScale.x, Is.EqualTo(1f).Within(0.01f), "normal boyuta iner");
+
+            Advance(1.2f);
+            Advance(1f);
+            Advance(1f);
+            Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.Playing));
+            Assert.That(_screens.IsGoVisible, Is.True);
+            Assert.That(TextOf("CountdownText"), Is.Not.EqualTo("1").And.Not.Empty, "\"Başla!\" görünür");
+
+            yield return new WaitForSeconds(1.1f);
+            Assert.That(_screens.IsGoVisible, Is.False);
+            Assert.That(GameObject.Find("CountdownText"), Is.Null, "\"Başla!\" kısa sürede kapanır");
+        }
+
+        [UnityTest]
         public IEnumerator RoundResult_ListsEveryPlayerWithPoints_FirstPlaceHighlighted()
         {
             _flow.StartMatch(FourPlayers, 5);

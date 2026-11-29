@@ -11,6 +11,7 @@ namespace Kaos.UI
         public const string RoundLabel = "match.round_label";               // Tur {0} / {1}
         public const string TiebreakerLabel = "match.tiebreaker_label";
         public const string Playing = "match.playing";
+        public const string Go = "match.go";                                // Başla!
         public const string TitleRoundResult = "match.title.round_result";
         public const string TitleScoreboard = "match.title.scoreboard";
         public const string TitleTiebreaker = "match.title.tiebreaker";
@@ -26,7 +27,7 @@ namespace Kaos.UI
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
         {
-            RoundLabel, TiebreakerLabel, Playing,
+            RoundLabel, TiebreakerLabel, Playing, Go,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
             PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,
         };

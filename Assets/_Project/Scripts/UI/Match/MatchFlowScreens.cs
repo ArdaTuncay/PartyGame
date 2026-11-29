@@ -37,9 +37,19 @@ namespace Kaos.UI
         [SerializeField] private TMP_Text introDescription;
         [SerializeField] private TMP_Text introControls;
 
+        [Tooltip("Tanıtımın kalan süresini gösteren şerit (isteğe bağlı; Filled/Horizontal Image). Dolu = süre yeni başladı.")]
+        [SerializeField] private UnityEngine.UI.Image introTimeBar;
+
         [Header("Geri sayım ve oyun")]
         [SerializeField] private TMP_Text countdownText;
         [SerializeField] private TMP_Text playingText;
+
+        [Header("Geri sayım animasyonu")]
+        [Tooltip("Her yeni sayı bu kadar büyük gelip normal boyuta iner.")]
+        [SerializeField] private float popScale = 1.6f;
+        [SerializeField] private float popSeconds = 0.3f;
+        [Tooltip("Oyun başlayınca \"Başla!\" yazısının ekranda kalma süresi.")]
+        [SerializeField] private float goSeconds = 0.8f;
 
         [Header("Liste ekranları (sonuç, skor, düello, final)")]
         [SerializeField] private GameObject listPanel;
@@ -57,6 +67,10 @@ namespace Kaos.UI
         [SerializeField] private Color rowColor = Color.white;
 
         private Action _redraw;
+        private float _introEnd;
+        private float _introLength;
+        private float _popStart = -1f;
+        private float _goUntil;
 
         /// <summary>Final ekranında "Tekrar Oyna".</summary>
         public event Action PlayAgainRequested;
@@ -98,9 +112,43 @@ namespace Kaos.UI
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
+        /// <summary>Tanıtım şeridinin dolu oranı (0-1); şerit yoksa ya da süre verilmediyse 0. Testler için.</summary>
+        public float IntroTimeFill => introTimeBar != null ? introTimeBar.fillAmount : 0f;
+
+        /// <summary>"Başla!" yazısı şu an görünüyor mu (testler için).</summary>
+        public bool IsGoVisible => _goUntil > 0f && CurrentScreen == MatchScreen.Playing;
+
+        private void Update()
+        {
+            float now = Time.unscaledTime;
+
+            if (introTimeBar != null && CurrentScreen == MatchScreen.Intro && _introLength > 0f)
+            {
+                introTimeBar.fillAmount = Mathf.Clamp01((_introEnd - now) / _introLength);
+            }
+
+            // Büyük yazı (sayı ya da "Başla!"): büyük gelir, yavaşlayarak normal boyuta iner.
+            if (countdownText.gameObject.activeSelf && _popStart >= 0f)
+            {
+                float t = popSeconds > 0f ? Mathf.Clamp01((now - _popStart) / popSeconds) : 1f;
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
+                countdownText.rectTransform.localScale = Vector3.one * Mathf.Lerp(popScale, 1f, eased);
+            }
+
+            if (_goUntil > 0f && now >= _goUntil)
+            {
+                _goUntil = 0f;
+                if (CurrentScreen == MatchScreen.Playing)
+                {
+                    countdownText.gameObject.SetActive(false);
+                }
+            }
+        }
+
         /// <summary>Tüm ekranları gizler (lobi ya da ekran yok).</summary>
         public void HideAll()
         {
+            _goUntil = 0f;
             introPanel.SetActive(false);
             countdownText.gameObject.SetActive(false);
             playingText.gameObject.SetActive(false);
@@ -110,11 +158,21 @@ namespace Kaos.UI
         }
 
         /// <summary>Tanıtım: mini oyunun adı, kuralı, kontrolleri ve tur bilgisi.</summary>
-        public void ShowIntro(MinigameDefinition minigame, int roundNumber, int roundCount, bool isTiebreaker)
+        /// <param name="secondsLeft">Tanıtımın kalan süresi (saniye); verilirse şerit bu sürede boşalır. 0 = şerit yok.</param>
+        public void ShowIntro(MinigameDefinition minigame, int roundNumber, int roundCount, bool isTiebreaker,
+            float secondsLeft = 0f)
         {
             if (minigame == null)
             {
                 throw new ArgumentNullException(nameof(minigame));
+            }
+
+            _introLength = Mathf.Max(0f, secondsLeft);
+            _introEnd = Time.unscaledTime + _introLength;
+            if (introTimeBar != null)
+            {
+                introTimeBar.transform.parent.gameObject.SetActive(_introLength > 0f);
+                introTimeBar.fillAmount = _introLength > 0f ? 1f : 0f;
             }
 
             Show(MatchScreen.Intro, () =>
@@ -129,14 +187,31 @@ namespace Kaos.UI
         /// <summary>3-2-1: büyük sayı. Sayı her saniye yeniden çağrılarak değiştirilir.</summary>
         public void ShowCountdown(int number)
         {
+            bool changed = number != CountdownNumber || CurrentScreen != MatchScreen.Countdown;
             CountdownNumber = number;
+            _goUntil = 0f;
             Show(MatchScreen.Countdown, () => countdownText.text = number.ToString());
+            if (changed)
+            {
+                _popStart = Time.unscaledTime;
+            }
         }
 
-        /// <summary>Oyun sürerken üstte küçük bir yazı (mini oyun kendi arayüzünü ayrıca gösterir).</summary>
+        /// <summary>
+        /// Oyun sürerken üstte küçük bir yazı (mini oyun kendi arayüzünü ayrıca gösterir).
+        /// Oyun yeni başlıyorsa kısa süre ortada büyük "Başla!" görünür.
+        /// </summary>
         public void ShowPlaying()
         {
+            bool starting = CurrentScreen == MatchScreen.Countdown;
             Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Playing));
+            if (starting)
+            {
+                countdownText.text = Text(MatchTexts.Go);
+                countdownText.gameObject.SetActive(true);
+                _popStart = Time.unscaledTime;
+                _goUntil = Time.unscaledTime + goSeconds;
+            }
         }
 
         /// <summary>Oyun sürerken bu bilgisayarın oyuncusu elendi: "Elendin — X. sıra" (tam izleyici ekranı Faz 9'da).</summary>

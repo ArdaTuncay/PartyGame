@@ -291,6 +291,10 @@ MonoBehaviour:
     m_Key: lobby.copied
     m_Metadata:
       m_Items: []
+  - m_Id: 2124261836709888
+    m_Key: match.go
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

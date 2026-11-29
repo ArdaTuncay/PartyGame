@@ -62,7 +62,7 @@ namespace Kaos.UI
                     break;
                 case MatchState.Intro:
                     _screens.ShowIntro(_minigames[_flow.CurrentMinigame], _flow.RoundIndex + 1, _flow.RoundCount,
-                        _flow.IsTiebreakerRound);
+                        _flow.IsTiebreakerRound, _flow.StateTimeRemaining);
                     break;
                 case MatchState.Countdown:
                     _screens.ShowCountdown(CountdownNumber(_flow.StateTimeRemaining));

@@ -81,7 +81,8 @@ namespace Kaos.Network.Match
                 case MatchState.Intro:
                     if (match.CurrentDefinition != null)
                     {
-                        screens.ShowIntro(match.CurrentDefinition, match.RoundIndex + 1, match.RoundCount, match.IsTiebreakerRound);
+                        screens.ShowIntro(match.CurrentDefinition, match.RoundIndex + 1, match.RoundCount, match.IsTiebreakerRound,
+                            match.StateTimeRemaining);
                     }
 
                     break;
