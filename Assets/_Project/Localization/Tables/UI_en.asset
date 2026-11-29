@@ -308,6 +308,174 @@ MonoBehaviour:
     m_Localized: Go!
     m_Metadata:
       m_Items: []
+  - m_Id: 2190441884672000
+    m_Localized: 'Watching: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Localized: Overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Localized: "Left/Right: switch player \xB7 Up: overview"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Localized: The game keeps running online!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Localized: Leave Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Localized: Leave the room?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Localized: 'You are the host: if you leave, the room closes for everyone.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Localized: If you leave, you quit the match and a bot takes your place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Localized: Yes, leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Localized: Something went wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Localized: Connection lost. Returned to the main menu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Localized: 'Language: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Localized: "T\xFCrk\xE7e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Localized: 'Master volume: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Localized: 'Music: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Localized: 'Sound effects: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Localized: 'Display: Fullscreen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Localized: 'Display: Windowed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Localized: 'V-Sync: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Localized: 'V-Sync: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Localized: 'Quality: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Localized: 'Resolution: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Localized: Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Localized: 'Move: up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Localized: 'Move: down'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Localized: 'Move: left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Localized: 'Move: right'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Localized: Grab / Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Localized: 'Press a key... (Esc: cancel)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Localized: Reset to defaults
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

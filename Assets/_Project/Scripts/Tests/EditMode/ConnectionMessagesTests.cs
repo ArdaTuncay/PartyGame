@@ -34,6 +34,13 @@ namespace Kaos.Tests.EditMode
             Assert.AreEqual(DevLobbyTexts.StatusHostLeft, ConnectionMessages.ForDisconnect(reason));
         }
 
+        [TestCase(ShutdownReason.ConnectionRefused)]
+        [TestCase(ShutdownReason.OperationTimeout)]
+        public void Disconnect_OtherReasons_SaysConnectionLost(ShutdownReason reason)
+        {
+            Assert.AreEqual(DevLobbyTexts.StatusConnectionLost, ConnectionMessages.ForDisconnect(reason));
+        }
+
         [Test]
         public void AllKeys_ExistInDevLobbyTextList()
         {

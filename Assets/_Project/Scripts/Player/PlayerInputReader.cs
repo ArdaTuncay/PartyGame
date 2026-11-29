@@ -1,3 +1,4 @@
+using Kaos.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -17,18 +18,55 @@ namespace Kaos.Player
         private InputAction _move;
         private InputAction _jump;
         private InputAction _grab;
+        private InputAction _spectatePrevious;
+        private InputAction _spectateNext;
+        private InputAction _spectateOverview;
         private ButtonLatch _jumpLatch;
         private ButtonLatch _grabLatch;
 
         private void OnEnable()
         {
             // PlayerInput.actions okunduğu anda bu oyuncuya ait kopya hazırlanır; o kopyanın eylemleri alınır.
-            InputActionMap map = GetComponent<PlayerInput>().actions
+            InputActionAsset actions = GetComponent<PlayerInput>().actions;
+            ApplyBindingOverrides(actions);
+            GameSettings.Changed += OnSettingsChanged;
+
+            InputActionMap map = actions
                 .FindActionMap(InputActionNames.GameplayMap, throwIfNotFound: true);
 
             _move = map.FindAction(InputActionNames.Move, throwIfNotFound: true);
             _jump = map.FindAction(InputActionNames.Jump, throwIfNotFound: true);
             _grab = map.FindAction(InputActionNames.Grab, throwIfNotFound: true);
+            _spectatePrevious = map.FindAction(InputActionNames.SpectatePrevious, throwIfNotFound: true);
+            _spectateNext = map.FindAction(InputActionNames.SpectateNext, throwIfNotFound: true);
+            _spectateOverview = map.FindAction(InputActionNames.SpectateOverview, throwIfNotFound: true);
+        }
+
+        /// <summary>İzleyici modu: bu karede "önceki oyuncu" basıldı mı.</summary>
+        public bool SpectatePreviousPressed => _spectatePrevious != null && _spectatePrevious.WasPressedThisFrame();
+
+        /// <summary>İzleyici modu: bu karede "sonraki oyuncu" basıldı mı.</summary>
+        public bool SpectateNextPressed => _spectateNext != null && _spectateNext.WasPressedThisFrame();
+
+        /// <summary>İzleyici modu: bu karede "ortak görünüm" basıldı mı.</summary>
+        public bool SpectateOverviewPressed => _spectateOverview != null && _spectateOverview.WasPressedThisFrame();
+
+        private void OnDisable()
+        {
+            GameSettings.Changed -= OnSettingsChanged;
+        }
+
+        private void OnSettingsChanged() => ApplyBindingOverrides(GetComponent<PlayerInput>().actions);
+
+        /// <summary>Ayar dosyasındaki tuş atamalarını bu oyuncunun girdi kopyasına uygular (boşsa varsayılan tuşlar).</summary>
+        private static void ApplyBindingOverrides(InputActionAsset actions)
+        {
+            actions.RemoveAllBindingOverrides();
+            string json = GameSettings.Current.bindingOverrides;
+            if (!string.IsNullOrEmpty(json))
+            {
+                actions.LoadBindingOverridesFromJson(json);
+            }
         }
 
         private void Update()

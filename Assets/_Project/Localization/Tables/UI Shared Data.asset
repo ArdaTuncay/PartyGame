@@ -295,6 +295,174 @@ MonoBehaviour:
     m_Key: match.go
     m_Metadata:
       m_Items: []
+  - m_Id: 2190441884672000
+    m_Key: match.spectating_player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Key: match.spectating_overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Key: match.spectate_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Key: pause.online_note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Key: pause.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Key: pause.confirm_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Key: pause.confirm_host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Key: pause.confirm_guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Key: pause.confirm_yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Key: pause.confirm_no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Key: dialog.error_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Key: dialog.ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Key: devlobby.status.connection_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Key: settings.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Key: settings.lang_tr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Key: settings.lang_en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Key: settings.master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Key: settings.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Key: settings.sfx
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Key: settings.fullscreen_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Key: settings.fullscreen_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Key: settings.vsync_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Key: settings.vsync_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Key: settings.quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Key: settings.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Key: settings.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Key: settings.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Key: settings.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Key: settings.gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Key: settings.act_move_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Key: settings.act_move_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Key: settings.act_move_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Key: settings.act_move_right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Key: settings.act_jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Key: settings.act_grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Key: settings.binding_row
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Key: settings.press_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Key: settings.reset
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

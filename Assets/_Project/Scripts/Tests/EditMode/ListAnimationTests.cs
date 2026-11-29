@@ -63,6 +63,16 @@ namespace Kaos.Tests.EditMode
             Assert.That(two.PlaceChanged, Is.True, "2 numara birinci oldu");
         }
 
+        [TestCase(0f, "0:00")]
+        [TestCase(0.2f, "0:01")]
+        [TestCase(59f, "0:59")]
+        [TestCase(75.5f, "1:16")]
+        [TestCase(-3f, "0:00")]
+        public void FormatTime_RoundsUp_AsMinutesAndSeconds(float seconds, string expected)
+        {
+            Assert.That(MatchFlowScreens.FormatTime(seconds), Is.EqualTo(expected));
+        }
+
         [Test]
         public void BuildScoreboard_WithoutRound_NothingChanges()
         {

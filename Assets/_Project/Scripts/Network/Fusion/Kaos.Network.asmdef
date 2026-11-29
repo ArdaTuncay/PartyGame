@@ -7,7 +7,8 @@
         "Photon.Realtime",
         "Fusion.Addons.Physics",
         "Unity.Cinemachine",
-        "Unity.InputSystem"
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -41,7 +41,7 @@ namespace Kaos.Network
                 case ShutdownReason.PhotonCloudTimeout:
                     return DevLobbyTexts.StatusHostLeft;
                 default:
-                    return DevLobbyTexts.ErrorNoConnection;
+                    return DevLobbyTexts.StatusConnectionLost; // Oyun sürerken bağlantı koptu.
             }
         }
     }

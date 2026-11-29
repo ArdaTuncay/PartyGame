@@ -23,6 +23,9 @@ namespace Kaos.UI
         public const string PlayAgain = "match.play_again";
         public const string BackToLobby = "match.back_to_lobby";
         public const string Eliminated = "match.eliminated";               // Elendin — {0}. sıra
+        public const string SpectatingPlayer = "match.spectating_player";  // İzleniyor: {0}
+        public const string SpectatingOverview = "match.spectating_overview"; // Ortak görünüm
+        public const string SpectateHint = "match.spectate_hint";          // Sol/Sağ: oyuncu değiştir · Yukarı: ortak görünüm
 
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
@@ -30,6 +33,7 @@ namespace Kaos.UI
             RoundLabel, TiebreakerLabel, Playing, Go,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
             PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,
+            SpectatingPlayer, SpectatingOverview, SpectateHint,
         };
     }
 }

@@ -313,6 +313,176 @@ MonoBehaviour:
     m_Localized: "Ba\u015Fla!"
     m_Metadata:
       m_Items: []
+  - m_Id: 2190441884672000
+    m_Localized: "\u0130zleniyor: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Localized: "Ortak g\xF6r\xFCn\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Localized: "Sol/Sa\u011F: oyuncu de\u011Fi\u015Ftir \xB7 Yukar\u0131: ortak
+      g\xF6r\xFCn\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Localized: "Duraklat\u0131ld\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Localized: "\xC7evrimi\xE7i oyunda oyun durmaz!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Localized: Devam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Localized: "Odadan \xC7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Localized: "Odadan \xE7\u0131k\u0131ls\u0131n m\u0131?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Localized: "Oda sahibisin: \xE7\u0131karsan oda herkes i\xE7in kapan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Localized: "\xC7\u0131karsan ma\xE7\u0131 b\u0131rak\u0131rs\u0131n; yerine
+      bot ge\xE7er."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Localized: "Evet, \xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Localized: "Vazge\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Localized: Bir sorun var
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Localized: Tamam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Localized: "Ba\u011Flant\u0131 koptu. Ana men\xFCye d\xF6n\xFCld\xFC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Localized: Ayarlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Localized: Ayarlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Localized: 'Dil: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Localized: "T\xFCrk\xE7e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Localized: 'Genel ses: %{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Localized: "M\xFCzik: %{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Localized: 'Efekt sesi: %{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Localized: 'Ekran: Tam ekran'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Localized: 'Ekran: Pencere'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Localized: "Dikey senkron: A\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Localized: "Dikey senkron: Kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Localized: 'Kalite: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Localized: "\xC7\xF6z\xFCn\xFCrl\xFCk: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Localized: "Tu\u015F atama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Localized: Klavye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Localized: "Hareket: yukar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Localized: "Hareket: a\u015Fa\u011F\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Localized: 'Hareket: sola'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Localized: "Hareket: sa\u011Fa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Localized: "Z\u0131pla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Localized: "Tut / F\u0131rlat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Localized: "Bir tu\u015Fa bas... (Esc: vazge\xE7)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Localized: "Varsay\u0131lana d\xF6n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

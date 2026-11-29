@@ -21,6 +21,12 @@ namespace Kaos.Network
 
         public override void Spawned()
         {
+            // Her karakterin başına oyuncu adı etiketi (kendi karakterimiz dahil).
+            if (GetComponent<PlayerNameTag>() == null)
+            {
+                gameObject.AddComponent<PlayerNameTag>();
+            }
+
             if (!HasInputAuthority)
             {
                 return;

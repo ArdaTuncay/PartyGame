@@ -34,12 +34,18 @@ namespace Kaos.Network.Match
         {
             screens.PlayAgainRequested += OnPlayAgain;
             screens.LobbyRequested += OnBackToLobby;
+            screens.SetRemainingTimeSource(() =>
+            {
+                MinigameBase minigame = MatchManager.ActiveMinigame;
+                return minigame != null ? minigame.RemainingSeconds : -1f;
+            });
         }
 
         private void OnDisable()
         {
             screens.PlayAgainRequested -= OnPlayAgain;
             screens.LobbyRequested -= OnBackToLobby;
+            screens.SetRemainingTimeSource(null);
         }
 
         private void LateUpdate()

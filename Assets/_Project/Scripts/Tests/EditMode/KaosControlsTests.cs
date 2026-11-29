@@ -46,6 +46,12 @@ namespace Kaos.Tests.EditMode
         [TestCase(InputActionNames.Grab, "<Keyboard>/e")]
         [TestCase(InputActionNames.Grab, "<Mouse>/leftButton")]
         [TestCase(InputActionNames.Grab, "<Gamepad>/buttonWest")]
+        [TestCase(InputActionNames.SpectatePrevious, "<Keyboard>/leftArrow")]
+        [TestCase(InputActionNames.SpectatePrevious, "<Gamepad>/leftShoulder")]
+        [TestCase(InputActionNames.SpectateNext, "<Keyboard>/rightArrow")]
+        [TestCase(InputActionNames.SpectateNext, "<Gamepad>/rightShoulder")]
+        [TestCase(InputActionNames.SpectateOverview, "<Keyboard>/upArrow")]
+        [TestCase(InputActionNames.SpectateOverview, "<Gamepad>/dpad/up")]
         public void GameplayAction_HasVisionBinding(string actionName, string bindingPath)
         {
             var action = _asset.FindActionMap(InputActionNames.GameplayMap, true).FindAction(actionName, true);

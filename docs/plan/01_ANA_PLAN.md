@@ -219,21 +219,21 @@ Bu fazda ekranlar **işlevsel** yapılır. Görsel kaplama F11.7'de gelir.
 - ☑ F09.3 Ana menü (Oda Kur, Odaya Katıl kod ekranı, Botlarla Oyna, Çıkış) `UIScreenManager` ile; geliştirici menüsünün yerine (`UI/MainMenu`, `MainMenuConnector`, sahne `DevLobby`)
 - ☑ F09.4 Lobi: renkli oyuncu kartları (hazır = yeşil), oda kodu + Kopyala, sahip ayarları (tur, bot), hazır durumu (`LobbyScreen`; ağda 2 oyunculu görsel deneme 👤)
 - ☑ F09.5 Mini oyun tanıtımı (ad, kural, kontrol, kalan süre şeridi) + 3-2-1 (sayı büyük gelip iner, oyun başlarken "Başla!") · ☑ F09.6 Tur sonucu (satırlar sondan başa gelir, puan sayar) + skor tablosu (eski sıra → puan sayar → yeni sıraya geçer; `ListAnimation`, `MatchFlowScreens`) — **derleme/test 👤 editörde doğrulanmadı**
-- ☐ F09.7 Final kürsüsü (konfeti) + Tekrar Oyna / Lobiye Dön
-- ☐ F09.8 İzleyici modu: oyuncular arasında geçiş, ortak görünüm
-- ☐ F09.9 Oyun içi HUD: isim/renk işaretleri, güç halkası, kalan süre
-- ☐ F09.10 Duraklatma menüsü (online'da oyun durmaz), "Odadan çık" onayı
-- ☐ F09.11 Hata ekranları: bağlantı koptu, oda bulunamadı, sürüm uyumsuz, oda dolu
-- ☐ F09.12 Fare kullanmadan, yalnızca gamepad ile menüden finale tam tur
+- ☑ F09.7 Final kürsüsü: ilk üç sıra yükselen renkli bloklar (ad + puan), kazananın üstünde konfeti yağmuru, 4. sıra listede; Tekrar Oyna / Lobiye Dön altında (`FinalPodium`). **Karar:** ayrı sahne yerine aynı tuvalde koddan kurulan arayüz (ağ sahne geçişi karmaşıklaşmasın, iki tuval kopyası değişmesin)
+- ☑ F09.8 İzleyici modu: Sol/Sağ (LB/RB) oyuncu değiştirir, Yukarı ortak görünüm (`SpectatorSelector`, `SpectatorTargetGroup`, girdi eylemleri `Spectate*`); "İzleniyor: X" + tuş ipucu ekranda. MCP ile denendi (kamera bota geçti); gerçek tuşla 👤
+- ☑ F09.9 Oyun içi HUD: karakter başında oyuncu renginde isim etiketi (`PlayerNameTag`), sol üstte kalan süre (son 10 sn kırmızı + atar; `MinigameBase.RemainingSeconds` ağda herkeste aynı), güç halkası zaten vardı
+- ☑ F09.10 Duraklatma menüsü (`PauseMenu` + `PauseMenuFlow`): Esc/B → Devam / Odadan Çık; "Ayrıl" düğmesi ve menü çıkmadan önce onay sorar (host'a "oda kapanır" uyarısı); oyun durmaz
+- ☑ F09.11 Hata penceresi (`MessageDialog`, "Bir sorun var" + "Tamam"): oda bulunamadı/sürüm farklı (Photon ikisini ayırmaz, mesaj ikisini birden söyler), oda dolu, maç sürüyor, bağlantı koptu, host ayrıldı
+- 🔶 F09.12 Gamepad turu: ilk seçili düğmeler ve gezinme otomatik denetlendi (menü, kod ekranı, lobi, final, duraklatma, hata penceresi) · 👤 gerçek gamepad ile tam tur · **bilinen boşluk:** "Odaya Katıl" kod girişi klavye ister (gamepad için sayı seçici ileride)
 
 #### F10 Yerelleştirme + ayarlar 🔶 %15 (3)
 - ✅ Localization paketi ve TR/EN tablo iskeleti (Faz 0)
-- ☐ F10.1 Koda gömülü metin taraması → tablolara taşıma; Smart String'ler ("{place}. sıra")
-- ☐ F10.2 Dil seçimi + ilk açılışta sistem diline göre otomatik seçim
-- ☐ F10.3 Ayar kayıt sistemi (JSON, `persistentDataPath`)
-- ☐ F10.4 Ses (Genel/Müzik/Efekt) ve grafik (çözünürlük, tam ekran, V-Sync, kalite) ayarları
-- ☐ F10.5 Tuş atama (klavye ve gamepad ayrı, varsayılana dön)
-- ☐ F10.6 **MVP kontrolü:** iki dilde tam maç (1 insan + 3 bot; 4 insan MPPM) → etiket `v0.10` = **M2**
+- ☑ F10.1 Koda gömülü metin taraması: sahne/prefab/kodda oyuncuya görünen gömülü metin kalmadı; tüm yeni metinler tablolarda. Tablo testleri (anahtar var mı, her dilde dolu mu) + PlayMode testi her dilde tüm maç ekranlarında çevrilmemiş anahtar var mı diye bakar. (Smart String adlı yer tutucu {place} yerine {0} kullanılıyor; adlandırma gerekirse sonra)
+- ☑ F10.2 Dil seçimi (Ayarlar'da Dil: Türkçe/English) + ilk açılışta sistem diline göre otomatik (Türkçe sistem → TR, diğerleri EN; `LanguageSelector`, `GameSettings`)
+- ☑ F10.3 Ayar kayıt sistemi (`SettingsData` + `SettingsStore`, `persistentDataPath/settings.json`, atomik yazma, bozuk dosyada varsayılan)
+- ☑ F10.4 Ayarlar ekranı (`SettingsMenu`; ana menüde Ayarlar düğmesi + duraklatma menüsünde): genel/müzik/efekt ses (şimdilik yalnızca genel ses uygulanır, müzik/efekt ayrımı F11 ses sistemiyle), tam ekran, V-Sync, kalite, çözünürlük
+- ☑ F10.5 Tuş atama (klavye: hareket 4 yön, zıpla, tut; gamepad: zıpla, tut; varsayılana dön). Ayar dosyasına yazılır, oyuncunun girdisi anında güncellenir · 👤 gerçek tuşla atama denemesi (otomatik test edilemedi)
+- 🔶 F10.6 **MVP kontrolü:** iki dilde tüm ekranlar otomatik denetlendi (PlayMode) · 👤 iki dilde gerçek tam maç (1 insan + 3 bot; 4 insan MPPM) → etiket `v0.10` = **M2** (etiket/birleştirme onayınla)
 
 ### AŞAMA E — KİMLİK VE GÖRSEL (ağırlık 16) → **M3 Görsel dilim**
 

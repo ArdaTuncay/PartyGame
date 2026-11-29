@@ -23,10 +23,17 @@ namespace Kaos.UI
         [SerializeField] private Button soloButton;
         [SerializeField] private Button quitButton;
 
+        [Tooltip("Ayarlar düğmesi ve ekranı (isteğe bağlı; ikisi de bağlıysa çalışır).")]
+        [SerializeField] private Button settingsButton;
+        [SerializeField] private SettingsMenu settingsMenu;
+
         [Header("Katıl ekranı")]
         [SerializeField] private TMP_InputField codeInput;
         [SerializeField] private Button joinButton;
         [SerializeField] private Button backButton;
+
+        [Tooltip("Hata penceresi (isteğe bağlı): hata olunca durum satırına ek olarak \"Tamam\" düğmeli pencere açılır.")]
+        [SerializeField] private MessageDialog errorDialog;
 
         [Tooltip("Durum metni (her ekranda altta). Tablo: UI; gösterilen anahtarı bu betik değiştirir.")]
         [SerializeField] private LocalizeStringEvent status;
@@ -43,7 +50,9 @@ namespace Kaos.UI
         /// <summary>Şu an gösterilen durum metninin çeviri anahtarı.</summary>
         public string StatusKey { get; private set; }
 
-        private Button[] AllButtons => new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
+        private Button[] AllButtons => settingsButton != null
+            ? new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton, settingsButton }
+            : new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
 
         private void Awake()
         {
@@ -67,6 +76,16 @@ namespace Kaos.UI
             joinButton.onClick.AddListener(OnJoinClicked);
             backButton.onClick.AddListener(screens.Back);
             codeInput.onSubmit.AddListener(OnCodeSubmitted);
+            if (errorDialog != null)
+            {
+                errorDialog.Closed += OnErrorDialogClosed;
+            }
+
+            if (settingsButton != null && settingsMenu != null)
+            {
+                settingsButton.onClick.AddListener(settingsMenu.Open);
+                settingsMenu.Closed += OnSettingsClosed;
+            }
         }
 
         private void OnDisable()
@@ -78,6 +97,16 @@ namespace Kaos.UI
             joinButton.onClick.RemoveListener(OnJoinClicked);
             backButton.onClick.RemoveListener(screens.Back);
             codeInput.onSubmit.RemoveListener(OnCodeSubmitted);
+            if (errorDialog != null)
+            {
+                errorDialog.Closed -= OnErrorDialogClosed;
+            }
+
+            if (settingsButton != null && settingsMenu != null)
+            {
+                settingsButton.onClick.RemoveListener(settingsMenu.Open);
+                settingsMenu.Closed -= OnSettingsClosed;
+            }
         }
 
         private void Start()
@@ -104,6 +133,28 @@ namespace Kaos.UI
         {
             SetControlsInteractable(true);
             SetStatus(messageKey);
+            if (errorDialog != null && enabled)
+            {
+                errorDialog.Show(messageKey);
+            }
+        }
+
+        private void OnSettingsClosed()
+        {
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(settingsButton.gameObject);
+            }
+        }
+
+        private void OnErrorDialogClosed()
+        {
+            // Odak ana ekrana dönsün (gamepad ile devam edilebilsin).
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(screens.Top != null &&
+                    screens.Top == joinScreen ? codeInput.gameObject : hostButton.gameObject);
+            }
         }
 
         private void OnHostClicked() => Request(HostRequested);

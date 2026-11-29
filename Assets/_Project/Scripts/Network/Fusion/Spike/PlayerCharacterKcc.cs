@@ -44,6 +44,9 @@ namespace Kaos.Network.Spike
         /// <summary>Maçtaki koltuk sırası (0-3): renk ve doğma noktası.</summary>
         [Networked] private int Slot { get; set; }
 
+        /// <summary>Oyuncu renginin sırası (isim etiketi ve arayüz aynı rengi kullansın diye açık).</summary>
+        public int ColorSlot => Slot;
+
         /// <summary>Doğmadan hemen önce host çağırır (Runner.Spawn onBeforeSpawned).</summary>
         public void InitIdentity(int playerId, int slot)
         {

@@ -13,5 +13,10 @@ namespace Kaos.Player
         public const string Move = "Move";
         public const string Jump = "Jump";
         public const string Grab = "Grab";
+
+        // İzleyici modu (elenen oyuncu): önceki / sonraki oyuncu ve ortak görünüm.
+        public const string SpectatePrevious = "SpectatePrevious";
+        public const string SpectateNext = "SpectateNext";
+        public const string SpectateOverview = "SpectateOverview";
     }
 }

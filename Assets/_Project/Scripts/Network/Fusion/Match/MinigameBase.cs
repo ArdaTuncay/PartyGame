@@ -28,6 +28,15 @@ namespace Kaos.Network.Match
 
         public MinigameDefinition Definition => definition;
 
+        /// <summary>Oyun başladığından beri geçen süre (herkeste aynı; arayüzdeki kalan süre için).</summary>
+        [Networked] public float PlayElapsed { get; private set; }
+
+        /// <summary>Kalan süre (sn); mini oyunun süre sınırı yoksa -1. Her bilgisayarda okunabilir.</summary>
+        public float RemainingSeconds =>
+            definition != null && definition.HasTimeLimit
+                ? Mathf.Max(0f, definition.TimeLimitSeconds - PlayElapsed)
+                : -1f;
+
         /// <summary>Oyun başladığından beri geçen süre (sn, yalnızca host'ta).</summary>
         protected float Elapsed { get; private set; }
 
@@ -99,6 +108,7 @@ namespace Kaos.Network.Match
             }
 
             Elapsed += Runner.DeltaTime;
+            PlayElapsed = Elapsed;
             OnTick();
             if (_result != null)
             {

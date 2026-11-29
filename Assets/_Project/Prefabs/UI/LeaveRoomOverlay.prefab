@@ -146,6 +146,8 @@ GameObject:
   - component: {fileID: 3071163677990550248}
   - component: {fileID: 7768008376560095491}
   - component: {fileID: 7270216592141892406}
+  - component: {fileID: 1381414981620538767}
+  - component: {fileID: 5170111781569029337}
   m_Layer: 5
   m_Name: LeaveRoomOverlay
   m_TagString: Untagged
@@ -237,6 +239,39 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &1381414981620538767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2998875696709632204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b7259b7efad56843bce7d5d492784e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.PauseMenu
+  panelPrefab: {fileID: 8543832716502247784, guid: d02c5816c0640b84d88868db5eaa2362, type: 3}
+  titlePrefab: {fileID: 7033247494754764732, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
+  bodyPrefab: {fileID: 4460844624060343479, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
+  buttonPrefab: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+--- !u!114 &5170111781569029337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2998875696709632204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db99fbd719e6c9b45a176f8959e436d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.SettingsMenu
+  panelPrefab: {fileID: 8543832716502247784, guid: d02c5816c0640b84d88868db5eaa2362, type: 3}
+  titlePrefab: {fileID: 7033247494754764732, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
+  bodyPrefab: {fileID: 4460844624060343479, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
+  buttonPrefab: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  controls: {fileID: -944628639613478452, guid: d5e3091a82d334f4283e511911747f06, type: 3}
 --- !u!1 &3206056052387950517
 GameObject:
   m_ObjectHideFlags: 0

@@ -75,6 +75,16 @@ namespace Kaos.UI
         private Func<float, List<Row>> _listFrame;
         private float _listStart;
         private float _listDuration;
+        private FinalPodium _podium;
+        private int _eliminatedPlace;
+        private Func<float> _remainingSource;
+        private TMP_Text _timerText;
+
+        [Header("Oyun içi kalan süre")]
+        [Tooltip("Kalan süre bu değerin altına inince yazı kırmızıya döner ve atar.")]
+        [SerializeField] private float urgentSeconds = 10f;
+        [SerializeField] private Color timerColor = Color.white;
+        [SerializeField] private Color urgentColor = new Color(1f, 0.35f, 0.3f);
 
         /// <summary>Final ekranında "Tekrar Oyna".</summary>
         public event Action PlayAgainRequested;
@@ -107,6 +117,7 @@ namespace Kaos.UI
             playAgainButton.onClick.AddListener(OnPlayAgainClicked);
             lobbyButton.onClick.AddListener(OnLobbyClicked);
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+            SpectatorView.Changed += OnSpectatorChanged;
         }
 
         private void OnDisable()
@@ -114,6 +125,7 @@ namespace Kaos.UI
             playAgainButton.onClick.RemoveListener(OnPlayAgainClicked);
             lobbyButton.onClick.RemoveListener(OnLobbyClicked);
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+            SpectatorView.Changed -= OnSpectatorChanged;
         }
 
         /// <summary>Tanıtım şeridinin dolu oranı (0-1); şerit yoksa ya da süre verilmediyse 0. Testler için.</summary>
@@ -122,9 +134,76 @@ namespace Kaos.UI
         /// <summary>"Başla!" yazısı şu an görünüyor mu (testler için).</summary>
         public bool IsGoVisible => _goUntil > 0f && CurrentScreen == MatchScreen.Playing;
 
+        /// <summary>
+        /// Oyun sürerken sol üstte kalan süreyi göstermek için kaynağı bağlar (kalan saniye; süre sınırı yoksa negatif).
+        /// Ağ sürümü mini oyundan, deneme sürümü hiç bağlamaz (süre gösterilmez).
+        /// </summary>
+        public void SetRemainingTimeSource(Func<float> source)
+        {
+            _remainingSource = source;
+        }
+
+        /// <summary>Sol üstteki kalan süre yazısı şu an görünüyor mu (testler için).</summary>
+        public bool IsTimerVisible => _timerText != null && _timerText.gameObject.activeSelf;
+
+        /// <summary>Kalan süre yazısı (testler için).</summary>
+        public string TimerLabel => _timerText != null ? _timerText.text : string.Empty;
+
+        /// <summary>Saniyeyi "d:ss" yazısına çevirir (yukarı yuvarlar: 0,2 sn kaldıysa 0:01).</summary>
+        public static string FormatTime(float seconds)
+        {
+            int total = Mathf.Max(0, Mathf.CeilToInt(seconds));
+            return $"{total / 60}:{total % 60:00}";
+        }
+
+        private void UpdateTimer(float now)
+        {
+            float remaining = _remainingSource != null ? _remainingSource() : -1f;
+            bool show = CurrentScreen == MatchScreen.Playing && remaining >= 0f;
+            if (!show)
+            {
+                if (_timerText != null)
+                {
+                    _timerText.gameObject.SetActive(false);
+                }
+
+                return;
+            }
+
+            if (_timerText == null)
+            {
+                _timerText = CreateTimerText();
+            }
+
+            _timerText.gameObject.SetActive(true);
+            _timerText.text = FormatTime(remaining);
+            bool urgent = remaining <= urgentSeconds;
+            _timerText.color = urgent ? urgentColor : timerColor;
+            float pulse = urgent ? 1f + 0.12f * Mathf.Abs(Mathf.Sin(now * 6f)) : 1f;
+            _timerText.rectTransform.localScale = Vector3.one * pulse;
+        }
+
+        private TMP_Text CreateTimerText()
+        {
+            var go = new GameObject("TimerText", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
+            text.fontSize = 64f;
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.raycastTarget = false;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            RectTransform rect = text.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(40f, -30f);
+            rect.sizeDelta = new Vector2(260f, 90f);
+            return text;
+        }
+
         private void Update()
         {
             float now = Time.unscaledTime;
+            UpdateTimer(now);
 
             if (introTimeBar != null && CurrentScreen == MatchScreen.Intro && _introLength > 0f)
             {
@@ -165,6 +244,7 @@ namespace Kaos.UI
         {
             _goUntil = 0f;
             _listFrame = null;
+            HidePodium();
             introPanel.SetActive(false);
             countdownText.gameObject.SetActive(false);
             playingText.gameObject.SetActive(false);
@@ -220,6 +300,7 @@ namespace Kaos.UI
         public void ShowPlaying()
         {
             bool starting = CurrentScreen == MatchScreen.Countdown;
+            _eliminatedPlace = 0;
             Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Playing));
             if (starting)
             {
@@ -233,7 +314,31 @@ namespace Kaos.UI
         /// <summary>Oyun sürerken bu bilgisayarın oyuncusu elendi: "Elendin — X. sıra" (tam izleyici ekranı Faz 9'da).</summary>
         public void ShowEliminated(int place)
         {
-            Show(MatchScreen.Playing, () => playingText.text = Text(MatchTexts.Eliminated, place));
+            Show(MatchScreen.Playing, () => playingText.text = EliminatedText(place));
+            _eliminatedPlace = place; // Show'dan sonra: Show bu alanı sıfırlar.
+        }
+
+        /// <summary>"Elendin — X. sıra" + (izleyici modundaysa) kimin izlendiği ve tuş ipucu.</summary>
+        private static string EliminatedText(int place)
+        {
+            string text = Text(MatchTexts.Eliminated, place);
+            if (!SpectatorView.Active)
+            {
+                return text;
+            }
+
+            string watching = SpectatorView.SelectedPlayerId == SpectatorView.Overview
+                ? Text(MatchTexts.SpectatingOverview)
+                : Text(MatchTexts.SpectatingPlayer, PlayerName(SpectatorView.SelectedPlayerId));
+            return text + "\n<size=60%>" + watching + "\n" + Text(MatchTexts.SpectateHint) + "</size>";
+        }
+
+        private void OnSpectatorChanged()
+        {
+            if (_eliminatedPlace > 0 && CurrentScreen == MatchScreen.Playing)
+            {
+                _redraw?.Invoke();
+            }
         }
 
         /// <summary>
@@ -312,7 +417,10 @@ namespace Kaos.UI
         /// <summary>Final: maç sonu sıralaması (1-2-3...) ve "Tekrar Oyna" / "Lobiye Dön".</summary>
         public void ShowFinal(IReadOnlyList<MatchStanding> standings)
         {
-            ShowList(MatchScreen.Final, MatchTexts.TitleFinal, 0f, _ => StandingRows(standings));
+            // İlk üç kürsüde (ad + puan); listede yalnızca 4. sıra kalır ki kürsüye yer açılsın.
+            ShowList(MatchScreen.Final, MatchTexts.TitleFinal, 0f,
+                _ => StandingRows(standings).FindAll(row => row.Place > FinalPodium.PodiumPlaces));
+            ShowPodium(standings);
 
             // Gamepad ile de seçilebilsin: ilk düğme seçili gelir (seçiliyken sarı görünür).
             if (UnityEngine.EventSystems.EventSystem.current != null)
@@ -361,6 +469,53 @@ namespace Kaos.UI
 
         private float ListElapsed() => Time.unscaledTime - _listStart;
 
+        /// <summary>Final kürsüsü şu an görünüyor mu (testler için).</summary>
+        public bool IsPodiumVisible => _podium != null && _podium.IsShowing;
+
+        /// <summary>Kürsüdeki birincinin oyuncu kimliği (testler için).</summary>
+        public int PodiumWinnerId => _podium != null ? _podium.WinnerId : 0;
+
+        /// <summary>Kürsü sütunlarının sayısı (testler için).</summary>
+        public int PodiumColumnCount => _podium != null ? _podium.ColumnCount : 0;
+
+        private void ShowPodium(IReadOnlyList<MatchStanding> standings)
+        {
+            if (_podium == null)
+            {
+                var go = new GameObject("FinalPodium", typeof(RectTransform));
+                go.transform.SetParent(transform, false);
+                _podium = go.AddComponent<FinalPodium>();
+            }
+
+            // Kürsü, liste panelinin hemen üstünde durur.
+            var panel = (RectTransform)listPanel.transform;
+            UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+            var canvasRect = (RectTransform)transform;
+            var corners = new Vector3[4];
+            panel.GetWorldCorners(corners);
+            float panelTop = canvasRect.InverseTransformPoint(corners[1]).y;
+
+            _podium.transform.SetAsLastSibling();
+            _podium.Show(standings,
+                s => PlayerName(s.PlayerId) + "\n<size=70%>" + Text(MatchTexts.PointsTotal, s.TotalPoints) + "</size>",
+                LobbyScreen.PlayerColors, panelTop + 16f);
+
+            Action listRedraw = _redraw;
+            _redraw = () =>
+            {
+                listRedraw();
+                _podium.RefreshNames();
+            };
+        }
+
+        private void HidePodium()
+        {
+            if (_podium != null)
+            {
+                _podium.Hide();
+            }
+        }
+
         /// <summary>Liste animasyonu sürüyor mu (testler için).</summary>
         public bool IsListAnimating => _listFrame != null && ListElapsed() < _listDuration;
 
@@ -383,6 +538,16 @@ namespace Kaos.UI
             if (!isList)
             {
                 _listFrame = null;
+            }
+
+            if (screen != MatchScreen.Final)
+            {
+                HidePodium();
+            }
+
+            if (screen != MatchScreen.Playing)
+            {
+                _eliminatedPlace = 0;
             }
 
             finalButtons.SetActive(screen == MatchScreen.Final);

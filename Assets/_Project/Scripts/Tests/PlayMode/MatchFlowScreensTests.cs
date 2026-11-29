@@ -217,6 +217,100 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator Eliminated_ShowsSpectatedPlayerAndHint_WhenSpectating()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            SkipToPlaying();
+            _screens.ShowEliminated(3);
+            Assert.That(TextOf("PlayingText"), Does.Not.Contain(MatchTexts.SpectateHint));
+
+            SpectatorView.Set(true, 2);
+            yield return null;
+            Assert.That(TextOf("PlayingText"), Does.Contain("2"), "izlenen oyuncu yazılır");
+            Assert.That(TextOf("PlayingText"), Does.Not.Contain(MatchTexts.SpectateHint), "ipucu anahtar değil çeviri");
+
+            SpectatorView.Set(true, SpectatorView.Overview);
+            yield return null;
+            Assert.That(TextOf("PlayingText"), Does.Not.Contain(MatchTexts.SpectatingOverview));
+            SpectatorView.Clear();
+        }
+
+        [UnityTest]
+        public IEnumerator Playing_ShowsRemainingTime_OnlyWhenSourceGivesIt()
+        {
+            _flow.StartMatch(FourPlayers, 5);
+            SkipToPlaying();
+            yield return null;
+            Assert.That(_screens.IsTimerVisible, Is.False, "kaynak yokken süre gösterilmez");
+
+            float remaining = 65f;
+            _screens.SetRemainingTimeSource(() => remaining);
+            yield return null;
+            Assert.That(_screens.IsTimerVisible, Is.True);
+            Assert.That(_screens.TimerLabel, Is.EqualTo("1:05"));
+
+            remaining = -1f; // süre sınırı yok
+            yield return null;
+            Assert.That(_screens.IsTimerVisible, Is.False);
+
+            remaining = 5f;
+            _flow.ReportRoundResult(InOrder(1, 2, 3, 4));
+            yield return null;
+            Assert.That(_screens.IsTimerVisible, Is.False, "oyun bitince kapanır");
+            _screens.SetRemainingTimeSource(null);
+        }
+
+        [UnityTest]
+        public IEnumerator FullFlow_InEveryLanguage_ShowsNoUntranslatedKeys()
+        {
+            var original = LocalizationSettings.SelectedLocale;
+            foreach (var locale in LocalizationSettings.AvailableLocales.Locales)
+            {
+                LocalizationSettings.SelectedLocale = locale;
+                yield return null;
+
+                _flow.StartMatch(FourPlayers, 5);
+                AssertNoRawKeys(locale.Identifier.Code, "tanıtım"); // Intro
+                Advance(5f);
+                AssertNoRawKeys(locale.Identifier.Code, "geri sayım");
+                SkipToPlaying();
+                _screens.ShowEliminated(2);
+                SpectatorView.Set(true, 3);
+                AssertNoRawKeys(locale.Identifier.Code, "izleyici");
+                SpectatorView.Clear();
+                _screens.ShowPlaying();
+                _flow.ReportRoundResult(InOrder(1, 2, 3, 4));
+                _screens.SkipListAnimation();
+                AssertNoRawKeys(locale.Identifier.Code, "tur sonucu");
+                Advance(_settings.RoundResultSeconds + 0.01f);
+                _screens.SkipListAnimation();
+                AssertNoRawKeys(locale.Identifier.Code, "skor tablosu");
+                _screens.ShowFinal(new[] { new MatchStanding(1, 1, 9), new MatchStanding(2, 2, 3) });
+                yield return null;
+                AssertNoRawKeys(locale.Identifier.Code, "final");
+
+                // Sıradaki dil için akışı baştan kur (final dışında lobiye dönülemez).
+                _presenter.Dispose();
+                _flow = new MatchFlow(_settings, 1, seed: 1);
+                _presenter = new MatchFlowPresenter(_flow, new[] { _arena }, _screens);
+                yield return null;
+            }
+
+            LocalizationSettings.SelectedLocale = original;
+        }
+
+        private void AssertNoRawKeys(string language, string screen)
+        {
+            var rawKey = new System.Text.RegularExpressions.Regex(@"^[a-z0-9_]+\.[a-z0-9_.]+$");
+            foreach (TMP_Text text in _screens.GetComponentsInChildren<TMP_Text>(false))
+            {
+                string value = text.text ?? string.Empty;
+                Assert.That(rawKey.IsMatch(value.Trim()), Is.False, $"{language} / {screen}: çevrilmemiş anahtar görünüyor: {value}");
+                Assert.That(value, Does.Not.Contain("No translation"), $"{language} / {screen}: çeviri yok: {value}");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator TwoPlayers_HidesUnusedRows()
         {
             _flow.StartMatch(new[] { 1, 2 }, 5);
@@ -255,10 +349,18 @@ namespace Kaos.Tests.PlayMode
             yield return null;
 
             Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.Final));
-            Assert.That(TextOf("Row1"), Does.StartWith("1.").And.Contain("2"), "düelloyu 2 kazandı");
+            Assert.That(_screens.PodiumWinnerId, Is.EqualTo(2), "düelloyu 2 kazandı");
+            Assert.That(TextOf("Row1"), Does.StartWith("4."), "listede yalnızca kürsüye çıkamayan 4. sıra kalır");
             Assert.That(GameObject.Find("FinalButtons"), Is.Not.Null);
+            Assert.That(_screens.IsPodiumVisible, Is.True, "finalde kürsü görünür");
+            Assert.That(_screens.PodiumColumnCount, Is.EqualTo(3));
             Assert.That(UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject.name,
                 Is.EqualTo("PlayAgainButton"), "gamepad için ilk düğme seçili");
+
+            _flow.ReturnToLobby();
+            _presenter.Refresh();
+            yield return null;
+            Assert.That(_screens.IsPodiumVisible, Is.False, "lobiye dönünce kürsü kapanır");
         }
 
         [UnityTest]
