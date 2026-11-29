@@ -25,11 +25,14 @@ namespace Kaos.UI
         /// <summary>Kürsüde kaç sıra gösterilir.</summary>
         public const int PodiumPlaces = 3;
 
+        private static readonly Color BackdropColor = new Color(0.09f, 0.1f, 0.15f, 1f);
+
         private static readonly float[] BlockHeights = { 190f, 140f, 100f }; // 1., 2., 3.
 
         private readonly List<Column> _columns = new List<Column>();
         private readonly List<Piece> _confetti = new List<Piece>();
         private RectTransform _confettiRoot;
+        private RectTransform _backdrop;
         private float _startTime;
         private float _confettiFrom;
         private bool _showing;
@@ -122,6 +125,7 @@ namespace Kaos.UI
             _confettiFrom = RiseStagger * Mathf.Max(0, slots.Count - 1) + RiseSeconds;
             _showing = true;
             gameObject.SetActive(true);
+            _backdrop.gameObject.SetActive(true);
             _confettiRoot.gameObject.SetActive(false);
             Tick(0f);
         }
@@ -144,6 +148,11 @@ namespace Kaos.UI
         {
             _showing = false;
             gameObject.SetActive(false);
+            if (_backdrop != null)
+            {
+                _backdrop.gameObject.SetActive(false);
+            }
+
             if (_confettiRoot != null)
             {
                 _confettiRoot.gameObject.SetActive(false);
@@ -232,11 +241,23 @@ namespace Kaos.UI
                 return;
             }
 
-            // Konfeti tuvalin altına (kürsüden bağımsız, tam ekran); tıklamaları engellemesin diye ışın almaz.
+            // Final ayrı bir ekran gibi görünsün: tuvalin en arkasına tam ekran, opak bir zemin (oyun arenası görünmez).
+            var backdropGo = new GameObject("FinalBackdrop", typeof(RectTransform), typeof(Image));
+            _backdrop = (RectTransform)backdropGo.transform;
+            _backdrop.SetParent(transform.parent, false);
+            _backdrop.SetSiblingIndex(0);
+            _backdrop.anchorMin = Vector2.zero;
+            _backdrop.anchorMax = Vector2.one;
+            _backdrop.offsetMin = _backdrop.offsetMax = Vector2.zero;
+            var backdropImage = backdropGo.GetComponent<Image>();
+            backdropImage.color = BackdropColor;
+            backdropImage.raycastTarget = false;
+
+            // Konfeti zeminin hemen üstünde (kürsüden bağımsız, tam ekran); tıklamaları engellemesin diye ışın almaz.
             var go = new GameObject("Confetti", typeof(RectTransform));
             _confettiRoot = (RectTransform)go.transform;
             _confettiRoot.SetParent(transform.parent, false);
-            _confettiRoot.SetSiblingIndex(0); // En arkada.
+            _confettiRoot.SetSiblingIndex(1);
             _confettiRoot.anchorMin = _confettiRoot.anchorMax = new Vector2(0.5f, 0.5f);
             _confettiRoot.sizeDelta = Vector2.zero;
             for (int i = 0; i < ConfettiCount; i++)

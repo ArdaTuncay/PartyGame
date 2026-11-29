@@ -86,6 +86,17 @@ namespace Kaos.Network.Spike
             ApplyPlayerColor();
         }
 
+        /// <summary>Maçın tanıtım ya da geri sayım aşamasında mı? (Merkez/lobi sahnesinde maç yokken kilit yok.)</summary>
+        private static bool IsInputLockedByMatch
+        {
+            get
+            {
+                Match.MatchManager match = Match.MatchManager.Instance;
+                return match != null &&
+                       (match.State == Kaos.Match.MatchState.Intro || match.State == Kaos.Match.MatchState.Countdown);
+            }
+        }
+
         public override void FixedUpdateNetwork()
         {
             Vector2 move = Vector2.zero;
@@ -94,6 +105,12 @@ namespace Kaos.Network.Spike
             if (!hasInput && HasStateAuthority && IsBotControlled)
             {
                 hasInput = TryReadBotInput(out input);
+            }
+
+            // Tanıtım ve 3-2-1 sırasında karakter hareket edemez, zıplayamaz, tutamaz ("Başla!" denene kadar kilit).
+            if (hasInput && IsInputLockedByMatch)
+            {
+                input = default;
             }
 
             if (hasInput)

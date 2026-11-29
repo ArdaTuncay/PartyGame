@@ -463,6 +463,30 @@ MonoBehaviour:
     m_Key: settings.reset
     m_Metadata:
       m_Items: []
+  - m_Id: 2199814891626496
+    m_Key: settings.language_pick_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375232
+    m_Key: settings.language_current
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375233
+    m_Key: settings.language_confirm_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375234
+    m_Key: settings.language_confirm_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375235
+    m_Key: settings.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375236
+    m_Key: settings.cancel
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

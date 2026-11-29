@@ -26,6 +26,8 @@ namespace Kaos.UI
             Closed,
             Main,
             Controls,
+            Language,
+            LanguageConfirm,
         }
 
         private const float RowHeight = 54f;
@@ -46,6 +48,8 @@ namespace Kaos.UI
         private InputActionAsset _work;
         private InputActionRebindingExtensions.RebindingOperation _rebind;
         private int _selectedRow;
+        private string _pendingLanguage;
+        private float _saveAt = -1f;
         private readonly List<GameObject> _rows = new List<GameObject>();
 
         /// <summary>Ayar ekranı kapandı.</summary>
@@ -82,6 +86,7 @@ namespace Kaos.UI
                 _cancel.performed -= OnCancel;
             }
 
+            FlushSave();
             _rebind?.Dispose();
             _rebind = null;
         }
@@ -110,8 +115,13 @@ namespace Kaos.UI
             switch (_page)
             {
                 case Page.Controls:
+                case Page.Language:
                     _selectedRow = 0;
                     ShowPage(Page.Main);
+                    break;
+                case Page.LanguageConfirm:
+                    _selectedRow = 0;
+                    ShowPage(Page.Language);
                     break;
                 case Page.Main:
                     Close();
@@ -127,8 +137,27 @@ namespace Kaos.UI
             }
         }
 
+        private void Update()
+        {
+            // Ses çubuğu sürüklenirken her karede dosyaya yazılmaz: bırakıldıktan kısa süre sonra kaydedilir.
+            if (_saveAt >= 0f && Time.unscaledTime >= _saveAt)
+            {
+                FlushSave();
+            }
+        }
+
+        private void FlushSave()
+        {
+            if (_saveAt >= 0f)
+            {
+                _saveAt = -1f;
+                GameSettings.Save();
+            }
+        }
+
         private void Close()
         {
+            FlushSave();
             _page = Page.Closed;
             LastCloseFrame = Time.frameCount;
             if (_dim != null)
@@ -152,13 +181,20 @@ namespace Kaos.UI
             }
 
             _rows.Clear();
-            if (page == Page.Main)
+            switch (page)
             {
-                BuildMain();
-            }
-            else
-            {
-                BuildControls();
+                case Page.Main:
+                    BuildMain();
+                    break;
+                case Page.Language:
+                    BuildLanguage();
+                    break;
+                case Page.LanguageConfirm:
+                    BuildLanguageConfirm();
+                    break;
+                default:
+                    BuildControls();
+                    break;
             }
 
             if (EventSystem.current != null && _rows.Count > 0)
@@ -174,15 +210,11 @@ namespace Kaos.UI
             SettingsData s = GameSettings.Current;
             AddTitle(UiText.Get(SettingsTexts.Title));
 
-            AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () =>
-            {
-                IReadOnlyList<string> langs = GameSettings.AvailableLanguages();
-                s.language = LanguageSelector.Next(GameSettings.CurrentLanguage(), langs);
-                Apply();
-            });
-            AddRow(UiText.Get(SettingsTexts.Master, SettingsMath.ToPercent(s.masterVolume)), () => { s.masterVolume = SettingsMath.NextVolume(s.masterVolume); Apply(); });
-            AddRow(UiText.Get(SettingsTexts.Music, SettingsMath.ToPercent(s.musicVolume)), () => { s.musicVolume = SettingsMath.NextVolume(s.musicVolume); Apply(); });
-            AddRow(UiText.Get(SettingsTexts.Sfx, SettingsMath.ToPercent(s.sfxVolume)), () => { s.sfxVolume = SettingsMath.NextVolume(s.sfxVolume); Apply(); });
+            // Dil: tıklayınca dil listesi açılır; seçim onaydan sonra uygulanır.
+            AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); });
+            AddSliderRow(SettingsTexts.Master, () => s.masterVolume, v => s.masterVolume = v);
+            AddSliderRow(SettingsTexts.Music, () => s.musicVolume, v => s.musicVolume = v);
+            AddSliderRow(SettingsTexts.Sfx, () => s.sfxVolume, v => s.sfxVolume = v);
             AddRow(UiText.Get(s.fullscreen ? SettingsTexts.FullscreenOn : SettingsTexts.FullscreenOff), () => { s.fullscreen = !s.fullscreen; Apply(); });
             AddRow(UiText.Get(s.vSync ? SettingsTexts.VSyncOn : SettingsTexts.VSyncOff), () => { s.vSync = !s.vSync; Apply(); });
 
@@ -211,6 +243,168 @@ namespace Kaos.UI
 
             AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
             AddRow(UiText.Get(SettingsTexts.Back), Close);
+        }
+
+        // ---------------- Dil seçimi ----------------
+
+        private void BuildLanguage()
+        {
+            AddTitle(UiText.Get(SettingsTexts.LanguagePickTitle));
+            string current = GameSettings.CurrentLanguage();
+            int currentRow = 0;
+            foreach (string code in GameSettings.AvailableLanguages())
+            {
+                string captured = code;
+                string name = LanguageName(code);
+                if (code == current)
+                {
+                    currentRow = _rows.Count;
+                    name = UiText.Get(SettingsTexts.LanguageCurrent, name);
+                }
+
+                AddRow(name, () => OnLanguagePicked(captured));
+            }
+
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            _selectedRow = currentRow; // Açılınca seçili dil üstünde durur.
+        }
+
+        private void OnLanguagePicked(string code)
+        {
+            _selectedRow = 0;
+            if (code == GameSettings.CurrentLanguage())
+            {
+                ShowPage(Page.Main);
+                return;
+            }
+
+            _pendingLanguage = code;
+            ShowPage(Page.LanguageConfirm);
+        }
+
+        private void BuildLanguageConfirm()
+        {
+            AddTitle(UiText.Get(SettingsTexts.LanguageConfirmTitle));
+            AddText(UiText.Get(SettingsTexts.LanguageConfirmBody, LanguageName(_pendingLanguage)));
+            // İlk seçili "Vazgeç": yanlışlıkla dil değişmesin.
+            AddRow(UiText.Get(SettingsTexts.Cancel), () => { _selectedRow = 0; ShowPage(Page.Language); });
+            AddRow(UiText.Get(SettingsTexts.Confirm), () =>
+            {
+                GameSettings.Current.language = _pendingLanguage;
+                GameSettings.Save();
+                _selectedRow = 0;
+                ShowPage(Page.Main);
+            });
+        }
+
+        // ---------------- Ses çubuğu ----------------
+
+        /// <summary>"Etiket: %70" yazısı ve sürüklenen çubuk. Değer anında uygulanır, kısa süre sonra kaydedilir.</summary>
+        private void AddSliderRow(string labelKey, Func<float> get, Action<float> set)
+        {
+            var row = new GameObject("SliderRow", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            row.transform.SetParent(_panel, false);
+            var rowSize = row.GetComponent<LayoutElement>();
+            rowSize.minHeight = rowSize.preferredHeight = RowHeight;
+            var layout = row.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = 16f;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = true;
+
+            GameObject labelGo = Instantiate(bodyPrefab, row.transform);
+            TMP_Text label = labelGo.GetComponentInChildren<TMP_Text>(true);
+            label.alignment = TextAlignmentOptions.MidlineLeft;
+            if (!labelGo.TryGetComponent(out LayoutElement labelSize))
+            {
+                labelSize = labelGo.AddComponent<LayoutElement>();
+            }
+
+            labelSize.minWidth = labelSize.preferredWidth = 260f;
+            labelSize.flexibleWidth = 0f;
+            label.text = UiText.Get(labelKey, SettingsMath.ToPercent(get()));
+
+            Slider slider = CreateSlider(row.transform);
+            slider.SetValueWithoutNotify(get());
+            slider.onValueChanged.AddListener(value =>
+            {
+                set(value);
+                label.text = UiText.Get(labelKey, SettingsMath.ToPercent(value));
+                GameSettings.ApplyAudioNow();
+                _saveAt = Time.unscaledTime + 0.4f;
+            });
+
+            // Çubuk seçilince (fare/gamepad) bu satır "seçili satır" sayılsın; sayfa yenilenince odak orada kalır.
+            int rowIndex = _rows.Count;
+            _rows.Add(slider.gameObject);
+            slider.gameObject.AddComponent<RowSelectNotifier>().Selected = () => _selectedRow = rowIndex;
+        }
+
+        private static Slider CreateSlider(Transform parent)
+        {
+            var go = new GameObject("Slider", typeof(RectTransform), typeof(Slider), typeof(LayoutElement));
+            go.transform.SetParent(parent, false);
+            var size = go.GetComponent<LayoutElement>();
+            size.minWidth = size.preferredWidth = 340f;
+            size.flexibleWidth = 0f;
+
+            RectTransform background = NewImage("Background", go.transform, new Color(0.2f, 0.22f, 0.3f, 1f));
+            background.anchorMin = new Vector2(0f, 0.5f);
+            background.anchorMax = new Vector2(1f, 0.5f);
+            background.offsetMin = new Vector2(0f, -7f);
+            background.offsetMax = new Vector2(0f, 7f);
+
+            var fillArea = new GameObject("FillArea", typeof(RectTransform)).GetComponent<RectTransform>();
+            fillArea.SetParent(go.transform, false);
+            fillArea.anchorMin = new Vector2(0f, 0.5f);
+            fillArea.anchorMax = new Vector2(1f, 0.5f);
+            fillArea.offsetMin = new Vector2(12f, -7f);
+            fillArea.offsetMax = new Vector2(-12f, 7f);
+            RectTransform fill = NewImage("Fill", fillArea, new Color(1f, 0.83f, 0.35f, 1f));
+            fill.sizeDelta = new Vector2(10f, 0f);
+
+            var handleArea = new GameObject("HandleArea", typeof(RectTransform)).GetComponent<RectTransform>();
+            handleArea.SetParent(go.transform, false);
+            handleArea.anchorMin = Vector2.zero;
+            handleArea.anchorMax = Vector2.one;
+            handleArea.offsetMin = new Vector2(12f, 0f);
+            handleArea.offsetMax = new Vector2(-12f, 0f);
+            RectTransform handle = NewImage("Handle", handleArea, Color.white);
+            handle.anchorMin = new Vector2(0f, 0f);
+            handle.anchorMax = new Vector2(0f, 1f);
+            handle.sizeDelta = new Vector2(24f, 0f);
+
+            var slider = go.GetComponent<Slider>();
+            slider.fillRect = fill;
+            slider.handleRect = handle;
+            slider.targetGraphic = handle.GetComponent<Image>();
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            ColorBlock colors = slider.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = new Color(1f, 0.9f, 0.6f);
+            colors.selectedColor = new Color(1f, 0.83f, 0.35f); // Gamepad/klavye seçimi belli olsun.
+            colors.pressedColor = new Color(1f, 0.83f, 0.35f);
+            slider.colors = colors;
+            return slider;
+        }
+
+        private static RectTransform NewImage(string name, Transform parent, Color color)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            go.GetComponent<Image>().color = color;
+            return (RectTransform)go.transform;
+        }
+
+        /// <summary>Çubuk seçilince bunu ayar ekranına bildirir.</summary>
+        private sealed class RowSelectNotifier : MonoBehaviour, ISelectHandler
+        {
+            public Action Selected;
+
+            public void OnSelect(BaseEventData eventData) => Selected?.Invoke();
         }
 
         private void Apply()

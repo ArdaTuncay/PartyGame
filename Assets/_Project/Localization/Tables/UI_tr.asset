@@ -483,6 +483,30 @@ MonoBehaviour:
     m_Localized: "Varsay\u0131lana d\xF6n"
     m_Metadata:
       m_Items: []
+  - m_Id: 2199814891626496
+    m_Localized: "Dil se\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375232
+    m_Localized: "{0} (se\xE7ili)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375233
+    m_Localized: "Onayl\u0131yor musunuz?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375234
+    m_Localized: "Dil {0} olarak de\u011Fi\u015Ftirilecek."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375235
+    m_Localized: Onayla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375236
+    m_Localized: "Vazge\xE7"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

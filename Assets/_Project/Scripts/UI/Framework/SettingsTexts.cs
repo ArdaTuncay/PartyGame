@@ -29,12 +29,19 @@ namespace Kaos.UI
         public const string BindingRow = "settings.binding_row";         // {0}: {1}
         public const string PressKey = "settings.press_key";
         public const string Reset = "settings.reset";
+        public const string LanguagePickTitle = "settings.language_pick_title";
+        public const string LanguageCurrent = "settings.language_current";           // {0} (seçili)
+        public const string LanguageConfirmTitle = "settings.language_confirm_title";
+        public const string LanguageConfirmBody = "settings.language_confirm_body";   // Dil {0} olarak değiştirilecek.
+        public const string Confirm = "settings.confirm";
+        public const string Cancel = "settings.cancel";
 
         public static readonly string[] All =
         {
             Open, Title, Language, LanguageNamePrefix + "tr", LanguageNamePrefix + "en", Master, Music, Sfx,
             FullscreenOn, FullscreenOff, VSyncOn, VSyncOff, Quality, Resolution, Controls, Back, Keyboard, Gamepad,
             MoveUp, MoveDown, MoveLeft, MoveRight, Jump, Grab, BindingRow, PressKey, Reset,
+            LanguagePickTitle, LanguageCurrent, LanguageConfirmTitle, LanguageConfirmBody, Confirm, Cancel,
         };
     }
 }

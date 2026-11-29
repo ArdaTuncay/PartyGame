@@ -42,6 +42,9 @@ namespace Kaos.Settings
             Changed?.Invoke();
         }
 
+        /// <summary>Yalnızca sesi uygular (ses çubuğu sürüklenirken anında duyulsun diye).</summary>
+        public static void ApplyAudioNow() => ApplyAudio(Current);
+
         /// <summary>Ses, grafik ve dili uygular.</summary>
         public static void ApplyAll()
         {
