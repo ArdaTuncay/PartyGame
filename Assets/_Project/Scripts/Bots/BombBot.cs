@@ -21,8 +21,17 @@ namespace Kaos.Bots
         /// <summary>Herkesin gördüğü tehlike seviyesi 0-3 (yanıp sönme/tik-tak hızı).</summary>
         public readonly int DangerLevel;
 
-        public BombView(bool bombActive, bool selfHasBomb, bool canPass, Vector2 bombPosition, int dangerLevel = 0)
+        /// <summary>Bomba yere indi (kimsede değil, uçmuyor). Yalnızca son atan gidip alabilir.</summary>
+        public readonly bool BombOnGround;
+
+        /// <summary>Bombayı en son ben fırlattım (yerdeyse almaya gitmeliyim, yoksa bende patlar).</summary>
+        public readonly bool SelfIsLastThrower;
+
+        public BombView(bool bombActive, bool selfHasBomb, bool canPass, Vector2 bombPosition, int dangerLevel = 0,
+            bool bombOnGround = false, bool selfIsLastThrower = false)
         {
+            BombOnGround = bombOnGround;
+            SelfIsLastThrower = selfIsLastThrower;
             BombActive = bombActive;
             SelfHasBomb = selfHasBomb;
             CanPass = canPass;
@@ -32,14 +41,14 @@ namespace Kaos.Bots
     }
 
     /// <summary>
-    /// Sıcak Bomba botu (F07 Adım 7, F08 Adım 4): bomba bendeyse rakibe koşar (çarparak verir), fırsat bulunca fırlatır;
+    /// Sıcak Bomba botu (F07 Adım 7, F08 Adım 4): bomba bendeyse rakibe koşar ve yakınken fırlatır (değmek bomba vermez); bomba yerdeyse ve son atan bensem gidip alırım;
     /// bomba bende değilse bombadan kaçar, duvara sıkışmaz. Zorluk tepki hızını, fırlatma sıklığını, nişanı ve hata payını
     /// belirler. Orta/Zor taktikleri: köşeye/duvara sıkışmış "kolay hedefi" seçer, tehlike arttıkça daha çok fırlatır,
     /// kaçarken köşelerden uzak durur. İnsanla aynı InputFrame'i üretir.
     /// </summary>
     public sealed class BombBot : ICharacterInputSource
     {
-        private const float MinThrowDistance = 2.5f;     // Daha yakındaysa çarparak vermek daha kolay.
+        private const float MinThrowDistance = 0.5f;     // Değmek bomba vermez: çok yakındaki rakibe de fırlatır.
         private const float MaxThrowDistance = 6f;
         private const float ChargeSeconds = 0.2f;
         private const float RelaxDistance = 8f;          // Bomba bu kadar uzaktaysa kaçmayı bırakıp dolaşır.
@@ -158,6 +167,22 @@ namespace Kaos.Bots
             if (!bomb.BombActive || _random.NextDouble() < _difficulty.MistakeChance)
             {
                 Wander();
+                return;
+            }
+
+            // Bomba yerde: son atan gidip alır (almazsa üstünde patlar); diğerleri bombayla ilgilenmez.
+            if (bomb.BombOnGround)
+            {
+                if (bomb.SelfIsLastThrower)
+                {
+                    Vector2 toBomb = bomb.BombPosition - world.SelfPosition;
+                    _direction = toBomb.sqrMagnitude > 0.0001f ? toBomb.normalized : Vector2.zero;
+                }
+                else
+                {
+                    Wander();
+                }
+
                 return;
             }
 

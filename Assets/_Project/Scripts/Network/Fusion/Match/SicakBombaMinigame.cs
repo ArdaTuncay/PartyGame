@@ -12,7 +12,7 @@ namespace Kaos.Network.Match
 {
     /// <summary>
     /// Sıcak Bomba'nın ağ sürümü (F07 Adım 4). Kurallar hazır saf sınıftan (SicakBombaRules) gelir: rastgele birinde bomba
-    /// belirir, gizli süre sonra patlar ve tutan elenir; çarparak ya da fırlatarak başkasına verilir; son kalan kazanır.
+    /// belirir, gizli süre sonra patlar ve tutan elenir; fırlatarak başkasına verilir (değmek vermez); yerdeki bomba ışınlanmaz, son atan alır; son kalan kazanır.
     /// Patlama anı yalnızca host'taki kural sınıfında durur (hile yapılamasın); ağa yalnızca bombayı kimin tuttuğu,
     /// serbest bombanın konumu ve 0-3 tehlike seviyesi gider. Bomba ayrı bir ağ nesnesi değildir: bu nesnenin ağ durumudur,
     /// sahnedeki bomba görseli her bilgisayarda bu durumdan çizilir.
@@ -91,7 +91,7 @@ namespace Kaos.Network.Match
 
             FlyLooseBomb();
             CheckContacts(bodies, tick);
-            _rules.Advance(tick, () => NearestToBomb(bodies));
+            _rules.Advance(tick);
             Mirror();
 
             if (_rules.IsFinished)
@@ -167,43 +167,28 @@ namespace Kaos.Network.Match
 
         private void CheckContacts(Dictionary<int, PlayerCharacterKcc> bodies, int tick)
         {
-            float touch = settings.TouchDistance;
-            if (_rules.State == BombState.Loose)
+            // Oyuncular birbirine değince bomba geçmez; yalnızca fırlatılan/yerdeki bomba bir karaktere değince kural işler.
+            if (_rules.State != BombState.Loose)
             {
-                Vector3 bomb = NetBombPosition;
-                foreach (PlayerCharacterKcc body in bodies.Values)
-                {
-                    // Gövde ortası (ayaktan 1 m yukarı) ile bomba arası.
-                    if (Touching(body.transform.position + Vector3.up, bomb, touch) && _rules.LooseBombTouched(body.PlayerId, tick))
-                    {
-                        _flightTime = float.PositiveInfinity;
-                        return;
-                    }
-                }
+                return;
             }
-            else if (_rules.State == BombState.Held && bodies.TryGetValue(_rules.Holder, out PlayerCharacterKcc holder))
+
+            float touch = settings.TouchDistance;
+            Vector3 bomb = NetBombPosition;
+            bool landed = _flightTime >= throwFlightSeconds; // Havada: değen yakalar. Yerde: yalnızca son atan alır.
+            foreach (PlayerCharacterKcc body in bodies.Values)
             {
-                foreach (PlayerCharacterKcc body in bodies.Values)
+                // Gövde ortası (ayaktan 1 m yukarı) ile bomba arası.
+                if (Touching(body.transform.position + Vector3.up, bomb, touch) && _rules.LooseBombTouched(body.PlayerId, tick, landed))
                 {
-                    if (body != holder && Touching(body.transform.position, holder.transform.position, touch) &&
-                        _rules.Touch(holder.PlayerId, body.PlayerId, tick))
-                    {
-                        return;
-                    }
+                    _flightTime = float.PositiveInfinity;
+                    return;
                 }
             }
         }
 
         private static bool Touching(Vector3 a, Vector3 b, float distance) =>
             Vector2.Distance(Flat(a), Flat(b)) < distance && Mathf.Abs(a.y - b.y) < MaxTouchHeight;
-
-        private int NearestToBomb(Dictionary<int, PlayerCharacterKcc> bodies)
-        {
-            Vector2 bomb = Flat(NetBombPosition);
-            return bodies.Values.Where(b => _rules.IsAlive(b.PlayerId))
-                .OrderBy(b => Vector2.Distance(Flat(b.transform.position), bomb))
-                .Select(b => b.PlayerId).DefaultIfEmpty(-1).First();
-        }
 
         private void OnExploded(int victim, int tick)
         {
@@ -336,7 +321,10 @@ namespace Kaos.Network.Match
                 }
             }
 
-            return new BombView(active, mine, mine && _rules.CanPass(tick), Flat(bomb), _rules.DangerLevel(tick));
+            // Bomba yere indiyse (kimsede değil, uçmuyor): son atan gidip almalı, diğerleri ilgilenmez.
+            bool onGround = _rules.State == BombState.Loose && _flightTime >= throwFlightSeconds;
+            bool lastThrower = _rules.State == BombState.Loose && _rules.Holder == body.PlayerId;
+            return new BombView(active, mine, mine && _rules.CanPass(tick), Flat(bomb), _rules.DangerLevel(tick), onGround, lastThrower);
         }
 
         private static IEnumerable<PlayerCharacterKcc> Characters()

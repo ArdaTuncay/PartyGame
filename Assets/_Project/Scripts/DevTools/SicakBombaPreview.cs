@@ -101,7 +101,10 @@ namespace Kaos.DevTools
         {
             bool active = _rules.State != BombState.Waiting;
             bool mine = _rules.State == BombState.Held && _rules.Holder == self.Id;
-            return new BombView(active, mine, mine && _rules.CanPass(_tick), CurrentBombPosition(), _rules.DangerLevel(_tick));
+            bool onGround = _rules.State == BombState.Loose && _flightLeft <= 0f;
+            bool lastThrower = _rules.State == BombState.Loose && _rules.Holder == self.Id;
+            return new BombView(active, mine, mine && _rules.CanPass(_tick), CurrentBombPosition(), _rules.DangerLevel(_tick),
+                onGround, lastThrower);
         }
 
         private Vector2 CurrentBombPosition()
@@ -147,7 +150,7 @@ namespace Kaos.DevTools
             }
 
             UpdateBombAndContacts(dt, half);
-            _rules.Advance(_tick, NearestToBomb);
+            _rules.Advance(_tick);
             DrawBomb();
 
             if (_rules.IsFinished)
@@ -172,30 +175,13 @@ namespace Kaos.DevTools
 
                 foreach (PreviewBot bot in _bots.Where(b => _rules.IsAlive(b.Id)))
                 {
-                    if (Vector2.Distance(bot.Position, _bombPosition) < touch && _rules.LooseBombTouched(bot.Id, _tick))
+                    if (Vector2.Distance(bot.Position, _bombPosition) < touch && _rules.LooseBombTouched(bot.Id, _tick, landed: _flightLeft <= 0f))
                     {
                         Debug.Log($"[Sıcak Bomba önizleme] Bot {bot.Id} bombayı kaptı.");
                         break;
                     }
                 }
             }
-            else if (_rules.State == BombState.Held)
-            {
-                PreviewBot holder = _bots[_rules.Holder - 1];
-                foreach (PreviewBot bot in _bots.Where(b => b != holder && _rules.IsAlive(b.Id)))
-                {
-                    if (Vector2.Distance(bot.Position, holder.Position) < touch && _rules.Touch(holder.Id, bot.Id, _tick))
-                    {
-                        break;
-                    }
-                }
-            }
-        }
-
-        private int NearestToBomb()
-        {
-            return _bots.Where(b => _rules.IsAlive(b.Id))
-                .OrderBy(b => Vector2.Distance(b.Position, _bombPosition)).Select(b => b.Id).DefaultIfEmpty(-1).First();
         }
 
         private void DrawBomb()

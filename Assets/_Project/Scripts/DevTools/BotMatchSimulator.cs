@@ -172,8 +172,10 @@ namespace Kaos.DevTools
                     () =>
                     {
                         bool mine = rules.State == BombState.Held && rules.Holder == self.Id;
+                        bool onGround = rules.State == BombState.Loose && flight <= 0f;
+                        bool lastThrower = rules.State == BombState.Loose && rules.Holder == self.Id;
                         return new BombView(rules.State != BombState.Waiting, mine, mine && rules.CanPass(tick), BombAt(),
-                            rules.DangerLevel(tick));
+                            rules.DangerLevel(tick), onGround, lastThrower);
                     });
             }
 
@@ -214,27 +216,15 @@ namespace Kaos.DevTools
 
                     foreach (Body b in bodies.Where(b => !b.Out))
                     {
-                        if (Vector2.Distance(b.Position, bombPosition) < settings.TouchDistance && rules.LooseBombTouched(b.Id, tick))
+                        if (Vector2.Distance(b.Position, bombPosition) < settings.TouchDistance && rules.LooseBombTouched(b.Id, tick, landed: flight <= 0f))
                         {
                             result.Grabs++;
                             break;
                         }
                     }
                 }
-                else if (rules.State == BombState.Held)
-                {
-                    Body holder = bodies[rules.Holder - 1];
-                    foreach (Body b in bodies.Where(b => b != holder && !b.Out))
-                    {
-                        if (Vector2.Distance(b.Position, holder.Position) < settings.TouchDistance && rules.Touch(holder.Id, b.Id, tick))
-                        {
-                            break;
-                        }
-                    }
-                }
 
-                rules.Advance(tick, () => bodies.Where(b => !b.Out).OrderBy(b => Vector2.Distance(b.Position, bombPosition))
-                    .Select(b => b.Id).DefaultIfEmpty(-1).First());
+                rules.Advance(tick);
                 foreach (Body b in bodies)
                 {
                     b.Out = !rules.IsAlive(b.Id);

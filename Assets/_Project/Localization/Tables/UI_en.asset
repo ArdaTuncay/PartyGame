@@ -206,14 +206,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103161
-    m_Localized: Don't be holding the bomb when it goes off! Bump into a rival or
-      throw it to get rid of it; whoever touches a loose bomb takes it. Whoever holds
-      it when it explodes is out; last one standing wins.
+    m_Localized: 'Don''t be holding the bomb when it goes off! Throw it at a rival
+      with the Grab button; bumping into someone does not pass it. Whoever a flying
+      bomb hits catches it. A bomb on the ground can only be picked up by the last
+      thrower: if you do not go and get it, it explodes on you. Whoever holds it
+      when it explodes is out; last one standing wins.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
     m_Localized: 'Move: WASD / left stick. Jump: Space / A. With the bomb, E / X
-      throws it; without it, E / X grabs a rival.'
+      throws it (press, release); without it, E / X grabs a rival.'
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608

@@ -77,8 +77,9 @@ namespace Kaos.Tests.EditMode
         public void WithBomb_RunsToNearestRival()
         {
             _hasBomb = true;
-            _rivals.Add(new Vector2(0f, 1.5f));
-            _rivals.Add(new Vector2(-5f, 0f));
+            // Fırlatma mesafesinin (6 m) dışındaki en yakın rakibe koşar; yakına gelince fırlatır (değmek vermez).
+            _rivals.Add(new Vector2(0f, 6.5f));
+            _rivals.Add(new Vector2(0f, -6.9f));
             var frames = Run(NewBot(), 2f);
 
             // Ara sıra hata yapıp dolaşabilir; çoğunlukla en yakın rakibe koşmalı.
@@ -128,32 +129,43 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
-        public void Chase_TwoBotsKinematic_BombChangesHands()
+        public void Carrier_CloseToRival_ThrowsInsteadOfTouching()
         {
-            // İki bot, biri bombalı: taşıyan kovalar, diğeri kaçar; 30 sn içinde bomba en az bir kez el değiştirmeli.
-            Vector2 a = new Vector2(-3f, 0f), b = new Vector2(3f, 0f);
-            int holder = 0;
-            int cooldown = 0, passes = 0;
-            var botA = new BombBot(1, Step, _difficulty, () => new BotSnapshot(a, CharacterAction.Normal, new[] { b }, 7f),
-                () => new BombView(true, holder == 0, holder == 0 && cooldown <= 0, holder == 0 ? a : b));
-            var botB = new BombBot(2, Step, _difficulty, () => new BotSnapshot(b, CharacterAction.Normal, new[] { a }, 7f),
-                () => new BombView(true, holder == 1, holder == 1 && cooldown <= 0, holder == 0 ? a : b));
+            // Değmek bomba vermez: bombalı bot yakındaki rakibe de Tut tuşunu basıp bırakarak fırlatmalı.
+            _hasBomb = true;
+            _rivals.Add(new Vector2(1.2f, 0f));
+            var frames = Run(NewBot(3), 12f);
 
-            for (int i = 0; i < 30 * 60; i++)
-            {
-                float speedA = holder == 0 ? 5.5f : 5f, speedB = holder == 1 ? 5.5f : 5f; // Taşıyan %10 hızlı.
-                a = Clamp(a + botA.ReadFrame().Move * (speedA * Step));
-                b = Clamp(b + botB.ReadFrame().Move * (speedB * Step));
-                cooldown--;
-                if (cooldown <= 0 && Vector2.Distance(a, b) < 1.1f)
-                {
-                    holder = 1 - holder;
-                    cooldown = 30;
-                    passes++;
-                }
-            }
+            Assert.That(frames.Any(f => f.GrabHeld), Is.True, "yakındaki rakibe fırlatmayı denemeli");
+        }
 
-            Assert.That(passes, Is.GreaterThan(0));
+        [Test]
+        public void BombOnGround_LastThrower_WalksToIt()
+        {
+            _self = new Vector2(-3f, 0f);
+            _bombAt = new Vector2(3f, 0f);
+            var bot = new BombBot(1, Step, _difficulty,
+                () => new BotSnapshot(_self, _action, _rivals, 7f),
+                () => new BombView(true, false, false, _bombAt, 0, bombOnGround: true, selfIsLastThrower: true));
+            var frames = Run(bot, 3f);
+
+            Assert.That(frames.Average(f => f.Move.x), Is.GreaterThan(0.5f), "yerdeki bombaya (+x) yürümeli");
+            Assert.That(frames.Any(f => f.GrabHeld), Is.False);
+        }
+
+        [Test]
+        public void BombOnGround_OtherPlayer_IgnoresIt()
+        {
+            _self = new Vector2(-3f, 0f);
+            _bombAt = new Vector2(-2f, 0f);
+            var bot = new BombBot(1, Step, _difficulty,
+                () => new BotSnapshot(_self, _action, _rivals, 7f),
+                () => new BombView(true, false, false, _bombAt, 0, bombOnGround: true, selfIsLastThrower: false));
+            var frames = Run(bot, 3f);
+
+            // Kaçmaya da yaklaşmaya da gerek yok: bomba yerde ve benim sorumluluğumda değil.
+            Assert.That(frames.Any(f => f.GrabHeld), Is.False);
+            Assert.That(frames.Average(f => f.Move.x), Is.InRange(-0.7f, 0.7f));
         }
 
         [Test]

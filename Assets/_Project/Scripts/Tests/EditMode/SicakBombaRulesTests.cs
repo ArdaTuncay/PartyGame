@@ -8,7 +8,7 @@ namespace Kaos.Tests.EditMode
 {
     /// <summary>
     /// Sıcak Bomba kurallarını denetler (F07). Varsayılanlar: gizli süre 10-20 sn, yeni bomba 2 sn sonra,
-    /// geri verme koruması 0,5 sn, yerde 3 sn kalan bomba en yakına geçer. Tick 1/60 sn.
+    /// geri verme koruması 0,5 sn. Bomba yalnızca fırlatılarak geçer (değmek vermez); yerdeki bombayı son atan alır. Tick 1/60 sn.
     /// </summary>
     public sealed class SicakBombaRulesTests
     {
@@ -71,46 +71,31 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
-        public void Touch_PassesBomb_AfterCooldown()
+        public void Throw_NeedsCooldownToPass_ThenBombIsLoose()
         {
             var r = NewRound();
-            int first = r.Holder, other = Other(r);
-
-            Assert.That(r.Touch(first, other, 10), Is.False, "başlangıçta 0,5 sn veremez");
-            Assert.That(r.Touch(first, other, 30), Is.True);
-            Assert.That(r.Holder, Is.EqualTo(other));
-        }
-
-        [Test]
-        public void NewHolder_CannotPassBackImmediately()
-        {
-            var r = NewRound();
-            int first = r.Holder, other = Other(r);
-            r.Touch(first, other, 30);
-
-            Assert.That(r.Touch(other, first, 40), Is.False, "ping-pong engeli");
-            Assert.That(r.Holder, Is.EqualTo(other));
-            Assert.That(r.Touch(other, first, 61), Is.True, "0,5 sn sonra verebilir");
-        }
-
-        [Test]
-        public void Touch_BetweenTwoNonHolders_DoesNothing()
-        {
-            var r = NewRound();
-            var free = r.Alive.Where(p => p != r.Holder).ToList();
             int holder = r.Holder;
 
-            Assert.That(r.Touch(free[0], free[1], 100), Is.False);
-            Assert.That(r.Holder, Is.EqualTo(holder));
+            Assert.That(r.Throw(holder, 10), Is.False, "başlangıçta 0,5 sn fırlatamaz");
+            Assert.That(r.Throw(holder, 30), Is.True);
+            Assert.That(r.State, Is.EqualTo(BombState.Loose));
         }
 
         [Test]
-        public void Throw_ThenHitsAnother_TheyHoldIt()
+        public void Throw_ByNonHolder_DoesNothing()
+        {
+            var r = NewRound();
+            int other = Other(r);
+            Assert.That(r.Throw(other, 100), Is.False);
+            Assert.That(r.State, Is.EqualTo(BombState.Held));
+        }
+
+        [Test]
+        public void Throw_ThenHitsAnotherInTheAir_TheyHoldIt()
         {
             var r = NewRound();
             int thrower = r.Holder, target = Other(r);
             Assert.That(r.Throw(thrower, 40), Is.True);
-            Assert.That(r.State, Is.EqualTo(BombState.Loose));
 
             Assert.That(r.LooseBombTouched(thrower, 45), Is.False, "fırlatan hemen geri kapamaz");
             Assert.That(r.LooseBombTouched(target, 50), Is.True);
@@ -119,16 +104,49 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
-        public void LooseTooLong_GoesToNearestPlayer()
+        public void NewHolder_CannotThrowImmediately()
         {
             var r = NewRound();
-            int thrower = r.Holder, nearest = Other(r);
+            int thrower = r.Holder, target = Other(r);
+            r.Throw(thrower, 40);
+            r.LooseBombTouched(target, 50);
+
+            Assert.That(r.Throw(target, 55), Is.False, "ping-pong engeli");
+            Assert.That(r.Throw(target, 81), Is.True, "0,5 sn sonra fırlatabilir");
+        }
+
+        [Test]
+        public void LandedBomb_OnlyLastThrowerCanPickItUp()
+        {
+            var r = NewRound();
+            int thrower = r.Holder;
+            var others = r.Alive.Where(p => p != thrower).ToList();
             r.Throw(thrower, 40);
 
-            r.Advance(40 + 179, () => nearest);
-            Assert.That(r.State, Is.EqualTo(BombState.Loose), "3 sn dolmadı");
-            r.Advance(40 + 180, () => nearest);
-            Assert.That(r.Holder, Is.EqualTo(nearest));
+            foreach (int other in others)
+            {
+                Assert.That(r.LooseBombTouched(other, 100, landed: true), Is.False, "yerdeki bombayı başkası almaz");
+            }
+
+            Assert.That(r.State, Is.EqualTo(BombState.Loose));
+            Assert.That(r.LooseBombTouched(thrower, 50, landed: true), Is.False, "bekleme süresi bitmeden almaz");
+            Assert.That(r.LooseBombTouched(thrower, 100, landed: true), Is.True);
+            Assert.That(r.Holder, Is.EqualTo(thrower));
+            Assert.That(r.State, Is.EqualTo(BombState.Held));
+        }
+
+        [Test]
+        public void LooseBomb_StaysOnTheGround_NeverTeleports()
+        {
+            var r = NewRound();
+            int thrower = r.Holder;
+            r.Throw(thrower, 40);
+
+            // Gizli süre dolmadan uzun süre geçer: bomba kimseye geçmez, hâlâ son atanın sorumluluğunda.
+            r.Advance(System.Math.Min(40 + 500, r.ExplodeTickForTests - 1));
+
+            Assert.That(r.State, Is.EqualTo(BombState.Loose));
+            Assert.That(r.Holder, Is.EqualTo(thrower));
         }
 
         [Test]
@@ -163,7 +181,7 @@ namespace Kaos.Tests.EditMode
             int explodeTick = r.ExplodeTickForTests;
             // Patlamaya 1 sn kala fırlatır, kimse almaz.
             r.Throw(thrower, explodeTick - 60);
-            r.Advance(explodeTick, () => -1);
+            r.Advance(explodeTick);
 
             Assert.That(r.IsAlive(thrower), Is.False);
         }

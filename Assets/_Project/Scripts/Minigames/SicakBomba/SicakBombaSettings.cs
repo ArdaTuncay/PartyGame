@@ -23,13 +23,10 @@ namespace Kaos.Minigames.SicakBomba
         [Tooltip("Bombayı yeni alan bu süre boyunca başkasına veremez/fırlatamaz (sn). Ping-pong'u önler.")]
         [Min(0f)] [SerializeField] private float passCooldown = 0.5f;
 
-        [Tooltip("Fırlatılan bomba bu süre kimseye değmezse en yakın oyuncuya geçer (sn).")]
-        [Min(0.1f)] [SerializeField] private float looseTimeout = 3f;
-
         [Tooltip("Bomba taşıyanın koşma hızı çarpanı (kovalamayı kolaylaştırır). Karakter gövdesi kullanır.")]
         [Range(1f, 1.5f)] [SerializeField] private float carrierSpeedMultiplier = 1.1f;
 
-        [Tooltip("İki karakter bu mesafeden yakınsa birbirine değmiş sayılır (m); önizleme ve botlar kullanır, oyunda çarpışma algılar.")]
+        [Tooltip("Fırlatılan/yerdeki bomba bir karaktere bu mesafeden yakınsa değmiş sayılır (m).")]
         [Min(0.1f)] [SerializeField] private float touchDistance = 1.1f;
 
         [Header("Arena")]
@@ -40,7 +37,6 @@ namespace Kaos.Minigames.SicakBomba
         public float MaxFuseSeconds => maxFuseSeconds;
         public float NewBombDelay => newBombDelay;
         public float PassCooldown => passCooldown;
-        public float LooseTimeout => looseTimeout;
         public float CarrierSpeedMultiplier => carrierSpeedMultiplier;
         public float TouchDistance => touchDistance;
         public float ArenaHalfSize => arenaHalfSize;

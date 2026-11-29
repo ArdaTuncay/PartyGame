@@ -21,7 +21,7 @@ namespace Kaos.Minigames.SicakBomba
 
     /// <summary>
     /// Sıcak Bomba kuralları (F07 Adım 2-5, vizyon 7.1): rastgele bir oyuncuda bomba belirir, gizli süre (10-20 sn)
-    /// sonra patlar ve tutan elenir; taşıyan çarparak ya da fırlatarak başkasına verir; yeni bombayla devam; son kalan kazanır.
+    /// sonra patlar ve tutan elenir; taşıyan Tut tuşuyla fırlatarak başkasına verir (değmek vermez); yerdeki bomba ışınlanmaz, son atan alır; yeni bombayla devam; son kalan kazanır.
     /// Patlama anı yalnızca bu sınıfta (host'ta) durur, dışarıya yalnızca 0-3 "tehlike seviyesi" verilir (F07 tasarım:
     /// istemci hile ile göremez). Bomba elde değilken patlarsa son fırlatan elenir.
     /// Unity bileşenlerine ve ağa bağlı değildir; çarpışmayı ve konumları host bildirir.
@@ -36,7 +36,6 @@ namespace Kaos.Minigames.SicakBomba
         private int _fuseStartTick;
         private int _explodeTick;          // Gizli: dışarı verilmez.
         private int _cooldownEndTick;
-        private int _looseSinceTick;
         private int _waitingSinceTick;
         private int _lastTick;
 
@@ -91,10 +90,10 @@ namespace Kaos.Minigames.SicakBomba
         }
 
         /// <summary>
-        /// Zamanı ilerletir: süresi dolan bomba patlar, bekleme bitince yeni bomba gelir, uzun süre yerde kalan bomba
-        /// en yakın oyuncuya geçer. <paramref name="nearestAliveToBomb"/> yalnızca bu son durumda çağrılır.
+        /// Zamanı ilerletir: süresi dolan bomba patlar, bekleme bitince yeni bomba gelir.
+        /// Yerdeki bomba kimseye ışınlanmaz: son fırlatan gidip alır, almazsa bomba onun üstünde patlar.
         /// </summary>
-        public void Advance(int tick, Func<int> nearestAliveToBomb = null)
+        public void Advance(int tick)
         {
             if (tick < _lastTick)
             {
@@ -116,14 +115,6 @@ namespace Kaos.Minigames.SicakBomba
                     }
 
                     return;
-                case BombState.Loose when tick < _explodeTick && tick - _looseSinceTick >= Ticks(_settings.LooseTimeout):
-                    int nearest = nearestAliveToBomb != null ? nearestAliveToBomb() : -1;
-                    if (_tracker.IsAlive(nearest))
-                    {
-                        GiveTo(nearest, tick);
-                    }
-
-                    return;
             }
 
             if (State != BombState.Waiting && tick >= _explodeTick)
@@ -133,32 +124,9 @@ namespace Kaos.Minigames.SicakBomba
         }
 
         /// <summary>
-        /// İki oyuncu birbirine değdi (host çarpışmadan bildirir). Taşıyan değdiyse ve bekleme süresi bittiyse bomba geçer.
-        /// Bomba geçtiyse true.
+        /// Taşıyan bombayı fırlattı (bekleme süresi bittiyse). Bomba serbest kalır; fırlatan kısa süre geri alamaz.
+        /// Bombayı başkasına vermenin tek yolu budur: oyuncular birbirine değince bomba geçmez.
         /// </summary>
-        public bool Touch(int a, int b, int tick)
-        {
-            if (IsFinished || a == b || !_tracker.IsAlive(a) || !_tracker.IsAlive(b) || !CanPass(tick))
-            {
-                return false;
-            }
-
-            if (Holder == a)
-            {
-                GiveTo(b, tick);
-                return true;
-            }
-
-            if (Holder == b)
-            {
-                GiveTo(a, tick);
-                return true;
-            }
-
-            return false;
-        }
-
-        /// <summary>Taşıyan bombayı fırlattı (bekleme süresi bittiyse). Bomba serbest kalır; fırlatan kısa süre geri alamaz.</summary>
         public bool Throw(int playerId, int tick)
         {
             if (IsFinished || Holder != playerId || !CanPass(tick))
@@ -167,22 +135,30 @@ namespace Kaos.Minigames.SicakBomba
             }
 
             State = BombState.Loose;
-            _looseSinceTick = tick;
             _cooldownEndTick = tick + Ticks(_settings.PassCooldown); // Fırlatan hemen geri kapamasın.
             return true;
         }
 
-        /// <summary>Serbest bomba (havada ya da yerde) bir oyuncuya değdi: o oyuncu alır. Aldıysa true.</summary>
-        public bool LooseBombTouched(int playerId, int tick)
+        /// <summary>
+        /// Serbest bomba bir oyuncuya değdi. Havadaysa (<paramref name="landed"/> false) değen herkes yakalar;
+        /// yere indiyse yalnızca son fırlatan alabilir, başkaları üstünden geçse bile almaz.
+        /// Fırlatan kendi bombasını bekleme süresi bitmeden geri kapamaz. Aldıysa true.
+        /// </summary>
+        public bool LooseBombTouched(int playerId, int tick, bool landed = false)
         {
             if (IsFinished || State != BombState.Loose || !_tracker.IsAlive(playerId))
             {
                 return false;
             }
 
+            if (landed && playerId != Holder)
+            {
+                return false; // Yerdeki bombayı yalnızca son atan alır.
+            }
+
             if (playerId == Holder && tick < _cooldownEndTick)
             {
-                return false; // Fırlatan kendi bombasını hemen geri kapamaz.
+                return false;
             }
 
             GiveTo(playerId, tick);

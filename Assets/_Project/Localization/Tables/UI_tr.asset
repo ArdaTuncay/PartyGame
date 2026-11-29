@@ -210,15 +210,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103161
-    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Rakibine
-      \xE7arparak ya da f\u0131rlatarak ondan kurtul; yerdeki bombay\u0131 kapan
-      al\u0131r. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan
-      kazan\u0131r."
+    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Bombay\u0131
+      Tut tu\u015Fuyla bir rakibine f\u0131rlat; de\u011Fmek bombay\u0131 vermez.
+      Havadaki bombay\u0131 de\u011Fdi\u011Fi ki\u015Fi yakalar. Yere d\xFC\u015Fen
+      bombay\u0131 yaln\u0131zca son atan alabilir: gidip almazsan bomba onun \xFCst\xFCnde
+      patlar. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
     m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Bomba sendeyse
-      E / X f\u0131rlat\u0131r; de\u011Filse rakibini tutar."
+      E / X f\u0131rlat\u0131r (bas, b\u0131rak); de\u011Filse rakibini tutar."
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608
