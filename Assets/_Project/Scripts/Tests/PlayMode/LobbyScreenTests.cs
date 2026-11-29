@@ -92,6 +92,60 @@ namespace Kaos.Tests.PlayMode
             yield break;
         }
 
+        [Test]
+        public void FormatCode_SplitsInMiddle()
+        {
+            Assert.That(LobbyScreen.FormatCode("042917"), Is.EqualTo("042 917"));
+            Assert.That(LobbyScreen.FormatCode("12"), Is.EqualTo("12"));
+            Assert.That(LobbyScreen.FormatCode(null), Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator PlayerCards_ShowColorsAndReadyTint()
+        {
+            Color Bg(int n) => GameObject.Find("PlayerCard" + n).GetComponent<UnityEngine.UI.Image>().color;
+            Color Swatch(int n) => GameObject.Find("PlayerCard" + n).transform.Find("Swatch").GetComponent<UnityEngine.UI.Image>().color;
+
+            Assert.That(Swatch(1), Is.EqualTo(LobbyScreen.PlayerColors[0]));
+            Assert.That(Swatch(2), Is.EqualTo(LobbyScreen.PlayerColors[1]));
+            Color waiting = Bg(1); // yerel oyuncu henüz hazır değil
+            Assert.That(Bg(2), Is.Not.EqualTo(waiting), "botlar hazır: kartları farklı renkte");
+            yield break;
+        }
+
+        [UnityTest]
+        public IEnumerator RoomCode_ShownFormatted_CopyButtonCopiesPlainCode_AndHidesWithoutCode()
+        {
+            GameObject group = GameObject.Find("RoomCodeGroup");
+            Assert.That(group, Is.Null, "kod verilmedi: grup gizli (ağsız oyun)");
+
+            string copied = null;
+            var previous = LobbyScreen.CopyToClipboard;
+            LobbyScreen.CopyToClipboard = text => copied = text;
+            try
+            {
+                _lobbyScreen.SetRoomCode("042917");
+                group = GameObject.Find("RoomCodeGroup");
+                Assert.That(group, Is.Not.Null);
+                string shown = GameObject.Find("RoomCodeText").GetComponent<TMP_Text>().text;
+                Assert.That(shown, Does.Contain("042 917"));
+
+                string before = GameObject.Find("CopyButton").GetComponentInChildren<TMP_Text>().text;
+                Click("CopyButton");
+                Assert.That(copied, Is.EqualTo("042917"), "panoya boşluksuz kod gider");
+                Assert.That(GameObject.Find("CopyButton").GetComponentInChildren<TMP_Text>().text, Is.Not.EqualTo(before), "\"Kopyalandı\" geri bildirimi");
+
+                _lobbyScreen.SetRoomCode(null);
+                Assert.That(GameObject.Find("RoomCodeGroup"), Is.Null);
+            }
+            finally
+            {
+                LobbyScreen.CopyToClipboard = previous;
+            }
+
+            yield break;
+        }
+
         [UnityTest]
         public IEnumerator HostChoosesTenRounds_ButtonHighlighted()
         {

@@ -127,7 +127,7 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 17. ✅ **2026-11-28 akşamı (kısa):** F08.3 (bot isimleri/hatalar zaten vardı) · F05-F07 tanıtım metinleri · F03.3 tut-fırlat uç durumları
     (duvara çarpınca hız silinir) · F02.2 his ayarları ayar dosyalarında · F09.1 ekran yöneticisi (`Scripts/UI/Framework`, `UI/Common`, `UI/UITheme`)
     · F09.2 Nunito Bold + sabit atlas (TMP varsayılanı). F08.4 15 turluk maç başlatıldı, sonucu beklenmedi (son testler).
-18. **✅ F09.3 tamam** (ana menü + Oda Kur / Katıl, testler yeşil). **⏭️ SIRADAKİ: F09.4** lobi (oyuncu kartları, kod kopyalama, hazır durumu). Ardından F09.5-F09.12, F10.
+18. **✅ F09.3 ana menü, ✅ F09.4 lobi** (kartlar, oda kodu + kopyala; testler yeşil, ağda 2 oyunculu görsel deneme 👤). **⏭️ SIRADAKİ: F09.5** mini oyun tanıtımı + 3-2-1. Ardından F09.6-F09.12, F10.
     Diğer seçenekler (01_ANA_PLAN):
     F08.2-F08.4 bot ayarı ve 15 turluk tam maç · F05-F07 ⑦ tanıtım metinleri · ⑩ önizleme sahnelerini silme ·
     👤 son testler (2 oyunculu MPPM, oyun testi + denge).

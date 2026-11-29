@@ -217,7 +217,7 @@ Bu fazda ekranlar **işlevsel** yapılır. Görsel kaplama F11.7'de gelir.
 - ☑ F09.2 Türkçe destekli font: **Nunito Bold** (OFL 1.1, `docs/lisanslar.md`) + **sabit atlas** (140 karakter: ASCII, Türkçe, işaretler,
   çeviri tablolarının tüm karakterleri); TMP varsayılanı Nunito, yedek LiberationSans; mevcut ekranlar Nunito'ya geçti
 - ☑ F09.3 Ana menü (Oda Kur, Odaya Katıl kod ekranı, Botlarla Oyna, Çıkış) `UIScreenManager` ile; geliştirici menüsünün yerine (`UI/MainMenu`, `MainMenuConnector`, sahne `DevLobby`)
-- ☐ F09.4 Lobi: oyuncu kartları, oda kodunu kopyalama, sahip ayarları, hazır durumu
+- ☑ F09.4 Lobi: renkli oyuncu kartları (hazır = yeşil), oda kodu + Kopyala, sahip ayarları (tur, bot), hazır durumu (`LobbyScreen`; ağda 2 oyunculu görsel deneme 👤)
 - ☐ F09.5 Mini oyun tanıtımı + 3-2-1 · ☐ F09.6 Tur sonucu + skor tablosu animasyonları
 - ☐ F09.7 Final kürsüsü (konfeti) + Tekrar Oyna / Lobiye Dön
 - ☐ F09.8 İzleyici modu: oyuncular arasında geçiş, ortak görünüm

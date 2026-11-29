@@ -297,6 +297,18 @@ MonoBehaviour:
     m_Localized: Geri
     m_Metadata:
       m_Items: []
+  - m_Id: 2122178030985216
+    m_Localized: 'Oda kodu: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Localized: Kopyala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Localized: "Kopyaland\u0131!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

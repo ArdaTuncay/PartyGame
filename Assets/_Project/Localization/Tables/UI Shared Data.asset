@@ -279,6 +279,18 @@ MonoBehaviour:
     m_Key: menu.back
     m_Metadata:
       m_Items: []
+  - m_Id: 2122178030985216
+    m_Key: lobby.room_code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Key: lobby.copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Key: lobby.copied
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

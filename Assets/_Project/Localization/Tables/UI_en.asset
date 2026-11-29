@@ -292,6 +292,18 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
+  - m_Id: 2122178030985216
+    m_Localized: 'Room code: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Localized: Copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Localized: Copied!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
