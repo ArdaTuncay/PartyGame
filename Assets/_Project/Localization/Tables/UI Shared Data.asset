@@ -535,6 +535,10 @@ MonoBehaviour:
     m_Key: minigame.kalabalik.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919657986
+    m_Key: lobby.minigames
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

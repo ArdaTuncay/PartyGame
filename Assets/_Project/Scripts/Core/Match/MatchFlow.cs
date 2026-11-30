@@ -65,6 +65,13 @@ namespace Kaos.Match
 
         public MatchScoreboard Scoreboard { get; private set; }
 
+        /// <summary>
+        /// Mini oyun uygunluğu (F15.1): (mini oyun sıra numarası, bu turun oyuncu sayısı) → oynanabilir mi.
+        /// Boşsa her oyun uygun. Ağda MatchManager lobide kapatılan oyunları ve oyuncu sayısı sınırlarını buradan verir.
+        /// Hiçbir oyun uygun değilse seçici filtreyi yok sayar.
+        /// </summary>
+        public Func<int, int, bool> MinigameFilter { get; set; }
+
         /// <summary>Düelloyu kazanan; düello olmadıysa ya da henüz bitmediyse -1.</summary>
         public int TiebreakerWinner { get; private set; } = -1;
 
@@ -265,7 +272,9 @@ namespace Kaos.Match
                 RoundIndex++;
             }
 
-            CurrentMinigame = _selector.Next();
+            Func<int, int, bool> filter = MinigameFilter;
+            int playerCount = _participants.Count;
+            CurrentMinigame = _selector.Next(filter == null ? null : (Func<int, bool>)(i => filter(i, playerCount)));
             Enter(MatchState.Intro, _settings.IntroSeconds);
         }
 

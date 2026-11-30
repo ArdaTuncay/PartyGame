@@ -20,6 +20,7 @@ namespace Kaos.UI
         public const string RoomCode = "lobby.room_code";             // Oda kodu: {0}
         public const string Copy = "lobby.copy";
         public const string Copied = "lobby.copied";
+        public const string Minigames = "lobby.minigames";           // Oyunlar ({0}/{1})
 
         /// <summary>Bot zorluğunun çeviri anahtarı.</summary>
         public static string LevelName(Kaos.Bots.BotLevel level) => level switch
@@ -34,7 +35,7 @@ namespace Kaos.UI
         {
             Title, RoundCount, PlayerReady, PlayerWaiting, HostName, ReadyButton, CancelReady, Hint,
             FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
-            RoomCode, Copy, Copied,
+            RoomCode, Copy, Copied, Minigames,
         };
     }
 }

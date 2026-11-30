@@ -18,6 +18,6 @@ MonoBehaviour:
   controlsKey: minigame.gizli_av.controls
   sceneName: GizliAv
   timeLimitSeconds: 90
-  minPlayers: 2
+  minPlayers: 3
   maxPlayers: 4
   icon: {fileID: 0}

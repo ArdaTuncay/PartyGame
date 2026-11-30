@@ -290,9 +290,13 @@ Oynanış kodu değişmez; görsel katman ayrıdır.
 #### F15 Yeni mini oyunlar 🆕 ⬜ (10)
 Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 kararına göre toplam 10-12 mini oyun.
 - **F15.1 Çerçeveyi genişletme**
-  - ☐ Elemeli olmayan, **puanlı** mini oyun desteği (ör. "en çok renk kapan kazanır")
-  - ☐ Oyuncu sayısına uygunluk (bazı oyunlar 2 kişide çalışmaz) ve seçim ağırlığı
-  - ☐ Lobide mini oyun listesi ayarı: hepsi / seçilenler
+  - ☑ Elemeli olmayan, **puanlı** mini oyun desteği (Gizli Av, Kalabalık; `RankingCalculator.FromGroups`, ek çerçeve gerekmedi)
+  - ☑ Oyuncu sayısına uygunluk (2026-11-30): seçici turun oyuncu sayısına uymayan oyunu atlar (`MinigameDefinition.MinPlayers/MaxPlayers`,
+    `MatchFlow.MinigameFilter`, `MinigameSelector.Next(allowed)`; atlanan torbada kalır). Gizli Av artık 3-4 → 2 kişilik düelloda çıkmaz.
+    Seçim ağırlığı yapılmadı (torba zaten eşit dağıtıyor; gerekirse sonra)
+  - ☑ Lobide mini oyun listesi ayarı (2026-11-30): kural + ağ hazır (`LobbyState.TrySetMinigameEnabled`, son açık oyun kapatılamaz;
+    `MatchManager.RPC_ToggleMinigame`, `[Networked] LobbyDisabledMinigames`); `LobbyScreen` düğmeleri koddan kurar;
+    lobide "Oyunlar (açık/toplam)" + 3 sütunlu düğme ızgarası (MatchManager prefab'ı). MCP ile denendi (2 oyun kapatıldı → 4/6, gri)
 - **İlk dalga (2026-11-30, proje sahibi seçti; kartlar `F15_YENI_MINI_OYUNLAR.md`):** ☑ **Yankı** (hayalet kopyalar; ①-⑤ + ⑦; sahne `Yanki`), ☑ **Gizli Av** (gizli hedef, puanlı; ①-⑤ + ⑦; sahne `GizliAv`), ☑ **Kalabalık** (NPC kalabalığı, puanlı; ①-⑤ + ⑦; sahne `Kalabalik`) — üçü de maç listesinde, bot beyinli, TR/EN metinli, EditMode testli; ağda tek kişilik+bot MCP denemesi yapıldı · ☐ ⑥ denge (süreler, hız, puanlar) 👤 oyna ve yorum yap · ☐ ⑧-⑩ görsel/ses/önizleme.
   Sonraki dalga: Smaç!, Kaos Zemini, Kara Delik, Tahterevalli, Kutuplar, Kaos Kuralları çarpanı.
 - **F15.2 Aday havuzu** (vizyon 7.4): Renk Kapma, Dönen Çubuk, Kral Tepesi, Yumurta Kapma, Mayın Tarlası, Yarış Parkuru, Hazine Kapma, Buz Pisti

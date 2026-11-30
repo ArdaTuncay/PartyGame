@@ -35,15 +35,68 @@ namespace Kaos.Match
         public int MinigameCount => _bag.Length;
 
         /// <summary>Sıradaki mini oyunun numarası.</summary>
-        public int Next()
+        public int Next() => Next(null);
+
+        /// <summary>
+        /// Sıradaki mini oyunun numarası; yalnızca <paramref name="allowed"/>'ın kabul ettikleri arasından (F15.1:
+        /// oyuncu sayısına uymayan ya da lobide kapatılan oyunlar atlanır). Atlananlar torbada kalır, sonraki turlarda gelebilir.
+        /// Torbada uygun oyun kalmadıysa torba yenilenir. Hiçbir oyun uygun değilse filtre yok sayılır (maç durmasın).
+        /// </summary>
+        public int Next(Func<int, bool> allowed)
         {
-            if (_position >= _bag.Length)
+            if (allowed != null && !HasAny(allowed))
+            {
+                allowed = null;
+            }
+
+            if (_position >= _bag.Length || !TryMoveAllowedToFront(allowed))
             {
                 Refill();
+                TryMoveAllowedToFront(allowed);
             }
 
             _last = _bag[_position++];
             return _last;
+        }
+
+        private bool HasAny(Func<int, bool> allowed)
+        {
+            for (int i = 0; i < _bag.Length; i++)
+            {
+                if (allowed(i))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Torbanın kalanındaki ilk uygun oyunu sıranın başına alır; önce bir önceki turun oyunu dışındakilere bakar
+        /// (arka arkaya aynı oyun gelmesin), yalnızca o uygunsa onu alır. Uygun yoksa false.
+        /// </summary>
+        private bool TryMoveAllowedToFront(Func<int, bool> allowed)
+        {
+            return TryMoveToFront(i => i != _last && (allowed == null || allowed(i)))
+                   || TryMoveToFront(i => allowed == null || allowed(i));
+        }
+
+        private bool TryMoveToFront(Func<int, bool> match)
+        {
+            for (int i = _position; i < _bag.Length; i++)
+            {
+                if (match(_bag[i]))
+                {
+                    // Atlananların sırası korunur: seçilen öne alınır, aradakiler bir kayar.
+                    int chosen = _bag[i];
+                    Array.Copy(_bag, _position, _bag, _position + 1, i - _position);
+                    _bag[_position] = chosen;
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void Refill()

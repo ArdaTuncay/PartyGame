@@ -1,3 +1,4 @@
+using System.Linq;
 using Kaos.Match;
 using Kaos.UI;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace Kaos.Network.Match
         [SerializeField] private LobbyScreen screen;
 
         private readonly NetworkLobbyView _view = new NetworkLobbyView();
+        private string[] _minigameKeys;
 
         private void Awake()
         {
@@ -30,6 +32,7 @@ namespace Kaos.Network.Match
             screen.ReadyToggled += OnReadyToggled;
             screen.BotsToggled += OnBotsToggled;
             screen.BotLevelCycled += OnBotLevelCycled;
+            screen.MinigameToggled += OnMinigameToggled;
         }
 
         private void OnDisable()
@@ -38,6 +41,7 @@ namespace Kaos.Network.Match
             screen.ReadyToggled -= OnReadyToggled;
             screen.BotsToggled -= OnBotsToggled;
             screen.BotLevelCycled -= OnBotLevelCycled;
+            screen.MinigameToggled -= OnMinigameToggled;
         }
 
         private void LateUpdate()
@@ -52,6 +56,13 @@ namespace Kaos.Network.Match
                 }
 
                 return;
+            }
+
+            if (_minigameKeys == null)
+            {
+                _minigameKeys = match.Minigames.Take(LobbyState.MaxMinigames)
+                    .Select(d => d != null ? d.NameKey : string.Empty).ToArray();
+                screen.SetMinigames(_minigameKeys);
             }
 
             _view.Refresh(match);
@@ -75,5 +86,7 @@ namespace Kaos.Network.Match
         private static void OnBotsToggled() => ReadyMatch()?.RPC_ToggleBots();
 
         private static void OnBotLevelCycled() => ReadyMatch()?.RPC_CycleBotLevel();
+
+        private static void OnMinigameToggled(int index) => ReadyMatch()?.RPC_ToggleMinigame(index);
     }
 }

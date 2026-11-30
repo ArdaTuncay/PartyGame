@@ -21,10 +21,91 @@ namespace Kaos.Match
         /// <summary>Bot kimlikleri bu sayıdan başlar; insan oyuncu kimlikleri bunun altında kalmalıdır.</summary>
         public const int FirstBotId = 1001;
 
-        public LobbyState(int hostId)
+        /// <summary>Lobide açılıp kapatılabilecek en fazla mini oyun sayısı (bit maskesi ağda tek int olarak gider).</summary>
+        public const int MaxMinigames = 32;
+
+        /// <param name="minigameCount">Maçtaki mini oyun sayısı (F15.1 lobi listesi); 0 ise liste ayarı kapalıdır.</param>
+        public LobbyState(int hostId, int minigameCount = 0)
         {
+            if (minigameCount < 0 || minigameCount > MaxMinigames)
+            {
+                throw new ArgumentOutOfRangeException(nameof(minigameCount), minigameCount, $"0-{MaxMinigames} olmalı.");
+            }
+
             HostId = hostId;
+            MinigameCount = minigameCount;
             _players.Add(hostId);
+        }
+
+        /// <summary>Lobideki mini oyun listesinin uzunluğu.</summary>
+        public int MinigameCount { get; }
+
+        /// <summary>Kapatılan mini oyunlar (bit i = i. oyun kapalı). 0 = hepsi açık (varsayılan).</summary>
+        public int DisabledMinigameMask { get; private set; }
+
+        /// <summary>Bu mini oyun maçta çıkabilir mi? Liste dışındaki numaralar için false.</summary>
+        public bool IsMinigameEnabled(int index) =>
+            index >= 0 && index < MinigameCount && (DisabledMinigameMask & (1 << index)) == 0;
+
+        /// <summary>Açık mini oyun sayısı.</summary>
+        public int EnabledMinigameCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < MinigameCount; i++)
+                {
+                    if (IsMinigameEnabled(i))
+                    {
+                        count++;
+                    }
+                }
+
+                return count;
+            }
+        }
+
+        /// <summary>
+        /// Oda sahibi bir mini oyunu açar ya da kapatır (F15.1 "hepsi / seçilenler"). Son açık oyun kapatılamaz.
+        /// Oda sahibi değilse, numara geçersizse ya da son oyun kapatılmak isteniyorsa false.
+        /// </summary>
+        public bool TrySetMinigameEnabled(int requesterId, int index, bool enabled)
+        {
+            if (requesterId != HostId || index < 0 || index >= MinigameCount)
+            {
+                return false;
+            }
+
+            if (IsMinigameEnabled(index) == enabled)
+            {
+                return true;
+            }
+
+            if (!enabled && EnabledMinigameCount <= 1)
+            {
+                return false;
+            }
+
+            DisabledMinigameMask = enabled ? DisabledMinigameMask & ~(1 << index) : DisabledMinigameMask | (1 << index);
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Oda sahibi bütün mini oyunları yeniden açar ("hepsi").</summary>
+        public bool TryEnableAllMinigames(int requesterId)
+        {
+            if (requesterId != HostId)
+            {
+                return false;
+            }
+
+            if (DisabledMinigameMask != 0)
+            {
+                DisabledMinigameMask = 0;
+                Changed?.Invoke();
+            }
+
+            return true;
         }
 
         /// <summary>Lobide bir şey değişince (oyuncu, hazır, tur sayısı).</summary>

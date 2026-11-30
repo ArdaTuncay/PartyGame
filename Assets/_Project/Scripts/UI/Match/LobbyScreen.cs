@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Kaos.Match;
 using TMPro;
 using UnityEngine;
@@ -56,11 +57,22 @@ namespace Kaos.UI
         [SerializeField] private TMP_Text copyLabel;
         [SerializeField] private float copiedSeconds = 2f;
 
+        [Header("Mini oyun listesi (isteğe bağlı, F15.1): oda sahibi hangi oyunların çıkacağını seçer")]
+        [Tooltip("Düğmelerin konacağı yer (ör. Horizontal/Grid Layout Group). Boşsa liste gösterilmez, bütün oyunlar oynanır.")]
+        [SerializeField] private Transform minigameListParent;
+        [Tooltip("Kopyalanacak düğme (içinde TMP_Text). Kendisi gizli kalır.")]
+        [SerializeField] private Button minigameButtonTemplate;
+        [Tooltip("Liste başlığı: Oyunlar (açık/toplam).")]
+        [SerializeField] private TMP_Text minigameListLabel;
+        [SerializeField] private Color minigameOffColor = new Color(0.55f, 0.55f, 0.6f);
+
         private ILobbyView _lobby;
         private int _localPlayerId;
         private UnityEngine.Events.UnityAction[] _roundHandlers;
         private string _roomCode;
         private float _copiedUntil;
+        private readonly List<Button> _minigameButtons = new List<Button>();
+        private string[] _minigameNameKeys = Array.Empty<string>();
 
         /// <summary>Karakter renkleriyle aynı (Placeholder_P1..P4); kartın karesi lobideki sıraya göre seçilir.</summary>
         public static readonly Color[] PlayerColors =
@@ -90,6 +102,15 @@ namespace Kaos.UI
         /// <summary>Oda sahibi bot zorluğu düğmesine bastı (sıradaki seviyeye geç).</summary>
         public event Action BotLevelCycled;
 
+        /// <summary>Oda sahibi bir mini oyunun düğmesine bastı (açıksa kapat, kapalıysa aç); değer: oyunun sıra numarası.</summary>
+        public event Action<int> MinigameToggled;
+
+        /// <summary>Mini oyun listesi kurulu mu (Inspector'da yer ve şablon bağlıysa)?</summary>
+        public bool HasMinigameList => minigameListParent != null && minigameButtonTemplate != null;
+
+        /// <summary>Listede gösterilen mini oyun düğmeleri (testler için).</summary>
+        public IReadOnlyList<Button> MinigameButtons => _minigameButtons;
+
         public bool IsVisible => panel != null && panel.activeSelf;
 
         private void Awake()
@@ -102,6 +123,11 @@ namespace Kaos.UI
                 Debug.LogError("LobbyScreen: Inspector'da bağlanmamış alan var.", this);
                 enabled = false;
                 return;
+            }
+
+            if (minigameButtonTemplate != null)
+            {
+                minigameButtonTemplate.gameObject.SetActive(false);
             }
 
             _roundHandlers = new UnityEngine.Events.UnityAction[roundButtons.Length];
@@ -177,6 +203,73 @@ namespace Kaos.UI
             {
                 _copiedUntil = 0f;
                 RedrawRoomCode();
+            }
+        }
+
+        /// <summary>
+        /// Mini oyunların ad anahtarlarını verir (maç listesinin sırasıyla). Liste kurulu değilse yalnızca saklanır.
+        /// Aynı liste tekrar verilebilir; düğmeler yalnızca liste değişince yeniden kurulur.
+        /// </summary>
+        public void SetMinigames(IReadOnlyList<string> nameKeys)
+        {
+            string[] keys = nameKeys != null ? new string[nameKeys.Count] : Array.Empty<string>();
+            for (int i = 0; i < keys.Length; i++)
+            {
+                keys[i] = nameKeys[i];
+            }
+
+            if (SameKeys(keys, _minigameNameKeys))
+            {
+                return;
+            }
+
+            _minigameNameKeys = keys;
+            RebuildMinigameButtons();
+            Redraw();
+        }
+
+        private static bool SameKeys(string[] a, string[] b)
+        {
+            if (a.Length != b.Length)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < a.Length; i++)
+            {
+                if (a[i] != b[i])
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void RebuildMinigameButtons()
+        {
+            foreach (Button button in _minigameButtons)
+            {
+                if (button != null)
+                {
+                    Destroy(button.gameObject);
+                }
+            }
+
+            _minigameButtons.Clear();
+            if (!HasMinigameList)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _minigameNameKeys.Length; i++)
+            {
+                int index = i;
+                Button button = Instantiate(minigameButtonTemplate, minigameListParent);
+                button.name = $"Minigame_{i}";
+                button.gameObject.SetActive(true);
+                button.onClick.AddListener(() => MinigameToggled?.Invoke(index));
+                _minigameButtons.Add(button);
             }
         }
 
@@ -262,6 +355,50 @@ namespace Kaos.UI
             botLevelButton.interactable = isHost;
             botsLabel.text = UiText.Get(_lobby.BotCount > 0 ? LobbyTexts.RemoveBots : LobbyTexts.FillBots);
             botLevelLabel.text = UiText.Get(LobbyTexts.BotLevel, UiText.Get(LobbyTexts.LevelName(_lobby.BotLevel)));
+            RedrawMinigames(isHost);
+        }
+
+        private void RedrawMinigames(bool isHost)
+        {
+            bool show = HasMinigameList && _minigameButtons.Count > 0 && _lobby.MinigameCount > 0;
+            if (minigameListParent != null)
+            {
+                minigameListParent.gameObject.SetActive(show);
+            }
+
+            if (minigameListLabel != null)
+            {
+                minigameListLabel.gameObject.SetActive(show);
+            }
+
+            if (!show)
+            {
+                return;
+            }
+
+            int enabledCount = 0;
+            for (int i = 0; i < _minigameButtons.Count; i++)
+            {
+                bool enabled = _lobby.IsMinigameEnabled(i);
+                if (enabled)
+                {
+                    enabledCount++;
+                }
+
+                Button button = _minigameButtons[i];
+                button.interactable = isHost && i < _lobby.MinigameCount;
+                button.image.color = enabled ? selectedRoundColor : minigameOffColor;
+                TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+                if (label != null)
+                {
+                    label.text = string.IsNullOrEmpty(_minigameNameKeys[i]) ? string.Empty : UiText.Get(_minigameNameKeys[i]);
+                }
+            }
+
+            if (minigameListLabel != null)
+            {
+                minigameListLabel.text = UiText.Get(LobbyTexts.Minigames, enabledCount, _minigameButtons.Count);
+            }
         }
 
         private void RedrawRoomCode()

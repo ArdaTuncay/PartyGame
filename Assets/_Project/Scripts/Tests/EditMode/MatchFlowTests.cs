@@ -280,5 +280,49 @@ namespace Kaos.Tests.EditMode
             _flow.StartMatch(FourPlayers, 5);
             Assert.Throws<InvalidOperationException>(() => _flow.ReturnToLobby());
         }
+
+        // ---- F15.1: mini oyun uygunluğu ----
+
+        [Test]
+        public void MinigameFilter_DisabledGameNeverChosen()
+        {
+            _flow.MinigameFilter = (index, _) => index != 1;
+            _flow.StartMatch(FourPlayers, 15);
+            var chosen = new List<int>();
+            for (int round = 0; round < 15; round++)
+            {
+                chosen.Add(_flow.CurrentMinigame);
+                PlayRound(InOrder(1, 2, 3, 4));
+                _flow.Update(8f); // tur sonucu + skor tablosu
+            }
+
+            Assert.That(chosen, Has.No.Member(1));
+        }
+
+        [Test]
+        public void MinigameFilter_GetsParticipantCount_IncludingTiebreaker()
+        {
+            var counts = new List<int>();
+            _flow.MinigameFilter = (_, playerCount) =>
+            {
+                counts.Add(playerCount);
+                return true;
+            };
+
+            _flow.StartMatch(FourPlayers, 5);
+            Assert.That(counts, Is.Not.Empty.And.All.EqualTo(4));
+
+            // 1 ve 2 her turda birlikte birinci: maç sonunda 2 kişilik düello.
+            for (int round = 0; round < 5; round++)
+            {
+                PlayRound(RankingCalculator.FromGroups(new[] { new[] { 1, 2 }, new[] { 3 }, new[] { 4 } }));
+                _flow.Update(8f); // tur sonucu + skor tablosu
+            }
+
+            Assert.That(_flow.State, Is.EqualTo(MatchState.Tiebreaker));
+            _flow.Update(3f); // duyuru → düello tanıtımı
+            Assert.That(_flow.IsTiebreakerRound, Is.True);
+            Assert.That(counts.Last(), Is.EqualTo(2));
+        }
     }
 }

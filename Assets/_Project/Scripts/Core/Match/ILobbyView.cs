@@ -10,7 +10,7 @@ namespace Kaos.Match
     /// </summary>
     public interface ILobbyView
     {
-        /// <summary>Bir şey değişince (oyuncu, hazır, tur sayısı, bot ayarı).</summary>
+        /// <summary>Bir şey değişince (oyuncu, hazır, tur sayısı, bot ayarı, mini oyun listesi).</summary>
         event Action Changed;
 
         int HostId { get; }
@@ -22,5 +22,11 @@ namespace Kaos.Match
         int BotCount { get; }
         BotLevel BotLevel { get; }
         bool IsReady(int playerId);
+
+        /// <summary>Lobideki mini oyun listesinin uzunluğu (0 = liste ayarı yok).</summary>
+        int MinigameCount { get; }
+
+        /// <summary>Bu mini oyun maçta çıkabilir mi (oda sahibi kapatmadıysa)?</summary>
+        bool IsMinigameEnabled(int index);
     }
 }

@@ -67,6 +67,9 @@ namespace Kaos.Network.Match
         [Networked] public int LobbyHostId { get; private set; }
         [Networked] public int LobbyRoundCount { get; private set; }
         [Networked] public BotLevel LobbyBotLevel { get; private set; }
+
+        /// <summary>Lobide kapatılan mini oyunlar (bit i = i. oyun kapalı; F15.1).</summary>
+        [Networked] public int LobbyDisabledMinigames { get; private set; }
         [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotReady => default;
 
         /// <summary>Koltuktaki oyuncu (0 = boş). Lobide lobi sırası, maçta puan tablosu sırası.</summary>
@@ -153,7 +156,10 @@ namespace Kaos.Network.Match
 
             _flow = new MatchFlow(settings, minigames.Length, Random.Range(int.MinValue, int.MaxValue));
             _flow.StateChanged += OnFlowStateChanged;
-            _lobby = new LobbyState(Runner.LocalPlayer.PlayerId);
+            _lobby = new LobbyState(Runner.LocalPlayer.PlayerId, Mathf.Min(minigames.Length, LobbyState.MaxMinigames));
+            // F15.1: lobide kapatılan oyunlar ve oyuncu sayısına uymayanlar (ör. 2 kişilik düelloda Gizli Av) seçilmez.
+            _flow.MinigameFilter = (index, playerCount) =>
+                _lobby.IsMinigameEnabled(index) && minigames[index] != null && minigames[index].SupportsPlayerCount(playerCount);
             foreach (PlayerRef player in Runner.ActivePlayers)
             {
                 AddToLobby(player);
@@ -261,6 +267,16 @@ namespace Kaos.Network.Match
             if (InLobby)
             {
                 _lobby.TrySetBotLevel(SenderId(info), (BotLevel)(((int)_lobby.BotLevel + 1) % 3));
+            }
+        }
+
+        /// <summary>Oda sahibi: bir mini oyunu maç listesinde açar/kapatır (son açık oyun kapatılamaz).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_ToggleMinigame(int index, RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetMinigameEnabled(SenderId(info), index, !_lobby.IsMinigameEnabled(index));
             }
         }
 
@@ -417,6 +433,7 @@ namespace Kaos.Network.Match
             LobbyHostId = _lobby.HostId;
             LobbyRoundCount = _lobby.RoundCount;
             LobbyBotLevel = _lobby.BotLevel;
+            LobbyDisabledMinigames = _lobby.DisabledMinigameMask;
             Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
             Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);
             var inRound = new HashSet<int>(_flow.Participants);

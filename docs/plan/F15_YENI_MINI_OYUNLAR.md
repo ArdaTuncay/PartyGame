@@ -61,7 +61,8 @@ Seni kimin avladığını bilmezsin; kimse sana sürekli yaklaşıyorsa şüphel
 ## Ortak çerçeve işleri (F15.1)
 
 - **Puanlı tur:** `MinigameBase.Finish` zaten sıralama kabul ediyor; puanlı oyunlar kendi sıralamasını (`RankingCalculator.FromGroups`) verir. Ek bir çerçeve işi gerekmedi.
-- **Oyuncu sayısı:** Gizli Av 3-4 (2'de de çalışır ama önerilmez); `MinigameDefinition.MinPlayers/MaxPlayers` ile.
+- **Oyuncu sayısı:** Gizli Av 3-4 (2'de de çalışır ama önerilmez); `MinigameDefinition.MinPlayers/MaxPlayers` ile. ✅ 2026-11-30: seçici uymayan oyunu atlar (2 kişilik maçta ve düelloda Gizli Av çıkmaz).
+- **Lobide oyun listesi:** oda sahibi oyunları açıp kapatır (en az biri açık). ✅ 2026-11-30: kural, ağ ve lobi ekranı hazır.
 - Yeni oyunlar **maç listesine** (MatchManager prefab'ı) ve **Build listesine** eklenir; Tanıtım metinleri TR/EN tabloda.
 
 ## Uygulama notları (2026-11-30)

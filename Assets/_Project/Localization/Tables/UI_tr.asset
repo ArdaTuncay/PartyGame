@@ -569,6 +569,10 @@ MonoBehaviour:
     m_Localized: "Puan\u0131n: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919657986
+    m_Localized: 'Oyunlar ({0}/{1})'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

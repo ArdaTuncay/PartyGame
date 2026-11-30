@@ -245,5 +245,71 @@ namespace Kaos.Tests.EditMode
             var lobby = new LobbyState(Host);
             Assert.Throws<System.ArgumentOutOfRangeException>(() => lobby.AddPlayer(LobbyState.FirstBotId));
         }
+
+        // ---- F15.1: mini oyun listesi ----
+
+        [Test]
+        public void Minigames_AllEnabledByDefault()
+        {
+            var lobby = new LobbyState(Host, minigameCount: 4);
+            Assert.That(lobby.MinigameCount, Is.EqualTo(4));
+            Assert.That(lobby.EnabledMinigameCount, Is.EqualTo(4));
+            Assert.That(Enumerable.Range(0, 4).All(lobby.IsMinigameEnabled), Is.True);
+            Assert.That(lobby.IsMinigameEnabled(4), Is.False);
+            Assert.That(lobby.IsMinigameEnabled(-1), Is.False);
+        }
+
+        [Test]
+        public void Minigames_HostTogglesOff_AndBackOn()
+        {
+            var lobby = new LobbyState(Host, minigameCount: 3);
+            int changes = 0;
+            lobby.Changed += () => changes++;
+
+            Assert.That(lobby.TrySetMinigameEnabled(Host, 1, false), Is.True);
+            Assert.That(lobby.IsMinigameEnabled(1), Is.False);
+            Assert.That(lobby.EnabledMinigameCount, Is.EqualTo(2));
+            Assert.That(lobby.DisabledMinigameMask, Is.EqualTo(1 << 1));
+
+            Assert.That(lobby.TrySetMinigameEnabled(Host, 1, true), Is.True);
+            Assert.That(lobby.IsMinigameEnabled(1), Is.True);
+            Assert.That(changes, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void Minigames_OnlyHostCanToggle()
+        {
+            var lobby = new LobbyState(Host, minigameCount: 3);
+            lobby.AddPlayer(2);
+            Assert.That(lobby.TrySetMinigameEnabled(2, 0, false), Is.False);
+            Assert.That(lobby.IsMinigameEnabled(0), Is.True);
+        }
+
+        [Test]
+        public void Minigames_LastEnabledCannotBeDisabled()
+        {
+            var lobby = new LobbyState(Host, minigameCount: 2);
+            Assert.That(lobby.TrySetMinigameEnabled(Host, 0, false), Is.True);
+            Assert.That(lobby.TrySetMinigameEnabled(Host, 1, false), Is.False);
+            Assert.That(lobby.IsMinigameEnabled(1), Is.True);
+        }
+
+        [Test]
+        public void Minigames_EnableAll_ResetsMask()
+        {
+            var lobby = new LobbyState(Host, minigameCount: 3);
+            lobby.TrySetMinigameEnabled(Host, 0, false);
+            lobby.TrySetMinigameEnabled(Host, 2, false);
+            Assert.That(lobby.TryEnableAllMinigames(Host), Is.True);
+            Assert.That(lobby.EnabledMinigameCount, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void Minigames_InvalidIndexOrNoList_Rejected()
+        {
+            Assert.That(new LobbyState(Host).TrySetMinigameEnabled(Host, 0, false), Is.False);
+            Assert.That(new LobbyState(Host, 2).TrySetMinigameEnabled(Host, 5, false), Is.False);
+            Assert.Throws<System.ArgumentOutOfRangeException>(() => new LobbyState(Host, LobbyState.MaxMinigames + 1));
+        }
     }
 }
