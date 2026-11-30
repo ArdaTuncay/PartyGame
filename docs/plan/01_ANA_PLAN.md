@@ -258,8 +258,8 @@ Görsel işe başlamadan önce "neyi, nereden, kaça" alacağımızı belirler. 
 Oynanış kodu değişmez; görsel katman ayrıdır.
 - **F11.1 Görüntü altyapısı**
   - ☐ Toon shader (karakter + çevre), kenar çizgisi (renderer feature), post-processing profilleri
-  - ☐ `PC_RPAsset` Volume Profile düzeltmesi (HATIRLATMALAR #5)
-  - ☐ Işık ve ortam: gökyüzü, ışık pişirme, gölge kalitesi
+  - ☑ `PC_RPAsset` Volume Profile düzeltmesi (HATIRLATMALAR #5): yeni `KaosPostFX` profili (hafif parlama, nötr ton eşleme, biraz canlı renk, hafif köşe kararması) PC ve Mobile URP ayarlarına bağlandı (2026-12-01)
+  - 🔶 Işık ve ortam (2026-12-01): tüm sahnelerde pastel gökyüzü (`PastelSky`, Unity'nin yerleşik Procedural gökyüzü), üç renkli ortam ışığı, uzağı yumuşatan sis, sıcak beyaz yumuşak gölgeli güneş; kameralarda efektler açık · ☐ ışık pişirme, gölge kalitesi ayarı (F13 performans ile)
 - **F11.2 Asset'leri yerleştirme**
   - ☐ Satın alınan paketleri içe aktarma, URP'ye çevirme (`migrate-birp-to-urp`), ortak materyal
   - 🔶 (2026-12-01) geçici KayKit Platformer (CC0) dekoru tüm arenalarda: duvarlı arenalarda platform zemini + korkuluk + köşe bayrakları, Sıcak Bomba'da renkli sütunlar ve gerçek bomba modeli, yuvarlak arenalara pastel zemin, hepsinin çevresinde uzakta süzülen renkli platformlar; çarpışmalar hiç değişmedi (yalnızca görüntü, `Decor_KayKit` nesnesi) · ☐ gökyüzü/ışık (F11.1), İtiş Ringi ve Çöken Zemin karolarının kendi görünümü
