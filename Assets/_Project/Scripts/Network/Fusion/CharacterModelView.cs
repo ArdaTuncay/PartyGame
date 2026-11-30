@@ -50,6 +50,17 @@ namespace Kaos.Network
         private PlayerGrab _grab;
         private CharacterAction _lastAction;
         private float _speed;
+        private float _freezeUntil;
+        private Spike.PlayerCharacterKcc _body;
+        private Fusion.NetworkObject _netObject;
+
+        /// <summary>Vuruşta kısa donma (yalnızca görüntü): bu karakterin animasyonu bu kadar saniye durur.</summary>
+        public const float HitFreezeSeconds = 0.08f;
+
+        /// <summary>Bu karakter bu bilgisayarın oyuncusu mu (kendi karakteri ya da yerel ek oyuncu)?</summary>
+        private bool IsLocal =>
+            (_netObject != null && _netObject.IsValid && _netObject.HasInputAuthority) ||
+            (_body != null && LocalPlayers.IsExtra(_body.PlayerId));
 
         public bool HasModels => modelParent != null && slotModels != null && slotModels.Length > 0;
 
@@ -57,6 +68,8 @@ namespace Kaos.Network
         {
             _motion = GetComponent<ICharacterMotionSource>();
             _grab = GetComponent<PlayerGrab>();
+            _body = GetComponent<Spike.PlayerCharacterKcc>();
+            _netObject = GetComponent<Fusion.NetworkObject>();
         }
 
         /// <summary>Koltuğa (ya da ortak görünüme) göre modeli gösterir. Aynı istek tekrar gelirse bir şey yapmaz.</summary>
@@ -174,7 +187,55 @@ namespace Kaos.Network
                 _animator.SetTrigger(ThrowId);
             }
 
+            PlayFeel(_lastAction, action);
             _lastAction = action;
+
+            // Vuruşta kısa donma: animasyon bir an durur, sonra devam eder (Time.timeScale kullanılmaz; ağ bozulmaz).
+            _animator.speed = Time.unscaledTime < _freezeUntil ? 0f : 1f;
+        }
+
+        /// <summary>
+        /// Oyun hissi (F11.3): fırlatılma, yere çarpma, tutulma ve fırlatma anlarında ekran sarsıntısı; çarpmada kısa donma.
+        /// Kendi karakterinin başına gelenler belirgin, yakındaki başkalarınınki hafif sarsar.
+        /// </summary>
+        private void PlayFeel(CharacterAction previous, CharacterAction current)
+        {
+            if (previous == current)
+            {
+                return;
+            }
+
+            bool local = IsLocal;
+            if (current == CharacterAction.Thrown)
+            {
+                ScreenShake.Add(local ? ScreenShake.LocalThrown : NearbyShake());
+            }
+            else if (previous == CharacterAction.Thrown)
+            {
+                _freezeUntil = Time.unscaledTime + HitFreezeSeconds; // Yere/duvara çarptı.
+                ScreenShake.Add(local ? ScreenShake.LocalLanded : NearbyShake());
+            }
+            else if (current == CharacterAction.Held && local)
+            {
+                ScreenShake.Add(ScreenShake.LocalGrabbed);
+            }
+            else if (CharacterAnimationRules.IsThrowRelease(previous, current) && local)
+            {
+                ScreenShake.Add(ScreenShake.LocalThrow);
+            }
+        }
+
+        /// <summary>Başkasının olayı: kameraya yakınsa hafif sarsıntı, uzaktaysa hiç.</summary>
+        private float NearbyShake()
+        {
+            Camera camera = Camera.main;
+            if (camera == null)
+            {
+                return 0f;
+            }
+
+            float distance = Vector3.Distance(camera.transform.position, transform.position);
+            return distance < 22f ? ScreenShake.Nearby : 0f;
         }
 
         private void OnDestroy()

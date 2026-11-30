@@ -264,7 +264,7 @@ Oynanış kodu değişmez; görsel katman ayrıdır.
   - ☐ Satın alınan paketleri içe aktarma, URP'ye çevirme (`migrate-birp-to-urp`), ortak materyal
   - 🔶 (2026-12-01) geçici KayKit Platformer (CC0) dekoru tüm arenalarda: duvarlı arenalarda platform zemini + korkuluk + köşe bayrakları, Sıcak Bomba'da renkli sütunlar ve gerçek bomba modeli, yuvarlak arenalara pastel zemin, hepsinin çevresinde uzakta süzülen renkli platformlar; çarpışmalar hiç değişmedi (yalnızca görüntü, `Decor_KayKit` nesnesi) · ☐ gökyüzü/ışık (F11.1), İtiş Ringi ve Çöken Zemin karolarının kendi görünümü
 - **F11.3 Oyun hissi**
-  - ☐ Ekran sarsıntısı, vuruşta donma (yalnızca görsel), basılıp uzama (squash & stretch)
+  - ☑ (2026-12-01) Ekran sarsıntısı (`ShakeModel` + Cinemachine eklentisi `ScreenShakeExtension`): fırlatılınca, yere çarpınca, tutulunca, fırlatınca ve elenince; kendi karakterin belirgin, yakındakiler hafif; "Hareketi azalt" açıksa kapalı · vuruşta kısa donma (yalnızca animasyon, 0,08 sn) · basılıp uzama zaten vardı (`CharacterVisual`: zıplama/iniş)
   - ☐ Önemli anlarda görsel ağır çekim (`Time.timeScale` kullanılmaz, ağ bozulur)
 - **F11.4 Efektler:** ☐ toz, yıldız, patlama, konfeti, karo çatlama, elenme efekti (F05'ten devreden)
 - **F11.5 Animasyon:** 🔶 (2026-12-01) geçici KayKit karakterleri (CC0) oyunda: koltuğa göre model (şövalye, büyücü, hırsız, barbar; Kalabalık'ta herkes kapüşonlu ve gri), ayak altında oyuncu rengi halkası; animasyonlar: durma/yürüme/koşma karışımı, havada, tutulunca yatık, fırlatılınca darbe, sersemleme, fırlatma (`CharacterModelView`, `CharacterAnimationRules`, `KaosCharacter.controller`) · ☐ tutarken kollar yukarı, kutlama (final), elenme, ölçek/kadraj ayarı · ☐ kalıcı karakter F14/F12 kararıyla

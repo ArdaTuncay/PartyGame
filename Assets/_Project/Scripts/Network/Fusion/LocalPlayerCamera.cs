@@ -39,6 +39,12 @@ namespace Kaos.Network
                 return;
             }
 
+            // Ekran sarsıntısı (F11.3) bu kameraya bir kez eklenir.
+            if (_camera.GetComponent<ScreenShakeExtension>() == null)
+            {
+                _camera.gameObject.AddComponent<ScreenShakeExtension>();
+            }
+
             _camera.Target.TrackingTarget = CameraTarget;
             // Doğduğu yere atla; uzaktan süzülerek gelmesin.
             _camera.PreviousStateIsValid = false;

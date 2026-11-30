@@ -319,6 +319,13 @@ namespace Kaos.Network.Spike
 
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
+            // Mini oyun sürerken kalkan karakter elenmiştir: kendi karakterinse belirgin sarsıntı (F11.3).
+            Match.MatchManager match = Match.MatchManager.Instance;
+            if (HasInputAuthority && runner != null && runner.IsRunning && match != null && match.State == Kaos.Match.MatchState.Playing)
+            {
+                ScreenShake.Add(ScreenShake.LocalEliminated);
+            }
+
             if (_idleAlertShown)
             {
                 _idleAlertShown = false;
