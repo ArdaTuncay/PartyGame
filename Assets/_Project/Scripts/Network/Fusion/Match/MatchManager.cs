@@ -301,6 +301,48 @@ namespace Kaos.Network.Match
             }
         }
 
+        /// <summary>
+        /// Oda sahibi: lobideki bir insan oyuncuyu odadan çıkarır (F19.1). Yalnızca oda sahibinin isteği kabul edilir; kendini, botları ve
+        /// aynı bilgisayardaki yerel oyuncuları çıkaramaz. Çıkarılan oyuncuya önce haber gider (menüde "çıkarıldın" yazsın), sonra bağlantısı kesilir.
+        /// </summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_KickPlayer(int playerId, RpcInfo info = default)
+        {
+            if (!InLobby || SenderId(info) != _lobby.HostId || playerId == _lobby.HostId || playerId >= LobbyState.FirstBotId ||
+                LocalPlayers.IsExtra(playerId))
+            {
+                return;
+            }
+
+            foreach (PlayerRef player in Runner.ActivePlayers)
+            {
+                if (player.PlayerId == playerId)
+                {
+                    RPC_NotifyKicked(playerId);
+                    StartCoroutine(DisconnectLater(player));
+                    return;
+                }
+            }
+        }
+
+        [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+        private void RPC_NotifyKicked(int playerId)
+        {
+            if (Runner != null && Runner.LocalPlayer.PlayerId == playerId && ConnectionManager.Instance != null)
+            {
+                ConnectionManager.Instance.MarkKicked();
+            }
+        }
+
+        private System.Collections.IEnumerator DisconnectLater(PlayerRef player)
+        {
+            yield return new WaitForSeconds(0.4f); // Haber (RPC) çıkarılan oyuncuya ulaşsın.
+            if (Runner != null && Runner.IsRunning)
+            {
+                Runner.Disconnect(player);
+            }
+        }
+
         private bool InLobby => HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby;
 
         /// <summary>İsteği gönderen oyuncu (host kendi isteğini yerelde çalıştırınca kaynak boş gelebilir).</summary>

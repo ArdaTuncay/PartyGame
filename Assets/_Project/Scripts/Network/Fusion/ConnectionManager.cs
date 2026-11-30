@@ -31,6 +31,7 @@ namespace Kaos.Network
 
         private readonly System.Random _random = new System.Random();
         private bool _starting;
+        private bool _kicked;
 
         /// <summary>
         /// Sahneler arasında yaşayan tek bağlantı yöneticisi. Menü sahnesi yeniden açılınca oradaki kopya kendini siler.
@@ -131,6 +132,19 @@ namespace Kaos.Network
             return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
         }
 
+        /// <summary>
+        /// Hızlı oyun (F19.1): açık (herkese görünür) bir oda varsa ona katılır, yoksa yeni bir açık oda kurar (botlarla başlanabilir).
+        /// Oda koduyla kurulan arkadaş odaları görünmez olduğu için buraya düşmez.
+        /// </summary>
+        public async Task<ConnectionResult> QuickPlayAsync()
+        {
+            StartGameResult result = await StartAsync(GameMode.AutoHostOrClient, null);
+            return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
+        /// <summary>Oda sahibi bizi odadan çıkardı: bağlantı kapanınca menüde "çıkarıldın" mesajı gösterilir (MatchManager çağırır).</summary>
+        public void MarkKicked() => _kicked = true;
+
         /// <summary>Yerel oyun (F18): aynı bilgisayarda 2-4 oyuncu; lobide cihazlar "katıl" tuşuyla koltuğa oturur.</summary>
         public async Task<ConnectionResult> StartLocalAsync()
         {
@@ -199,14 +213,29 @@ namespace Kaos.Network
                 PlayerCount = MaxPlayers,
                 SceneManager = sceneManager,
                 // Katılan oyuncu yanlış kod yazdıysa yeni oda açılmasın, "oda bulunamadı" desin.
-                EnableClientSessionCreation = false,
+                // Hızlı oyunda oda bulunamazsa kurulur; kodla katılan yanlış kod yazdıysa yeni oda açılmaz.
+                EnableClientSessionCreation = mode == GameMode.AutoHostOrClient,
             };
+
+            // Kodlu arkadaş odaları listede görünmez (hızlı oyun oraya düşmesin); hızlı oyun odaları görünür.
+            if (mode == GameMode.Host)
+            {
+                args.IsVisible = false;
+            }
+            else if (mode == GameMode.AutoHostOrClient)
+            {
+                args.IsVisible = true;
+            }
 
             // Sürüm uyumu (F04.3): Photon aynı sürümdekileri eşleştirir; farklı sürümdeki oyuncu odayı bulamaz.
             if (mode != GameMode.Single && Fusion.Photon.Realtime.PhotonAppSettings.Global != null)
             {
                 Fusion.Photon.Realtime.FusionAppSettings app = Fusion.Photon.Realtime.PhotonAppSettings.Global.AppSettings.GetCopy();
                 app.AppVersion = Application.version;
+                if (mode == GameMode.AutoHostOrClient)
+                {
+                    app.FixedRegion = Settings.GameSettings.Current.quickPlayRegion; // Boş = otomatik (en düşük gecikmeli bölge).
+                }
                 args.CustomPhotonAppSettings = app;
             }
 
@@ -231,7 +260,7 @@ namespace Kaos.Network
 
             if (result.Ok)
             {
-                RoomCodeValue = mode == GameMode.Single ? null : sessionName;
+                RoomCodeValue = mode == GameMode.Single || mode == GameMode.AutoHostOrClient ? null : sessionName;
                 Debug.Log($"[Ağ] {mode} başladı. Oda: {RoomCodeValue ?? "-"}");
             }
             else
@@ -254,6 +283,7 @@ namespace Kaos.Network
             RoomCodeValue = null;
             TrainingSession.Active = false;
             LocalSession.Active = false;
+            _kicked = false;
             if (runner != null)
             {
                 Destroy(runner.gameObject);
@@ -282,6 +312,7 @@ namespace Kaos.Network
         public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
         {
             // Başlatma sırasındaki kapanış StartAsync'in sonucu olarak bildirilir; olay olarak ikinci kez yayınlanmaz.
+            bool kicked = _kicked; // ClearRunner bayrağı sıfırlar; önce oku.
             bool wasCurrent = Runner == runner && !_starting;
             Debug.Log($"[Ağ] Bağlantı kapandı: {shutdownReason}");
             ClearRunner(runner);
@@ -295,7 +326,7 @@ namespace Kaos.Network
             // Oyun sahnesindeyken bağlantı koptuysa (host ayrıldı, internet gitti ya da biz ayrıldık) menüye dön.
             if (SceneManager.GetActiveScene().buildIndex != menuSceneBuildIndex)
             {
-                PendingMessageKey = ConnectionMessages.ForDisconnect(shutdownReason);
+                PendingMessageKey = kicked ? Kaos.UI.DevLobbyTexts.StatusKicked : ConnectionMessages.ForDisconnect(shutdownReason);
                 SceneManager.LoadScene(menuSceneBuildIndex);
             }
         }

@@ -37,6 +37,10 @@ namespace Kaos.UI
         [SerializeField] private UnityEngine.UI.Button botLevelButton;
         [SerializeField] private TMP_Text botLevelLabel;
 
+        [Header("Oyuncu çıkarma (isteğe bağlı, F19.1): oda sahibi bir insan oyuncuyu odadan çıkarır")]
+        [Tooltip("Oyuncu kartı başına bir düğme (kart sırasıyla). Yalnızca oda sahibine, başka bir insan oyuncunun kartında görünür.")]
+        [SerializeField] private UnityEngine.UI.Button[] kickButtons;
+
         [Header("Kaos Kuralları (isteğe bağlı): oda sahibi tur başına rastgele hız/puan kuralını açar ya da kapatır")]
         [SerializeField] private UnityEngine.UI.Button chaosButton;
         [SerializeField] private TMP_Text chaosLabel;
@@ -102,6 +106,9 @@ namespace Kaos.UI
         /// <summary>Oda sahibi bot zorluğu düğmesine bastı (sıradaki seviyeye geç).</summary>
         public event Action BotLevelCycled;
 
+        /// <summary>Oda sahibi bir oyuncunun "Çıkar" düğmesine bastı; değer: oyuncu kimliği.</summary>
+        public event Action<int> KickRequested;
+
         /// <summary>Oda sahibi Kaos Kuralları düğmesine bastı (açıksa kapat, kapalıysa aç).</summary>
         public event Action ChaosToggled;
 
@@ -164,6 +171,12 @@ namespace Kaos.UI
                 chaosButton.onClick.AddListener(OnChaosClicked);
             }
 
+            for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
+            {
+                int card = i;
+                kickButtons[i].onClick.AddListener(() => OnKickClicked(card));
+            }
+
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
@@ -185,6 +198,11 @@ namespace Kaos.UI
             if (chaosButton != null)
             {
                 chaosButton.onClick.RemoveListener(OnChaosClicked);
+            }
+
+            for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
+            {
+                kickButtons[i].onClick.RemoveAllListeners();
             }
 
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
@@ -340,6 +358,11 @@ namespace Kaos.UI
             for (int i = 0; i < playerRows.Length; i++)
             {
                 bool used = i < _lobby.Players.Count;
+                if (!used)
+                {
+                    RedrawKick(i, false);
+                }
+
                 GameObject card = playerCards != null && i < playerCards.Length ? playerCards[i] : null;
                 (card != null ? card : playerRows[i].gameObject).SetActive(used);
                 if (!used)
@@ -349,6 +372,7 @@ namespace Kaos.UI
 
                 int playerId = _lobby.Players[i];
                 playerRows[i].text = PlayerRow(playerId);
+                RedrawKick(i, isHost && playerId != _lobby.HostId && playerId < LobbyState.FirstBotId);
                 if (playerCardBackgrounds != null && i < playerCardBackgrounds.Length && playerCardBackgrounds[i] != null)
                 {
                     playerCardBackgrounds[i].color = _lobby.IsReady(playerId) ? readyCardColor : waitingCardColor;
@@ -482,6 +506,29 @@ namespace Kaos.UI
         private void OnBotLevelClicked() => BotLevelCycled?.Invoke();
 
         private void OnChaosClicked() => ChaosToggled?.Invoke();
+
+        private void OnKickClicked(int card)
+        {
+            if (_lobby != null && card < _lobby.Players.Count)
+            {
+                KickRequested?.Invoke(_lobby.Players[card]);
+            }
+        }
+
+        private void RedrawKick(int card, bool visible)
+        {
+            if (kickButtons == null || card >= kickButtons.Length || kickButtons[card] == null)
+            {
+                return;
+            }
+
+            kickButtons[card].gameObject.SetActive(visible);
+            TMP_Text label = kickButtons[card].GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+            {
+                label.text = UiText.Get(LobbyTexts.Kick);
+            }
+        }
 
         private void OnLocaleChanged(Locale _) => Redraw();
     }

@@ -254,6 +254,8 @@ namespace Kaos.UI
                 Apply();
             });
 
+            AddRow(UiText.Get(SettingsTexts.Region, UiText.Get(PhotonRegions.NameKey(s.quickPlayRegion))),
+                () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
             AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
             AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
             AddRow(UiText.Get(SettingsTexts.Back), Close);

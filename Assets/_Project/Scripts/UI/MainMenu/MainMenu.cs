@@ -26,6 +26,9 @@ namespace Kaos.UI
         [Tooltip("Antrenman düğmesi (isteğe bağlı, F17.1): tek başına, maçsız deneme sahnesi.")]
         [SerializeField] private Button trainingButton;
 
+        [Tooltip("Hızlı Oyun düğmesi (isteğe bağlı, F19.1): açık bir odaya katılır ya da yeni açık oda kurar.")]
+        [SerializeField] private Button quickButton;
+
         [Tooltip("Yerel Oyun düğmesi (isteğe bağlı, F18): aynı bilgisayarda gamepadlerle 2-4 oyuncu.")]
         [SerializeField] private Button localButton;
 
@@ -52,6 +55,9 @@ namespace Kaos.UI
 
         /// <summary>Tek başına, botlarla oynama isteği.</summary>
         public event Action SoloRequested;
+
+        /// <summary>Hızlı oyun isteği (F19.1).</summary>
+        public event Action QuickRequested;
 
         /// <summary>Yerel oyun isteği (F18).</summary>
         public event Action LocalRequested;
@@ -80,6 +86,11 @@ namespace Kaos.UI
                 if (localButton != null)
                 {
                     list.Add(localButton);
+                }
+
+                if (quickButton != null)
+                {
+                    list.Add(quickButton);
                 }
 
                 return list.ToArray();
@@ -114,6 +125,11 @@ namespace Kaos.UI
                 localButton.onClick.AddListener(OnLocalClicked);
             }
 
+            if (quickButton != null)
+            {
+                quickButton.onClick.AddListener(OnQuickClicked);
+            }
+
             quitButton.onClick.AddListener(OnQuitClicked);
             joinButton.onClick.AddListener(OnJoinClicked);
             backButton.onClick.AddListener(screens.Back);
@@ -143,6 +159,11 @@ namespace Kaos.UI
             if (localButton != null)
             {
                 localButton.onClick.RemoveListener(OnLocalClicked);
+            }
+
+            if (quickButton != null)
+            {
+                quickButton.onClick.RemoveListener(OnQuickClicked);
             }
 
             quitButton.onClick.RemoveListener(OnQuitClicked);
@@ -216,6 +237,8 @@ namespace Kaos.UI
         private void OnTrainingClicked() => Request(TrainingRequested);
 
         private void OnLocalClicked() => Request(LocalRequested);
+
+        private void OnQuickClicked() => Request(QuickRequested);
 
         private void Request(Action request)
         {

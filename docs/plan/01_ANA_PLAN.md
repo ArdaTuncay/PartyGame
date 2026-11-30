@@ -336,9 +336,9 @@ Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 ka
 #### F19 Online altyapı ölçekleme 🆕 ⬜ (4)
 Binlerce oyuncu = arkadaşı olmayanlar da oynayabilmeli, sistem kalabalığı kaldırabilmeli.
 - **F19.1 Eşleşme**
-  - ☐ Hızlı oyun: açık odalara otomatik katılma, bulunamazsa oda kurup botlarla başlatma (K9)
-  - ☐ Bölge: tek `eu` yerine en yakın bölge / bölge seçimi
-  - ☐ Oda sahibi oyuncu atabilir; oyuncu adı küfür filtresi
+  - ☑ Hızlı oyun (2026-11-30): ana menüde "Hızlı Oyun" → Photon `AutoHostOrClient`: açık oda varsa katılır, yoksa yeni açık oda kurar (lobi botlarla dolu gelir, sonradan gelen katılabilir). Kodlu arkadaş odaları artık görünmez (`IsVisible=false`), hızlı oyun oraya düşmez. Tek başına denendi (bölge `tr`'ye düştü, oda görünür); **iki bilgisayarın birbirini bulması 👤 MPPM testinde**
+  - ☑ Bölge: Ayarlar'da "Hızlı oyun bölgesi" (Otomatik / Avrupa / Türkiye / ABD...). Kodlu odalar proje ayarındaki sabit bölgede (`eu`) kalır; bu seçim yalnızca hızlı oyunu etkiler
+  - 🔶 Oda sahibi oyuncu atabilir ✅ (lobide insan oyuncu kartında "Çıkar"; çıkarılana "Oda sahibi seni odadan çıkardı" yazar; 2 oyunculu deneme 👤) · ☐ oyuncu adı küfür filtresi: oyuncular henüz özel ad girmiyor (Oyuncu N); Steam adı gelince (F20.4) yapılır
 - **F19.2 Bağlantı dayanıklılığı**
   - ☐ Kopan oyuncu aynı maça geri dönebilir (bot ona yerini bırakır)
   - ☐ Host göçü kararı (HATIRLATMALAR #4): host çıkınca maç bitmesin mi

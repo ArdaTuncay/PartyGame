@@ -22,6 +22,7 @@ namespace Kaos.UI
         public const string StatusNetworkMissing = "devlobby.status.network_missing";
         public const string StatusHostLeft = "devlobby.status.host_left";
         public const string StatusConnectionLost = "devlobby.status.connection_lost";
+        public const string StatusKicked = "devlobby.status.kicked";
 
         public const string ErrorInvalidCode = "devlobby.error.invalid_code";
         public const string ErrorRoomNotFound = "devlobby.error.room_not_found";
@@ -33,7 +34,7 @@ namespace Kaos.UI
         public static readonly string[] All =
         {
             Title, Host, Join, Leave, StartMatch, CodePlaceholder, RoomCodeLabel,
-            StatusIdle, StatusConnecting, StatusInRoom, StatusNetworkMissing, StatusHostLeft, StatusConnectionLost,
+            StatusIdle, StatusConnecting, StatusInRoom, StatusNetworkMissing, StatusHostLeft, StatusConnectionLost, StatusKicked,
             ErrorInvalidCode, ErrorRoomNotFound, ErrorRoomFull, ErrorMatchInProgress, ErrorNoConnection,
         };
     }

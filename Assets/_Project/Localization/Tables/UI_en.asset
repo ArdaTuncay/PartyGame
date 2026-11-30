@@ -848,6 +848,74 @@ MonoBehaviour:
     m_Localized: 'Keyboard'
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919658058
+    m_Localized: 'Quick Play'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658059
+    m_Localized: 'Kick'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658060
+    m_Localized: 'The host removed you from the room.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658061
+    m_Localized: 'Quick play region: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658062
+    m_Localized: 'Automatic (nearest)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658063
+    m_Localized: 'Europe'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658064
+    m_Localized: 'Turkey'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658065
+    m_Localized: 'US East'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658066
+    m_Localized: 'US West'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658067
+    m_Localized: 'Asia'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658068
+    m_Localized: 'South America'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658069
+    m_Localized: 'Japan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658070
+    m_Localized: 'South Korea'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658071
+    m_Localized: 'India'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658072
+    m_Localized: 'Australia'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658073
+    m_Localized: 'South Africa'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658074
+    m_Localized: 'Canada'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

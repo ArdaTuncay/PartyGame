@@ -823,6 +823,74 @@ MonoBehaviour:
     m_Key: local.keyboard
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919658058
+    m_Key: menu.quick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658059
+    m_Key: lobby.kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658060
+    m_Key: devlobby.status.kicked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658061
+    m_Key: settings.region
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658062
+    m_Key: settings.region_auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658063
+    m_Key: settings.region_eu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658064
+    m_Key: settings.region_tr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658065
+    m_Key: settings.region_us
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658066
+    m_Key: settings.region_usw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658067
+    m_Key: settings.region_asia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658068
+    m_Key: settings.region_sa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658069
+    m_Key: settings.region_jp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658070
+    m_Key: settings.region_kr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658071
+    m_Key: settings.region_in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658072
+    m_Key: settings.region_au
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658073
+    m_Key: settings.region_za
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658074
+    m_Key: settings.region_cae
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

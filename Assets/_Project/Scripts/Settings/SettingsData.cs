@@ -47,6 +47,9 @@ namespace Kaos.Settings
 
         /// <summary>Hareketsiz oyuncuya uyarı gösterilsin mi (F17.5)?</summary>
         public bool afkWarning = true;
+
+        /// <summary>Hızlı oyunun Photon bölgesi (PhotonRegions); boş = otomatik.</summary>
+        public string quickPlayRegion = string.Empty;
         /// <summary>Bozuk/aralık dışı değerleri düzeltir (elle düzenlenmiş dosyaya karşı).</summary>
         public void Sanitize()
         {
@@ -63,6 +66,7 @@ namespace Kaos.Settings
             }
 
             uiScale = UiScaleApplier.Clamp(uiScale);
+            quickPlayRegion = PhotonRegions.Sanitize(quickPlayRegion);
             quality = Mathf.Max(-1, quality);
             version = CurrentVersion;
         }

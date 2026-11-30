@@ -34,6 +34,7 @@ namespace Kaos.Network.Match
             screen.BotLevelCycled += OnBotLevelCycled;
             screen.MinigameToggled += OnMinigameToggled;
             screen.ChaosToggled += OnChaosToggled;
+            screen.KickRequested += OnKickRequested;
         }
 
         private void OnDisable()
@@ -44,6 +45,7 @@ namespace Kaos.Network.Match
             screen.BotLevelCycled -= OnBotLevelCycled;
             screen.MinigameToggled -= OnMinigameToggled;
             screen.ChaosToggled -= OnChaosToggled;
+            screen.KickRequested -= OnKickRequested;
         }
 
         private void LateUpdate()
@@ -92,5 +94,7 @@ namespace Kaos.Network.Match
         private static void OnMinigameToggled(int index) => ReadyMatch()?.RPC_ToggleMinigame(index);
 
         private static void OnChaosToggled() => ReadyMatch()?.RPC_ToggleChaosRules();
+
+        private static void OnKickRequested(int playerId) => ReadyMatch()?.RPC_KickPlayer(playerId);
     }
 }
