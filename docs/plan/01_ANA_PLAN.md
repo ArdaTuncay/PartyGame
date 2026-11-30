@@ -267,7 +267,7 @@ Oynanış kodu değişmez; görsel katman ayrıdır.
   - ☐ Ekran sarsıntısı, vuruşta donma (yalnızca görsel), basılıp uzama (squash & stretch)
   - ☐ Önemli anlarda görsel ağır çekim (`Time.timeScale` kullanılmaz, ağ bozulur)
 - **F11.4 Efektler:** ☐ toz, yıldız, patlama, konfeti, karo çatlama, elenme efekti (F05'ten devreden)
-- **F11.5 Animasyon:** ☐ koşma, zıplama, tutma, fırlatılma, sersemleme, kutlama, elenme (karakter modeline göre, F12 ile birlikte)
+- **F11.5 Animasyon:** 🔶 (2026-12-01) geçici KayKit karakterleri (CC0) oyunda: koltuğa göre model (şövalye, büyücü, hırsız, barbar; Kalabalık'ta herkes kapüşonlu ve gri), ayak altında oyuncu rengi halkası; animasyonlar: durma/yürüme/koşma karışımı, havada, tutulunca yatık, fırlatılınca darbe, sersemleme, fırlatma (`CharacterModelView`, `CharacterAnimationRules`, `KaosCharacter.controller`) · ☐ tutarken kollar yukarı, kutlama (final), elenme, ölçek/kadraj ayarı · ☐ kalıcı karakter F14/F12 kararıyla
 - **F11.6 Ses**
   - ☐ Audio Mixer (Master/Music/SFX) + F10 kaydırıcılarına bağlama
   - ☐ Karakter, menü ve mini oyun sesleri; müzik (**yayıncılar için telif sorunu çıkarmayan** lisans)

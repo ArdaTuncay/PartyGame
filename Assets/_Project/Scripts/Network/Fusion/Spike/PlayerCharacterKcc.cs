@@ -355,6 +355,14 @@ namespace Kaos.Network.Spike
         private void ApplyPlayerColor()
         {
             Material uniform = Match.MatchManager.ActiveMinigame != null ? Match.MatchManager.ActiveMinigame.UniformLook : null;
+
+            // Gerçek karakter modeli varsa (F11.5) kapsül yerine o gösterilir; koltuğa göre model ve ayak altı renk halkası.
+            if (TryGetComponent(out CharacterModelView modelView) && modelView.HasModels)
+            {
+                modelView.Show(Slot, uniform);
+                return;
+            }
+
             if (bodyRenderer != null && uniform != null)
             {
                 bodyRenderer.sharedMaterial = uniform;

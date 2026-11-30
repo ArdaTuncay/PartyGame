@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 2374497744953051772}
   - component: {fileID: 1799333497377967056}
   - component: {fileID: 3987769969522880348}
+  - component: {fileID: 3280110833174712035}
   m_Layer: 9
   m_Name: PlayerCharacterKcc
   m_TagString: Untagged
@@ -237,6 +238,8 @@ MonoBehaviour:
   - {fileID: 2100000, guid: bf58a1c704697c64d86e91ab18734492, type: 2}
   - {fileID: 2100000, guid: 4d5c749d6f7c644418d06c877f9f2cbf, type: 2}
   respawnBelowY: -10
+  _IsIdle:
+    RawValue: 0
   _PlayerId: 0
 --- !u!114 &1799333497377967056
 MonoBehaviour:
@@ -265,6 +268,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Grab.PlayerGrab
   settings: {fileID: 11400000, guid: 44b7a859277afec4485ad83f6d75762d, type: 2}
   _Action: 0
+--- !u!114 &3280110833174712035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634765931030620164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bddad74592462447aadff89e02192d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Network::Kaos.Network.CharacterModelView
+  modelParent: {fileID: 4955848941741872985}
+  placeholderRenderers:
+  - {fileID: 2471497066045715585}
+  - {fileID: 5855572932592559192}
+  slotModels:
+  - {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
+  - {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
+  - {fileID: 919132149155446097, guid: c14eba865c03ab94586ff4d628d170a7, type: 3}
+  - {fileID: 919132149155446097, guid: f5c6f26f94601e74cbed85d9cc6df329, type: 3}
+  uniformModel: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
+  animatorController: {fileID: 9100000, guid: 9a17c6460893eb140b880b8b4ffe9791, type: 2}
+  modelScale: 0.8
+  slotRingMaterial: {fileID: 2100000, guid: 11121ac024772834bb76e14764a075e9, type: 2}
 --- !u!1 &1925222528960216030
 GameObject:
   m_ObjectHideFlags: 0

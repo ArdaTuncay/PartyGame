@@ -1,0 +1,188 @@
+using Kaos.Network.Grab;
+using Kaos.Player;
+using Kaos.Player.Grab;
+using Kaos.Settings;
+using UnityEngine;
+
+namespace Kaos.Network
+{
+    /// <summary>
+    /// Karakterin görünen modeli ve animasyonu (F11.5). Oynanış kapsülü (KCC) aynen kalır; bu bileşen yalnızca görüntüyü değiştirir:
+    /// koltuğa göre bir model seçer (oyuncu 1 şövalye, 2 büyücü...), ayak altına oyuncu renginde bir halka koyar ve Animator'ı
+    /// hareket ve tut-fırlat durumuna göre sürer (koşma, zıplama, tutulma, fırlatılma, sersemleme, fırlatma).
+    /// Mini oyun ortak bir görünüm isterse (Kalabalık) herkes aynı model ve malzemeyle görünür, halka gizlenir.
+    /// Model yoksa (alan bağlanmamışsa) eski kapsül görünür; böylece görsel eksikliği oyunu bozmaz.
+    /// </summary>
+    public sealed class CharacterModelView : MonoBehaviour
+    {
+        [Tooltip("Modelin konacağı nesne (CharacterVisual'ın olduğu 'Visual'): esneme ve eğilme modele de uygulanır.")]
+        [SerializeField] private Transform modelParent;
+
+        [Tooltip("Model gelince gizlenecek eski kapsül gövde (ve yön işareti).")]
+        [SerializeField] private Renderer[] placeholderRenderers;
+
+        [Tooltip("Koltuk sırasıyla modeller (0 = oyuncu 1). Koltuk sayısından azsa başa sarar.")]
+        [SerializeField] private GameObject[] slotModels;
+
+        [Tooltip("Ortak görünüm isteyen mini oyunlarda (Kalabalık) herkesin modeli.")]
+        [SerializeField] private GameObject uniformModel;
+
+        [SerializeField] private RuntimeAnimatorController animatorController;
+
+        [Tooltip("Modelin ölçeği: kapsül boyuna (yaklaşık 2 m) uysun.")]
+        [Min(0.1f)] [SerializeField] private float modelScale = 0.8f;
+
+        [Tooltip("Ayak altındaki oyuncu rengi halkasının malzemesi (ışıksız); her karakter kendi renginde kopyasını kullanır.")]
+        [SerializeField] private Material slotRingMaterial;
+
+        private static readonly int SpeedId = Animator.StringToHash("Speed");
+        private static readonly int StateId = Animator.StringToHash("State");
+        private static readonly int ThrowId = Animator.StringToHash("Throw");
+
+        private GameObject _model;
+        private Animator _animator;
+        private Transform _ring;
+        private Material _ringMaterial;
+        private int _shownSlot = int.MinValue;
+        private Material _shownUniform;
+        private bool _shownColorblind;
+        private ICharacterMotionSource _motion;
+        private PlayerGrab _grab;
+        private CharacterAction _lastAction;
+        private float _speed;
+
+        public bool HasModels => modelParent != null && slotModels != null && slotModels.Length > 0;
+
+        private void Awake()
+        {
+            _motion = GetComponent<ICharacterMotionSource>();
+            _grab = GetComponent<PlayerGrab>();
+        }
+
+        /// <summary>Koltuğa (ya da ortak görünüme) göre modeli gösterir. Aynı istek tekrar gelirse bir şey yapmaz.</summary>
+        public void Show(int slot, Material uniformLook)
+        {
+            bool colorblind = GameSettings.Current.colorblindColors;
+            if (!HasModels || (slot == _shownSlot && uniformLook == _shownUniform && colorblind == _shownColorblind && _model != null))
+            {
+                return;
+            }
+
+            _shownSlot = slot;
+            _shownUniform = uniformLook;
+            _shownColorblind = colorblind;
+
+            if (_model != null)
+            {
+                Destroy(_model);
+            }
+
+            GameObject source = uniformLook != null && uniformModel != null
+                ? uniformModel
+                : slotModels[((slot % slotModels.Length) + slotModels.Length) % slotModels.Length];
+            _model = Instantiate(source, modelParent, false);
+            _model.name = "Model";
+            _model.transform.localPosition = Vector3.zero;
+            _model.transform.localRotation = Quaternion.identity;
+            _model.transform.localScale = Vector3.one * modelScale;
+            foreach (Collider c in _model.GetComponentsInChildren<Collider>(true))
+            {
+                Destroy(c); // Görüntüdür; çarpışma kapsüldedir.
+            }
+
+            if (uniformLook != null)
+            {
+                foreach (Renderer r in _model.GetComponentsInChildren<Renderer>(true))
+                {
+                    var materials = new Material[r.sharedMaterials.Length];
+                    for (int i = 0; i < materials.Length; i++)
+                    {
+                        materials[i] = uniformLook;
+                    }
+
+                    r.sharedMaterials = materials;
+                }
+            }
+
+            _animator = _model.GetComponent<Animator>();
+            if (_animator == null)
+            {
+                _animator = _model.AddComponent<Animator>();
+            }
+
+            _animator.runtimeAnimatorController = animatorController;
+            _animator.applyRootMotion = false;
+            _animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+
+            if (placeholderRenderers != null)
+            {
+                foreach (Renderer r in placeholderRenderers)
+                {
+                    if (r != null)
+                    {
+                        r.enabled = false;
+                    }
+                }
+            }
+
+            UpdateRing(slot, uniformLook == null);
+        }
+
+        /// <summary>Ayak altında oyuncu renginde düz halka: kim kim, renkten de anlaşılsın (Kalabalık'ta gizli).</summary>
+        private void UpdateRing(int slot, bool visible)
+        {
+            if (slotRingMaterial == null)
+            {
+                return;
+            }
+
+            if (_ring == null)
+            {
+                GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+                ring.name = "SlotRing";
+                Destroy(ring.GetComponent<Collider>());
+                ring.transform.SetParent(transform, false);
+                ring.transform.localPosition = new Vector3(0f, 0.015f, 0f);
+                ring.transform.localScale = new Vector3(1.15f, 0.004f, 1.15f);
+                _ringMaterial = new Material(slotRingMaterial);
+                ring.GetComponent<Renderer>().sharedMaterial = _ringMaterial;
+                _ring = ring.transform;
+            }
+
+            Color color = PlayerPalette.ColorOf(slot);
+            color.a = 1f;
+            _ringMaterial.color = color;
+            _ring.gameObject.SetActive(visible);
+        }
+
+        private void LateUpdate()
+        {
+            if (_animator == null || _motion == null)
+            {
+                return;
+            }
+
+            CharacterAction action = _grab != null ? _grab.Action : CharacterAction.Normal;
+            CharacterAnimState state = CharacterAnimationRules.StateFor(action, _motion.IsGrounded);
+            float target = CharacterAnimationRules.SpeedParam(_motion.Velocity, _motion.MaxSpeed);
+            _speed = Mathf.MoveTowards(_speed, target, Time.deltaTime * 6f); // Ani hız değişimi titremesin.
+
+            _animator.SetInteger(StateId, (int)state);
+            _animator.SetFloat(SpeedId, _speed);
+            if (CharacterAnimationRules.IsThrowRelease(_lastAction, action))
+            {
+                _animator.SetTrigger(ThrowId);
+            }
+
+            _lastAction = action;
+        }
+
+        private void OnDestroy()
+        {
+            if (_ringMaterial != null)
+            {
+                Destroy(_ringMaterial);
+            }
+        }
+    }
+}

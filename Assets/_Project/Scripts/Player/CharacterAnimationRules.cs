@@ -1,0 +1,52 @@
+using Kaos.Player.Grab;
+using UnityEngine;
+
+namespace Kaos.Player
+{
+    /// <summary>Karakter modelinin animasyon durumu (Animator'daki "State" tamsayısı).</summary>
+    public enum CharacterAnimState
+    {
+        Locomotion = 0,
+        Airborne = 1,
+        Held = 2,
+        Thrown = 3,
+        Stunned = 4,
+    }
+
+    /// <summary>
+    /// Oynanış durumundan animasyon durumunu seçer (F11.5). Yalnızca görüntüdür: oynanışı etkilemez, her bilgisayar kendi karesinde hesaplar.
+    /// Unity bileşenlerine bağlı değildir (testli).
+    /// </summary>
+    public static class CharacterAnimationRules
+    {
+        /// <summary>Tutulan, uçan ve sersemleyen karakterin animasyonu oyuncunun hareketinden önce gelir.</summary>
+        public static CharacterAnimState StateFor(CharacterAction action, bool grounded)
+        {
+            switch (action)
+            {
+                case CharacterAction.Held: return CharacterAnimState.Held;
+                case CharacterAction.Thrown: return CharacterAnimState.Thrown;
+                case CharacterAction.Stunned: return CharacterAnimState.Stunned;
+                default: return grounded ? CharacterAnimState.Locomotion : CharacterAnimState.Airborne;
+            }
+        }
+
+        /// <summary>Koşu karışımının değeri (0 = durma, 1 = en yüksek hız): yalnızca yatay hız sayılır.</summary>
+        public static float SpeedParam(Vector3 velocity, float maxSpeed)
+        {
+            if (maxSpeed <= 0.0001f)
+            {
+                return 0f;
+            }
+
+            float horizontal = new Vector2(velocity.x, velocity.z).magnitude;
+            return Mathf.Clamp01(horizontal / maxSpeed);
+        }
+
+        /// <summary>Tutarken bıraktı mı (tutma → normal): fırlatma animasyonu oynatılır.</summary>
+        public static bool IsThrowRelease(CharacterAction previous, CharacterAction current)
+        {
+            return previous == CharacterAction.Holding && current == CharacterAction.Normal;
+        }
+    }
+}
