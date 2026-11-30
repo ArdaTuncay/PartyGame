@@ -2,8 +2,12 @@
 
 > Bu dosya tüm fazların listesi, sırası, bağımlılıkları ve "bitti" tanımlarıdır.
 > Her oturumda `OYUN_VIZYONU.md` ile birlikte okunur.
-> Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-24 (Faz 0 tamamlandı) · Durum: **Faz 0 ✅ tamamlandı, sırada Faz 1**
+> Hazırlanma tarihi: 2026-11-21 · Güncelleme: 2026-11-27 (Fusion kuruldu, oda kur/katıl çalışıyor) · Durum: **Faz 1'in ağ adımları sürüyor**
 > Kararlar: [docs/kararlar/2026-11-23_faz0_oncesi_kararlar.md](../kararlar/2026-11-23_faz0_oncesi_kararlar.md) · Bekleyen işler: [HATIRLATMALAR.md](HATIRLATMALAR.md)
+> **2026-11-28: Yayına kadar ana plan → [01_ANA_PLAN.md](01_ANA_PLAN.md)** (aşamalar A-H, kilometre taşları M1-M8, yeni fazlar F14-F23, yüzde hesabı). Bu dosyadaki tablo F00-F13 içindir.
+> **Nerede kaldık? Sırada ne var?** → [DEVAM_PLANI.md](DEVAM_PLANI.md) (2026-11-27'den beri tek kaynak; `GUNCEL_DURUM.md` donduruldu).
+> **Öncelik (2026-11-25 kararı):** önce oynanış mantığı; arayüz ve güzelleştirme oynanış oturduktan sonra → [docs/kararlar/2026-11-25_oncelik_oynanis.md](../kararlar/2026-11-25_oncelik_oynanis.md)
+> **2026-11-24'ten beri indirmesiz çalışılıyor:** ne yapıldı / ne bekliyor → [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md) (en güncel hâli en son faz dalında)
 
 ---
 
@@ -12,14 +16,14 @@
 | Faz | Plan dosyası | Dal | Etiket | Durum |
 |---|---|---|---|---|
 | 0 | [F00_KURULUM.md](F00_KURULUM.md) | `faz-00-kurulum` | `v0.0-faz00` | ✅ Tamamlandı (2026-11-24, PR #1) |
-| 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` | `v0.1-faz01` | ⬜ |
-| 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | ⬜ |
-| 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | ⬜ |
-| 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | ⬜ |
-| 5 | [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) | `faz-05-itis-ringi` | `v0.5-faz05` | ⬜ |
-| 6 | [F06_COKEN_ZEMIN.md](F06_COKEN_ZEMIN.md) | `faz-06-coken-zemin` | `v0.6-faz06` | ⬜ |
-| 7 | [F07_SICAK_BOMBA.md](F07_SICAK_BOMBA.md) | `faz-07-sicak-bomba` | `v0.7-faz07` | ⬜ |
-| 8 | [F08_BOTLAR.md](F08_BOTLAR.md) | `faz-08-botlar` | `v0.8-faz08` | ⬜ |
+| 1 | [F01_PHOTON_FUSION.md](F01_PHOTON_FUSION.md) | `faz-01-photon-fusion` → ağ adımları `faz-01b-fusion` | `v0.1-faz01` | 🔨 Fusion kurulu, oda kur/katıl çalışıyor (2 oyuncu); sırada ağ girdisi ve ağ karakteri |
+| 2 | [F02_KARAKTER_HISSI.md](F02_KARAKTER_HISSI.md) | `faz-02-karakter-hissi` | `v0.2-faz02` | 🔨 İndirmesiz ön adımlar (Fusion ve Cinemachine kurulu; ağ karakteri bekleniyor) |
+| 3 | [F03_TUT_FIRLAT.md](F03_TUT_FIRLAT.md) | `faz-03-tut-firlat` | `v0.3-faz03` | 🔨 İndirmesiz ön adımlar (Fusion kurulu; ağ karakteri bekleniyor) |
+| 4 | [F04_MINI_OYUN_CERCEVESI.md](F04_MINI_OYUN_CERCEVESI.md) | `faz-04-mini-oyun-cercevesi` | `v0.4-faz04` | 🔨 İndirmesiz ön adımlar bitti (Fusion kurulu; ağ karakteri bekleniyor) |
+| 5 | [F05_ITIS_RINGI.md](F05_ITIS_RINGI.md) | `faz-05-itis-ringi` | `v0.5-faz05` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion kurulu; ağ karakteri bekleniyor) |
+| 6 | [F06_COKEN_ZEMIN.md](F06_COKEN_ZEMIN.md) | `faz-06-coken-zemin` | `v0.6-faz06` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion kurulu; ağ karakteri bekleniyor) |
+| 7 | [F07_SICAK_BOMBA.md](F07_SICAK_BOMBA.md) | `faz-07-sicak-bomba` | `v0.7-faz07` | 🔨 Oynanış mantığı + Kolay bot + önizleme bitti (Fusion kurulu; ağ karakteri bekleniyor) |
+| 8 | [F08_BOTLAR.md](F08_BOTLAR.md) | `faz-08-botlar` | `v0.8-faz08` | 🔨 Zorluk seviyeleri, otomatik bot maçları, lobide bot doldurma bitti (NavMesh pişirme ve ağ bağlantısı kaldı) |
 | 9 | [F09_ARAYUZ.md](F09_ARAYUZ.md) | `faz-09-arayuz` | `v0.9-faz09` | ⬜ |
 | 10 | [F10_YERELLESTIRME_AYARLAR.md](F10_YERELLESTIRME_AYARLAR.md) | `faz-10-yerellestirme` | `v0.10-faz10` | ⬜ |
 | 11 | [F11_GORSEL_SES_CILA.md](F11_GORSEL_SES_CILA.md) | `faz-11-cila` | `v0.11-faz11` | ⬜ |

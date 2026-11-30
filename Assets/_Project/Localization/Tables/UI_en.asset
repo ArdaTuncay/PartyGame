@@ -22,6 +22,544 @@ MonoBehaviour:
     m_Localized: Play
     m_Metadata:
       m_Items: []
+  - m_Id: 34779863965696
+    m_Localized: Developer Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Localized: Host Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Localized: Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Localized: 6-digit code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Localized: Room code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Localized: Host a room or join with a code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Localized: Connecting...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Localized: Networking is not set up yet (waiting for Photon Fusion).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Localized: The host left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Localized: The code must be 6 digits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Localized: No room found with this code. Check the code and that you both have
+      the same game version.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Localized: The room is full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Localized: Could not connect to the server. Check your internet connection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103100
+    m_Localized: Empty Arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Localized: 'Test minigame: after 5 seconds the ranking is picked at random.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103110
+    m_Localized: Round {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103111
+    m_Localized: Final duel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103112
+    m_Localized: Playing...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103113
+    m_Localized: Round Results
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103114
+    m_Localized: Scoreboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103115
+    m_Localized: Final Duel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103116
+    m_Localized: Match Over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103117
+    m_Localized: Player {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103118
+    m_Localized: +{0} pts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103119
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103120
+    m_Localized: Play Again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103121
+    m_Localized: Back to Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103130
+    m_Localized: Lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103131
+    m_Localized: Rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103132
+    m_Localized: '{0}: Ready'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103133
+    m_Localized: '{0}: Waiting'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103134
+    m_Localized: '{0} (host)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103135
+    m_Localized: I'm Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103136
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103137
+    m_Localized: The match starts when everyone is ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103140
+    m_Localized: Push Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Localized: Knock your rivals off the platform and be the last one standing!
+      The platform shrinks from the edges, and when time runs out the center crumbles
+      too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+      release to throw. If you get grabbed, mash buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103150
+    m_Localized: Crumbling Floor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Localized: Tiles shake when you step on them and crumble a second later. Fall
+      from the top floor and you land on the lower one; fall from the bottom and
+      you're out. Throw rivals onto shaking tiles; last one standing wins!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+      release to throw. If you get grabbed, mash buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103160
+    m_Localized: Hot Bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Localized: 'Don''t be holding the bomb when it goes off! Throw it at a rival
+      with the Grab button; bumping into someone does not pass it. Whoever a flying
+      bomb hits catches it. A bomb on the ground can only be picked up by the last
+      thrower: if you do not go and get it, it explodes on you. Whoever holds it
+      when it explodes is out; last one standing wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. With the bomb, E / X
+      throws it (press, release); without it, E / X grabs a rival.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468256964608
+    m_Localized: Bot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Localized: Fill with bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Localized: Remove bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Localized: 'Bot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Localized: Medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Localized: Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1420365514399744
+    m_Localized: You're in the room. Others can join with this code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1701139698409472
+    m_Localized: Start Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729745208205312
+    m_Localized: "Eliminated \u2014 place {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1751564111831040
+    m_Localized: A match is in progress in this room. Try again when it ends.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870603513856
+    m_Localized: KAOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Localized: Create Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Localized: Join Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Localized: Play with Bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Localized: Room Code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178030985216
+    m_Localized: 'Room code: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Localized: Copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Localized: Copied!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2124261836709888
+    m_Localized: Go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441884672000
+    m_Localized: 'Watching: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Localized: Overview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Localized: "Left/Right: switch player \xB7 Up: overview"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Localized: The game keeps running online!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Localized: Leave Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Localized: Leave the room?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Localized: 'You are the host: if you leave, the room closes for everyone.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Localized: If you leave, you quit the match and a bot takes your place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Localized: Yes, leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Localized: Something went wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Localized: Connection lost. Returned to the main menu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Localized: 'Language: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Localized: "T\xFCrk\xE7e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Localized: 'Master volume: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Localized: 'Music: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Localized: 'Sound effects: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Localized: 'Display: Fullscreen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Localized: 'Display: Windowed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Localized: 'V-Sync: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Localized: 'V-Sync: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Localized: 'Quality: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Localized: 'Resolution: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Localized: Keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Localized: 'Move: up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Localized: 'Move: down'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Localized: 'Move: left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Localized: 'Move: right'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Localized: Grab / Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Localized: 'Press a key... (Esc: cancel)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Localized: Reset to defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814891626496
+    m_Localized: Select language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375232
+    m_Localized: '{0} (selected)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375233
+    m_Localized: Are you sure?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375234
+    m_Localized: The language will be changed to {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375235
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375236
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823097225216
+    m_Localized: Echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Localized: 'The past keeps chasing you! Every 8 seconds, your recent walks
+      replay as ghosts. Touch a ghost and you are flung the way it moves; your own
+      ghost can knock you off too. Fall off the platform and you are out; last one
+      standing wins. Tip: throw a rival into a ghost''s path!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Localized: Crowd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Localized: 'Everyone looks the same! Find the real players in the crowd: grabbing
+      a real player earns +2 points, grabbing a crowd member costs -1 point and stuns
+      you. You can spot your own character by the arrow above it. When time is up,
+      the highest score wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab whoever is close:
+      E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Localized: Secret Hunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Localized: Every player has a secret target, and only you can see yours. If
+      your target falls off the platform, no matter who pushed them, you earn +3
+      points. You never know who is hunting you! When time is up, the highest score
+      wins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Localized: "Your target: {0} \xB7 Your score: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Localized: "No target \xB7 Your score: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Localized: 'Your score: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

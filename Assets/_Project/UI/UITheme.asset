@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc370eafa3d6f6b49a3ad937e53841a7, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UITheme
+  panelColor: {r: 0.08, g: 0.09, b: 0.13, a: 0.92}
+  buttonNormal: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+  buttonHighlighted: {r: 1, g: 0.83, b: 0.35, a: 1}
+  buttonPressed: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+  buttonDisabled: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+  textColor: {r: 1, g: 1, b: 1, a: 1}
+  titleSize: 56
+  bodySize: 32
+  buttonTextSize: 34
+  font: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}

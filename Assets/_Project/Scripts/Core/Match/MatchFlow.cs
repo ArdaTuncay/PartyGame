@@ -1,0 +1,280 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Kaos.Match
+{
+    /// <summary>Maçın hangi ekranda/aşamada olduğu (vizyon Bölüm 3).</summary>
+    public enum MatchState
+    {
+        Lobby,
+        Intro,
+        Countdown,
+        Playing,
+        RoundResult,
+        Scoreboard,
+        Tiebreaker,
+        Final,
+    }
+
+    /// <summary>
+    /// Maç akışı durum makinesi (F04 Adım 5'in mantığı):
+    /// Lobi → Tanıtım → 3-2-1 → Oyun → Tur Sonucu → Skor → (sonraki tur ya da) →
+    /// birinciler berabereyse Final Düellosu (duyuru → Tanıtım → 3-2-1 → Oyun → Tur Sonucu) → Final.
+    /// Unity'ye ve ağa bağlı değildir. Ağda yalnızca host işletir; MatchManager (Fusion) durumu, turu ve
+    /// kalan süreyi [Networked] alanlara yazar, istemciler ekranlarını buna göre değiştirir.
+    /// Düello turu genel puana eklenmez; yalnızca birinciyi belirler.
+    /// </summary>
+    public sealed class MatchFlow
+    {
+        private readonly MatchFlowSettings _settings;
+        private readonly MinigameSelector _selector;
+
+        private List<int> _participants = new List<int>();
+        private IReadOnlyList<PlayerPlacement> _lastRoundResult = Array.Empty<PlayerPlacement>();
+
+        public MatchFlow(MatchFlowSettings settings, int minigameCount, int seed)
+        {
+            _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
+            _selector = new MinigameSelector(minigameCount, seed);
+        }
+
+        /// <summary>Durum değişince (eski, yeni) ile çağrılır.</summary>
+        public event Action<MatchState, MatchState> StateChanged;
+
+        public MatchState State { get; private set; } = MatchState.Lobby;
+
+        /// <summary>Bu durumun bitmesine kalan süre (sn). Süresiz durumlarda (Lobi, Oyun, Final) 0.</summary>
+        public float StateTimeRemaining { get; private set; }
+
+        /// <summary>Oynanan normal turun numarası (0'dan başlar). Düelloda son turda kalır.</summary>
+        public int RoundIndex { get; private set; } = -1;
+
+        public int RoundCount { get; private set; }
+
+        /// <summary>Şu anki tur final düellosu mu?</summary>
+        public bool IsTiebreakerRound { get; private set; }
+
+        /// <summary>Şu anki turun mini oyunu (tanım listesindeki sıra numarası).</summary>
+        public int CurrentMinigame { get; private set; } = -1;
+
+        /// <summary>Bu turda oynayanlar: normal turda herkes, düelloda yalnızca berabere kalan birinciler.</summary>
+        public IReadOnlyList<int> Participants => _participants;
+
+        public IReadOnlyList<PlayerPlacement> LastRoundResult => _lastRoundResult;
+
+        public MatchScoreboard Scoreboard { get; private set; }
+
+        /// <summary>Düelloyu kazanan; düello olmadıysa ya da henüz bitmediyse -1.</summary>
+        public int TiebreakerWinner { get; private set; } = -1;
+
+        /// <summary>Lobiden maçı başlatır. Oyuncu kimlikleri insanlar ve botlar birlikte, 2-4 kişi.</summary>
+        public void StartMatch(IEnumerable<int> players, int roundCount)
+        {
+            if (State != MatchState.Lobby)
+            {
+                throw new InvalidOperationException($"Maç yalnızca lobiden başlar (şu an: {State}).");
+            }
+
+            if (!MatchFlowSettings.IsAllowedRoundCount(roundCount))
+            {
+                throw new ArgumentOutOfRangeException(nameof(roundCount), roundCount, "Tur sayısı 5, 10 ya da 15 olmalı.");
+            }
+
+            var list = (players ?? throw new ArgumentNullException(nameof(players))).ToList();
+            if (list.Count < MatchFlowSettings.MinPlayers || list.Count > MatchFlowSettings.MaxPlayers)
+            {
+                throw new ArgumentException($"Maç 2-4 oyuncuyla oynanır ({list.Count} verildi).", nameof(players));
+            }
+
+            Scoreboard = new MatchScoreboard(list); // Aynı kimlik iki kez verilirse burada hata verir.
+            RoundCount = roundCount;
+            RoundIndex = -1;
+            TiebreakerWinner = -1;
+            IsTiebreakerRound = false;
+            _lastRoundResult = Array.Empty<PlayerPlacement>();
+            BeginRound(isTiebreaker: false, list);
+        }
+
+        /// <summary>Zamanı ilerletir (ağda: her tick'te host, tick süresiyle çağırır).</summary>
+        public void Update(float deltaTime)
+        {
+            if (deltaTime < 0f)
+            {
+                throw new ArgumentOutOfRangeException(nameof(deltaTime));
+            }
+
+            // Uzun bir adımda birden fazla süreli durum bitebilir; artan süre bir sonrakine aktarılır.
+            float remaining = deltaTime;
+            while (IsTimed(State))
+            {
+                if (remaining < StateTimeRemaining)
+                {
+                    StateTimeRemaining -= remaining;
+                    return;
+                }
+
+                remaining -= StateTimeRemaining;
+                OnTimerFinished();
+            }
+        }
+
+        /// <summary>Mini oyun bitince sıralamasını bildirir. Yalnızca Oyun durumunda ve bu turun oyuncularıyla kabul edilir.</summary>
+        public void ReportRoundResult(IEnumerable<PlayerPlacement> placements)
+        {
+            if (State != MatchState.Playing)
+            {
+                throw new InvalidOperationException($"Sonuç yalnızca oyun sırasında bildirilir (şu an: {State}).");
+            }
+
+            var result = (placements ?? throw new ArgumentNullException(nameof(placements))).ToList();
+            var reported = result.Select(p => p.PlayerId).OrderBy(id => id).ToList();
+            if (!reported.SequenceEqual(_participants.OrderBy(id => id)))
+            {
+                throw new ArgumentException("Sonuçtaki oyuncular bu turun oyuncularıyla aynı olmalı (her biri bir kez).");
+            }
+
+            _lastRoundResult = result;
+            if (!IsTiebreakerRound)
+            {
+                Scoreboard.AddRound(result);
+            }
+
+            Enter(MatchState.RoundResult, _settings.RoundResultSeconds);
+        }
+
+        /// <summary>Final ekranından lobiye döner ("Lobiye Dön" / "Tekrar Oyna").</summary>
+        public void ReturnToLobby()
+        {
+            if (State != MatchState.Final)
+            {
+                throw new InvalidOperationException($"Lobiye yalnızca final ekranından dönülür (şu an: {State}).");
+            }
+
+            Enter(MatchState.Lobby, 0f);
+        }
+
+        /// <summary>
+        /// Maç sonu genel sıralama. Düello yapıldıysa kazanan tek başına 1. olur; berabere kalan diğer birinciler
+        /// birlikte 2. sırayı paylaşır; geri kalanların sırası puana göredir.
+        /// </summary>
+        public IReadOnlyList<MatchStanding> FinalStandings()
+        {
+            if (Scoreboard == null)
+            {
+                return Array.Empty<MatchStanding>();
+            }
+
+            List<IEnumerable<int>> groups = Scoreboard.GroupsBestFirst().ToList();
+            if (TiebreakerWinner >= 0)
+            {
+                var others = groups[0].Where(id => id != TiebreakerWinner).ToList();
+                groups[0] = new[] { TiebreakerWinner };
+                groups.Insert(1, others);
+            }
+
+            return RankingCalculator.FromGroups(groups)
+                .Select(p => new MatchStanding(p.PlayerId, p.Place, Scoreboard.PointsOf(p.PlayerId)))
+                .ToList();
+        }
+
+        private static bool IsTimed(MatchState state)
+        {
+            return state == MatchState.Intro || state == MatchState.Countdown || state == MatchState.RoundResult
+                   || state == MatchState.Scoreboard || state == MatchState.Tiebreaker;
+        }
+
+        private void OnTimerFinished()
+        {
+            switch (State)
+            {
+                case MatchState.Intro:
+                    Enter(MatchState.Countdown, _settings.CountdownSeconds);
+                    break;
+                case MatchState.Countdown:
+                    Enter(MatchState.Playing, 0f);
+                    break;
+                case MatchState.RoundResult:
+                    if (IsTiebreakerRound)
+                    {
+                        FinishTiebreakerRound();
+                    }
+                    else
+                    {
+                        Enter(MatchState.Scoreboard, _settings.ScoreboardSeconds);
+                    }
+
+                    break;
+                case MatchState.Scoreboard:
+                    AfterScoreboard();
+                    break;
+                case MatchState.Tiebreaker:
+                    BeginRound(isTiebreaker: true, _participants);
+                    break;
+                default:
+                    throw new InvalidOperationException($"{State} süreli bir durum değil.");
+            }
+        }
+
+        private void AfterScoreboard()
+        {
+            if (RoundIndex + 1 < RoundCount)
+            {
+                BeginRound(isTiebreaker: false, Scoreboard.Players);
+                return;
+            }
+
+            IReadOnlyList<int> leaders = Scoreboard.Leaders();
+            if (leaders.Count > 1)
+            {
+                StartTiebreaker(leaders);
+            }
+            else
+            {
+                Enter(MatchState.Final, 0f);
+            }
+        }
+
+        private void FinishTiebreakerRound()
+        {
+            // Düelloda yine birden fazla kişi birinci olduysa (ör. aynı anda düştüler) yalnızca onlarla tekrar edilir.
+            var winners = _lastRoundResult.Where(p => p.Place == 1).Select(p => p.PlayerId).ToList();
+            if (winners.Count > 1)
+            {
+                StartTiebreaker(winners);
+                return;
+            }
+
+            TiebreakerWinner = winners[0];
+            Enter(MatchState.Final, 0f);
+        }
+
+        private void StartTiebreaker(IEnumerable<int> tiedPlayers)
+        {
+            _participants = tiedPlayers.ToList();
+            IsTiebreakerRound = true;
+            Enter(MatchState.Tiebreaker, _settings.TiebreakerAnnounceSeconds);
+        }
+
+        private void BeginRound(bool isTiebreaker, IEnumerable<int> participants)
+        {
+            _participants = participants.ToList();
+            IsTiebreakerRound = isTiebreaker;
+            if (!isTiebreaker)
+            {
+                RoundIndex++;
+            }
+
+            CurrentMinigame = _selector.Next();
+            Enter(MatchState.Intro, _settings.IntroSeconds);
+        }
+
+        private void Enter(MatchState next, float duration)
+        {
+            MatchState previous = State;
+            State = next;
+            StateTimeRemaining = duration;
+            StateChanged?.Invoke(previous, next);
+        }
+    }
+}

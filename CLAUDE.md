@@ -1,10 +1,20 @@
 # CLAUDE.md — KAOS projesi çalışma talimatı
 
-## Her oturumun başında
-1. `OYUN_VIZYONU.md` dosyasını oku (ana vizyon; kararlar kesindir).
-2. `docs/plan/00_YOL_HARITASI.md` dosyasını oku; hangi fazda olduğumuzu ve sıradaki adımı bul.
-3. Aktif fazın plan dosyasını (`docs/plan/FNN_*.md`) ve `docs/kararlar/` altındaki kayıtları oku.
-4. `docs/plan/HATIRLATMALAR.md` listesine göz at.
+## Keşif kuralları (token tasarrufu, karar 2026-11-26)
+- Kod yapısı, sembol, çağrı zinciri ve "bunu değiştirirsem ne etkilenir" soruları için ÖNCE kod grafiği MCP araçlarını
+  (CodeGraph, `codegraph_explore`) kullan; grep/glob/Read yalnızca grafik yetmezse. (CodeGraph henüz kurulu değil; kurulunca geçerli.)
+- Tanım ve referans bulmak için LSP aracını kullan (csharp-lsp kurulduysa).
+- Dosyaları baştan sona okuma; ihtiyaç olan sembolü/satır aralığını oku. Büyük keşif gerekiyorsa Explore subagent'ı kullan.
+- Plan ve vizyon dosyaları (`OYUN_VIZYONU.md`, `docs/plan/`, `docs/kararlar/`) her oturumda okunmaz; yalnızca o işin
+  ilgili bölümü gerektiğinde (grep ile başlık bulup o aralığı) okunur.
+
+## Durum takibi (MD yerine git)
+- Yeni oturumda "neredeydik" için `git log --oneline -15`, `git status` ve `git diff --stat` yeterli; projeyi yeniden tarama.
+- Sıradaki adımlar ve fazların durumu `docs/plan/DEVAM_PLANI.md`'dedir: oturum başında okunur, her iş biriminden sonra güncellenir.
+- `GUNCEL_DURUM.md` ve `docs/plan/INDIRMESIZ_CALISMA.md` donduruldu: her oturumda okunmaz/güncellenmez, yalnızca bir faz
+  bitince kısa bir not düşülür. Yarım kalan iş commit mesajında `WIP: ...` notuyla belirtilir.
+- Her anlamlı iş biriminin sonunda açıklayıcı commit mesajı öner (ne yapıldı + yarım kalan); **commit/push öncesi proje sahibine sor.**
+- Oturum sonunda proje sahibine kısa rapor: yapılan, kalan, onun yapması gereken.
 
 ## Proje sahibiyle iletişim
 - Proje sahibinin Unity ve C# deneyimi çok az. **Her şey Türkçe ve adım adım** anlatılır.
@@ -28,9 +38,9 @@ Onaylanan değişiklikler `docs/kararlar/` altına tarihli bir kayıt olarak yaz
 ## Git ve commit kuralları (vizyon Bölüm 12.1)
 - `main` her zaman çalışan sürümdür; çalışmayan kod `main`'e girmez.
 - Her faz için dal: `faz-NN-kisa-ad` (ör. `faz-01-photon-fusion`). Faz bitip test edilince `main`'e birleştirilir ve etiket atılır (ör. `v0.1-faz01`).
-- Her küçük, çalışan ve test edilmiş adım commitlenir.
+- Her küçük, çalışan ve test edilmiş adım commitlenir (proje sahibine sorduktan sonra).
 - Commit mesajları Türkçe ve önekli: `kurulum:`, `özellik:`, `düzeltme:`, `plan:`, `görsel:`, `ses:`.
-- Her oturum sonunda push yapılır.
+- Push, proje sahibinin onayıyla yapılır.
 - `Library/`, `Temp/`, `Logs/`, `UserSettings/`, `Build/` ve gizli anahtarlar (Photon App ID vb.) asla commitlenmez.
 
 ## Unity skill'leri

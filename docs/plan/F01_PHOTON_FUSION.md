@@ -1,7 +1,7 @@
 # Faz 1 — Photon Fusion 2: Oda Kur / Katıl, Ağda Kapsül Hareketi
 
 > **Dal:** `faz-01-photon-fusion` · **Etiket:** `v0.1-faz01` · **Tahmini süre:** 3-5 oturum
-> **Bağımlılık:** Faz 0 · **Durum:** ⬜
+> **Bağımlılık:** Faz 0 · **Durum:** 🔨 İndirmesiz ön adımlar (2026-11-24) · İlerleme: [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md)
 >
 > 🔁 **Öneri A onaylandı (2026-11-23).** Bu plan eski Faz 2'dir; artık **Faz 1**. Ayrıntılı yeniden
 > düzenleme Faz 1'in başında, Fusion sürümü doğrulanınca yapılacak. Şimdiden bilinen değişiklikler:
@@ -60,6 +60,30 @@ bu kodla katılması ve 2-4 karakterin her ekranda akıcı ve aynı hareket etme
 - **SDK'yı indirmek:** https://doc.photonengine.com/fusion/current/getting-started/sdk-download → en yeni
   **Stable** sürüm (.unitypackage). Dosyayı `Downloads` klasöründe bırak, yolunu söyle.
 - 2-4 pencerede oynayıp gecikme/titreme olup olmadığını değerlendirmek.
+
+## 6.0 İndirmesiz ön adımlar (2026-11-24 eklendi)
+
+> Fusion SDK şimdilik indirilemediği için önce ağdan bağımsız parçalar yapılır; hepsi Faz 0'da kurulu paketlerle
+> çalışır. **Ağa bağlı karakter gövdesi (`FixedUpdateNetwork`) bilerek yazılmaz**, çünkü vizyon (Bölüm 12)
+> "önce tek oyunculu yazıp sonra ağ ekleme"yi yasaklıyor. Yazılan hesaplar saf C#'tır ve Fusion gelince aynen kullanılır.
+
+| Ön adım | Ne yapılır | Test | Commit |
+|---|---|---|---|
+| Ö1 Kod derlemeleri | `Scripts/Kaos.Runtime.asmdef`, `Scripts/Tests/EditMode` ve `Scripts/Tests/PlayMode` test derlemeleri | Console temiz; Test Runner'da derlemeler görünür | `kurulum: kod derlemeleri ve test klasörleri eklendi` |
+| Ö2 Girdi eylemleri | `ScriptableObjects/Input/KaosControls.inputactions`: `Gameplay` (Move, Jump, Grab) + `UI` haritası; şablonun genel (project-wide) girdi dosyası kaldırılır | EditMode testi: eylemler ve klavye/gamepad bağları var | `özellik: oyuncu girdi eylemleri (Move, Jump, Grab) tanımlandı` |
+| Ö3 Girdi okuyucu | `InputFrame` (tek adımlık girdi), `InputFrameBuilder` (kameraya göre yön), `PlayerInputReader` (oyuncu başına `PlayerInput`) | EditMode: yön çevirme; PlayMode: sanal klavyede W → ileri | `özellik: oyuncu başına girdi okuyucu eklendi` |
+| Ö4 Hareket | `CharacterMovementSettings` + `ScriptableObjects/Player/DefaultMovement.asset`, saf C# `CharacterMotor` | EditMode: hızlanma, yavaşlama, havada kontrol, dönüş | `özellik: karakter hareket hesabı ve ayarları eklendi` |
+| Ö5 Oda kodu | `RoomCode`: 6 haneli kod üretir, yazılan kodu doğrular | EditMode | `özellik: 6 haneli oda kodu üretici eklendi` |
+| Ö6 Katmanlar | `Ground`, `Player`, `Grabbable`; Sandbox zemini `Ground` katmanında | `Edit > Project Settings > Tags and Layers` | `kurulum: oyun katmanları eklendi` |
+| Ö7 Menü metinleri | `UI` tablosuna `devlobby.*` anahtarları (TR/EN) | `Window > Asset Management > Localization Tables` | `özellik: geliştirici menüsü metinleri eklendi` |
+| Ö8 Geliştirici menüsü | `Scenes/DevLobby.unity` + `DevLobbyMenu` (ağsız; "Oda Kur"/"Katıl" olay yayınlar, dinleyen yoksa "ağ henüz yok" der) | Play: düğmeler görünür, hatalı kodda uyarı çıkar | `özellik: geliştirici menüsü ekranı eklendi (ağ bağlantısız)` |
+
+**Plandan bilinçli sapmalar (gerekçeli):**
+1. Girdi dosyası eski plandaki `Settings/Input` yerine **`ScriptableObjects/Input`** altında: vizyonun klasör listesinde
+   `Settings` yok; `.inputactions` dosyası zaten bir ScriptableObject.
+2. **"Generate C# Class" kullanılmıyor:** oluşturulan sınıf tek, ortak bir girdi kopyası kullanmaya iter. `PlayerInput`
+   bileşeni ise her oyuncuya kendi kopyasını verir (CLAUDE.md: girdi oyuncu başına; ileride aynı ekranda yerel oyun).
+3. **Multiplayer Play Mode sanal oyuncuları (Adım 4) Fusion gelince açılır:** paket kurulu ama şimdilik test edecek ağ yok.
 
 ## 6. Adımlar
 
@@ -149,7 +173,9 @@ PR, `v0.1-faz01`, yol haritası güncellemesi.
 | MPPM penceresi bağlanamıyor | Aynı Tag/kimlik | Her sanal oyuncuya farklı Tag |
 | Asset Serialization uyarısı | Force Text değil | Faz 0 Adım 8 |
 | `PhotonAppSettings.asset` git'te görünüyor | Yol farklı | `.gitignore` kuralını düzelt, `git rm --cached` |
+| MPPM sanal oyuncusunda "Failed to load NetworkProjectConfigAsset", konsolda "Asset Database is set to Read Only, but it has found out-of-date assets" (2026-11-27'de yaşandı) | Fusion'ın içe aktarıcı anahtarları (ScriptOrder, Prefabs, Addressables) oturum başında yalnızca bir kez kaydediliyor; Fusion'ın kurulduğu oturumda bu kayıt `Temp/FusionMppm` klasörü oluşmadan yapılmış, sanal oyuncu anahtarları alamamış | Ana editörde `FusionCustomDependencyEager` alanlarının `Refresh(true)` ile yeniden kaydı (ya da Unity'yi yeniden başlatmak), sonra sanal oyuncuyu kapat-aç. `Temp/FusionMppm` içinde 5 `Dependency_*.json` olmalı. Sanal oyuncudaki `Packages/manifest.json` bulunamadı hatası zararsız (Fusion kurulum yardımcısı) |
 | Pencere arka plandayken oyun duruyor | Run In Background kapalı | Faz 0 Adım 8 |
+| MCP ile PlayMode testinden sonra `ProjectSettings/EditorSettings.asset`'te `m_EnterPlayModeOptions` değişmiş | MCP test aracı testleri hızlandırmak için Domain Reload'u geçici kapatıyor; editörde geri alıyor ama diske yazmıyor | Test sonrası `AssetDatabase.SaveAssets()`; dosyada `m_EnterPlayModeOptions: 0` olmalı (= Play'de kod ve sahne sıfırlanır). Unity 6.3'te önce `enterPlayModeOptions = None`, sonra `enterPlayModeOptionsEnabled = false` yazılır; ters sıra özelliği açar. Doğrulama: Play'e basınca `mcpforunity://editor/state` içindeki `last_domain_reload_after_unix_ms` değişmeli |
 
 ## 8. "Bitti" tanımı
 - [ ] Kodla oda kur/katıl çalışıyor (MPPM ile 4 oyuncu, ve en az bir kez gerçek internetten 2 bilgisayar).

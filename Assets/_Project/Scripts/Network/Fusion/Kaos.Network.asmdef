@@ -1,0 +1,22 @@
+{
+    "name": "Kaos.Network",
+    "rootNamespace": "Kaos.Network",
+    "references": [
+        "Kaos.Runtime",
+        "Fusion.Unity",
+        "Photon.Realtime",
+        "Fusion.Addons.Physics",
+        "Unity.Cinemachine",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

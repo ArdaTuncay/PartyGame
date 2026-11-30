@@ -22,6 +22,553 @@ MonoBehaviour:
     m_Localized: Oyna
     m_Metadata:
       m_Items: []
+  - m_Id: 34779863965696
+    m_Localized: "Geli\u015Ftirici Men\xFCs\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Localized: Oda Kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Localized: "Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Localized: "Ayr\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Localized: 6 haneli kod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Localized: Oda kodu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Localized: "Bir oda kur ya da kodla kat\u0131l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Localized: "Ba\u011Flan\u0131yor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Localized: "A\u011F ba\u011Flant\u0131s\u0131 hen\xFCz kurulmad\u0131 (Photon
+      Fusion bekleniyor)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Localized: "Host ayr\u0131ld\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Localized: "Kod 6 haneli olmal\u0131."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Localized: "Bu kodla bir oda bulunamad\u0131. Kodu ve iki taraf\u0131n da ayn\u0131
+      oyun s\xFCr\xFCm\xFCn\xFC kulland\u0131\u011F\u0131n\u0131 kontrol et."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Localized: Oda dolu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Localized: "Sunucuya ba\u011Flan\u0131lamad\u0131. \u0130nternet ba\u011Flant\u0131n\u0131
+      kontrol et."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103100
+    m_Localized: "Bo\u015F Arena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Localized: "Deneme mini oyunu: 5 saniye sonra s\u0131ralama rastgele belirlenir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103110
+    m_Localized: Tur {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103111
+    m_Localized: "Final d\xFCellosu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103112
+    m_Localized: "Oyun s\xFCr\xFCyor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103113
+    m_Localized: Tur Sonucu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103114
+    m_Localized: Skor Tablosu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103115
+    m_Localized: "Final D\xFCellosu!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103116
+    m_Localized: "Ma\xE7 Sonu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103117
+    m_Localized: Oyuncu {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103118
+    m_Localized: +{0} puan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103119
+    m_Localized: '{0} puan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103120
+    m_Localized: Tekrar Oyna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103121
+    m_Localized: "Lobiye D\xF6n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103130
+    m_Localized: Lobi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103131
+    m_Localized: "Tur say\u0131s\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103132
+    m_Localized: "{0}: Haz\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103133
+    m_Localized: '{0}: Bekliyor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103134
+    m_Localized: '{0} (oda sahibi)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103135
+    m_Localized: "Haz\u0131r\u0131m"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103136
+    m_Localized: "Vazge\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103137
+    m_Localized: "Herkes haz\u0131r olunca ma\xE7 ba\u015Flar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103140
+    m_Localized: "\u0130ti\u015F Ringi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Localized: "Rakiplerini platformdan d\xFC\u015F\xFCr, son ayakta kalan sen
+      ol! Platform zamanla kenarlardan k\xFC\xE7\xFCl\xFCr; s\xFCre dolunca ortadaki
+      daire de \xE7\xF6ker."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
+      h\u0131zl\u0131 bas, kurtul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103150
+    m_Localized: "\xC7\xF6ken Zemin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Localized: "Bast\u0131\u011F\u0131n karo titrer ve bir saniye sonra \xE7\xF6ker.
+      \xDCst kattan d\xFC\u015Fen alt kata iner, en alttan d\xFC\u015Fen elenir.
+      Rakibini titreyen karoya f\u0131rlat; son ayakta kalan kazan\u0131r!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
+      h\u0131zl\u0131 bas, kurtul."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103160
+    m_Localized: "S\u0131cak Bomba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Localized: "Bomba patlad\u0131\u011F\u0131nda elinde olmas\u0131n! Bombay\u0131
+      Tut tu\u015Fuyla bir rakibine f\u0131rlat; de\u011Fmek bombay\u0131 vermez.
+      Havadaki bombay\u0131 de\u011Fdi\u011Fi ki\u015Fi yakalar. Yere d\xFC\u015Fen
+      bombay\u0131 yaln\u0131zca son atan alabilir: gidip almazsan bomba onun \xFCst\xFCnde
+      patlar. Patlad\u0131\u011F\u0131nda bombay\u0131 tutan elenir; son kalan kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Bomba sendeyse
+      E / X f\u0131rlat\u0131r (bas, b\u0131rak); de\u011Filse rakibini tutar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468256964608
+    m_Localized: Bot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Localized: Botla doldur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Localized: "Botlar\u0131 \xE7\u0131kar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Localized: 'Bot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Localized: Kolay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Localized: Orta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Localized: Zor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1420365514399744
+    m_Localized: "Odadas\u0131n. Di\u011Fer oyuncular bu kodla kat\u0131labilir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1701139698409472
+    m_Localized: "Ma\xE7\u0131 Ba\u015Flat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729745208205312
+    m_Localized: "Elendin \u2014 {0}. s\u0131ra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1751564111831040
+    m_Localized: "Bu odada ma\xE7 s\xFCr\xFCyor. Ma\xE7 bitince tekrar dene."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870603513856
+    m_Localized: KAOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Localized: Oda Kur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Localized: "Odaya Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Localized: Botlarla Oyna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Localized: "\xC7\u0131k\u0131\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Localized: Oda Kodu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Localized: "Kat\u0131l"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178030985216
+    m_Localized: 'Oda kodu: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Localized: Kopyala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Localized: "Kopyaland\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2124261836709888
+    m_Localized: "Ba\u015Fla!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441884672000
+    m_Localized: "\u0130zleniyor: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Localized: "Ortak g\xF6r\xFCn\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Localized: "Sol/Sa\u011F: oyuncu de\u011Fi\u015Ftir \xB7 Yukar\u0131: ortak
+      g\xF6r\xFCn\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Localized: "Duraklat\u0131ld\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Localized: "\xC7evrimi\xE7i oyunda oyun durmaz!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Localized: Devam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Localized: "Odadan \xC7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Localized: "Odadan \xE7\u0131k\u0131ls\u0131n m\u0131?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Localized: "Oda sahibisin: \xE7\u0131karsan oda herkes i\xE7in kapan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Localized: "\xC7\u0131karsan ma\xE7\u0131 b\u0131rak\u0131rs\u0131n; yerine
+      bot ge\xE7er."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Localized: "Evet, \xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Localized: "Vazge\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Localized: Bir sorun var
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Localized: Tamam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Localized: "Ba\u011Flant\u0131 koptu. Ana men\xFCye d\xF6n\xFCld\xFC."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Localized: Ayarlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Localized: Ayarlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Localized: 'Dil: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Localized: "T\xFCrk\xE7e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Localized: 'Genel ses: %{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Localized: "M\xFCzik: %{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Localized: 'Efekt sesi: %{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Localized: 'Ekran: Tam ekran'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Localized: 'Ekran: Pencere'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Localized: "Dikey senkron: A\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Localized: "Dikey senkron: Kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Localized: 'Kalite: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Localized: "\xC7\xF6z\xFCn\xFCrl\xFCk: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Localized: "Tu\u015F atama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Localized: Klavye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Localized: "Hareket: yukar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Localized: "Hareket: a\u015Fa\u011F\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Localized: 'Hareket: sola'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Localized: "Hareket: sa\u011Fa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Localized: "Z\u0131pla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Localized: "Tut / F\u0131rlat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Localized: "Bir tu\u015Fa bas... (Esc: vazge\xE7)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Localized: "Varsay\u0131lana d\xF6n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814891626496
+    m_Localized: "Dil se\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375232
+    m_Localized: "{0} (se\xE7ili)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375233
+    m_Localized: "Onayl\u0131yor musunuz?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375234
+    m_Localized: "Dil {0} olarak de\u011Fi\u015Ftirilecek."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375235
+    m_Localized: Onayla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375236
+    m_Localized: "Vazge\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823097225216
+    m_Localized: "Yank\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Localized: "Ge\xE7mi\u015F pe\u015Fini b\u0131rakmaz! Her 8 saniyede bir, son
+      y\xFCr\xFCy\xFC\u015Flerin hayalet olarak yeniden oynar. Hayalete de\u011Fersen
+      gitti\u011Fi y\xF6ne savrulursun; kendi hayaletin de seni d\xFC\u015F\xFCrebilir.
+      Platformdan d\xFC\u015Fen elenir, son kalan kazan\u0131r. \u0130pucu: rakibini
+      hayaletin yoluna f\u0131rlat!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
+      E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Localized: "Kalabal\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Localized: "Herkes ayn\u0131 g\xF6r\xFCn\xFCr! Kalabal\u0131\u011F\u0131n i\xE7inde
+      ger\xE7ek oyuncular\u0131 bul: ger\xE7ek bir oyuncuyu tutarsan +2 puan, kalabal\u0131ktan
+      birini tutarsan -1 puan ve sersemlersin. Kendi karakterini \xFCst\xFCndeki
+      okla tan\u0131rs\u0131n. S\xFCre dolunca en \xE7ok puanl\u0131 kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Yak\u0131ndakini
+      tut: E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Localized: Gizli Av
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Localized: "Her oyuncunun gizli bir hedefi var; yaln\u0131zca sen kendininkini
+      g\xF6r\xFCrs\xFCn. Hedefin platformdan d\xFC\u015Ferse, kim d\xFC\u015F\xFCr\xFCrse
+      d\xFC\u015F\xFCrs\xFCn, +3 puan kazan\u0131rs\u0131n. Seni kimin avlad\u0131\u011F\u0131n\u0131
+      bilmezsin! S\xFCre dolunca en \xE7ok puanl\u0131 kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
+      E / X."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Localized: "Hedefin: {0} \xB7 Puan\u0131n: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Localized: "Hedefin yok \xB7 Puan\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Localized: "Puan\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

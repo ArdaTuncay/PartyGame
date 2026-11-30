@@ -1,7 +1,7 @@
 # Faz 2 — Karakter Hissi: Zıplama, Kaygan Fizik, Kamera (ağ üzerinde)
 
 > **Dal:** `faz-02-karakter-hissi` · **Etiket:** `v0.2-faz02` · **Tahmini süre:** 2-3 oturum
-> **Bağımlılık:** Faz 1 · **Durum:** ⬜
+> **Bağımlılık:** Faz 1 · **Durum:** 🔨 İndirmesiz ön adımlar (2026-11-24) · İlerleme: [INDIRMESIZ_CALISMA.md](INDIRMESIZ_CALISMA.md)
 >
 > 🔁 **Öneri A onaylandı (2026-11-23).** Bu plan eski Faz 1'dir; artık **Faz 2**. Ayrıntılı yeniden
 > düzenleme Faz 2'nin başında yapılacak. Şimdiden bilinen değişiklikler:
@@ -54,6 +54,20 @@ KaosControls.inputactions ──► PlayerInputReader ──► InputFrame (stru
 - **InputFrame** Faz 2'de Fusion'ın `INetworkInput` yapısına neredeyse birebir dönüşür; botlar da (Faz 4/8) aynı yapıyı üretir.
 - **CharacterMotor** Unity'den bağımsız hesap yapar (girdi + mevcut hız + dt → yeni hız). Ağa geçince aynen kullanılır.
 - **CharacterVisual** ayrı olduğu için görsel model değişince (Faz 11-12) oynanış kodu değişmez (vizyon Bölüm 10).
+
+## 6.0 İndirmesiz ön adımlar (2026-11-24 eklendi)
+
+> Dal `faz-02-karakter-hissi`, `faz-01-photon-fusion`'ın üstüne açıldı. Ağa bağlı karakter gövdesi yine bilerek
+> yazılmadı; aşağıdakiler saf hesap, görsel ve sahne işleridir.
+
+| Ön adım | Ne yapıldı | Test |
+|---|---|---|
+| Ö1 Zıplama hesabı (Adım 6'nın mantığı) | `CharacterMotor.StepVertical` + `JumpState`; ayarlara zıplama alanları (1,6 m, -30, coyote 0,1, buffer 0,1, zıpladıktan sonra 0,1 sn yer yok sayılır) | EditMode: yükseklik, coyote, buffer, çift zıplama yok, yerçekimi |
+| Ö2 Görsel esneme (Adım 9) | `CharacterVisual` + `CharacterVisualSimulator` + `ICharacterMotionSource`; craft-game-floors sayıları (uzama 1,1, basılma 0,85, eğilme 8°, nefes alma) | EditMode hesap; PlayMode sahte kaynakla "yalnızca görsel değişir" |
+| Ö3 Test parkuru (Adım 8) | Sandbox'ta `TestCourse`: 3 kutu, rampa + kenarı açık platform, dar köprü | Ekran görüntüsü (`Temp/UIReview/`) |
+
+**Bekleyenler:** Adım 5-6'nın gövdesi (Fusion), Adım 7 kamera (**Cinemachine indirmesi**), Adım 8'in "10 dakika oyna" kısmı,
+his ayarı. `CharacterVisual`'ın nesne yapısı: kök (çarpışma) → `Visual` (merkez ayak hizasında, `CharacterVisual`) → model.
 
 ## 6. Adımlar
 

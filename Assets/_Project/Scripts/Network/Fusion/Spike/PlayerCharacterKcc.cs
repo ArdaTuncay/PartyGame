@@ -1,0 +1,291 @@
+using Fusion;
+using Fusion.Addons.SimpleKCC;
+using Kaos.Network.Grab;
+using Kaos.Player;
+using UnityEngine;
+
+namespace Kaos.Network.Spike
+{
+    /// <summary>
+    /// F01 Adım 9 denemesi: aynı karakter, Photon Simple KCC ile.
+    /// Yatay hızı bizim CharacterMotor'umuz hesaplar (aynı his); yerçekimi, zıplama itkisi, çarpışma,
+    /// ağ eşlemesi ve tahmin düzeltmesini Simple KCC yapar. İtiş, KCC'nin "dinamik hızı" olarak verilir.
+    /// </summary>
+    [RequireComponent(typeof(SimpleKCC))]
+    public sealed class PlayerCharacterKcc : NetworkBehaviour, ICharacterMotionSource, IKnockbackTarget
+    {
+        [SerializeField] private CharacterMovementSettings movement;
+
+        [Tooltip("Gövdenin görünen parçası; oyuncu rengi buna verilir.")]
+        [SerializeField] private Renderer bodyRenderer;
+
+        [Tooltip("Oyuncu renkleri (oyuncu sırasına göre). Faz 12'ye kadar geçici.")]
+        [SerializeField] private Material[] playerMaterials;
+
+        [Tooltip("Bu yüksekliğin altına düşen karakter doğduğu yere geri konur.")]
+        [SerializeField] private float respawnBelowY = -10f;
+
+
+        [Networked] private NetworkButtons PreviousButtons { get; set; }
+        [Networked] private float Yaw { get; set; }
+        [Networked] private Vector3 HorizontalVelocity { get; set; }
+        [Networked] private float SinceGrounded { get; set; }
+        [Networked] private float SincePressed { get; set; }
+        [Networked] private float SinceJumped { get; set; }
+        [Networked] private Vector3 SpawnPosition { get; set; }
+        [Networked] private TickTimer KnockbackLock { get; set; }
+        [Networked] private float PendingLift { get; set; }
+        [Networked] private Vector3 RequestedHorizontal { get; set; } // Geçen adımda KCC'ye verilen yatay hız (duvar algısı).
+        [Networked] private NetworkBool SkipBlockCheck { get; set; }   // Savrulmanın ilk adımı: karşılaştıracak önceki hız yok.
+
+        /// <summary>Maçtaki oyuncu kimliği: insanlar Fusion oyuncu numarası, botlar 1001+ (spawner doğururken verir).</summary>
+        [Networked] public int PlayerId { get; private set; }
+
+        /// <summary>Maçtaki koltuk sırası (0-3): renk ve doğma noktası.</summary>
+        [Networked] private int Slot { get; set; }
+
+        /// <summary>Oyuncu renginin sırası (isim etiketi ve arayüz aynı rengi kullansın diye açık).</summary>
+        public int ColorSlot => Slot;
+
+        /// <summary>Doğmadan hemen önce host çağırır (Runner.Spawn onBeforeSpawned).</summary>
+        public void InitIdentity(int playerId, int slot)
+        {
+            PlayerId = playerId;
+            Slot = slot;
+        }
+
+        private SimpleKCC _kcc;
+        private CharacterMotor _motor;
+        private PlayerGrab _grab;
+        private ICharacterInputSource _botBrain;
+
+        /// <summary>Düşünce doğduğu yere geri gelsin mi? Merkez sahnede evet; mini oyunda hayır (düşen elenir).</summary>
+        private bool respawnWhenFallen => FindFirstObjectByType<SpawnPoints>() == null;
+
+        public Vector3 Velocity => _kcc != null ? _kcc.RealVelocity : Vector3.zero;
+        public bool IsGrounded => _kcc != null && _kcc.IsGrounded;
+        public float MaxSpeed => movement != null ? movement.MaxSpeed : 0f;
+
+        public override void Spawned()
+        {
+            _kcc = GetComponent<SimpleKCC>();
+            _grab = GetComponent<PlayerGrab>();
+            _motor = new CharacterMotor(movement);
+            _kcc.SetGravity(movement.Gravity);
+
+            if (HasStateAuthority)
+            {
+                Yaw = transform.eulerAngles.y;
+                SpawnPosition = transform.position;
+                SinceGrounded = JumpState.Never;
+                SincePressed = JumpState.Never;
+                SinceJumped = JumpState.Never;
+            }
+
+            _kcc.SetLookRotation(0f, Yaw);
+            ApplyPlayerColor();
+        }
+
+        /// <summary>Maçın tanıtım ya da geri sayım aşamasında mı? (Merkez/lobi sahnesinde maç yokken kilit yok.)</summary>
+        private static bool IsInputLockedByMatch
+        {
+            get
+            {
+                Match.MatchManager match = Match.MatchManager.Instance;
+                return match != null &&
+                       (match.State == Kaos.Match.MatchState.Intro || match.State == Kaos.Match.MatchState.Countdown);
+            }
+        }
+
+        public override void FixedUpdateNetwork()
+        {
+            Vector2 move = Vector2.zero;
+            bool jumpPressed = false;
+            bool hasInput = GetInput(out NetworkInputData input);
+            if (!hasInput && HasStateAuthority && IsBotControlled)
+            {
+                hasInput = TryReadBotInput(out input);
+            }
+
+            // Tanıtım ve 3-2-1 sırasında karakter hareket edemez, zıplayamaz, tutamaz ("Başla!" denene kadar kilit).
+            if (hasInput && IsInputLockedByMatch)
+            {
+                input = default;
+            }
+
+            if (hasInput)
+            {
+                move = input.Move;
+                jumpPressed = input.Buttons.WasPressed(PreviousButtons, InputButton.Jump);
+                PreviousButtons = input.Buttons;
+            }
+
+            // Mini oyun Tut tuşunu kendisi kullanıyorsa (ör. bombayı fırlatmak) tut-fırlat onu görmez.
+            Match.MinigameBase minigame = Match.MatchManager.ActiveMinigame;
+            float speedScale = 1f;
+            if (minigame != null && PlayerId != 0)
+            {
+                speedScale = minigame.SpeedMultiplier(PlayerId);
+                if (hasInput && minigame.CapturesGrab(PlayerId))
+                {
+                    if (HasStateAuthority)
+                    {
+                        minigame.OnCapturedGrab(this, input.Buttons.IsSet(InputButton.Grab));
+                    }
+
+                    input.Buttons.Set(InputButton.Grab, false);
+                }
+            }
+
+            float dt = Runner.DeltaTime;
+            bool grounded = _kcc.IsGrounded;
+            Vector3 facing = Quaternion.Euler(0f, Yaw, 0f) * Vector3.forward;
+
+            // Tut-fırlat durumu harekete ne yapacağını söyler (tutuluyor, uçuyor, sersem...).
+            GrabStep grab = _grab != null ? _grab.Simulate(input, hasInput, grounded, facing) : GrabStep.Free;
+            if (grab.FollowAnchor)
+            {
+                FollowHolder(grab.AnchorPosition);
+                return;
+            }
+
+            bool knockedBack = !KnockbackLock.ExpiredOrNotRunning(Runner);
+            bool locked = knockedBack || !grab.CanMove;
+            if (locked)
+            {
+                move = Vector2.zero;
+            }
+
+            if (locked || !grab.CanJump)
+            {
+                jumpPressed = false;
+            }
+
+            move *= grab.MoveScale;
+
+            // Yatay hız bizim hesabımız; dikey hızı KCC kendi yerçekimiyle yürütür.
+            // Fırlatılan ya da itilen oyuncu (kilit süresince) yavaşlamaz: savrulma mesafesi tutarlı olsun.
+            // Uçarken duvara çarptıysa (F03.3) o yöndeki hız silinir: duvara yapışık kalmaz, duvar boyunca kayar.
+            Vector3 horizontal = grab.Ballistic || knockedBack
+                ? SkipBlockCheck
+                    ? HorizontalVelocity
+                    : Kaos.Player.Grab.ThrowMath.RemoveBlocked(HorizontalVelocity, RequestedHorizontal, _kcc.RealVelocity)
+                : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt, speedScale);
+            SkipBlockCheck = false;
+            horizontal.y = 0f;
+            HorizontalVelocity = horizontal;
+
+            // Zıplama kararı (coyote time + jump buffer) bizim hesabımızdan; sonucu KCC'ye itki olarak verilir.
+            var jump = new JumpState { SinceGrounded = SinceGrounded, SincePressed = SincePressed, SinceJumped = SinceJumped };
+            _motor.StepVertical(_kcc.RealVelocity.y, grounded, jumpPressed, ref jump, dt, out bool jumped);
+            SinceGrounded = jump.SinceGrounded;
+            SincePressed = jump.SincePressed;
+            SinceJumped = jump.SinceJumped;
+
+            Yaw = _motor.StepYaw(Yaw, move, dt);
+            _kcc.SetLookRotation(0f, Yaw);
+            float impulse = jumped ? _motor.JumpVelocity : 0f;
+            impulse += PendingLift;
+            PendingLift = 0f;
+            _kcc.Move(horizontal, impulse);
+            RequestedHorizontal = horizontal;
+
+            if (transform.position.y < respawnBelowY && respawnWhenFallen)
+            {
+                _kcc.SetPosition(SpawnPosition, true);
+                _kcc.ResetVelocity();
+                HorizontalVelocity = Vector3.zero;
+                PendingLift = 0f;
+                _grab?.ResetState();
+            }
+        }
+
+        /// <summary>
+        /// Bot karakteri (yalnızca host): girdiyi mini oyunun bot beyninden okur ve insan girdisiyle aynı yapıya çevirir.
+        /// Beyin oyun başlayınca bir kez kurulur; oyun dışında (tanıtım, sonuç) bot durur.
+        /// </summary>
+        /// <summary>Bot mu oynatıyor (gerçek bot ya da maç sırasında çıkan oyuncu; yalnızca host'ta anlamlı)?</summary>
+        private bool IsBotControlled => PlayerId != 0 && Match.MatchManager.Instance != null &&
+                                        (Match.MatchManager.Instance.IsBotControlled(PlayerId) ||
+                                         (Match.MatchManager.ActiveMinigame != null && Match.MatchManager.ActiveMinigame.IsNpc(PlayerId)));
+
+        private bool TryReadBotInput(out NetworkInputData input)
+        {
+            input = default;
+            Match.MinigameBase minigame = Match.MatchManager.ActiveMinigame;
+            if (minigame == null || !minigame.IsPlaying)
+            {
+                return false;
+            }
+
+            _botBrain ??= minigame.IsNpc(PlayerId)
+                ? minigame.CreateNpcBrain(PlayerId, this)
+                : minigame.CreateBotBrain(PlayerId, this);
+            if (_botBrain == null)
+            {
+                return false;
+            }
+
+            InputFrame frame = _botBrain.ReadFrame();
+            input.Move = frame.Move;
+            input.Buttons.Set(InputButton.Jump, frame.JumpHeld);
+            input.Buttons.Set(InputButton.Grab, frame.GrabHeld);
+            return true;
+        }
+
+        /// <summary>Tutulurken: kendi hareketi yok, tutanın başının üstünde durur.</summary>
+        private void FollowHolder(Vector3 anchor)
+        {
+            HorizontalVelocity = Vector3.zero;
+            PendingLift = 0f;
+            SkipBlockCheck = true;
+            _kcc.Move(Vector3.zero, 0f);
+            _kcc.ResetVelocity();
+            _kcc.SetPosition(anchor, false);
+        }
+
+        public void ApplyKnockback(Vector3 velocity)
+        {
+            // Yatay savrulma bizim hızımıza; yukarı savrulma bir sonraki adımda KCC'ye zıplama itkisi olarak verilir
+            // (Simple KCC dikey hızı dışarıdan ayarlatmıyor).
+            HorizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+            SkipBlockCheck = true;
+            PendingLift = Mathf.Max(0f, velocity.y);
+            KnockbackLock = TickTimer.CreateFromSeconds(Runner, movement.KnockbackControlLock);
+        }
+
+        private bool _lookApplied;
+
+        /// <summary>
+        /// Mini oyun ortak bir görünüm istiyorsa (Kalabalık) onu uygular. Mini oyun nesnesi bu karakterden sonra doğabilir
+        /// (özellikle istemcide); bu yüzden görünüm ilk uygun karede bir kez daha uygulanır.
+        /// </summary>
+        public override void Render()
+        {
+            if (_lookApplied || Match.MatchManager.ActiveMinigame == null)
+            {
+                return;
+            }
+
+            _lookApplied = true;
+            ApplyPlayerColor();
+        }
+
+        private void ApplyPlayerColor()
+        {
+            Material uniform = Match.MatchManager.ActiveMinigame != null ? Match.MatchManager.ActiveMinigame.UniformLook : null;
+            if (bodyRenderer != null && uniform != null)
+            {
+                bodyRenderer.sharedMaterial = uniform;
+                return;
+            }
+
+            if (bodyRenderer == null || playerMaterials == null || playerMaterials.Length == 0)
+            {
+                return;
+            }
+
+            bodyRenderer.sharedMaterial = playerMaterials[Mathf.Abs(Slot) % playerMaterials.Length];
+        }
+    }
+}

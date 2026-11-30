@@ -1,0 +1,227 @@
+using System;
+using Kaos.Network;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Localization.Components;
+using UnityEngine.UI;
+
+namespace Kaos.UI
+{
+    /// <summary>
+    /// Ana menü (F09.3; geliştirici menüsünün yerine): Oda Kur, Odaya Katıl (kod ekranı), Botlarla Oyna, Çıkış.
+    /// Ekranlar UIScreenManager ile açılır; Geri = Esc / B. Ağ işini kendisi yapmaz: istekleri olay olarak yayınlar,
+    /// MainMenuConnector bağlantıyı kurar ve sonucu Show... yöntemleriyle bildirir.
+    /// </summary>
+    public sealed class MainMenu : MonoBehaviour
+    {
+        [SerializeField] private UIScreenManager screens;
+        [SerializeField] private UIScreen joinScreen;
+
+        [Header("Ana ekran")]
+        [SerializeField] private Button hostButton;
+        [SerializeField] private Button openJoinButton;
+        [SerializeField] private Button soloButton;
+        [SerializeField] private Button quitButton;
+
+        [Tooltip("Ayarlar düğmesi ve ekranı (isteğe bağlı; ikisi de bağlıysa çalışır).")]
+        [SerializeField] private Button settingsButton;
+        [SerializeField] private SettingsMenu settingsMenu;
+
+        [Header("Katıl ekranı")]
+        [SerializeField] private TMP_InputField codeInput;
+        [SerializeField] private Button joinButton;
+        [SerializeField] private Button backButton;
+
+        [Tooltip("Hata penceresi (isteğe bağlı): hata olunca durum satırına ek olarak \"Tamam\" düğmeli pencere açılır.")]
+        [SerializeField] private MessageDialog errorDialog;
+
+        [Tooltip("Durum metni (her ekranda altta). Tablo: UI; gösterilen anahtarı bu betik değiştirir.")]
+        [SerializeField] private LocalizeStringEvent status;
+
+        /// <summary>Oda kurma isteği. Dinleyen yoksa ağ henüz kurulmamış demektir.</summary>
+        public event Action HostRequested;
+
+        /// <summary>Kodla katılma isteği. Gelen kod denetlenmiştir (6 rakam).</summary>
+        public event Action<string> JoinRequested;
+
+        /// <summary>Tek başına, botlarla oynama isteği.</summary>
+        public event Action SoloRequested;
+
+        /// <summary>Şu an gösterilen durum metninin çeviri anahtarı.</summary>
+        public string StatusKey { get; private set; }
+
+        private Button[] AllButtons => settingsButton != null
+            ? new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton, settingsButton }
+            : new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
+
+        private void Awake()
+        {
+            if (screens == null || joinScreen == null || hostButton == null || openJoinButton == null || soloButton == null ||
+                quitButton == null || codeInput == null || joinButton == null || backButton == null || status == null)
+            {
+                Debug.LogError("MainMenu: Inspector'da bağlanmamış alan var.", this);
+                enabled = false;
+                return;
+            }
+
+            codeInput.characterLimit = RoomCode.Length;
+        }
+
+        private void OnEnable()
+        {
+            hostButton.onClick.AddListener(OnHostClicked);
+            openJoinButton.onClick.AddListener(OnOpenJoinClicked);
+            soloButton.onClick.AddListener(OnSoloClicked);
+            quitButton.onClick.AddListener(OnQuitClicked);
+            joinButton.onClick.AddListener(OnJoinClicked);
+            backButton.onClick.AddListener(screens.Back);
+            codeInput.onSubmit.AddListener(OnCodeSubmitted);
+            if (errorDialog != null)
+            {
+                errorDialog.Closed += OnErrorDialogClosed;
+            }
+
+            if (settingsButton != null && settingsMenu != null)
+            {
+                settingsButton.onClick.AddListener(settingsMenu.Open);
+                settingsMenu.Closed += OnSettingsClosed;
+            }
+        }
+
+        private void OnDisable()
+        {
+            hostButton.onClick.RemoveListener(OnHostClicked);
+            openJoinButton.onClick.RemoveListener(OnOpenJoinClicked);
+            soloButton.onClick.RemoveListener(OnSoloClicked);
+            quitButton.onClick.RemoveListener(OnQuitClicked);
+            joinButton.onClick.RemoveListener(OnJoinClicked);
+            backButton.onClick.RemoveListener(screens.Back);
+            codeInput.onSubmit.RemoveListener(OnCodeSubmitted);
+            if (errorDialog != null)
+            {
+                errorDialog.Closed -= OnErrorDialogClosed;
+            }
+
+            if (settingsButton != null && settingsMenu != null)
+            {
+                settingsButton.onClick.RemoveListener(settingsMenu.Open);
+                settingsMenu.Closed -= OnSettingsClosed;
+            }
+        }
+
+        private void Start()
+        {
+            ShowIdle();
+        }
+
+        /// <summary>Başlangıç durumu: düğmeler açık.</summary>
+        public void ShowIdle()
+        {
+            SetControlsInteractable(true);
+            SetStatus(DevLobbyTexts.StatusIdle);
+        }
+
+        /// <summary>Bağlanılıyor: düğmeler kapalı.</summary>
+        public void ShowConnecting()
+        {
+            SetControlsInteractable(false);
+            SetStatus(DevLobbyTexts.StatusConnecting);
+        }
+
+        /// <summary>Hata ya da bilgi mesajı gösterir ve düğmeleri yeniden açar. Anahtar: DevLobbyTexts.</summary>
+        public void ShowError(string messageKey)
+        {
+            SetControlsInteractable(true);
+            SetStatus(messageKey);
+            if (errorDialog != null && enabled)
+            {
+                errorDialog.Show(messageKey);
+            }
+        }
+
+        private void OnSettingsClosed()
+        {
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(settingsButton.gameObject);
+            }
+        }
+
+        private void OnErrorDialogClosed()
+        {
+            // Odak ana ekrana dönsün (gamepad ile devam edilebilsin).
+            if (UnityEngine.EventSystems.EventSystem.current != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(screens.Top != null &&
+                    screens.Top == joinScreen ? codeInput.gameObject : hostButton.gameObject);
+            }
+        }
+
+        private void OnHostClicked() => Request(HostRequested);
+
+        private void OnSoloClicked() => Request(SoloRequested);
+
+        private void Request(Action request)
+        {
+            if (request == null)
+            {
+                ShowError(DevLobbyTexts.StatusNetworkMissing);
+                return;
+            }
+
+            ShowConnecting();
+            request.Invoke();
+        }
+
+        private void OnOpenJoinClicked()
+        {
+            screens.Open(joinScreen);
+            codeInput.text = string.Empty;
+        }
+
+        private void OnJoinClicked()
+        {
+            if (!RoomCode.TryNormalize(codeInput.text, out string code))
+            {
+                ShowError(DevLobbyTexts.ErrorInvalidCode);
+                return;
+            }
+
+            if (JoinRequested == null)
+            {
+                ShowError(DevLobbyTexts.StatusNetworkMissing);
+                return;
+            }
+
+            ShowConnecting();
+            JoinRequested.Invoke(code);
+        }
+
+        private void OnCodeSubmitted(string _) => OnJoinClicked();
+
+        private static void OnQuitClicked()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        private void SetStatus(string key)
+        {
+            StatusKey = key;
+            status.SetEntry(key);
+        }
+
+        private void SetControlsInteractable(bool value)
+        {
+            foreach (Button button in AllButtons)
+            {
+                button.interactable = value;
+            }
+
+            codeInput.interactable = value;
+        }
+    }
+}
