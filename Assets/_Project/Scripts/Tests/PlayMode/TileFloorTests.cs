@@ -1,5 +1,4 @@
 using System.Collections;
-using Kaos.DevTools;
 using Kaos.Minigames.CokenZemin;
 using NUnit.Framework;
 using UnityEngine;
@@ -10,11 +9,12 @@ namespace Kaos.Tests.PlayMode
 {
     /// <summary>
     /// Çöken Zemin sahnesindeki karo görünümünü denetler (F06): karo sayısı, titreme, çökünce çarpışmanın kapanması
-    /// ve gerçek fizikle düşme. Önizleme aracı kapatılır ki ızgarayı yalnızca test sürsün.
+    /// ve gerçek fizikle düşme. Izgarayı yalnızca test sürer (ağ bağlantısı yoktur).
     /// </summary>
     public sealed class TileFloorTests
     {
-        private const string ScenePath = "Assets/_Project/Scenes/Minigames/CokenZemin_Preview.unity";
+        // Gerçek (ağ) sahnesi; ağ nesneleri bağlantı olmadan çalışmaz, karo zemini tek başına denenir.
+        private const string ScenePath = "Assets/_Project/Scenes/Minigames/CokenZemin.unity";
 
         private TileFloor _floor;
         private TileGrid _grid;
@@ -28,7 +28,6 @@ namespace Kaos.Tests.PlayMode
 #else
             Assert.Ignore("Bu test sahneyi editör yoluyla açar; yalnızca editörde çalışır.");
 #endif
-            Object.FindFirstObjectByType<CokenZeminPreview>().enabled = false;
             yield return null;
             _floor = Object.FindFirstObjectByType<TileFloor>();
             Assert.That(_floor, Is.Not.Null);

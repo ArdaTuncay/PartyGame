@@ -176,7 +176,7 @@ Bitti (2026-11-24, `v0.0-faz00`).
 #### F05 İtiş Ringi 🔶 %85 (3)
 - ✅ ①-⑤, elenme yazısı, izleyici Target Group
 - ☐ ⑥ Denge: ring küçülme hızı, tur süresi, ani ölüm (karar #2, 👤 oyna ve yorum yap)
-- ☑ ⑦ Tanıtım kartı metni (TR/EN; ani ölüm ve kurtulma eklendi) · ☐ ⑩ `ItisRingi_Preview` ve yerel deneme sahnesini sil (testler yeni sahneye taşınır)
+- ☑ ⑦ Tanıtım kartı metni (TR/EN; ani ölüm ve kurtulma eklendi) · ☑ ⑩ önizleme ve yerel deneme sahneleri silindi (2026-11-30; testler gerçek sahneye taşındı)
 
 #### F06 Çöken Zemin 🔶 %80 (3)
 - ✅ ① ② ③ (yerel), Kolay/Orta/Zor `FloorBot`
@@ -186,7 +186,7 @@ Bitti (2026-11-24, `v0.0-faz00`).
   - ☑ Titreme → 1 sn → çökme herkeste aynı anda (tick'ten hesaplanır; tek kişilik MCP testi geçti, 2 oyunculu test son testlerde 👤)
 - ☑ **F06.5** `FloorBot`'u ağ karakterine bağla (üst kattan düşen alt katta devam ediyor, en alttan düşen eleniyor)
 - ☐ **F06.6** Oyun testi: rakibi çökecek karoya fırlatma taktiği çalışıyor mu; tur süresi (karar #3); çok katlı olsun mu (❓)
-- ☑ ⑦ tanıtım metni (TR/EN; titreyen karoya fırlatma taktiği eklendi) · ☐ ⑩
+- ☑ ⑦ tanıtım metni (TR/EN; titreyen karoya fırlatma taktiği eklendi) · ☑ ⑩ (önizleme silindi)
 
 #### F07 Sıcak Bomba 🔶 %80 (3)
 - ✅ ① ② (yerel), `BombBot`
@@ -196,7 +196,7 @@ Bitti (2026-11-24, `v0.0-faz00`).
     Not: bomba ayrı NetworkObject/NetworkRigidbody değil, `SicakBombaMinigame`'in ağ durumu; fırlatılınca basit yay çizer.
   - ☑ Aktarım: çarpma ve fırlatma (taşıyanın Tut tuşu fırlatır, taşıyan %10 hızlı); patlayınca eleme, yeni bomba, son kalan kazanır
   - ☑ Hızlanan kırmızı yanıp sönme · ☐ yer tutucu "tik tak" sesi (F11 ses işiyle)
-- ☑ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ · ☑ ⑦ tanıtım metni (TR/EN; Tut tuşunun iki işi, yerden kapma) · ☐ ⑩
+- ☑ **F07.5** `BombBot`'u ağ karakterine bağla · ☐ ⑥ oyun testi · ☑ ⑦ tanıtım metni (TR/EN; Tut tuşunun iki işi, yerden kapma) · ☑ ⑩ (önizleme silindi)
 
 #### F08 Botlar 🔶 %50 (4)
 - ✅ Zorluk seviyeleri, otomatik bot maçları, üç mini oyunun botları ağda
@@ -386,7 +386,7 @@ Steam'de görünürlük **istek listesine (wishlist)** bağlıdır. Sayfa yayın
 #### F13 Test, optimizasyon, yayın adayı ⬜ (6)
 - **F13.1 Teknik borç**
   - ☐ **Unity yamasını yükselt** (HATIRLATMALAR #1, güvenlik; yayın build'inden önce şart) 👤 onay, ~10-15 GB
-  - ☐ Kullanılmayan deneme kodu, sahne ve asset temizliği
+  - 🔶 Kullanılmayan deneme kodu, sahne ve asset temizliği: ✅ 3 önizleme sahnesi + 2 yerel deneme sahnesi + 5 DevTools betiği silindi (2026-11-30) · ☐ `Spike` klasörü ve CharacterController karakteri F01.2 kararından sonra
 - **F13.2 Test**
   - ☐ Test matrisi: tüm mini oyunlar × 2/3/4 oyuncu × bot zorlukları × iki dil × klavye/gamepad
   - ☐ Otomatik testleri genişletme (EditMode + PlayMode)

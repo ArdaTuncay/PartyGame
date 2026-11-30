@@ -1,5 +1,4 @@
 using System.Collections;
-using Kaos.DevTools;
 using Kaos.Minigames.ItisRingi;
 using NUnit.Framework;
 using UnityEngine;
@@ -10,12 +9,12 @@ namespace Kaos.Tests.PlayMode
 {
     /// <summary>
     /// İtiş Ringi sahnesindeki platformu denetler (F05): halkalar süreye göre titrer ve düşer, düşen halkanın
-    /// çarpışması kapanır, ortadaki daire hep kalır. Önizleme aracı kapatılır ki süreyi yalnızca test sürsün.
+    /// çarpışması kapanır, ortadaki daire hep kalır. Süreyi yalnızca test sürer (ağ bağlantısı yoktur).
     /// </summary>
     public sealed class RingPlatformTests
     {
-        // ItisRingi.unity artık ağ sahnesi (F05); eski önizlemeli hali testler için ayrı sahnede (önizleme silinince bu da gider).
-        private const string ScenePath = "Assets/_Project/Scenes/Minigames/ItisRingi_Preview.unity";
+        // Gerçek (ağ) sahnesi; ağ nesneleri bağlantı olmadan çalışmaz, platform tek başına denenir.
+        private const string ScenePath = "Assets/_Project/Scenes/Minigames/ItisRingi.unity";
 
         private RingPlatform _platform;
 
@@ -28,7 +27,6 @@ namespace Kaos.Tests.PlayMode
 #else
             Assert.Ignore("Bu test sahneyi editör yoluyla açar; yalnızca editörde çalışır.");
 #endif
-            Object.FindFirstObjectByType<ItisRingiPreview>().enabled = false;
             yield return null;
             _platform = Object.FindFirstObjectByType<RingPlatform>();
             Assert.That(_platform, Is.Not.Null);
@@ -100,18 +98,6 @@ namespace Kaos.Tests.PlayMode
             yield return new WaitForSeconds(1f);
             Assert.That(ball.transform.position.y, Is.LessThan(-1f), "halka düşünce aşağı düşmeli");
             Object.Destroy(ball);
-        }
-
-        [UnityTest]
-        public IEnumerator Preview_KeepsBotsOnPlatform_ForFirstSeconds()
-        {
-            var preview = Object.FindFirstObjectByType<ItisRingiPreview>();
-            preview.enabled = true;
-            // Start, enabled=false iken çalışmadı; bileşen yeniden açılınca bir sonraki karede çalışır.
-            yield return new WaitForSeconds(1f);
-
-            Assert.That(preview.Rules, Is.Not.Null);
-            Assert.That(preview.Rules.Alive.Count, Is.EqualTo(4), "ilk saniyelerde kimse kendiliğinden düşmemeli");
         }
     }
 }
