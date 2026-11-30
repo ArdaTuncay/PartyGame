@@ -539,6 +539,134 @@ MonoBehaviour:
     m_Key: lobby.minigames
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919657987
+    m_Key: minigame.smac.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657988
+    m_Key: minigame.smac.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657989
+    m_Key: minigame.smac.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657990
+    m_Key: minigame.kaos_zemini.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657991
+    m_Key: minigame.kaos_zemini.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657992
+    m_Key: minigame.kaos_zemini.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657993
+    m_Key: minigame.kaos_zemini.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657994
+    m_Key: minigame.kaos_zemini.effect.fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657995
+    m_Key: minigame.kaos_zemini.effect.mud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657996
+    m_Key: minigame.kaos_zemini.effect.bounce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657997
+    m_Key: minigame.kaos_zemini.effect.conveyor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657998
+    m_Key: minigame.kara_delik.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657999
+    m_Key: minigame.kara_delik.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658000
+    m_Key: minigame.kara_delik.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658001
+    m_Key: minigame.tahterevalli.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658002
+    m_Key: minigame.tahterevalli.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658003
+    m_Key: minigame.tahterevalli.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658004
+    m_Key: minigame.kutuplar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658005
+    m_Key: minigame.kutuplar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658006
+    m_Key: minigame.kutuplar.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658007
+    m_Key: minigame.kutuplar.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658008
+    m_Key: minigame.kutuplar.plus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658009
+    m_Key: minigame.kutuplar.minus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658010
+    m_Key: match.modifier.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658011
+    m_Key: match.modifier.fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658012
+    m_Key: match.modifier.fast_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658013
+    m_Key: match.modifier.slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658014
+    m_Key: match.modifier.slow_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658015
+    m_Key: match.modifier.double
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658016
+    m_Key: match.modifier.double_info
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658017
+    m_Key: lobby.chaos_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658018
+    m_Key: lobby.chaos_off
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

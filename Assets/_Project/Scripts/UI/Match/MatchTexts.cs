@@ -26,6 +26,31 @@ namespace Kaos.UI
         public const string SpectatingPlayer = "match.spectating_player";  // İzleniyor: {0}
         public const string SpectatingOverview = "match.spectating_overview"; // Ortak görünüm
         public const string SpectateHint = "match.spectate_hint";          // Sol/Sağ: oyuncu değiştir · Yukarı: ortak görünüm
+        public const string ModifierTitle = "match.modifier.title";        // Kaos Kuralı: {0}
+        public const string ModifierFast = "match.modifier.fast";          // Hızlı Tur
+        public const string ModifierFastInfo = "match.modifier.fast_info";
+        public const string ModifierSlow = "match.modifier.slow";
+        public const string ModifierSlowInfo = "match.modifier.slow_info";
+        public const string ModifierDouble = "match.modifier.double";
+        public const string ModifierDoubleInfo = "match.modifier.double_info";
+
+        /// <summary>Kaos Kuralının adının çeviri anahtarı (None için null).</summary>
+        public static string ModifierName(Kaos.Match.RoundModifier modifier) => modifier switch
+        {
+            Kaos.Match.RoundModifier.Fast => ModifierFast,
+            Kaos.Match.RoundModifier.Slow => ModifierSlow,
+            Kaos.Match.RoundModifier.DoublePoints => ModifierDouble,
+            _ => null,
+        };
+
+        /// <summary>Kaos Kuralının kısa açıklamasının çeviri anahtarı (None için null).</summary>
+        public static string ModifierInfo(Kaos.Match.RoundModifier modifier) => modifier switch
+        {
+            Kaos.Match.RoundModifier.Fast => ModifierFastInfo,
+            Kaos.Match.RoundModifier.Slow => ModifierSlowInfo,
+            Kaos.Match.RoundModifier.DoublePoints => ModifierDoubleInfo,
+            _ => null,
+        };
 
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
@@ -34,6 +59,7 @@ namespace Kaos.UI
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
             PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,
             SpectatingPlayer, SpectatingOverview, SpectateHint,
+            ModifierTitle, ModifierFast, ModifierFastInfo, ModifierSlow, ModifierSlowInfo, ModifierDouble, ModifierDoubleInfo,
         };
     }
 }

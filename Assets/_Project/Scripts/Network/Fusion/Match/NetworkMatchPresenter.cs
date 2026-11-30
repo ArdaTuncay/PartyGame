@@ -82,6 +82,7 @@ namespace Kaos.Network.Match
 
         private void Present(MatchManager match, MatchState state, int countdown)
         {
+            screens.SetModifier(match.CurrentModifier);
             switch (state)
             {
                 case MatchState.Intro:

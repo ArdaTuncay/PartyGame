@@ -37,6 +37,10 @@ namespace Kaos.UI
         [SerializeField] private UnityEngine.UI.Button botLevelButton;
         [SerializeField] private TMP_Text botLevelLabel;
 
+        [Header("Kaos Kuralları (isteğe bağlı): oda sahibi tur başına rastgele hız/puan kuralını açar ya da kapatır")]
+        [SerializeField] private UnityEngine.UI.Button chaosButton;
+        [SerializeField] private TMP_Text chaosLabel;
+
         [Tooltip("Seçili tur sayısı düğmesinin rengi.")]
         [SerializeField] private Color selectedRoundColor = new Color(1f, 0.83f, 0.35f);
 
@@ -102,6 +106,9 @@ namespace Kaos.UI
         /// <summary>Oda sahibi bot zorluğu düğmesine bastı (sıradaki seviyeye geç).</summary>
         public event Action BotLevelCycled;
 
+        /// <summary>Oda sahibi Kaos Kuralları düğmesine bastı (açıksa kapat, kapalıysa aç).</summary>
+        public event Action ChaosToggled;
+
         /// <summary>Oda sahibi bir mini oyunun düğmesine bastı (açıksa kapat, kapalıysa aç); değer: oyunun sıra numarası.</summary>
         public event Action<int> MinigameToggled;
 
@@ -156,6 +163,11 @@ namespace Kaos.UI
 
             botsButton.onClick.AddListener(OnBotsClicked);
             botLevelButton.onClick.AddListener(OnBotLevelClicked);
+            if (chaosButton != null)
+            {
+                chaosButton.onClick.AddListener(OnChaosClicked);
+            }
+
             LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         }
 
@@ -174,6 +186,11 @@ namespace Kaos.UI
 
             botsButton.onClick.RemoveListener(OnBotsClicked);
             botLevelButton.onClick.RemoveListener(OnBotLevelClicked);
+            if (chaosButton != null)
+            {
+                chaosButton.onClick.RemoveListener(OnChaosClicked);
+            }
+
             LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         }
 
@@ -356,6 +373,14 @@ namespace Kaos.UI
             botsLabel.text = UiText.Get(_lobby.BotCount > 0 ? LobbyTexts.RemoveBots : LobbyTexts.FillBots);
             botLevelLabel.text = UiText.Get(LobbyTexts.BotLevel, UiText.Get(LobbyTexts.LevelName(_lobby.BotLevel)));
             RedrawMinigames(isHost);
+            if (chaosButton != null)
+            {
+                chaosButton.interactable = isHost;
+                if (chaosLabel != null)
+                {
+                    chaosLabel.text = UiText.Get(_lobby.ChaosRules ? LobbyTexts.ChaosOn : LobbyTexts.ChaosOff);
+                }
+            }
         }
 
         private void RedrawMinigames(bool isHost)
@@ -459,6 +484,8 @@ namespace Kaos.UI
         private void OnBotsClicked() => BotsToggled?.Invoke();
 
         private void OnBotLevelClicked() => BotLevelCycled?.Invoke();
+
+        private void OnChaosClicked() => ChaosToggled?.Invoke();
 
         private void OnLocaleChanged(Locale _) => Redraw();
     }

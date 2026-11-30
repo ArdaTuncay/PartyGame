@@ -1,7 +1,6 @@
 # F15 — Yeni, özgün mini oyunlar (tasarım kartları)
 
-> **Durum:** 2026-11-30 — ilk dalga (Yankı, Kalabalık, Gizli Av) proje sahibince seçildi ve **koda geçirildi** (kurallar, ağ, bot, sahne, metinler; denge ve görsel bekliyor). Diğer fikirler (Smaç!, Kaos Zemini,
-> Kara Delik, Tahterevalli, Kutuplar, Kaos Kuralları çarpanı) sonraki dalgada.
+> **Durum:** 2026-11-30 — ilk dalga (Yankı, Kalabalık, Gizli Av) proje sahibince seçildi ve **koda geçirildi** (kurallar, ağ, bot, sahne, metinler; denge ve görsel bekliyor). İkinci dalga (Smaç!, Kaos Zemini, Kara Delik, Tahterevalli, Kutuplar, Kaos Kuralları) da aynı gün koda geçti (bkz. "İkinci dalga").
 > **İlke:** Bilindik türlerden (kral tepesi, renk kapma, yarış parkuru) kaçınılır; her oyun tut-fırlat ve "oyuncu fırlatılabilir" özelliğimizi
 > kullanır. Her oyun standart iş hattıyla gelir: ① kart → ② kurallar + testler → ③ gri kutu harita → ④ ağ → ⑤ bot → ⑥ denge → ⑦ metin → ⑧-⑩.
 > Sayılar (süre, hız, mesafe) **ayar dosyalarında** durur; oynayınca birlikte ayarlanır.
@@ -57,6 +56,38 @@ Seni kimin avladığını bilmezsin; kimse sana sürekli yaklaşıyorsa şüphel
 - **Bot:** İtiş Ringi botuna "hedef takip" davranışı (hedefi kenara itmeye çalışır; Kolay bot hedefi ara sıra unutur).
 - **Ağ:** hedef bilgisi host'ta; her oyuncuya **yalnızca kendi hedefi** özel mesajla gider (diğerleri bilemez). Puan host'ta.
 - **Riskler:** 2 kişide anlamsızlaşma (o durumda mod bir "kim düşürürse" düellosu olur); hedef bilgisinin sızmaması (RPC yalnızca sahibine).
+
+## İkinci dalga (2026-11-30, proje sahibi "hepsini kur" dedi; kartları ben yazdım, oynayınca birlikte ayarlanır)
+
+Hepsi **kuralları saf C# (EditMode testli), ağ sınıfı, bot beyni, sahne, TR/EN metin** ile maç listesinde. Platformlar GizliAv sahnesinin kopyası
+(yarıçap 8 m, düşen elenir); Smaç! Kalabalık sahnesinin kopyası (duvarlı kare). Sayılar ayar dosyalarında (`ScriptableObjects/Minigames/<Oyun>/Default<Oyun>.asset`).
+
+### 4. Smaç! (puanlı, 75 sn) — `smac`
+Duvarlı kare arenada **parlak bir pota** durur (yerde disk + havada halka). Fırlatılan bir oyuncu pota bölgesine (yarıçap 1,8 m) girerse onu **en son tutan** +3 puan alır
+(5 sn içinde), pota başka noktaya geçer. Aynı uçuş iki kez sayılmaz. Bot: `TargetThrowBot` (rakibi tutar, mesafeye göre güç doldurup potaya fırlatır).
+Risk: botlar Orta/Zor'da çok isabetli olabilir (nişan hatası ayarda).
+
+### 5. Kaos Zemini (hayatta kalma, 90 sn) — `kaos_zemini`
+Platform 4 renkli bölge; her 8 sn'de etkiler bölgeler arasında karışır: **yeşil hızlı (×1,5), kahverengi çamur (×0,5), pembe zıplatan, turuncu kayan bant** (merkezden dışarı
+aralıklı itiş; merkez 2,5 m güvenli). Düşen elenir. Etkiler tohum + faz numarasından hesaplanır (ağda yalnızca tohum). Bot: `RingBot`.
+
+### 6. Kara Delik (hayatta kalma, 80 sn) — `kara_delik`
+Platformun ortasında doğan, yavaşça kıvrılarak dolaşan ve süre boyunca büyüyen (1,2 → 3,2 m) **kara delik**. Çevresinde 3,5 m çekim alanı; deliğe girenler elenir.
+Rakibi tutup deliğe fırlatmak ana taktik. Konum/yarıçap yalnızca süreden hesaplanır. Bot: `TargetThrowBot` (deliğe fırlatır, çekim alanından ve kenardan kaçar).
+
+### 7. Tahterevalli (hayatta kalma, 90 sn) — `tahterevalli`
+Platform, ayakta kalanların **ağırlık merkezine** doğru eğilir ve herkesi o yöne kaydırır (aralıklı itiş); kalabalık tek yanda toplanırsa hepsi kenara kayar. Eğim süre boyunca ×1 → ×2.
+Platformun çarpışması düz kalır (KCC dönen zeminde sorun çıkarır); eğim ortada kırmızılaşan bir okla gösterilir. Bot: `RingBot` (merkeze yakın durur, dengeyi korur).
+
+### 8. Kutuplar (hayatta kalma, 90 sn) — `kutuplar`
+Herkesin başında bir **kutup işareti** (turuncu elmas = artı, camgöbeği çubuk = eksi; şekil renk körlüğü için). **Zıt kutuplar çeker, aynı kutuplar iter**; kutuplar her 10 sn karışır
+(işaretler son 1,2 sn yanıp söner). Düşen elenir. Kutuplar tohum + faz + tur oyuncularından hesaplanır. Bot: `RingBot`.
+
+### 9. Kaos Kuralları (maç çarpanı, oyun değil)
+Lobide oda sahibi **Kaos Kuralları: Açık/Kapalı** (varsayılan açık). Açıkken her normal turda %35 olasılıkla (art arda iki tur olmaz, final düellosunda hiç) bir kural çıkar ve
+tanıtımda sarı satırla duyurulur: **Hızlı Tur** (koşma ×1,25), **Ağır Tur** (×0,8), **Çifte Puan** (turun puanları ×2, hem sonuç ekranı hem toplam).
+Kod: `RoundModifier`/`RoundModifiers`, `MatchFlow.CurrentModifier`, `MatchManager.CurrentModifier` (ağ), `PlayerCharacterKcc` hız çarpanı.
+Sonraki fikirler (yapılmadı): fırlatma gücü ×, ters kontrol, dev/cüce tur.
 
 ## Ortak çerçeve işleri (F15.1)
 

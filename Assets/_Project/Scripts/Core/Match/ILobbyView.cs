@@ -23,6 +23,9 @@ namespace Kaos.Match
         BotLevel BotLevel { get; }
         bool IsReady(int playerId);
 
+        /// <summary>Kaos Kuralları açık mı?</summary>
+        bool ChaosRules { get; }
+
         /// <summary>Lobideki mini oyun listesinin uzunluğu (0 = liste ayarı yok).</summary>
         int MinigameCount { get; }
 

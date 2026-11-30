@@ -33,6 +33,7 @@ namespace Kaos.Network.Match
             screen.BotsToggled += OnBotsToggled;
             screen.BotLevelCycled += OnBotLevelCycled;
             screen.MinigameToggled += OnMinigameToggled;
+            screen.ChaosToggled += OnChaosToggled;
         }
 
         private void OnDisable()
@@ -42,6 +43,7 @@ namespace Kaos.Network.Match
             screen.BotsToggled -= OnBotsToggled;
             screen.BotLevelCycled -= OnBotLevelCycled;
             screen.MinigameToggled -= OnMinigameToggled;
+            screen.ChaosToggled -= OnChaosToggled;
         }
 
         private void LateUpdate()
@@ -88,5 +90,7 @@ namespace Kaos.Network.Match
         private static void OnBotLevelCycled() => ReadyMatch()?.RPC_CycleBotLevel();
 
         private static void OnMinigameToggled(int index) => ReadyMatch()?.RPC_ToggleMinigame(index);
+
+        private static void OnChaosToggled() => ReadyMatch()?.RPC_ToggleChaosRules();
     }
 }

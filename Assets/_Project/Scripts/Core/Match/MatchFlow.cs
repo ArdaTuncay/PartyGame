@@ -30,6 +30,7 @@ namespace Kaos.Match
         private readonly MatchFlowSettings _settings;
         private readonly MinigameSelector _selector;
 
+        private readonly Random _chaosRandom;
         private List<int> _participants = new List<int>();
         private IReadOnlyList<PlayerPlacement> _lastRoundResult = Array.Empty<PlayerPlacement>();
 
@@ -37,6 +38,7 @@ namespace Kaos.Match
         {
             _settings = settings != null ? settings : throw new ArgumentNullException(nameof(settings));
             _selector = new MinigameSelector(minigameCount, seed);
+            _chaosRandom = new Random(unchecked(seed * 31 + 7));
         }
 
         /// <summary>Durum değişince (eski, yeni) ile çağrılır.</summary>
@@ -72,6 +74,12 @@ namespace Kaos.Match
         /// </summary>
         public Func<int, int, bool> MinigameFilter { get; set; }
 
+        /// <summary>Kaos Kuralları açık mı (lobi ayarı)? Varsayılan kapalı: ağda MatchManager lobi ayarını vererek açar. Kapalıysa hiçbir turda kural çıkmaz.</summary>
+        public bool ChaosRulesEnabled { get; set; }
+
+        /// <summary>Şu anki turun Kaos Kuralı (düelloda ve kapalıyken None).</summary>
+        public RoundModifier CurrentModifier { get; private set; }
+
         /// <summary>Düelloyu kazanan; düello olmadıysa ya da henüz bitmediyse -1.</summary>
         public int TiebreakerWinner { get; private set; } = -1;
 
@@ -99,6 +107,7 @@ namespace Kaos.Match
             RoundIndex = -1;
             TiebreakerWinner = -1;
             IsTiebreakerRound = false;
+            CurrentModifier = RoundModifier.None;
             _lastRoundResult = Array.Empty<PlayerPlacement>();
             BeginRound(isTiebreaker: false, list);
         }
@@ -139,6 +148,13 @@ namespace Kaos.Match
             if (!reported.SequenceEqual(_participants.OrderBy(id => id)))
             {
                 throw new ArgumentException("Sonuçtaki oyuncular bu turun oyuncularıyla aynı olmalı (her biri bir kez).");
+            }
+
+            // Kaos Kuralı "çifte puan": bu turun puanları çarpanla yeniden hesaplanır (ekran ve toplam aynı sayıyı görür).
+            int multiplier = RoundModifiers.PointsMultiplier(CurrentModifier);
+            if (multiplier != 1)
+            {
+                result = result.Select(p => new PlayerPlacement(p.PlayerId, p.Place, multiplier)).ToList();
             }
 
             _lastRoundResult = result;
@@ -275,6 +291,11 @@ namespace Kaos.Match
             Func<int, int, bool> filter = MinigameFilter;
             int playerCount = _participants.Count;
             CurrentMinigame = _selector.Next(filter == null ? null : (Func<int, bool>)(i => filter(i, playerCount)));
+
+            // Final düellosu hep kuralsızdır (adil olsun); normal turlarda Kaos Kuralları açıksa zar atılır.
+            CurrentModifier = isTiebreaker || !ChaosRulesEnabled
+                ? RoundModifier.None
+                : RoundModifiers.Roll(_chaosRandom, _settings.ChaosChance, CurrentModifier);
             Enter(MatchState.Intro, _settings.IntroSeconds);
         }
 

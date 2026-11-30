@@ -7,11 +7,12 @@ namespace Kaos.Match
         public readonly int Place;
         public readonly int Points;
 
-        public PlayerPlacement(int playerId, int place)
+        /// <param name="pointsMultiplier">Kaos Kuralı "çifte puan" gibi puan çarpanı (varsayılan 1).</param>
+        public PlayerPlacement(int playerId, int place, int pointsMultiplier = 1)
         {
             PlayerId = playerId;
             Place = place;
-            Points = PointsTable.PointsFor(place);
+            Points = PointsTable.PointsFor(place) * pointsMultiplier;
         }
 
         public override string ToString() => $"P{PlayerId}: {Place}. ({Points} puan)";

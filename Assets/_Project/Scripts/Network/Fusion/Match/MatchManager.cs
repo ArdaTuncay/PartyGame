@@ -70,6 +70,15 @@ namespace Kaos.Network.Match
 
         /// <summary>Lobide kapatılan mini oyunlar (bit i = i. oyun kapalı; F15.1).</summary>
         [Networked] public int LobbyDisabledMinigames { get; private set; }
+
+        /// <summary>Lobide Kaos Kuralları açık mı?</summary>
+        [Networked] public NetworkBool LobbyChaosRules { get; private set; }
+
+        /// <summary>Şu anki turun Kaos Kuralı (herkes okur; hız ve puan çarpanı buna göre).</summary>
+        [Networked] public RoundModifier CurrentModifier { get; private set; }
+
+        /// <summary>Şu an oyun sürüyorsa koşma hızına uygulanacak Kaos Kuralı çarpanı (herkeste aynı).</summary>
+        public float ModifierSpeedMultiplier => State == MatchState.Playing ? RoundModifiers.SpeedMultiplier(CurrentModifier) : 1f;
         [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotReady => default;
 
         /// <summary>Koltuktaki oyuncu (0 = boş). Lobide lobi sırası, maçta puan tablosu sırası.</summary>
@@ -187,6 +196,7 @@ namespace Kaos.Network.Match
                 return false;
             }
 
+            _flow.ChaosRulesEnabled = _lobby.ChaosRules;
             _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
             Mirror();
             return true;
@@ -277,6 +287,16 @@ namespace Kaos.Network.Match
             if (InLobby)
             {
                 _lobby.TrySetMinigameEnabled(SenderId(info), index, !_lobby.IsMinigameEnabled(index));
+            }
+        }
+
+        /// <summary>Oda sahibi: Kaos Kuralları açar/kapatır.</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_ToggleChaosRules(RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetChaosRules(SenderId(info), !_lobby.ChaosRules);
             }
         }
 
@@ -434,6 +454,8 @@ namespace Kaos.Network.Match
             LobbyRoundCount = _lobby.RoundCount;
             LobbyBotLevel = _lobby.BotLevel;
             LobbyDisabledMinigames = _lobby.DisabledMinigameMask;
+            LobbyChaosRules = _lobby.ChaosRules;
+            CurrentModifier = _flow.CurrentModifier;
             Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
             Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);
             var inRound = new HashSet<int>(_flow.Participants);
@@ -460,7 +482,7 @@ namespace Kaos.Network.Match
             {
                 if (SlotPlayer[i] != 0 && SlotRoundPlace[i] > 0)
                 {
-                    list.Add(new PlayerPlacement(SlotPlayer[i], SlotRoundPlace[i]));
+                    list.Add(new PlayerPlacement(SlotPlayer[i], SlotRoundPlace[i], RoundModifiers.PointsMultiplier(CurrentModifier)));
                 }
             }
 

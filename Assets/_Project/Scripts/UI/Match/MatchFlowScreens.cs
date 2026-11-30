@@ -255,6 +255,18 @@ namespace Kaos.UI
             CurrentScreen = MatchScreen.None;
         }
 
+        private static RoundModifier _modifier;
+
+        /// <summary>Bu turun Kaos Kuralı: tanıtımda ve oyun sırasındaki yazıda gösterilir. Her turda ShowIntro'dan önce verilir.</summary>
+        public void SetModifier(RoundModifier modifier) => _modifier = modifier;
+
+        /// <summary>"Kaos Kuralı: Hızlı Tur — ..." satırı (kural yoksa boş).</summary>
+        private static string ModifierLine()
+        {
+            string name = MatchTexts.ModifierName(_modifier);
+            return name == null ? string.Empty : Text(MatchTexts.ModifierTitle, Text(name)) + " — " + Text(MatchTexts.ModifierInfo(_modifier));
+        }
+
         /// <summary>Tanıtım: mini oyunun adı, kuralı, kontrolleri ve tur bilgisi.</summary>
         /// <param name="secondsLeft">Tanıtımın kalan süresi (saniye); verilirse şerit bu sürede boşalır. 0 = şerit yok.</param>
         public void ShowIntro(MinigameDefinition minigame, int roundNumber, int roundCount, bool isTiebreaker,
@@ -277,7 +289,8 @@ namespace Kaos.UI
             {
                 introRoundLabel.text = isTiebreaker ? Text(MatchTexts.TiebreakerLabel) : Text(MatchTexts.RoundLabel, roundNumber, roundCount);
                 introName.text = Text(minigame.NameKey);
-                introDescription.text = Text(minigame.DescriptionKey);
+                string chaos = ModifierLine();
+                introDescription.text = Text(minigame.DescriptionKey) + (chaos.Length > 0 ? "\n<color=#FFD35A>" + chaos + "</color>" : string.Empty);
                 introControls.text = Text(minigame.ControlsKey);
             });
         }
@@ -339,7 +352,9 @@ namespace Kaos.UI
         private static string PlayingLine()
         {
             string hint = MinigameHint.Text;
-            return hint == null ? Text(MatchTexts.Playing) : Text(MatchTexts.Playing) + "\n<size=70%>" + hint + "</size>";
+            string chaosName = MatchTexts.ModifierName(_modifier);
+            string playing = chaosName == null ? Text(MatchTexts.Playing) : Text(MatchTexts.Playing) + " · <color=#FFD35A>" + Text(chaosName) + "</color>";
+            return hint == null ? playing : playing + "\n<size=70%>" + hint + "</size>";
         }
 
         private void OnMinigameHintChanged()

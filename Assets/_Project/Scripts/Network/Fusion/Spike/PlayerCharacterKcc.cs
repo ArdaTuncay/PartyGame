@@ -126,6 +126,11 @@ namespace Kaos.Network.Spike
             if (minigame != null && PlayerId != 0)
             {
                 speedScale = minigame.SpeedMultiplier(PlayerId);
+                if (Match.MatchManager.Instance != null)
+                {
+                    speedScale *= Match.MatchManager.Instance.ModifierSpeedMultiplier; // Kaos Kuralı: hızlı/yavaş tur.
+                }
+
                 if (hasInput && minigame.CapturesGrab(PlayerId))
                 {
                     if (HasStateAuthority)

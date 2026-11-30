@@ -30,6 +30,10 @@ namespace Kaos.Match
         [Tooltip("\"Final düellosu!\" duyurusu (sn); maç sonunda birinciler berabereyse.")]
         [Min(0f)] [SerializeField] private float tiebreakerAnnounceSeconds = 3f;
 
+        [Tooltip("Kaos Kuralları açıkken bir turda kural çıkma olasılığı (0-1). Art arda iki tur kural çıkmaz.")]
+        [Range(0f, 1f)] [SerializeField] private float chaosChance = 0.35f;
+
+        public float ChaosChance => chaosChance;
         public float IntroSeconds => introSeconds;
         public float CountdownSeconds => countdownSeconds;
         public float RoundResultSeconds => roundResultSeconds;

@@ -37,6 +37,26 @@ namespace Kaos.Match
             _players.Add(hostId);
         }
 
+        /// <summary>Kaos Kuralları (tur başına rastgele hız/puan kuralı) açık mı? Varsayılan açık.</summary>
+        public bool ChaosRules { get; private set; } = true;
+
+        /// <summary>Oda sahibi Kaos Kuralları açar/kapatır. Oda sahibi değilse false.</summary>
+        public bool TrySetChaosRules(int requesterId, bool enabled)
+        {
+            if (requesterId != HostId)
+            {
+                return false;
+            }
+
+            if (ChaosRules != enabled)
+            {
+                ChaosRules = enabled;
+                Changed?.Invoke();
+            }
+
+            return true;
+        }
+
         /// <summary>Lobideki mini oyun listesinin uzunluğu.</summary>
         public int MinigameCount { get; }
 

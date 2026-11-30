@@ -9,7 +9,21 @@ namespace Kaos.UI
         public const string SecretHuntNoTarget = "minigame.gizli_av.hint_no_target"; // Hedefin yok · Puanın: {0}
         public const string CrowdScore = "minigame.kalabalik.hint";                  // Puanın: {0}
 
-        public static readonly string[] All = { SecretHuntTarget, SecretHuntNoTarget, CrowdScore };
+        public const string FloorHint = "minigame.kaos_zemini.hint";                 // Bu zemin: {0}
+        public const string FloorFast = "minigame.kaos_zemini.effect.fast";
+        public const string FloorMud = "minigame.kaos_zemini.effect.mud";
+        public const string FloorBounce = "minigame.kaos_zemini.effect.bounce";
+        public const string FloorConveyor = "minigame.kaos_zemini.effect.conveyor";
+
+        public const string PoleHint = "minigame.kutuplar.hint";                     // Kutbun: {0}
+        public const string PolePlus = "minigame.kutuplar.plus";
+        public const string PoleMinus = "minigame.kutuplar.minus";
+
+        public static readonly string[] All =
+        {
+            SecretHuntTarget, SecretHuntNoTarget, CrowdScore, FloorHint, FloorFast, FloorMud, FloorBounce, FloorConveyor,
+            PoleHint, PolePlus, PoleMinus,
+        };
     }
 
     /// <summary>

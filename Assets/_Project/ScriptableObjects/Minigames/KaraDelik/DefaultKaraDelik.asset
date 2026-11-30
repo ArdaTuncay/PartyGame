@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9e90ad40aa8f8240ba7f467c9bdeaa0, type: 3}
+  m_Name: DefaultKaraDelik
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.KaraDelik.KaraDelikSettings
+  platformRadius: 8
+  eliminationHeight: -5
+  startRadius: 1.2
+  endRadius: 3.2
+  orbitRadius: 3.5
+  orbitSpeed: {x: 0.38, y: 0.55}
+  swallowFraction: 0.85
+  pullRange: 3.5
+  pullSpeed: 2.6
+  pullInterval: 0.9

@@ -298,7 +298,7 @@ Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 ka
     `MatchManager.RPC_ToggleMinigame`, `[Networked] LobbyDisabledMinigames`); `LobbyScreen` düğmeleri koddan kurar;
     lobide "Oyunlar (açık/toplam)" + 3 sütunlu düğme ızgarası (MatchManager prefab'ı). MCP ile denendi (2 oyun kapatıldı → 4/6, gri)
 - **İlk dalga (2026-11-30, proje sahibi seçti; kartlar `F15_YENI_MINI_OYUNLAR.md`):** ☑ **Yankı** (hayalet kopyalar; ①-⑤ + ⑦; sahne `Yanki`), ☑ **Gizli Av** (gizli hedef, puanlı; ①-⑤ + ⑦; sahne `GizliAv`), ☑ **Kalabalık** (NPC kalabalığı, puanlı; ①-⑤ + ⑦; sahne `Kalabalik`) — üçü de maç listesinde, bot beyinli, TR/EN metinli, EditMode testli; ağda tek kişilik+bot MCP denemesi yapıldı · ☐ ⑥ denge (süreler, hız, puanlar) 👤 oyna ve yorum yap · ☐ ⑧-⑩ görsel/ses/önizleme.
-  Sonraki dalga: Smaç!, Kaos Zemini, Kara Delik, Tahterevalli, Kutuplar, Kaos Kuralları çarpanı.
+  **İkinci dalga (2026-11-30, "hepsini kur"):** ☑ **Smaç!**, ☑ **Kaos Zemini**, ☑ **Kara Delik**, ☑ **Tahterevalli**, ☑ **Kutuplar** (her biri ①-⑤ + ⑦; kartlar `F15_YENI_MINI_OYUNLAR.md`; maç listesinde toplam 11 oyun) ve ☑ **Kaos Kuralları çarpanı** (lobide aç/kapa; Hızlı/Ağır/Çifte Puan turları). Hepsi bot beyinli, TR/EN metinli, EditMode testli, tek kişilik+bot MCP denemesinden geçti · ☐ ⑥ denge 👤 oyna ve yorum yap (özellikle bot isabeti: Smaç!/Kara Delik, tur süreleri çok kısa) · ☐ ⑧-⑩ görsel/ses/önizleme.
 - **F15.2 Aday havuzu** (vizyon 7.4): Renk Kapma, Dönen Çubuk, Kral Tepesi, Yumurta Kapma, Mayın Tarlası, Yarış Parkuru, Hazine Kapma, Buz Pisti
   - ☐ Her aday için tasarım kartı (amaç, kural, sıralama, tut-fırlat nasıl kullanılıyor, harita) → 👤 seçer
   - ☐ Çeşitlilik kontrolü: eleme / puan / yarış / hayatta kalma türleri dengeli mi

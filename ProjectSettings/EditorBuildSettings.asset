@@ -32,6 +32,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Minigames/Kalabalik.unity
     guid: e0a4b2e66e5eca24e9b50a97ef57495a
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/Smac.unity
+    guid: 217833d707074cf4eb0ffe3a47b61a21
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/KaosZemini.unity
+    guid: e5d91b8788b50b14cac24bb9c4541d13
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/KaraDelik.unity
+    guid: b9b7955980b04304b8f22fd61e30ce60
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/Tahterevalli.unity
+    guid: 35d1614587f3c6e4e95e90b2546d8f8d
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/Kutuplar.unity
+    guid: 4b333d0eaf3747940ba6960746ab56b6
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 5da04c3e3bbfc9f4bbe4700d06fb6d3b, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 37b1f660dbf57c341b1eaa654af4320b, type: 2}

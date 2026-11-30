@@ -27,6 +27,8 @@ namespace Kaos.Network.Match
 
         public int MinigameCount { get; private set; }
 
+        public bool ChaosRules { get; private set; } = true;
+
         private int _disabledMinigames;
 
         public bool IsMinigameEnabled(int index) =>
@@ -47,6 +49,7 @@ namespace Kaos.Network.Match
             BotLevel = match.LobbyBotLevel;
             MinigameCount = Math.Min(match.Minigames.Count, LobbyState.MaxMinigames);
             _disabledMinigames = match.LobbyDisabledMinigames;
+            ChaosRules = match.LobbyChaosRules;
             _players.Clear();
             _ready.Clear();
             BotCount = 0;
@@ -80,6 +83,7 @@ namespace Kaos.Network.Match
                 int h = match.LobbyHostId * 31 + match.LobbyRoundCount;
                 h = h * 31 + (int)match.LobbyBotLevel;
                 h = h * 31 + match.LobbyDisabledMinigames;
+                h = h * 31 + (match.LobbyChaosRules ? 1 : 0);
                 for (int i = 0; i < MatchManager.MaxSlots; i++)
                 {
                     h = h * 31 + match.PlayerInSlot(i);

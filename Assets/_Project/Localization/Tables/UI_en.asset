@@ -564,6 +564,134 @@ MonoBehaviour:
     m_Localized: 'Games ({0}/{1})'
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919657987
+    m_Localized: 'Slam!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657988
+    m_Localized: 'Grab a rival and throw them into the glowing hoop! If your throw lands in the hoop, you score and the hoop moves. Most points wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657989
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X (press = grab, hold = power, release = throw). If grabbed, mash the button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657990
+    m_Localized: 'Chaos Floor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657991
+    m_Localized: 'The floor is split into four colored zones and their effects keep swapping: green speeds you up, brown slows you down, pink bounces you, orange slides you toward the edge. Don''t fall off - last one standing wins!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657992
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657993
+    m_Localized: 'This floor: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657994
+    m_Localized: 'Fast'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657995
+    m_Localized: 'Mud'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657996
+    m_Localized: 'Bounce'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657997
+    m_Localized: 'Conveyor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657998
+    m_Localized: 'Black Hole'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657999
+    m_Localized: 'A black hole roams the platform, growing and pulling everything toward it. Fall in and you''re out! Stay away - and grab rivals and throw them in. Last one standing wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658000
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658001
+    m_Localized: 'Seesaw'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658002
+    m_Localized: 'The platform tilts toward where the players gather and slides everyone that way. Don''t crowd one side - keep it balanced! The tilt grows over time. Don''t fall off; last one standing wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658003
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658004
+    m_Localized: 'Polarity'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658005
+    m_Localized: 'Everyone has a pole marker above their head: an orange diamond is plus, a cyan bar is minus. Opposite poles attract, matching poles repel! Poles reshuffle every 10 seconds - markers blink right before a change. Don''t fall off; last one standing wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658006
+    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658007
+    m_Localized: 'Your pole: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658008
+    m_Localized: 'Plus (+)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658009
+    m_Localized: 'Minus (−)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658010
+    m_Localized: 'Chaos Rule: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658011
+    m_Localized: 'Fast Round'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658012
+    m_Localized: 'Everyone runs 25% faster!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658013
+    m_Localized: 'Slow Round'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658014
+    m_Localized: 'Everyone runs 20% slower.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658015
+    m_Localized: 'Double Points'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658016
+    m_Localized: 'Points from this round count double!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658017
+    m_Localized: 'Chaos Rules: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658018
+    m_Localized: 'Chaos Rules: Off'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

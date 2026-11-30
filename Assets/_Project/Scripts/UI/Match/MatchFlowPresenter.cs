@@ -55,6 +55,7 @@ namespace Kaos.UI
 
         private void Present()
         {
+            _screens.SetModifier(_flow.CurrentModifier);
             switch (_flow.State)
             {
                 case MatchState.Lobby:

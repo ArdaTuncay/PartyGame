@@ -573,6 +573,134 @@ MonoBehaviour:
     m_Localized: 'Oyunlar ({0}/{1})'
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919657987
+    m_Localized: 'Smaç!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657988
+    m_Localized: 'Rakibi tut ve parlayan potaya fırlat! Fırlattığın oyuncu potaya girerse puanı sen alırsın, pota başka yere geçer. En çok puan toplayan kazanır.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657989
+    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut ve fırlat: E / X (bas = tut, basılı tut = güç, bırak = fırlat). Tutulursan tuşa art arda bas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657990
+    m_Localized: 'Kaos Zemini'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657991
+    m_Localized: 'Zemin dört renkli bölgeye ayrılmış ve etkileri sürekli yer değiştiriyor: yeşil hızlandırır, kahverengi yavaşlatır, pembe zıplatır, turuncu seni kenara kaydırır. Platformdan düşme, son kalan kazanır!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657992
+    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657993
+    m_Localized: 'Bu zemin: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657994
+    m_Localized: 'Hızlı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657995
+    m_Localized: 'Çamur'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657996
+    m_Localized: 'Zıplatan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657997
+    m_Localized: 'Kayan bant'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657998
+    m_Localized: 'Kara Delik'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657999
+    m_Localized: 'Platformda dolaşan kara delik giderek büyüyor ve etrafındakileri kendine çekiyor. Deliğe girenler elenir! Hem kaç hem de rakibi tutup deliğe fırlat. Son kalan kazanır.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658000
+    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658001
+    m_Localized: 'Tahterevalli'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658002
+    m_Localized: 'Platform, oyuncuların toplandığı yöne doğru eğilir ve herkesi o yöne kaydırır. Kalabalıkla aynı tarafta durma, dengeyi koru! Eğim her saniye artıyor. Platformdan düşme, son kalan kazanır.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658003
+    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658004
+    m_Localized: 'Kutuplar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658005
+    m_Localized: 'Herkesin başında bir kutup işareti var: turuncu elmas artı, camgöbeği çubuk eksi. Zıt kutuplar birbirini çeker, aynı kutuplar iter! Kutuplar her 10 saniyede karışır, işaretler yanıp sönünce değişim geliyor. Platformdan düşme, son kalan kazanır.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658006
+    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658007
+    m_Localized: 'Kutbun: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658008
+    m_Localized: 'Artı (+)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658009
+    m_Localized: 'Eksi (−)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658010
+    m_Localized: 'Kaos Kuralı: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658011
+    m_Localized: 'Hızlı Tur'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658012
+    m_Localized: 'Herkes %25 daha hızlı koşar!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658013
+    m_Localized: 'Ağır Tur'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658014
+    m_Localized: 'Herkes %20 daha yavaş koşar.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658015
+    m_Localized: 'Çifte Puan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658016
+    m_Localized: 'Bu turun puanları iki katı!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658017
+    m_Localized: 'Kaos Kuralları: Açık'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658018
+    m_Localized: 'Kaos Kuralları: Kapalı'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
