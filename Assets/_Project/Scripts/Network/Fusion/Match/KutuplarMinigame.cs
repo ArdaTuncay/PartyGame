@@ -169,7 +169,9 @@ namespace Kaos.Network.Match
 
             Dictionary<int, int> poles = CurrentPolarities();
             float phaseTime = PlayElapsed % settings.PhaseSeconds;
-            bool blinkOff = phaseTime > settings.PhaseSeconds - 1.2f && Mathf.FloorToInt(Time.time * 8f) % 2 == 0;
+            // Hareketi azalt açıksa işaret yanıp sönmez (ışığa duyarlılık, F17.4).
+            bool blinkOff = !Kaos.Settings.GameSettings.Current.reduceMotion && phaseTime > settings.PhaseSeconds - 1.2f
+                            && Mathf.FloorToInt(Time.time * 8f) % 2 == 0;
 
             var seen = new HashSet<int>();
             foreach (PlayerCharacterKcc body in Characters())

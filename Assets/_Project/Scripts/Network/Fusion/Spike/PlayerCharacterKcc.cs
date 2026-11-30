@@ -37,6 +37,10 @@ namespace Kaos.Network.Spike
         [Networked] private float PendingLift { get; set; }
         [Networked] private Vector3 RequestedHorizontal { get; set; } // Geçen adımda KCC'ye verilen yatay hız (duvar algısı).
         [Networked] private NetworkBool SkipBlockCheck { get; set; }   // Savrulmanın ilk adımı: karşılaştıracak önceki hız yok.
+        [Networked] private float IdleSeconds { get; set; }             // Girdisiz geçen süre (F17.5; yalnızca host yazar).
+
+        /// <summary>Oyuncu oyun sırasında uzun süredir hiçbir şey yapmıyor (F17.5); sahibine uyarı gösterilir.</summary>
+        [Networked] public NetworkBool IsIdle { get; private set; }
 
         /// <summary>Maçtaki oyuncu kimliği: insanlar Fusion oyuncu numarası, botlar 1001+ (spawner doğururken verir).</summary>
         [Networked] public int PlayerId { get; private set; }
@@ -102,6 +106,7 @@ namespace Kaos.Network.Spike
             Vector2 move = Vector2.zero;
             bool jumpPressed = false;
             bool hasInput = GetInput(out NetworkInputData input);
+            bool humanInput = hasInput;
             if (!hasInput && HasStateAuthority && IsBotControlled)
             {
                 hasInput = TryReadBotInput(out input);
@@ -112,6 +117,8 @@ namespace Kaos.Network.Spike
             {
                 input = default;
             }
+
+            TrackIdle(humanInput, input);
 
             if (hasInput)
             {
@@ -259,14 +266,70 @@ namespace Kaos.Network.Spike
             KnockbackLock = TickTimer.CreateFromSeconds(Runner, movement.KnockbackControlLock);
         }
 
+        private static readonly System.Collections.Generic.Dictionary<int, Material> _colorblindMaterials =
+            new System.Collections.Generic.Dictionary<int, Material>();
+
         private bool _lookApplied;
 
         /// <summary>
         /// Mini oyun ortak bir görünüm istiyorsa (Kalabalık) onu uygular. Mini oyun nesnesi bu karakterden sonra doğabilir
         /// (özellikle istemcide); bu yüzden görünüm ilk uygun karede bir kez daha uygulanır.
         /// </summary>
+        /// <summary>Host: insan oyuncunun oyun sırasındaki girdisizliğini izler (bot, kilit, tutulma ve sersemlik sayılmaz).</summary>
+        private void TrackIdle(bool humanInput, NetworkInputData input)
+        {
+            if (!HasStateAuthority)
+            {
+                return;
+            }
+
+            Match.MinigameBase minigame = Match.MatchManager.ActiveMinigame;
+            bool playing = minigame != null && minigame.IsPlaying;
+            if (!humanInput || !playing)
+            {
+                IdleSeconds = 0f;
+                IsIdle = false;
+                return;
+            }
+
+            bool active = input.Move.sqrMagnitude > 0.04f || input.Buttons.IsSet(InputButton.Jump) || input.Buttons.IsSet(InputButton.Grab);
+            if (_grab != null && _grab.Action != Kaos.Player.Grab.CharacterAction.Normal && _grab.Action != Kaos.Player.Grab.CharacterAction.Holding)
+            {
+                active = true; // Tutulan, uçan ya da sersemleyen oyuncu hareket edemez; hareketsiz sayılmaz.
+            }
+
+            IdleSeconds = IdleWatch.Next(IdleSeconds, active, Runner.DeltaTime);
+            IsIdle = IdleWatch.IsIdle(IdleSeconds);
+        }
+
+        private bool _idleAlertShown;
+
+        public override void Despawned(NetworkRunner runner, bool hasState)
+        {
+            if (_idleAlertShown)
+            {
+                _idleAlertShown = false;
+                UI.MinigameHint.ClearAlert(); // Karakter kalkınca (elendi) uyarı da kalkar.
+            }
+        }
+
         public override void Render()
         {
+            // Hareketsizlik uyarısı: yalnızca kendi karakterinin sahibinde, ayardan kapatılabilir.
+            bool showIdle = HasInputAuthority && IsIdle && Settings.GameSettings.Current.afkWarning;
+            if (showIdle != _idleAlertShown)
+            {
+                _idleAlertShown = showIdle;
+                if (showIdle)
+                {
+                    UI.MinigameHint.SetAlert(UI.MatchTexts.IdleWarning);
+                }
+                else
+                {
+                    UI.MinigameHint.ClearAlert();
+                }
+            }
+
             if (_lookApplied || Match.MatchManager.ActiveMinigame == null)
             {
                 return;
@@ -290,7 +353,21 @@ namespace Kaos.Network.Spike
                 return;
             }
 
-            bodyRenderer.sharedMaterial = playerMaterials[Mathf.Abs(Slot) % playerMaterials.Length];
+            Material baseMaterial = playerMaterials[Mathf.Abs(Slot) % playerMaterials.Length];
+            if (Settings.GameSettings.Current.colorblindColors)
+            {
+                // Renk körü dostu palet: malzemenin renk kopyası (koltuk başına tek kopya, paylaşılır).
+                int slot = Mathf.Abs(Slot) % Settings.PlayerPalette.Slots;
+                if (!_colorblindMaterials.TryGetValue(slot, out Material safe) || safe == null)
+                {
+                    safe = new Material(baseMaterial) { color = Settings.PlayerPalette.ColorblindSafe[slot] };
+                    _colorblindMaterials[slot] = safe;
+                }
+
+                baseMaterial = safe;
+            }
+
+            bodyRenderer.sharedMaterial = baseMaterial;
         }
     }
 }

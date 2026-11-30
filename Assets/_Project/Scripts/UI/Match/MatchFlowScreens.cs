@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Kaos.Match;
 using Kaos.Minigames;
+using Kaos.Player;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -291,7 +292,8 @@ namespace Kaos.UI
                 introName.text = Text(minigame.NameKey);
                 string chaos = ModifierLine();
                 introDescription.text = Text(minigame.DescriptionKey) + (chaos.Length > 0 ? "\n<color=#FFD35A>" + chaos + "</color>" : string.Empty);
-                introControls.text = Text(minigame.ControlsKey);
+                // {0} hareket, {1} zıplama, {2} tut: cihaza göre (klavye tuşları / gamepad düğmeleri).
+                introControls.text = Text(minigame.ControlsKey, ControlGlyphs.Move, ControlGlyphs.Jump, ControlGlyphs.Grab);
             });
         }
 
@@ -354,6 +356,12 @@ namespace Kaos.UI
             string hint = MinigameHint.Text;
             string chaosName = MatchTexts.ModifierName(_modifier);
             string playing = chaosName == null ? Text(MatchTexts.Playing) : Text(MatchTexts.Playing) + " · <color=#FFD35A>" + Text(chaosName) + "</color>";
+            string alert = MinigameHint.AlertText;
+            if (alert != null)
+            {
+                playing += "\n<size=80%><color=#FF6B5A>" + alert + "</color></size>";
+            }
+
             return hint == null ? playing : playing + "\n<size=70%>" + hint + "</size>";
         }
 

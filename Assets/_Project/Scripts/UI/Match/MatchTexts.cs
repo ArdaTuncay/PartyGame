@@ -26,6 +26,7 @@ namespace Kaos.UI
         public const string SpectatingPlayer = "match.spectating_player";  // İzleniyor: {0}
         public const string SpectatingOverview = "match.spectating_overview"; // Ortak görünüm
         public const string SpectateHint = "match.spectate_hint";          // Sol/Sağ: oyuncu değiştir · Yukarı: ortak görünüm
+        public const string IdleWarning = "match.idle_warning";            // Hareketsiz görünüyorsun, hareket et!
         public const string ModifierTitle = "match.modifier.title";        // Kaos Kuralı: {0}
         public const string ModifierFast = "match.modifier.fast";          // Hızlı Tur
         public const string ModifierFastInfo = "match.modifier.fast_info";
@@ -59,7 +60,7 @@ namespace Kaos.UI
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
             PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,
             SpectatingPlayer, SpectatingOverview, SpectateHint,
-            ModifierTitle, ModifierFast, ModifierFastInfo, ModifierSlow, ModifierSlowInfo, ModifierDouble, ModifierDoubleInfo,
+            IdleWarning, ModifierTitle, ModifierFast, ModifierFastInfo, ModifierSlow, ModifierSlowInfo, ModifierDouble, ModifierDoubleInfo,
         };
     }
 }

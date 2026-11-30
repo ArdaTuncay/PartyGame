@@ -306,19 +306,21 @@ Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 ka
 - **F15.12** İtiş Ringi'ne dönen engeller (vizyon 7.3 "Ek")
 - **F15.13** Tüm oyunların birlikte dengesi: tur süreleri benzer mi, herhangi bir oyun hep aynı kişiyi mi kazandırıyor
 
-#### F16 İlerleme ve kayıt 🆕 ⬜ (4)
-- ☐ F16.1 Oyuncu profili + kayıt dosyası (sürüm numaralı; güncellemede bozulmaz)
-- ☐ F16.2 Seviye/XP: maç oynadıkça kazanılır (yalnızca görünüş açar, avantaj vermez)
-- ☐ F16.3 Kostüm açma (K4'e göre seviye / oyun içi para / satın alma)
-- ☐ F16.4 Kişisel istatistikler (oynanan maç, galibiyet, en iyi mini oyun)
-- ☐ F16.5 Steam Cloud ile yedekleme (F20 ile birlikte)
+#### F16 İlerleme ve kayıt 🆕 🔶 %80 (4)
+- ☑ F16.1 Oyuncu profili + kayıt dosyası (2026-11-30): `ProfileData` (sürüm numaralı JSON, `profile.json`), `ProfileStore` (atomik yazma, `.bak` yedek, bozuk dosya `.bozuk` olarak kenara alınır, yedekten okur), `ProfileService`
+- ☑ F16.2 Seviye/XP: `ProgressRules` (100 seviye; seviye başına +50 XP pahalılaşır; tur ve maç XP'si; yalnızca botlara karşı yarım XP), `ProfileRecorder` her turda ve finalde bu bilgisayarın oyuncusunu kaydeder (host'tan XP gelmez, yalnızca görünüş açar)
+- 🔶 F16.3 Kostüm açma: `IUnlockProvider` + `LevelUnlockProvider` + `AllUnlockedProvider` hazır; hangi öğenin hangi seviyede açılacağı K4 kararı ve F12 kostümleriyle gelir
+- ☑ F16.4 Kişisel istatistikler: Ayarlar'ın en üstündeki "Profil · Seviye N" sayfası (seviye, XP, maç/tur sayısı ve galibiyet, en uzun seri, en iyi 5 mini oyun). Seviye atlama bildirimi ve güzel arayüz F11.7'de
+- ☐ F16.5 Steam Cloud ile yedekleme (F20 ile birlikte; dosya zaten tek ve sürümlü)
 
-#### F17 Eğitim ve erişilebilirlik 🆕 ⬜ (3)
-- ☐ F17.1 İlk açılışta kısa antrenman sahnesi: koş, zıpla, tut, fırlat, kurtul
-- ☐ F17.2 Kontrol simgeleri cihaza göre değişir (klavye / Xbox / PlayStation)
-- ☐ F17.3 Renk körü dostu oyuncu renkleri + renge ek olarak şekil/desen işaretleri
-- ☐ F17.4 Ekran sarsıntısı ve yanıp sönme azaltma ayarı (ışığa duyarlılık), yazı boyutu
-- ☐ F17.5 AFK uyarısı (hareketsiz oyuncu) · ☐ F17.6 Steam Deck uyumu (K8): okunabilir yazı, performans
+#### F17 Eğitim ve erişilebilirlik 🆕 🔶 %85 (3)
+- ☑ F17.1 Antrenman (2026-11-30): ana menüde "Antrenman" → tek başına, maçsız `Antrenman` sahnesi (`TrainingSession`, `TrainingCourse`, `TrainingProgress`): kukla + 2 kutu + parlayan hedef halka;
+  görev listesi: hareket et, zıpla, tut, fırlat, kuklayı halkaya fırlat (sırasız); bitince profile `tutorialDone`. MCP ile baştan sona denendi. **Eksik:** "kurtul" görevi (biri seni tutunca basarak kurtul) ve ilk açılışta otomatik önerme (👤 karar: zorunlu mu, öneri mi?)
+- ☑ F17.2 Kontrol adları cihaza göre (`ControlGlyphs`): tanıtımdaki "Hareket: {0}. Zıpla: {1}. Tut: {2}" klavye tuşlarını (tuş atamasına uyar) ya da Xbox (A/X) / PlayStation (Çarpı/Kare) adlarını yazar; son kullanılan cihaz izlenir. Simge resimleri F11.7'de
+- ☑ F17.3 Renk körü dostu renkler (Ayarlar > Erişilebilirlik): Okabe-Ito paleti (`PlayerPalette`) karakter, isim etiketi, lobi, podyum, Yankı hayaleti; renge ek olarak isim etiketinde koltuk numarası "[2]"
+- ☑ F17.4 Hareketi azalt (yanıp sönme ve konfeti kapanır; sarsıntı F11.3'te bu ayara bağlanacak) + arayüz boyutu %80-150 (`UiScaleApplier`)
+- ☑ F17.5 Hareketsizlik uyarısı: oyun sürerken 8 sn girdi yoksa kendi ekranında "Hareketsiz görünüyorsun, hareket et!" (ayardan kapatılır; bot, kilit, tutulma ve sersemlik sayılmaz)
+- ☐ F17.6 Steam Deck uyumu (K8): okunabilir yazı, performans
 
 #### F18 Yerel oyun + Remote Play Together 🆕 🔶 %5 (3)
 - ✅ Girdi baştan oyuncu başına kuruldu

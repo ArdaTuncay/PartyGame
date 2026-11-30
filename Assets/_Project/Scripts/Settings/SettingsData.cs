@@ -34,6 +34,19 @@ namespace Kaos.Settings
         /// <summary>Tuş atamaları: InputActionAsset.SaveBindingOverridesAsJson çıktısı. Boş = varsayılan tuşlar.</summary>
         public string bindingOverrides = string.Empty;
 
+        // ---- Erişilebilirlik (F17) ----
+
+        /// <summary>Renk körü dostu oyuncu renkleri (PlayerPalette.ColorblindSafe) ve isim etiketinde koltuk numarası.</summary>
+        public bool colorblindColors;
+
+        /// <summary>Hareketi azalt: yanıp sönme, ekran sarsıntısı ve konfeti kapanır ya da yumuşar (ışığa duyarlılık).</summary>
+        public bool reduceMotion;
+
+        /// <summary>Arayüz boyutu çarpanı (0,8-1,5; UiScaleApplier).</summary>
+        public float uiScale = 1f;
+
+        /// <summary>Hareketsiz oyuncuya uyarı gösterilsin mi (F17.5)?</summary>
+        public bool afkWarning = true;
         /// <summary>Bozuk/aralık dışı değerleri düzeltir (elle düzenlenmiş dosyaya karşı).</summary>
         public void Sanitize()
         {
@@ -49,6 +62,7 @@ namespace Kaos.Settings
                 resolutionWidth = resolutionHeight = 0;
             }
 
+            uiScale = UiScaleApplier.Clamp(uiScale);
             quality = Mathf.Max(-1, quality);
             version = CurrentVersion;
         }

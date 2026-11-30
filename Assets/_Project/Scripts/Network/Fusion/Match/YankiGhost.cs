@@ -64,7 +64,7 @@ namespace Kaos.Network.Match
             }
 
             _block ??= new MaterialPropertyBlock();
-            Color color = LobbyScreen.PlayerColors[Mathf.Abs(OwnerSlot) % LobbyScreen.PlayerColors.Length];
+            Color color = Kaos.Settings.PlayerPalette.ColorOf(OwnerSlot);
             color.a = alpha;
             body.GetPropertyBlock(_block);
             _block.SetColor(BaseColor, color);

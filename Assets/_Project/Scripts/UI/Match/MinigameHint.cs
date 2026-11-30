@@ -32,6 +32,7 @@ namespace Kaos.UI
     /// </summary>
     public static class MinigameHint
     {
+        private static string _alertKey;
         private static string _key;
         private static object[] _args = Array.Empty<object>();
 
@@ -39,6 +40,27 @@ namespace Kaos.UI
         public static event Action Changed;
 
         public static bool IsActive => _key != null;
+
+        /// <summary>Acil uyarı (ör. hareketsizlik, F17.5): ipucundan ayrı bir kanal; ipucunun üstünde ayrı satırda görünür. Yok ise null.</summary>
+        public static string AlertText => _alertKey != null ? UiText.Get(_alertKey) : null;
+
+        public static void SetAlert(string key)
+        {
+            if (key != _alertKey)
+            {
+                _alertKey = key;
+                Changed?.Invoke();
+            }
+        }
+
+        public static void ClearAlert()
+        {
+            if (_alertKey != null)
+            {
+                _alertKey = null;
+                Changed?.Invoke();
+            }
+        }
 
         /// <summary>Gösterilecek yazı (çeviri tablosundan); ipucu yoksa null.</summary>
         public static string Text => _key != null ? UiText.Get(_key, _args) : null;

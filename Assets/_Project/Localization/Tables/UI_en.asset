@@ -88,7 +88,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103102
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A.'
+    m_Localized: 'Move: {0}. Jump: {1}.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103110
@@ -182,7 +182,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and
       release to throw. If you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
@@ -197,7 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and
       release to throw. If you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
@@ -214,8 +214,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. With the bomb, E / X
-      throws it (press, release); without it, E / X grabs a rival.'
+    m_Localized: 'Move: {0}. Jump: {1}. With the bomb, {2}
+      throws it (press, release); without it, {2} grabs a rival.'
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608
@@ -514,7 +514,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168257
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2}.'
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168258
@@ -529,8 +529,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168260
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab whoever is close:
-      E / X.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab whoever is close:
+      {2}.'
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168261
@@ -545,7 +545,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168263
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2}.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261848354816
@@ -573,7 +573,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657989
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab and throw: E / X (press = grab, hold = power, release = throw). If grabbed, mash the button.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold = power, release = throw). If grabbed, mash the button.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657990
@@ -585,7 +585,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657992
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657993
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658000
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658001
@@ -629,7 +629,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658003
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658004
@@ -641,7 +641,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658006
-    m_Localized: 'Move: WASD / left stick. Jump: Space / A. Grab: E / X; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658007
@@ -690,6 +690,142 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2209261919658018
     m_Localized: 'Chaos Rules: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658019
+    m_Localized: 'Accessibility'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658020
+    m_Localized: 'Colorblind colors: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658021
+    m_Localized: 'Colorblind colors: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658022
+    m_Localized: 'Reduce motion: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658023
+    m_Localized: 'Reduce motion: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658024
+    m_Localized: 'UI size: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658025
+    m_Localized: 'Idle warning: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658026
+    m_Localized: 'Idle warning: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658027
+    m_Localized: 'You look idle - get moving!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658028
+    m_Localized: 'Left stick'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658029
+    m_Localized: 'Cross'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658030
+    m_Localized: 'Square'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658031
+    m_Localized: 'Circle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658032
+    m_Localized: 'Triangle'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658033
+    m_Localized: 'Profile · Level {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658034
+    m_Localized: 'Profile'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658035
+    m_Localized: 'Level {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658036
+    m_Localized: 'Experience: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658037
+    m_Localized: 'Experience: {0} (max level)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658038
+    m_Localized: 'Matches: {0} played · {1} won'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658039
+    m_Localized: 'Rounds: {0} played · {1} won'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658040
+    m_Localized: 'Best win streak: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658041
+    m_Localized: 'Your best minigames (wins / played):'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658042
+    m_Localized: '{0}: {1} / {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658043
+    m_Localized: 'Training'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658044
+    m_Localized: 'Training {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658045
+    m_Localized: 'Move: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658046
+    m_Localized: 'Jump: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658047
+    m_Localized: 'Grab a crate or the dummy: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658048
+    m_Localized: 'Hold the button and release to throw (the longer you hold, the farther it goes)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658049
+    m_Localized: 'Throw the dummy into the glowing ring'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658050
+    m_Localized: 'Training complete! Use Leave (top right) to return to the menu, or keep practicing.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658051
+    m_Localized: 'Tip: if someone grabs you, mash the buttons to break free.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658052
+    m_Localized: 'Dummy'
     m_Metadata:
       m_Items: []
   references:

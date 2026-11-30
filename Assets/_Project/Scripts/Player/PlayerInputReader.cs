@@ -29,6 +29,7 @@ namespace Kaos.Player
             // PlayerInput.actions okunduğu anda bu oyuncuya ait kopya hazırlanır; o kopyanın eylemleri alınır.
             InputActionAsset actions = GetComponent<PlayerInput>().actions;
             ApplyBindingOverrides(actions);
+            ControlGlyphs.Register(actions); // Tanıtım ekranındaki kontrol adları bu tuş atamalarından okunur.
             GameSettings.Changed += OnSettingsChanged;
 
             InputActionMap map = actions

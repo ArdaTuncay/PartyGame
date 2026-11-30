@@ -1,4 +1,5 @@
 using Kaos.Network.Spike;
+using Kaos.Settings;
 using Kaos.UI;
 using TMPro;
 using UnityEngine;
@@ -19,6 +20,7 @@ namespace Kaos.Network
         private TextMeshPro _label;
         private Camera _camera;
         private int _shownId;
+        private bool _shownColorblind;
 
         private void Awake()
         {
@@ -59,11 +61,15 @@ namespace Kaos.Network
             }
 
             int id = _character.PlayerId;
-            if (id != _shownId)
+            bool colorblind = GameSettings.Current.colorblindColors;
+            if (id != _shownId || colorblind != _shownColorblind)
             {
                 _shownId = id;
-                _label.text = UiText.PlayerName(id);
-                _label.color = LobbyScreen.PlayerColors[Mathf.Abs(_character.ColorSlot) % LobbyScreen.PlayerColors.Length];
+                _shownColorblind = colorblind;
+                // Renk körü modunda renge ek olarak koltuk numarası yazılır (renk tek ipucu olmasın).
+                string name = TrainingSession.Active && id >= 2001 ? UiText.Get(TrainingTexts.Dummy) : UiText.PlayerName(id);
+                _label.text = colorblind ? "[" + PlayerPalette.Mark(_character.ColorSlot) + "] " + name : name;
+                _label.color = PlayerPalette.ColorOf(_character.ColorSlot);
             }
 
             if (_camera == null)

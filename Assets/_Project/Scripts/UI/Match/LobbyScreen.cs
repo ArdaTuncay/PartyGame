@@ -79,11 +79,7 @@ namespace Kaos.UI
         private string[] _minigameNameKeys = Array.Empty<string>();
 
         /// <summary>Karakter renkleriyle aynı (Placeholder_P1..P4); kartın karesi lobideki sıraya göre seçilir.</summary>
-        public static readonly Color[] PlayerColors =
-        {
-            new Color32(0xE8, 0x57, 0x4A, 0xFF), new Color32(0x4A, 0x90, 0xE8, 0xFF),
-            new Color32(0x5B, 0xC4, 0x6A, 0xFF), new Color32(0xF2, 0xC9, 0x4C, 0xFF),
-        };
+        public static Color[] PlayerColors => Kaos.Settings.PlayerPalette.Current;
 
         /// <summary>Kopyala'ya basılınca kod bu yöntemle panoya yazılır (testlerde değiştirilebilir).</summary>
         public static Action<string> CopyToClipboard = text => GUIUtility.systemCopyBuffer = text;

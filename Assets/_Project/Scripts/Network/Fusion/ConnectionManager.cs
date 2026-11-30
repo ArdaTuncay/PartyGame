@@ -126,7 +126,27 @@ namespace Kaos.Network
         /// <summary>Tek başına (ağsız) çalıştırma: hareket ve kurallar ağ koduyla aynı yoldan test edilir.</summary>
         public async Task<ConnectionResult> StartSingleAsync()
         {
+            TrainingSession.Active = false;
             StartGameResult result = await StartAsync(GameMode.Single, "single");
+            return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
+        /// <summary>Antrenman (F17.1): tek başına, maçsız; antrenman sahnesinde başlar.</summary>
+        public async Task<ConnectionResult> StartTrainingAsync()
+        {
+            int sceneIndex = SceneUtility.GetBuildIndexByScenePath(TrainingSession.ScenePath);
+            if (sceneIndex < 0)
+            {
+                Debug.LogError("[Ağ] Antrenman sahnesi Build listesinde yok: " + TrainingSession.ScenePath, this);
+                return ConnectionResult.Failure(ShutdownReason.Error);
+            }
+
+            StartGameResult result = await StartAsync(GameMode.Single, "single", sceneIndex, training: true);
+            if (!result.Ok)
+            {
+                TrainingSession.Active = false;
+            }
+
             return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
         }
 
@@ -139,13 +159,19 @@ namespace Kaos.Network
             }
         }
 
-        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName)
+        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName, int sceneBuildIndex = -1, bool training = false)
         {
+            if (sceneBuildIndex < 0)
+            {
+                sceneBuildIndex = gameplaySceneBuildIndex;
+            }
+
             if (Runner != null)
             {
                 await LeaveAsync();
             }
 
+            TrainingSession.Active = training; // Önceki oturumun kapanışı bunu sıfırlamış olabilir; yeni oturumun türü burada kesinleşir.
             var runnerObject = new GameObject($"NetworkRunner ({mode})");
             DontDestroyOnLoad(runnerObject);
             NetworkRunner runner = runnerObject.AddComponent<NetworkRunner>();
@@ -177,10 +203,10 @@ namespace Kaos.Network
             }
 
             // Odayı kuran oyun sahnesini açar; katılan oyuncu sahneyi host'tan alır (Scene vermez).
-            if (mode != GameMode.Client && gameplaySceneBuildIndex >= 0)
+            if (mode != GameMode.Client && sceneBuildIndex >= 0)
             {
                 var scene = new NetworkSceneInfo();
-                scene.AddSceneRef(SceneRef.FromIndex(gameplaySceneBuildIndex));
+                scene.AddSceneRef(SceneRef.FromIndex(sceneBuildIndex));
                 args.Scene = scene;
             }
 
@@ -218,6 +244,7 @@ namespace Kaos.Network
 
             Runner = null;
             RoomCodeValue = null;
+            TrainingSession.Active = false;
             if (runner != null)
             {
                 Destroy(runner.gameObject);

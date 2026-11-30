@@ -180,7 +180,7 @@ namespace Kaos.UI
                 column.Name.rectTransform.localScale = Vector3.one * (column.Slot.Place == 1 ? 1.1f : 1f);
             }
 
-            if (elapsed >= _confettiFrom)
+            if (elapsed >= _confettiFrom && !Kaos.Settings.GameSettings.Current.reduceMotion)
             {
                 if (!_confettiRoot.gameObject.activeSelf)
                 {

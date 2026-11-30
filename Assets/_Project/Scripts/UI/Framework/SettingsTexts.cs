@@ -1,5 +1,25 @@
 namespace Kaos.UI
 {
+    /// <summary>Profil sayfasının çeviri anahtarları (UI tablosu; F16.4).</summary>
+    public static class ProfileTexts
+    {
+        public const string Open = "profile.open";                       // Profil · Seviye {0}
+        public const string Title = "profile.title";
+        public const string Level = "profile.level";                     // Seviye {0}
+        public const string Xp = "profile.xp";                           // Deneyim: {0} / {1}
+        public const string XpMax = "profile.xp_max";                    // Deneyim: {0} (en yüksek seviye)
+        public const string Matches = "profile.matches";                 // Maç: {0} oynandı · {1} galibiyet
+        public const string Rounds = "profile.rounds";                   // Tur: {0} oynandı · {1} galibiyet
+        public const string Streak = "profile.streak";                   // En uzun galibiyet serisi: {0}
+        public const string BestMinigames = "profile.best_minigames";
+        public const string MinigameLine = "profile.minigame_line";      // {0}: {1} / {2}
+
+        public static readonly string[] All =
+        {
+            Open, Title, Level, Xp, XpMax, Matches, Rounds, Streak, BestMinigames, MinigameLine,
+        };
+    }
+
     /// <summary>Ayar ekranının çeviri anahtarları (UI tablosu).</summary>
     public static class SettingsTexts
     {
@@ -35,6 +55,14 @@ namespace Kaos.UI
         public const string LanguageConfirmBody = "settings.language_confirm_body";   // Dil {0} olarak değiştirilecek.
         public const string Confirm = "settings.confirm";
         public const string Cancel = "settings.cancel";
+        public const string Accessibility = "settings.accessibility";
+        public const string ColorblindOn = "settings.colorblind_on";
+        public const string ColorblindOff = "settings.colorblind_off";
+        public const string ReduceMotionOn = "settings.reduce_motion_on";
+        public const string ReduceMotionOff = "settings.reduce_motion_off";
+        public const string UiScale = "settings.ui_scale";                 // Arayüz boyutu: %{0}
+        public const string AfkWarningOn = "settings.afk_warning_on";
+        public const string AfkWarningOff = "settings.afk_warning_off";
 
         public static readonly string[] All =
         {
@@ -42,6 +70,7 @@ namespace Kaos.UI
             FullscreenOn, FullscreenOff, VSyncOn, VSyncOff, Quality, Resolution, Controls, Back, Keyboard, Gamepad,
             MoveUp, MoveDown, MoveLeft, MoveRight, Jump, Grab, BindingRow, PressKey, Reset,
             LanguagePickTitle, LanguageCurrent, LanguageConfirmTitle, LanguageConfirmBody, Confirm, Cancel,
+            Accessibility, ColorblindOn, ColorblindOff, ReduceMotionOn, ReduceMotionOff, UiScale, AfkWarningOn, AfkWarningOff,
         };
     }
 }

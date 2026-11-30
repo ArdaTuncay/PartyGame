@@ -90,7 +90,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103102
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103110
@@ -184,7 +184,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2};
       bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
       h\u0131zl\u0131 bas, kurtul."
     m_Metadata:
@@ -200,7 +200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut: E / X;
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2};
       bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
       h\u0131zl\u0131 bas, kurtul."
     m_Metadata:
@@ -218,8 +218,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Bomba sendeyse
-      E / X f\u0131rlat\u0131r (bas, b\u0131rak); de\u011Filse rakibini tutar."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Bomba sendeyse
+      {2} f\u0131rlat\u0131r (bas, b\u0131rak); de\u011Filse rakibini tutar."
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608
@@ -521,8 +521,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168257
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
-      E / X."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat:
+      {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168258
@@ -537,8 +537,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168260
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Yak\u0131ndakini
-      tut: E / X."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Yak\u0131ndakini
+      tut: {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168261
@@ -553,8 +553,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168263
-    m_Localized: "Hareket: WASD / sol analog. Z\u0131pla: Space / A. Tut ve f\u0131rlat:
-      E / X."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat:
+      {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261848354816
@@ -582,7 +582,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657989
-    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut ve fırlat: E / X (bas = tut, basılı tut = güç, bırak = fırlat). Tutulursan tuşa art arda bas.'
+    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut ve fırlat: {2} (bas = tut, basılı tut = güç, bırak = fırlat). Tutulursan tuşa art arda bas.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657990
@@ -594,7 +594,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657992
-    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657993
@@ -626,7 +626,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658000
-    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658001
@@ -638,7 +638,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658003
-    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658004
@@ -650,7 +650,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658006
-    m_Localized: 'Hareket: WASD / sol analog. Zıpla: Space / A. Tut: E / X; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658007
@@ -699,6 +699,142 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 2209261919658018
     m_Localized: 'Kaos Kuralları: Kapalı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658019
+    m_Localized: 'Erişilebilirlik'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658020
+    m_Localized: 'Renk körü renkleri: Açık'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658021
+    m_Localized: 'Renk körü renkleri: Kapalı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658022
+    m_Localized: 'Hareketi azalt: Açık'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658023
+    m_Localized: 'Hareketi azalt: Kapalı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658024
+    m_Localized: 'Arayüz boyutu: %{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658025
+    m_Localized: 'Hareketsizlik uyarısı: Açık'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658026
+    m_Localized: 'Hareketsizlik uyarısı: Kapalı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658027
+    m_Localized: 'Hareketsiz görünüyorsun, hareket et!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658028
+    m_Localized: 'Sol çubuk'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658029
+    m_Localized: 'Çarpı'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658030
+    m_Localized: 'Kare'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658031
+    m_Localized: 'Daire'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658032
+    m_Localized: 'Üçgen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658033
+    m_Localized: 'Profil · Seviye {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658034
+    m_Localized: 'Profil'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658035
+    m_Localized: 'Seviye {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658036
+    m_Localized: 'Deneyim: {0} / {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658037
+    m_Localized: 'Deneyim: {0} (en yüksek seviye)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658038
+    m_Localized: 'Maç: {0} oynandı · {1} galibiyet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658039
+    m_Localized: 'Tur: {0} oynandı · {1} galibiyet'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658040
+    m_Localized: 'En uzun galibiyet serisi: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658041
+    m_Localized: 'En iyi mini oyunların (galibiyet / oynanan):'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658042
+    m_Localized: '{0}: {1} / {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658043
+    m_Localized: 'Antrenman'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658044
+    m_Localized: 'Antrenman {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658045
+    m_Localized: 'Hareket et: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658046
+    m_Localized: 'Zıpla: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658047
+    m_Localized: 'Bir kutuyu ya da kuklayı tut: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658048
+    m_Localized: 'Tuşu basılı tutup bırakarak fırlat (ne kadar basılı tutarsan o kadar uzağa)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658049
+    m_Localized: 'Kuklayı parlayan halkaya fırlat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658050
+    m_Localized: 'Antrenman tamamlandı! Sağ üstteki Ayrıl ile menüye dönebilir ya da denemeye devam edebilirsin.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658051
+    m_Localized: 'İpucu: biri seni tutarsa tuşlara art arda basıp kurtul.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658052
+    m_Localized: 'Kukla'
     m_Metadata:
       m_Items: []
   references:

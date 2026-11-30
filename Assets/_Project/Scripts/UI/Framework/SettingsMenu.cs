@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Kaos.Player;
+using Kaos.Progress;
 using Kaos.Settings;
 using TMPro;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace Kaos.UI
             Closed,
             Main,
             Controls,
+            Accessibility,
+            Profile,
             Language,
             LanguageConfirm,
         }
@@ -115,6 +118,8 @@ namespace Kaos.UI
             switch (_page)
             {
                 case Page.Controls:
+                case Page.Accessibility:
+                case Page.Profile:
                 case Page.Language:
                     _selectedRow = 0;
                     ShowPage(Page.Main);
@@ -192,6 +197,12 @@ namespace Kaos.UI
                 case Page.LanguageConfirm:
                     BuildLanguageConfirm();
                     break;
+                case Page.Accessibility:
+                    BuildAccessibility();
+                    break;
+                case Page.Profile:
+                    BuildProfile();
+                    break;
                 default:
                     BuildControls();
                     break;
@@ -209,6 +220,8 @@ namespace Kaos.UI
         {
             SettingsData s = GameSettings.Current;
             AddTitle(UiText.Get(SettingsTexts.Title));
+
+            AddRow(UiText.Get(ProfileTexts.Open, ProfileService.Current.Level), () => { _selectedRow = 0; ShowPage(Page.Profile); });
 
             // Dil: tıklayınca dil listesi açılır; seçim onaydan sonra uygulanır.
             AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); });
@@ -242,7 +255,52 @@ namespace Kaos.UI
             });
 
             AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
+            AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
             AddRow(UiText.Get(SettingsTexts.Back), Close);
+        }
+
+        // ---------------- Profil ve istatistikler (F16.4) ----------------
+
+        private void BuildProfile()
+        {
+            ProfileData p = ProfileService.Current;
+            (int level, int xpInto, int xpNeeded) = ProgressRules.Progress(p.totalXp);
+            AddTitle(UiText.Get(ProfileTexts.Title));
+            AddText(UiText.Get(ProfileTexts.Level, level));
+            AddText(xpNeeded > 0 ? UiText.Get(ProfileTexts.Xp, xpInto, xpNeeded) : UiText.Get(ProfileTexts.XpMax, p.totalXp));
+            AddText(UiText.Get(ProfileTexts.Matches, p.matchesPlayed, p.matchesWon));
+            AddText(UiText.Get(ProfileTexts.Rounds, p.roundsPlayed, p.roundsWon));
+            AddText(UiText.Get(ProfileTexts.Streak, p.bestMatchWinStreak));
+
+            // En çok kazanılan mini oyunlar (galibiyet / oynanan), en çoktan başlayarak ilk 5.
+            var best = p.minigames.Where(m => m.played > 0).OrderByDescending(m => m.won).ThenByDescending(m => m.played).Take(5).ToList();
+            if (best.Count > 0)
+            {
+                AddText(UiText.Get(ProfileTexts.BestMinigames));
+                foreach (MinigameStat m in best)
+                {
+                    AddText(UiText.Get(ProfileTexts.MinigameLine, UiText.Get("minigame." + m.id + ".name"), m.won, m.played));
+                }
+            }
+
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+        }
+
+        // ---------------- Erişilebilirlik (F17) ----------------
+
+        private void BuildAccessibility()
+        {
+            SettingsData s = GameSettings.Current;
+            AddTitle(UiText.Get(SettingsTexts.Accessibility));
+            AddRow(UiText.Get(s.colorblindColors ? SettingsTexts.ColorblindOn : SettingsTexts.ColorblindOff),
+                () => { s.colorblindColors = !s.colorblindColors; Apply(); });
+            AddRow(UiText.Get(s.reduceMotion ? SettingsTexts.ReduceMotionOn : SettingsTexts.ReduceMotionOff),
+                () => { s.reduceMotion = !s.reduceMotion; Apply(); });
+            AddRow(UiText.Get(SettingsTexts.UiScale, Mathf.RoundToInt(s.uiScale * 100f)),
+                () => { s.uiScale = UiScaleApplier.NextScale(s.uiScale); Apply(); });
+            AddRow(UiText.Get(s.afkWarning ? SettingsTexts.AfkWarningOn : SettingsTexts.AfkWarningOff),
+                () => { s.afkWarning = !s.afkWarning; Apply(); });
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
         }
 
         // ---------------- Dil seçimi ----------------

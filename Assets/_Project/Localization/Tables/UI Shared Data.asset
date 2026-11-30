@@ -667,6 +667,142 @@ MonoBehaviour:
     m_Key: lobby.chaos_off
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919658019
+    m_Key: settings.accessibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658020
+    m_Key: settings.colorblind_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658021
+    m_Key: settings.colorblind_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658022
+    m_Key: settings.reduce_motion_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658023
+    m_Key: settings.reduce_motion_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658024
+    m_Key: settings.ui_scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658025
+    m_Key: settings.afk_warning_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658026
+    m_Key: settings.afk_warning_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658027
+    m_Key: match.idle_warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658028
+    m_Key: glyph.left_stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658029
+    m_Key: glyph.cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658030
+    m_Key: glyph.square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658031
+    m_Key: glyph.circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658032
+    m_Key: glyph.triangle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658033
+    m_Key: profile.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658034
+    m_Key: profile.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658035
+    m_Key: profile.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658036
+    m_Key: profile.xp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658037
+    m_Key: profile.xp_max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658038
+    m_Key: profile.matches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658039
+    m_Key: profile.rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658040
+    m_Key: profile.streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658041
+    m_Key: profile.best_minigames
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658042
+    m_Key: profile.minigame_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658043
+    m_Key: menu.training
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658044
+    m_Key: training.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658045
+    m_Key: training.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658046
+    m_Key: training.jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658047
+    m_Key: training.grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658048
+    m_Key: training.throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658049
+    m_Key: training.target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658050
+    m_Key: training.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658051
+    m_Key: training.tip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658052
+    m_Key: training.dummy
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

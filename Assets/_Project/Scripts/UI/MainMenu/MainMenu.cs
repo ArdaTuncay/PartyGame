@@ -23,6 +23,9 @@ namespace Kaos.UI
         [SerializeField] private Button soloButton;
         [SerializeField] private Button quitButton;
 
+        [Tooltip("Antrenman düğmesi (isteğe bağlı, F17.1): tek başına, maçsız deneme sahnesi.")]
+        [SerializeField] private Button trainingButton;
+
         [Tooltip("Ayarlar düğmesi ve ekranı (isteğe bağlı; ikisi de bağlıysa çalışır).")]
         [SerializeField] private Button settingsButton;
         [SerializeField] private SettingsMenu settingsMenu;
@@ -47,12 +50,30 @@ namespace Kaos.UI
         /// <summary>Tek başına, botlarla oynama isteği.</summary>
         public event Action SoloRequested;
 
+        /// <summary>Antrenman isteği (F17.1).</summary>
+        public event Action TrainingRequested;
+
         /// <summary>Şu an gösterilen durum metninin çeviri anahtarı.</summary>
         public string StatusKey { get; private set; }
 
-        private Button[] AllButtons => settingsButton != null
-            ? new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton, settingsButton }
-            : new[] { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
+        private Button[] AllButtons
+        {
+            get
+            {
+                var list = new System.Collections.Generic.List<Button> { hostButton, openJoinButton, soloButton, quitButton, joinButton, backButton };
+                if (settingsButton != null)
+                {
+                    list.Add(settingsButton);
+                }
+
+                if (trainingButton != null)
+                {
+                    list.Add(trainingButton);
+                }
+
+                return list.ToArray();
+            }
+        }
 
         private void Awake()
         {
@@ -72,6 +93,11 @@ namespace Kaos.UI
             hostButton.onClick.AddListener(OnHostClicked);
             openJoinButton.onClick.AddListener(OnOpenJoinClicked);
             soloButton.onClick.AddListener(OnSoloClicked);
+            if (trainingButton != null)
+            {
+                trainingButton.onClick.AddListener(OnTrainingClicked);
+            }
+
             quitButton.onClick.AddListener(OnQuitClicked);
             joinButton.onClick.AddListener(OnJoinClicked);
             backButton.onClick.AddListener(screens.Back);
@@ -93,6 +119,11 @@ namespace Kaos.UI
             hostButton.onClick.RemoveListener(OnHostClicked);
             openJoinButton.onClick.RemoveListener(OnOpenJoinClicked);
             soloButton.onClick.RemoveListener(OnSoloClicked);
+            if (trainingButton != null)
+            {
+                trainingButton.onClick.RemoveListener(OnTrainingClicked);
+            }
+
             quitButton.onClick.RemoveListener(OnQuitClicked);
             joinButton.onClick.RemoveListener(OnJoinClicked);
             backButton.onClick.RemoveListener(screens.Back);
@@ -160,6 +191,8 @@ namespace Kaos.UI
         private void OnHostClicked() => Request(HostRequested);
 
         private void OnSoloClicked() => Request(SoloRequested);
+
+        private void OnTrainingClicked() => Request(TrainingRequested);
 
         private void Request(Action request)
         {

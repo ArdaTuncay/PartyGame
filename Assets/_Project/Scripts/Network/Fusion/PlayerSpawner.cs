@@ -90,7 +90,8 @@ namespace Kaos.Network
             }
 
             // Maç yöneticisi oturum başına bir kez doğar ve sahneler arasında kalır.
-            if (matchManagerPrefab.IsValid && Match.MatchManager.Instance == null)
+            // Antrenmanda maç yöneticisi doğmaz: lobi ve maç ekranları çıkmasın (F17.1).
+            if (matchManagerPrefab.IsValid && Match.MatchManager.Instance == null && !TrainingSession.Active)
             {
                 runner.Spawn(matchManagerPrefab);
             }
