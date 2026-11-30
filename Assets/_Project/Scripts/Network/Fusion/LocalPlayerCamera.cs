@@ -42,6 +42,12 @@ namespace Kaos.Network
             _camera.Target.TrackingTarget = CameraTarget;
             // Doğduğu yere atla; uzaktan süzülerek gelmesin.
             _camera.PreviousStateIsValid = false;
+
+            // Yerel oyunda (F18) herkes aynı ekranı paylaşır: kamera tek karakteri değil bütün karakterleri birden kadrajlar.
+            if (LocalSession.Active)
+            {
+                SpectatorTargetGroup.Follow(_camera, null);
+            }
         }
 
         public override void Despawned(NetworkRunner runner, bool hasState)

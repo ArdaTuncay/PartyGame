@@ -322,11 +322,13 @@ Satılan bir parti oyununun en önemli değeri **çeşitliliktir**. Hedef: K3 ka
 - ☑ F17.5 Hareketsizlik uyarısı: oyun sürerken 8 sn girdi yoksa kendi ekranında "Hareketsiz görünüyorsun, hareket et!" (ayardan kapatılır; bot, kilit, tutulma ve sersemlik sayılmaz)
 - ☐ F17.6 Steam Deck uyumu (K8): okunabilir yazı, performans
 
-#### F18 Yerel oyun + Remote Play Together 🆕 🔶 %5 (3)
+#### F18 Yerel oyun + Remote Play Together 🆕 🔶 %65 (3)
 - ✅ Girdi baştan oyuncu başına kuruldu
-- ☐ F18.1 Aynı bilgisayarda 2-4 gamepad: cihaz → oyuncu eşleme, "katılmak için A'ya bas"
-- ☐ F18.2 Yerel maç (Fusion Single modunda birden çok yerel oyuncu)
-- ☐ F18.3 Karışık maç (yerel + online) yapılacak mı (❓)
+- ☑ F18.1 Aynı bilgisayarda 2-4 oyuncu (2026-11-30): ana menüde "Yerel Oyun"; lobide gamepad **A** (klavye **Space**) ile koltuğa oturulur, **Start** (klavye **Enter**) maçı başlatır
+  (A/Space arayüz onayı olduğu için ayrı tuş; lobide seçili düğme boşaltılır). `LocalSeats` (koltuk kuralları, testli), `LocalDeviceInput` (cihazdan doğrudan girdi: sol çubuk/yön tuşları, A zıpla, X tut; klavye WASD/oklar, Space, E), `LocalPlayers`
+- ☑ F18.2 Yerel maç: tek runner (Single); ek oyuncular (kimlik 2-4) girdi sahibi olmadan doğar, girdisini host cihazdan okur (botların yolu); lobide otomatik hazır; kamera tüm karakterleri kadrajlar (`SpectatorTargetGroup`).
+  MCP'de sanal gamepad'lerle 3 oyunculu maç baştan sona denendi. **Eksik:** gerçek gamepad'lerle 👤 denemesi, tuş atama yerel oyuncularda varsayılan düzen, oyuncu ayrılınca koltuk boşalması (gamepad çıkarılınca girdi kesilir, karakter bot olmaz)
+- ☐ F18.3 Karışık maç (yerel + online) yapılacak mı (❓; ek yerel oyuncu mekanizması host modunda da çalışır, yalnızca menüden açılmıyor)
 - ☐ F18.4 Steam Remote Play Together testi (F20'den sonra)
 
 ### AŞAMA G — TİCARİ HAZIRLIK (ağırlık 13)

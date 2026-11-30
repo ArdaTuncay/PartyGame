@@ -837,6 +837,26 @@ MonoBehaviour:
     m_Localized: 'Kukla'
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919658053
+    m_Localized: 'Yerel Oyun'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658054
+    m_Localized: 'Yerel oyun: katılmak için A (klavyede Space), başlatmak için Start (klavyede Enter) bas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658055
+    m_Localized: '{0}. oyuncu: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658056
+    m_Localized: 'Gamepad'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658057
+    m_Localized: 'Klavye'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

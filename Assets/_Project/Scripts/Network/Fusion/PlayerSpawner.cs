@@ -59,6 +59,7 @@ namespace Kaos.Network
             connection.PlayerLeft += OnPlayerLeft;
             connection.SceneLoadDone += SpawnMissing;
             connection.Disconnected += OnDisconnected;
+            LocalPlayers.ExtraJoined += OnExtraJoined;
         }
 
         private void OnDisable()
@@ -72,6 +73,47 @@ namespace Kaos.Network
             connection.PlayerLeft -= OnPlayerLeft;
             connection.SceneLoadDone -= SpawnMissing;
             connection.Disconnected -= OnDisconnected;
+            LocalPlayers.ExtraJoined -= OnExtraJoined;
+        }
+
+        /// <summary>Yerel oyun (F18): ek oyuncu lobide katıldı; karakteri hemen doğar.</summary>
+        private void OnExtraJoined(int playerId)
+        {
+            NetworkRunner runner = connection.Runner;
+            if (runner != null && runner.IsServer && !runner.IsSceneManagerBusy && !InMinigame)
+            {
+                SpawnLocalExtras(runner);
+            }
+        }
+
+        /// <summary>
+        /// Yerel ek oyuncuların (kimlik 2-4) karakterleri: girdi sahibi yok, girdiyi host cihazdan okur. Mini oyunda yalnızca bu turun
+        /// oyuncuları; zaten karakteri olan tekrar doğmaz.
+        /// </summary>
+        private void SpawnLocalExtras(NetworkRunner runner)
+        {
+            foreach (int id in LocalPlayers.PlayerIds)
+            {
+                if (id < 2 || (InMinigame && !IsParticipant(id)) || HasCharacter(id))
+                {
+                    continue;
+                }
+
+                SpawnCharacter(runner, PlayerRef.None, id, SlotOf(id, id - 1));
+            }
+        }
+
+        private static bool HasCharacter(int playerId)
+        {
+            foreach (Spike.PlayerCharacterKcc body in FindObjectsByType<Spike.PlayerCharacterKcc>(FindObjectsSortMode.None))
+            {
+                if (body.PlayerId == playerId && body.Object != null && body.Object.IsValid)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
@@ -103,6 +145,7 @@ namespace Kaos.Network
             }
 
             SpawnBots(runner);
+            SpawnLocalExtras(runner);
 
             // Deneme kutuları yalnızca kendi doğma noktası olmayan merkez sahnede (Sandbox).
             if (cratePrefab.IsValid && _scenePoints == null)

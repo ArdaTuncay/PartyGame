@@ -131,6 +131,13 @@ namespace Kaos.Network
             return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
         }
 
+        /// <summary>Yerel oyun (F18): aynı bilgisayarda 2-4 oyuncu; lobide cihazlar "katıl" tuşuyla koltuğa oturur.</summary>
+        public async Task<ConnectionResult> StartLocalAsync()
+        {
+            StartGameResult result = await StartAsync(GameMode.Single, "single", -1, training: false, local: true);
+            return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
         /// <summary>Antrenman (F17.1): tek başına, maçsız; antrenman sahnesinde başlar.</summary>
         public async Task<ConnectionResult> StartTrainingAsync()
         {
@@ -159,7 +166,7 @@ namespace Kaos.Network
             }
         }
 
-        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName, int sceneBuildIndex = -1, bool training = false)
+        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName, int sceneBuildIndex = -1, bool training = false, bool local = false)
         {
             if (sceneBuildIndex < 0)
             {
@@ -171,6 +178,7 @@ namespace Kaos.Network
                 await LeaveAsync();
             }
 
+            LocalSession.Active = local;
             TrainingSession.Active = training; // Önceki oturumun kapanışı bunu sıfırlamış olabilir; yeni oturumun türü burada kesinleşir.
             var runnerObject = new GameObject($"NetworkRunner ({mode})");
             DontDestroyOnLoad(runnerObject);
@@ -245,6 +253,7 @@ namespace Kaos.Network
             Runner = null;
             RoomCodeValue = null;
             TrainingSession.Active = false;
+            LocalSession.Active = false;
             if (runner != null)
             {
                 Destroy(runner.gameObject);

@@ -828,6 +828,26 @@ MonoBehaviour:
     m_Localized: 'Dummy'
     m_Metadata:
       m_Items: []
+  - m_Id: 2209261919658053
+    m_Localized: 'Local Play'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658054
+    m_Localized: 'Local play: press A (Space on keyboard) to join, Start (Enter on keyboard) to begin'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658055
+    m_Localized: 'Player {0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658056
+    m_Localized: 'Gamepad'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658057
+    m_Localized: 'Keyboard'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

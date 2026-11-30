@@ -107,7 +107,20 @@ namespace Kaos.Network.Spike
             bool jumpPressed = false;
             bool hasInput = GetInput(out NetworkInputData input);
             bool humanInput = hasInput;
-            if (!hasInput && HasStateAuthority && IsBotControlled)
+
+            // Yerel oyun (F18): bu oyuncunun cihazı bu bilgisayardaysa girdi doğrudan cihazdan okunur (ek oyuncularda Fusion girdisi yoktur;
+            // ana oyuncuda da, başka oyuncunun gamepad'i onu oynatmasın diye).
+            if (HasStateAuthority && PlayerId != 0 && LocalPlayers.TryGetSource(PlayerId, out ICharacterInputSource localSource))
+            {
+                InputFrame local = localSource.ReadFrame();
+                input = default;
+                input.Move = local.Move;
+                input.Buttons.Set(InputButton.Jump, local.JumpHeld);
+                input.Buttons.Set(InputButton.Grab, local.GrabHeld);
+                hasInput = true;
+                humanInput = true;
+            }
+            else if (!hasInput && HasStateAuthority && IsBotControlled)
             {
                 hasInput = TryReadBotInput(out input);
             }

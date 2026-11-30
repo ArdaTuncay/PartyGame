@@ -227,6 +227,7 @@ namespace Kaos.Network.Match
             _flow.ReturnToLobby();
             _skipHubLoad = false;
             _lobby.ResetReady();
+            ReadyLocalPlayers();
             return TryStartMatch();
         }
 
@@ -346,6 +347,44 @@ namespace Kaos.Network.Match
             _departed.Clear();
             RefillBots();
             _lobby.ResetReady(); // Lobiye dönünce herkes yeniden "Hazırım" der (botlar hazır kalır).
+            ReadyLocalPlayers();
+        }
+
+        /// <summary>
+        /// Yerel oyun (F18): aynı bilgisayardaki ek oyuncu (kimlik 2-4) lobiye katılır; karakteri girdi sahibi olmadan doğar, girdisini host
+        /// cihazından okur. Ek oyuncular otomatik hazırdır. Yalnızca host ve yalnızca lobide; yer yoksa (4 insan) false. Botlar yer açar.
+        /// </summary>
+        public bool RegisterLocalPlayer(int playerId)
+        {
+            if (!HasStateAuthority || _lobby == null || _flow.State != MatchState.Lobby || playerId < 2 || playerId >= LobbyState.FirstBotId)
+            {
+                return false;
+            }
+
+            if (!_lobby.Players.Contains(playerId))
+            {
+                if (!_lobby.HasRoomForHuman)
+                {
+                    return false;
+                }
+
+                _lobby.AddPlayer(playerId);
+            }
+
+            _lobby.SetReady(playerId, true);
+            return true;
+        }
+
+        /// <summary>Yerel ek oyuncuları yeniden hazır yapar (lobiye dönünce hazırlar sıfırlanır; onlar otomatik hazırdır).</summary>
+        private void ReadyLocalPlayers()
+        {
+            foreach (int id in LocalPlayers.PlayerIds)
+            {
+                if (id >= 2 && _lobby.Players.Contains(id))
+                {
+                    _lobby.SetReady(id, true);
+                }
+            }
         }
 
         private void AddToLobby(PlayerRef player)

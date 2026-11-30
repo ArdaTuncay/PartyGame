@@ -26,6 +26,9 @@ namespace Kaos.UI
         [Tooltip("Antrenman düğmesi (isteğe bağlı, F17.1): tek başına, maçsız deneme sahnesi.")]
         [SerializeField] private Button trainingButton;
 
+        [Tooltip("Yerel Oyun düğmesi (isteğe bağlı, F18): aynı bilgisayarda gamepadlerle 2-4 oyuncu.")]
+        [SerializeField] private Button localButton;
+
         [Tooltip("Ayarlar düğmesi ve ekranı (isteğe bağlı; ikisi de bağlıysa çalışır).")]
         [SerializeField] private Button settingsButton;
         [SerializeField] private SettingsMenu settingsMenu;
@@ -50,6 +53,9 @@ namespace Kaos.UI
         /// <summary>Tek başına, botlarla oynama isteği.</summary>
         public event Action SoloRequested;
 
+        /// <summary>Yerel oyun isteği (F18).</summary>
+        public event Action LocalRequested;
+
         /// <summary>Antrenman isteği (F17.1).</summary>
         public event Action TrainingRequested;
 
@@ -69,6 +75,11 @@ namespace Kaos.UI
                 if (trainingButton != null)
                 {
                     list.Add(trainingButton);
+                }
+
+                if (localButton != null)
+                {
+                    list.Add(localButton);
                 }
 
                 return list.ToArray();
@@ -98,6 +109,11 @@ namespace Kaos.UI
                 trainingButton.onClick.AddListener(OnTrainingClicked);
             }
 
+            if (localButton != null)
+            {
+                localButton.onClick.AddListener(OnLocalClicked);
+            }
+
             quitButton.onClick.AddListener(OnQuitClicked);
             joinButton.onClick.AddListener(OnJoinClicked);
             backButton.onClick.AddListener(screens.Back);
@@ -122,6 +138,11 @@ namespace Kaos.UI
             if (trainingButton != null)
             {
                 trainingButton.onClick.RemoveListener(OnTrainingClicked);
+            }
+
+            if (localButton != null)
+            {
+                localButton.onClick.RemoveListener(OnLocalClicked);
             }
 
             quitButton.onClick.RemoveListener(OnQuitClicked);
@@ -193,6 +214,8 @@ namespace Kaos.UI
         private void OnSoloClicked() => Request(SoloRequested);
 
         private void OnTrainingClicked() => Request(TrainingRequested);
+
+        private void OnLocalClicked() => Request(LocalRequested);
 
         private void Request(Action request)
         {
