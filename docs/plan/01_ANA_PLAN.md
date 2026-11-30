@@ -262,7 +262,7 @@ Oynanış kodu değişmez; görsel katman ayrıdır.
   - ☐ Işık ve ortam: gökyüzü, ışık pişirme, gölge kalitesi
 - **F11.2 Asset'leri yerleştirme**
   - ☐ Satın alınan paketleri içe aktarma, URP'ye çevirme (`migrate-birp-to-urp`), ortak materyal
-  - ☐ 3 MVP haritası dekore edilir; çarpışma kutuları oynanış ölçülerini korur
+  - 🔶 (2026-12-01) geçici KayKit Platformer (CC0) dekoru tüm arenalarda: duvarlı arenalarda platform zemini + korkuluk + köşe bayrakları, Sıcak Bomba'da renkli sütunlar ve gerçek bomba modeli, yuvarlak arenalara pastel zemin, hepsinin çevresinde uzakta süzülen renkli platformlar; çarpışmalar hiç değişmedi (yalnızca görüntü, `Decor_KayKit` nesnesi) · ☐ gökyüzü/ışık (F11.1), İtiş Ringi ve Çöken Zemin karolarının kendi görünümü
 - **F11.3 Oyun hissi**
   - ☐ Ekran sarsıntısı, vuruşta donma (yalnızca görsel), basılıp uzama (squash & stretch)
   - ☐ Önemli anlarda görsel ağır çekim (`Time.timeScale` kullanılmaz, ağ bozulur)
