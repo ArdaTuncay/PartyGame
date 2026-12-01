@@ -221,7 +221,15 @@ namespace Kaos.Network.Match
             }
 
             MatchManager match = MatchManager.Instance;
-            bool visible = NetState != BombState.Waiting && match != null && match.State == Kaos.Match.MatchState.Playing;
+            bool playing = match != null && match.State == Kaos.Match.MatchState.Playing;
+            bool visible = NetState != BombState.Waiting && playing;
+            if (_bombWasVisible && !visible && playing)
+            {
+                // Bomba oyun sürerken kayboldu: patladı (yeni bomba birazdan gelir).
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.BombExplode, bombVisual.transform.position);
+            }
+
+            _bombWasVisible = visible;
             bombVisual.gameObject.SetActive(visible);
             if (!visible)
             {
@@ -244,11 +252,20 @@ namespace Kaos.Network.Match
             int level = NetDanger;
             float rate = 1.5f + level * 2.5f;
             bool red = level > 0 && Mathf.Repeat(Runner.LocalRenderTime * rate, 1f) < 0.5f;
+            if (red && !_bombWasRed)
+            {
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.BombTick, position, 0.5f + 0.15f * level); // Tik-tak hızlanır.
+            }
+
+            _bombWasRed = red;
             bombVisual.GetPropertyBlock(_block);
             _block.SetColor(BaseColor, red ? dangerColor : calmColor);
             _block.SetColor(LegacyColor, red ? dangerColor : calmColor);
             bombVisual.SetPropertyBlock(_block);
         }
+
+        private bool _bombWasVisible;
+        private bool _bombWasRed;
 
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         private static readonly int LegacyColor = Shader.PropertyToID("_Color");

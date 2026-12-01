@@ -58,6 +58,7 @@ namespace Kaos.Cosmetics
             }
 
             rules.TryEquip(itemId);
+            Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Purchase);
             ProfileService.Save();
             LoadoutChanged?.Invoke(rules.CurrentLoadout());
             return true;

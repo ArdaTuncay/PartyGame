@@ -141,6 +141,7 @@ namespace Kaos.UI
 
                 _text.text = _queue.Dequeue();
                 _shownAt = now;
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Reward, 0.7f);
             }
 
             float t = now - _shownAt;

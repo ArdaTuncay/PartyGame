@@ -1,0 +1,184 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 695901145ad26ab479a21f579102e3e3, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Audio.SoundLibrary
+  sounds:
+  - id: 0
+    clips:
+    - {fileID: 8300000, guid: ec51413cd491a694d914517fafd1f51a, type: 3}
+    volume: 0.45
+    pitchJitter: 0.03
+    cooldown: 0.04
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: ed8a716410195de40b069a4e4b4bd21f, type: 3}
+    volume: 0.6
+    pitchJitter: 0.02
+    cooldown: 0.05
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 5347d7446c68c0f498dd015da42272f9, type: 3}
+    volume: 0.55
+    pitchJitter: 0.02
+    cooldown: 0.05
+  - id: 3
+    clips:
+    - {fileID: 8300000, guid: 9e3e9cc0d0404af459f648ed950ded5e, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    cooldown: 0.2
+  - id: 10
+    clips:
+    - {fileID: 8300000, guid: ca58a01ea4252c8419c382f2fca80260, type: 3}
+    - {fileID: 8300000, guid: fc56545c0e2145f46b7d3e8825071a28, type: 3}
+    volume: 0.35
+    pitchJitter: 0.08
+    cooldown: 0.08
+  - id: 11
+    clips:
+    - {fileID: 8300000, guid: 158337512a9a07a4ba5876309e8ed122, type: 3}
+    - {fileID: 8300000, guid: 29a102a5402ddda459611e4bcccaa0fb, type: 3}
+    volume: 0.35
+    pitchJitter: 0.1
+    cooldown: 0.15
+  - id: 12
+    clips:
+    - {fileID: 8300000, guid: 99f1cae2a354e9f4ea71f943d957f429, type: 3}
+    - {fileID: 8300000, guid: 3d88c2a5d38351d4bb0196da810cd077, type: 3}
+    volume: 0.6
+    pitchJitter: 0.08
+    cooldown: 0.08
+  - id: 13
+    clips:
+    - {fileID: 8300000, guid: aef5969431aec9444b3a815ad48ccd75, type: 3}
+    - {fileID: 8300000, guid: 266f03801442dcf4a940e7db555acd35, type: 3}
+    volume: 0.65
+    pitchJitter: 0.08
+    cooldown: 0.08
+  - id: 14
+    clips:
+    - {fileID: 8300000, guid: ab0e0da3f6a037b41b59e48b2c4fbc08, type: 3}
+    volume: 0.5
+    pitchJitter: 0.1
+    cooldown: 0.1
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: 876b823b2aa677648bce6cb6daec436d, type: 3}
+    - {fileID: 8300000, guid: aad3cc3a65626f345b7bde2db6b08e92, type: 3}
+    - {fileID: 8300000, guid: 3279c23067897fa45aa3e5a315fad330, type: 3}
+    volume: 0.8
+    pitchJitter: 0.1
+    cooldown: 0.06
+  - id: 16
+    clips:
+    - {fileID: 8300000, guid: 6b473b437eb9f7c45a7b3d4c300a94a5, type: 3}
+    volume: 0.5
+    pitchJitter: 0.05
+    cooldown: 0.3
+  - id: 17
+    clips:
+    - {fileID: 8300000, guid: 3ca5feca1ce5fdd43a5af6be14d6e89b, type: 3}
+    volume: 0.6
+    pitchJitter: 0.05
+    cooldown: 0.1
+  - id: 20
+    clips:
+    - {fileID: 8300000, guid: 945034d0d24bb8b48a0267a6c582559d, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    cooldown: 0.3
+  - id: 21
+    clips:
+    - {fileID: 8300000, guid: 365824e4eb07d97468b021cdc6cc3cdc, type: 3}
+    volume: 0.9
+    pitchJitter: 0
+    cooldown: 0.3
+  - id: 22
+    clips:
+    - {fileID: 8300000, guid: a0349515ab23bbc428fff59ad7c455f2, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    cooldown: 1
+  - id: 23
+    clips:
+    - {fileID: 8300000, guid: 2e51af2fb9be1bd4eb366de82fc50015, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    cooldown: 1
+  - id: 24
+    clips:
+    - {fileID: 8300000, guid: 08a3da9ee4305b340aa42c3c6d9a8ad6, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    cooldown: 1
+  - id: 25
+    clips:
+    - {fileID: 8300000, guid: 3b8ba2f734d665f45ab5385b7dffc92b, type: 3}
+    volume: 0.7
+    pitchJitter: 0
+    cooldown: 1
+  - id: 30
+    clips:
+    - {fileID: 8300000, guid: f4b11bfb3c7fae145a5711c1da7fed5f, type: 3}
+    volume: 0.6
+    pitchJitter: 0
+    cooldown: 0.05
+  - id: 31
+    clips:
+    - {fileID: 8300000, guid: 7fb00629abd3f254ab83c54f7c8dd74e, type: 3}
+    - {fileID: 8300000, guid: caf08bf64659d414782071e2bfc87278, type: 3}
+    - {fileID: 8300000, guid: e9370fc41e563db4a8de04b70d26dbb5, type: 3}
+    volume: 1
+    pitchJitter: 0.06
+    cooldown: 0.3
+  - id: 32
+    clips:
+    - {fileID: 8300000, guid: bdc11f87e4061e9468211e5ee61ad268, type: 3}
+    - {fileID: 8300000, guid: 32f78a65e7a4c974ebce631bbb0080b9, type: 3}
+    volume: 0.4
+    pitchJitter: 0.1
+    cooldown: 0.05
+  - id: 40
+    clips:
+    - {fileID: 8300000, guid: d9f25e1c6454b2b46a7f6e54bcaea4dc, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    cooldown: 0.2
+  - id: 41
+    clips:
+    - {fileID: 8300000, guid: 222810a2a6f6fab49a1cfa6f764ebaa3, type: 3}
+    volume: 0.8
+    pitchJitter: 0
+    cooldown: 1
+  - id: 42
+    clips:
+    - {fileID: 8300000, guid: ca165b4b37741ae41b533ddfe6a91d3f, type: 3}
+    volume: 0.6
+    pitchJitter: 0.03
+    cooldown: 0.3
+  music:
+  - id: 1
+    clip: {fileID: 8300000, guid: 5f518315a4458fb4296c14bdab43934f, type: 3}
+    volume: 0.45
+  - id: 2
+    clip: {fileID: 8300000, guid: b50f7e784e83c5c429b4d2d9ce6e2d53, type: 3}
+    volume: 0.4
+  - id: 3
+    clip: {fileID: 8300000, guid: e56a9d04f374c704ca34d0709ad6eee9, type: 3}
+    volume: 0.35
+  - id: 4
+    clip: {fileID: 8300000, guid: 9e07b5e2277481e41b099d9a503d2f52, type: 3}
+    volume: 0.35
+  - id: 5
+    clip: {fileID: 8300000, guid: 2cf80c3f08bbc624f9589ec6f83e7496, type: 3}
+    volume: 0.35

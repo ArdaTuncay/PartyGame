@@ -321,9 +321,16 @@ namespace Kaos.Network.Spike
         {
             // Mini oyun sürerken kalkan karakter elenmiştir: kendi karakterinse belirgin sarsıntı (F11.3).
             Match.MatchManager match = Match.MatchManager.Instance;
-            if (HasInputAuthority && runner != null && runner.IsRunning && match != null && match.State == Kaos.Match.MatchState.Playing)
+            bool eliminated = runner != null && runner.IsRunning && match != null && match.State == Kaos.Match.MatchState.Playing;
+            if (HasInputAuthority && eliminated)
             {
                 ScreenShake.Add(ScreenShake.LocalEliminated);
+            }
+
+            if (eliminated && !HasInputAuthority)
+            {
+                // Başkası elendi (kendi elenmenin sesi "Elendin" ekranıyla çalar).
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Eliminated, transform.position);
             }
 
             if (_idleAlertShown)

@@ -48,6 +48,7 @@ namespace Kaos.Network
         private Material _shownUniform;
         private bool _shownColorblind;
         private int _shownLoadout;
+        private bool _wasGrounded = true;
         private ICharacterMotionSource _motion;
         private PlayerGrab _grab;
         private CharacterAction _lastAction;
@@ -211,6 +212,7 @@ namespace Kaos.Network
             }
 
             PlayFeel(_lastAction, action);
+            PlayStepSounds(_motion.IsGrounded);
             _lastAction = action;
 
             // Vuruşta kısa donma: animasyon bir an durur, sonra devam eder (Time.timeScale kullanılmaz; ağ bozulmaz).
@@ -229,22 +231,65 @@ namespace Kaos.Network
             }
 
             bool local = IsLocal;
+            Vector3 at = transform.position;
             if (current == CharacterAction.Thrown)
             {
                 ScreenShake.Add(local ? ScreenShake.LocalThrown : NearbyShake());
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Thrown, at);
             }
             else if (previous == CharacterAction.Thrown)
             {
                 _freezeUntil = Time.unscaledTime + HitFreezeSeconds; // Yere/duvara çarptı.
                 ScreenShake.Add(local ? ScreenShake.LocalLanded : NearbyShake());
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Impact, at);
             }
-            else if (current == CharacterAction.Held && local)
+            else if (current == CharacterAction.Held)
             {
-                ScreenShake.Add(ScreenShake.LocalGrabbed);
+                if (local)
+                {
+                    ScreenShake.Add(ScreenShake.LocalGrabbed);
+                }
+
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Grab, at);
             }
-            else if (CharacterAnimationRules.IsThrowRelease(previous, current) && local)
+            else if (CharacterAnimationRules.IsThrowRelease(previous, current))
             {
-                ScreenShake.Add(ScreenShake.LocalThrow);
+                if (local)
+                {
+                    ScreenShake.Add(ScreenShake.LocalThrow);
+                }
+
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Throw, at);
+            }
+
+            if (current == CharacterAction.Stunned)
+            {
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Stunned, at, 0.7f);
+            }
+        }
+
+        /// <summary>Zıplama ve yere inme sesleri (yalnızca görüntü/ses; her bilgisayar kendi karesinde).</summary>
+        private void PlayStepSounds(bool grounded)
+        {
+            if (grounded == _wasGrounded)
+            {
+                return;
+            }
+
+            _wasGrounded = grounded;
+            if (_lastAction != CharacterAction.Normal && _lastAction != CharacterAction.Holding)
+            {
+                return; // Fırlatılma/tutulma kendi sesini çalıyor.
+            }
+
+            float scale = IsLocal ? 1f : 0.6f;
+            if (!grounded && _motion.Velocity.y > 1f)
+            {
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Jump, transform.position, scale);
+            }
+            else if (grounded)
+            {
+                Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Land, transform.position, scale * 0.7f);
             }
         }
 

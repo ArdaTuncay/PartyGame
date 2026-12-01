@@ -307,6 +307,7 @@ namespace Kaos.UI
             if (changed)
             {
                 _popStart = Time.unscaledTime;
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.CountdownTick);
             }
         }
 
@@ -325,12 +326,18 @@ namespace Kaos.UI
                 countdownText.gameObject.SetActive(true);
                 _popStart = Time.unscaledTime;
                 _goUntil = Time.unscaledTime + goSeconds;
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.CountdownGo);
             }
         }
 
         /// <summary>Oyun sürerken bu bilgisayarın oyuncusu elendi: "Elendin — X. sıra" (tam izleyici ekranı Faz 9'da).</summary>
         public void ShowEliminated(int place)
         {
+            if (_eliminatedPlace != place)
+            {
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Eliminate);
+            }
+
             Show(MatchScreen.Playing, () => playingText.text = EliminatedText(place));
             _eliminatedPlace = place; // Show'dan sonra: Show bu alanı sıfırlar.
         }
@@ -386,6 +393,11 @@ namespace Kaos.UI
         /// </summary>
         public void ShowRoundResult(IReadOnlyList<PlayerPlacement> result)
         {
+            if (CurrentScreen != MatchScreen.RoundResult)
+            {
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.RoundEnd);
+            }
+
             var sorted = SortedByPlace(result);
             int count = sorted.Count;
             ShowList(MatchScreen.RoundResult, MatchTexts.TitleRoundResult, ListAnimation.RoundResultDuration(count), elapsed =>
@@ -457,6 +469,11 @@ namespace Kaos.UI
         /// <summary>Final: maç sonu sıralaması (1-2-3...) ve "Tekrar Oyna" / "Lobiye Dön".</summary>
         public void ShowFinal(IReadOnlyList<MatchStanding> standings)
         {
+            if (CurrentScreen != MatchScreen.Final)
+            {
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Victory);
+            }
+
             // İlk üç kürsüde (ad + puan); listede yalnızca 4. sıra kalır ki kürsüye yer açılsın.
             ShowList(MatchScreen.Final, MatchTexts.TitleFinal, 0f,
                 _ => StandingRows(standings).FindAll(row => row.Place > FinalPodium.PodiumPlaces));
