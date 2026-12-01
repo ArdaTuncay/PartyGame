@@ -9,7 +9,6 @@ namespace Kaos.Network.Match
     /// - Düşürme oyunlarında alçak korkuluk: zayıf atışlar çarpıp içeride kalır; yalnızca güçlü (yüksek) atış aşar.
     ///   Tur ilerledikçe parçalar tohumlu karışık sırayla yıkılır (oyun süresi ağdan geldiği için herkeste aynı an).
     /// - Düşmenin amaç olmadığı oyunlarda yüksek duvar, hiç yıkılmaz.
-    /// Ayrıca karakterin "kurtarma zıplaması" için arena kenarını bildirir (<see cref="Current"/>).
     /// Çarpışmalar Default katmanında: karakter kapsülleri çarpar.
     /// </summary>
     public sealed class ArenaBarrier : MonoBehaviour
@@ -41,54 +40,17 @@ namespace Kaos.Network.Match
 
         [SerializeField] private Color color = new Color(1f, 0.85f, 0.35f);
 
-        [Tooltip("Kurtarma zıplaması bu arenada kullanılabilir mi?")]
-        [SerializeField] private bool allowRecovery = true;
-
         private readonly List<Transform> _pieces = new List<Transform>();
         private readonly List<Collider> _colliders = new List<Collider>();
         private readonly List<Vector3> _rest = new List<Vector3>();
         private int _seed;
 
-        private static readonly List<ArenaBarrier> Active = new List<ArenaBarrier>();
-
-        /// <summary>
-        /// Kurtarma zıplaması için uygun arena: karakterin hemen üstünde zemini olan (birden çok kat varsa en yakını). Yoksa null.
-        /// </summary>
-        public static ArenaBarrier For(Vector3 position)
-        {
-            ArenaBarrier best = null;
-            float bestGap = float.MaxValue;
-            foreach (ArenaBarrier arena in Active)
-            {
-                float gap = arena.topY - position.y;
-                if (arena.allowRecovery && gap > 0f && gap < bestGap)
-                {
-                    best = arena;
-                    bestGap = gap;
-                }
-            }
-
-            return best;
-        }
-
-        public ArenaShape Shape => shape;
-        public float Size => size;
-        public float TopY => topY;
-        public bool AllowRecovery => allowRecovery;
-        public Vector2 Center => new Vector2(transform.position.x, transform.position.z);
-
         private void OnEnable()
         {
-            Active.Add(this);
             if (_pieces.Count == 0)
             {
                 Build();
             }
-        }
-
-        private void OnDisable()
-        {
-            Active.Remove(this);
         }
 
         private void Build()
