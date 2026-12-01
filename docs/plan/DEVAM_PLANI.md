@@ -1,5 +1,29 @@
 # Devam planı (2026-11-27)
 
+## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (2026-12-01 gece)
+
+**Oyunun adı: Hurly Burly** (karar: `docs/kararlar/2026-12-01_oyun_adi.md`; teknik ürün adı bilerek hâlâ KAOS).
+Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama tek tek, "en gelişmiş ve profesyonel" şekilde yapılıyor.
+
+- **Aşama A — Hissiyat ve kimlik: ✅ BİTTİ**
+  - A1 ragdoll: `FlailRig` (yaylı uzuvlar), `DeathRagdoll` (elenince gerçek fizik, `Ragdoll` katmanı)
+  - A2 kimlik: oynak gözler (`GooglyEyes`, ifadeli), iri kafa; Bungee başlık fontu, sarı logo, yuvarlak arayüz, toon çizgi
+  - A3 sesler: sentez denendi, beğenilmedi → CC0 kayıtlı sesler (`VoiceBank`); proje sahibi isteğiyle **yalnızca elenince "ağğğh"**;
+    Kenney sunucu sesi (Round, 3-2-1-Go, Sudden death, Winner)
+  - Ek: Çöken Zemin'de alt kata düşünce üst kat saydam; Maçın Yıldızları; emote (1/2 tuşu)
+- **Aşama B — Uzun süre oynatan yapı: ⬜ SIRADAKİ**
+  - B1 "Kaos Turnuvası" masa modu (Pummel Party tarzı harita, zar, ödül/tuzak, araya mini oyunlar) — en büyük satış eklentisi
+  - B2 takım modları (2v2) · B3 özel oyun kuralları (oda sahibi yerçekimi/hız/süre/liste ayarlar) · B4 günlük/haftalık görevler, sezonluk kostümler
+- **Aşama C — Yayıncı/viral:** C1 "maçın anı" ağır çekim tekrarı · C2 Twitch izleyici oylaması (Kaos Kuralı) · C3 parti kodu paylaşımı cilası
+- **Aşama D — Satışa hazırlık (proje sahibi "şimdilik değil" dedi):** ücretsiz demo + Steam Next Fest, mağaza sayfası/fragman, Remote Play Together, Steam (F20)
+
+**Proje sahibinden bekleyenler (👤):** oyunu oynayıp yorum (kostüm fiyat/seviye, tur süreleri: Tahterevalli ~10 sn ve Kara Delik 8-18 sn hâlâ kısa,
+saydamlık oranı %18, sunucu sesi); 2 bilgisayarlı ağ testleri; kopan oyuncunun geri dönmesi (F19.2, tasarım `01_ANA_PLAN.md`'de) 2 PC ile.
+
+**Çalışma notları:** indirme sınırı toplam 150 MB (bu oturumda ~13 MB ses + font kullanıldı); commit serbest, push proje sahibine sorulur;
+uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme (Unity derleyip keser).
+Testler: EditMode 642, PlayMode 45.
+
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.
 > **Yayına kadar tüm kapsam, katmanlar ve ilerleme yüzdesi:** [01_ANA_PLAN.md](01_ANA_PLAN.md) (2026-11-28; yeni fazlar F14-F23).
