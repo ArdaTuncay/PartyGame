@@ -77,6 +77,42 @@ namespace Kaos.Cosmetics
             AttachHandItem(catalog.At(CosmeticSlot.RightHand, loadout.RightHand), model, RightHandBone);
             AttachHandItem(catalog.At(CosmeticSlot.LeftHand, loadout.LeftHand), model, LeftHandBone);
             StripColliders(model);
+            AddOutline(model);
+        }
+
+        private static Material _outline;
+
+        /// <summary>Toon kenar çizgisi (F11.1): her görünen parçaya ikinci malzeme olarak eklenir (Resources/KaosOutline).</summary>
+        public static void AddOutline(GameObject model)
+        {
+            if (_outline == null)
+            {
+                _outline = Resources.Load<Material>("KaosOutline");
+            }
+
+            if (_outline == null || model == null)
+            {
+                return;
+            }
+
+            foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
+            {
+                if (!(r is SkinnedMeshRenderer || r is MeshRenderer))
+                {
+                    continue;
+                }
+
+                Material[] current = r.sharedMaterials;
+                if (System.Array.IndexOf(current, _outline) >= 0)
+                {
+                    continue;
+                }
+
+                var next = new Material[current.Length + 1];
+                current.CopyTo(next, 0);
+                next[current.Length] = _outline;
+                r.sharedMaterials = next;
+            }
         }
 
         private static void ApplyPartSlot(CosmeticCatalog catalog, CosmeticSlot slot, int index, GameObject model)
