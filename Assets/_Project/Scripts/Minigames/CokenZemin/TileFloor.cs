@@ -53,6 +53,7 @@ namespace Kaos.Minigames.CokenZemin
                 Destroy(transform.GetChild(i).gameObject);
             }
 
+            _floorAlpha = null; // Saydamlık bilgisi yeni karolar için yeniden kurulur.
             var layout = new TileGrid(settings, 1f); // Yalnızca karo merkezlerini hesaplamak için.
             _tiles = new Transform[layout.TileCount];
             _colliders = new BoxCollider[layout.TileCount];
@@ -81,6 +82,131 @@ namespace Kaos.Minigames.CokenZemin
 
                 _tiles[tile] = cube.transform;
                 _colliders[tile] = cube.GetComponent<BoxCollider>();
+            }
+        }
+
+        // ---------------- Üst katların saydamlaşması (görüş) ----------------
+
+        private const float FadedAlpha = 0.18f;
+        private const float FadeSpeed = 4f;
+
+        private int[] _tileFloors;
+        private Material[] _fadedMaterials;
+        private float[] _floorAlpha;
+        private bool[] _floorFaded;
+
+        /// <summary>
+        /// Bu kat, bakan oyuncunun üstünde mi kalıyor (görüşü kapatır)? Karakter katın yüzeyinin biraz altına indiyse evet (testli).
+        /// </summary>
+        public static bool IsAboveViewer(float floorHeight, float viewerY) => viewerY < floorHeight - 0.6f;
+
+        /// <summary>
+        /// Bakan oyuncunun yüksekliğine göre üstte kalan katları yarı saydam yapar (yalnızca bu bilgisayarın görüntüsü;
+        /// çarpışma değişmez). <paramref name="viewerY"/> yoksa (izleyici, karakter yok) hepsi tam görünür.
+        /// </summary>
+        public void SetViewer(float? viewerY)
+        {
+            if (_tiles == null || settings == null)
+            {
+                return;
+            }
+
+            EnsureFadeData();
+            for (int f = 0; f < _floorAlpha.Length; f++)
+            {
+                bool fade = viewerY.HasValue && IsAboveViewer(settings.FloorHeight(f), viewerY.Value);
+                float target = fade ? FadedAlpha : 1f;
+                _floorAlpha[f] = Mathf.MoveTowards(_floorAlpha[f], target, Time.deltaTime * FadeSpeed);
+                bool useFaded = _floorAlpha[f] < 0.999f;
+                if (_fadedMaterials[f] != null)
+                {
+                    Color c = _fadedMaterials[f].GetColor(BaseColorId);
+                    c.a = _floorAlpha[f];
+                    _fadedMaterials[f].SetColor(BaseColorId, c);
+                }
+
+                if (useFaded == _floorFaded[f])
+                {
+                    continue;
+                }
+
+                _floorFaded[f] = useFaded;
+                for (int tile = 0; tile < _tiles.Length; tile++)
+                {
+                    if (_tileFloors[tile] != f)
+                    {
+                        continue;
+                    }
+
+                    var renderer = _tiles[tile].GetComponent<Renderer>();
+                    renderer.sharedMaterial = useFaded && _fadedMaterials[f] != null ? _fadedMaterials[f] : OpaqueMaterial(f);
+                    renderer.shadowCastingMode = useFaded
+                        ? UnityEngine.Rendering.ShadowCastingMode.Off
+                        : UnityEngine.Rendering.ShadowCastingMode.On;
+                }
+            }
+        }
+
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        private Material OpaqueMaterial(int floor) =>
+            floorMaterials != null && floorMaterials.Length > 0 ? floorMaterials[Mathf.Min(floor, floorMaterials.Length - 1)] : null;
+
+        private void EnsureFadeData()
+        {
+            if (_floorAlpha != null && _floorAlpha.Length == settings.FloorCount)
+            {
+                return;
+            }
+
+            int floors = settings.FloorCount;
+            _floorAlpha = new float[floors];
+            _floorFaded = new bool[floors];
+            _fadedMaterials = new Material[floors];
+            for (int f = 0; f < floors; f++)
+            {
+                _floorAlpha[f] = 1f;
+                Material source = OpaqueMaterial(f);
+                if (source == null)
+                {
+                    continue;
+                }
+
+                // Saydam kopya (URP Lit): yüzey türü saydam, karışım alfa, derinlik yazmaz.
+                var m = new Material(source) { name = source.name + " (Saydam)" };
+                m.SetFloat("_Surface", 1f);
+                m.SetFloat("_Blend", 0f);
+                m.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                m.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                m.SetInt("_ZWrite", 0);
+                m.SetOverrideTag("RenderType", "Transparent");
+                m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+                _fadedMaterials[f] = m;
+            }
+
+            _tileFloors = new int[_tiles.Length];
+            var layout = new TileGrid(settings, 1f);
+            for (int tile = 0; tile < _tiles.Length; tile++)
+            {
+                layout.TileCenter(tile, out int floor);
+                _tileFloors[tile] = floor;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_fadedMaterials == null)
+            {
+                return;
+            }
+
+            foreach (Material m in _fadedMaterials)
+            {
+                if (m != null)
+                {
+                    Destroy(m);
+                }
             }
         }
 

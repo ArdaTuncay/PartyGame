@@ -109,6 +109,20 @@ namespace Kaos.Network.Match
             }
         }
 
+        /// <summary>Bu bilgisayarın oyuncusunun karakterinin yüksekliği (elendiyse ya da yoksa null: tüm katlar görünür).</summary>
+        private static float? LocalViewerHeight()
+        {
+            foreach (PlayerCharacterKcc body in Characters())
+            {
+                if (body.HasInputAuthority)
+                {
+                    return body.transform.position.y;
+                }
+            }
+
+            return null;
+        }
+
         public override void Render()
         {
             if (floor == null)
@@ -117,6 +131,7 @@ namespace Kaos.Network.Match
             }
 
             int tick = Runner.Tick.Raw;
+            floor.SetViewer(LocalViewerHeight()); // Alt kata düşünce üstteki katlar saydamlaşır (yalnızca bu ekranda).
             if (_rules != null)
             {
                 floor.Apply(_rules.Grid, tick);

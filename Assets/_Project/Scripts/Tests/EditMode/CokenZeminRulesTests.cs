@@ -198,5 +198,14 @@ namespace Kaos.Tests.EditMode
             Assert.That(grid.StandableCount(0), Is.EqualTo(142));
             Assert.That(grid.StandableCount(1), Is.EqualTo(144));
         }
+
+        [Test]
+        public void UpperFloor_FadesOnlyWhenViewerBelowIt()
+        {
+            Assert.That(TileFloor.IsAboveViewer(6f, 0.5f), Is.True, "Alt kattaki oyuncu: üst kat saydam");
+            Assert.That(TileFloor.IsAboveViewer(6f, 6.1f), Is.False, "Üst katta duran: kendi katı saydamlaşmaz");
+            Assert.That(TileFloor.IsAboveViewer(6f, 7.5f), Is.False, "Zıplarken katı saydamlaşmaz");
+            Assert.That(TileFloor.IsAboveViewer(0f, 0.2f), Is.False, "En alt kat hiç saydamlaşmaz");
+        }
     }
 }
