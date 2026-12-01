@@ -146,6 +146,10 @@ Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'
 20. ✅ **2026-12-01 akşam:** emote (1 selam / 2 sevinç; gamepad D-pad sol/aşağı), Sandbox pastel süsleme, toon kenar çizgisi (`Kaos/Outline`),
     yuvarlak köşeli arayüz (UITheme). F19.2 geri dönme tasarımı 01_ANA_PLAN'a yazıldı (uygulanmadı, 2 bilgisayarlı testle yapılmalı).
 
+21. ✅ **2026-12-01 gece:** ayak sesi, panel açılış animasyonu, elenme animasyonu, arenaların dekoruna da toon çizgisi.
+    Performans: maç sırasında kare ~1,8 ms (≈500 FPS, hedef 60 rahat). Zor botlarla 10 tur hatasız (turlar Orta'dan biraz kısa).
+    Yapılmadı: önemli anlarda görsel ağır çekim (ağ zamanı bozulmadan yapılması için ayrı kamera/animasyon hilesi gerekir; ertelendi).
+
 ### 3b. Son testler (👤 en sona bıraktı — 2026-11-28)
 Hazırlık: `NetworkProjectConfig.fusion` → `NetworkConditions.Enabled = true` (60 ms + 60 ms, %1 kayıp; değerler dosyada hazır).
 Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB (👤'e söylenir).
