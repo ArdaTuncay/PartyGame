@@ -14,3 +14,4 @@ Oyuna giren her dış kaynak (font, ses, model, doku) buraya yazılır: ne, nere
 | "Joyfully" (MintoDog) | https://opengameart.org/content/joyfully | CC0 1.0 | `Assets/_Project/Audio/Music/Joyfully_Loop.ogg` | Maç müziği 1. |
 | "Free Fall" (TAD) | https://opengameart.org/content/free-fall | CC0 1.0 | `Assets/_Project/Audio/Music/FreeFall.ogg` | Maç müziği 2. |
 | "Rhythm Factory" (Zane Little Music) | https://opengameart.org/content/rhythm-factory | CC0 1.0 | `Assets/_Project/Audio/Music/RhythmFactory.mp3` | Maç müziği 3. |
+| Bungee (font) | Google Fonts deposu (github.com/google/fonts/ofl/bungee), yazar: The Bungee Project Authors (David Jonathan Ross) | SIL Open Font License 1.1 | `Assets/_Project/Art/Fonts/Bungee/` (lisans metni `OFL.txt` yanında) | 2026-12-01; başlık ve düğme yazı tipi (proje sahibi seçti). Yalnızca büyük harf çizer; Türkçe "i" için `TurkishCaps` düzeltmesi var. |

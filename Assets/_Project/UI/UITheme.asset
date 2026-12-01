@@ -25,3 +25,5 @@ MonoBehaviour:
   roundedSprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   panelCornerScale: 0.8
   buttonCornerScale: 1.4
+  headingFont: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  headingScale: 0.8

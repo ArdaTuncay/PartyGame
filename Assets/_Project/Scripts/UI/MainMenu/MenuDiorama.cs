@@ -25,6 +25,11 @@ namespace Kaos.UI
 
         [Min(0.1f)] [SerializeField] private float characterScale = 0.8f;
 
+        [Tooltip("Menüdeki oyun adı yazısı: büyük, konturlu logo olarak gösterilir.")]
+        [SerializeField] private TMPro.TMP_Text logo;
+
+        [SerializeField] private float logoSize = 120f;
+
         private static readonly int StateId = Animator.StringToHash("State");
 
         private readonly List<Animator> _animators = new List<Animator>();
@@ -33,8 +38,27 @@ namespace Kaos.UI
         private float _nextCheer;
         private int _cheering = -1;
 
+        private void StyleLogo()
+        {
+            if (logo == null)
+            {
+                return;
+            }
+
+            logo.fontSize = logoSize;
+            logo.enableAutoSizing = false;
+            logo.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
+            logo.color = new Color(1f, 0.85f, 0.3f);
+            logo.outlineWidth = 0.28f;
+            logo.outlineColor = TextStyle.OutlineColor;
+            TextStyle.AddShadow(logo.fontMaterial, 1f);
+            var rect = (RectTransform)logo.transform;
+            rect.sizeDelta = new Vector2(Mathf.Max(rect.sizeDelta.x, 620f), Mathf.Max(rect.sizeDelta.y, 160f));
+        }
+
         private void Start()
         {
+            StyleLogo();
             CosmeticCatalog catalog = CosmeticService.Catalog;
             Camera cam = Camera.main;
             if (catalog == null || cam == null)
@@ -148,6 +172,12 @@ namespace Kaos.UI
 
         private void Update()
         {
+            if (logo != null && !Kaos.Settings.GameSettings.Current.reduceMotion)
+            {
+                float s = 1f + 0.025f * Mathf.Sin(Time.unscaledTime * 2.2f); // Logo hafifçe "nefes alır".
+                logo.transform.localScale = new Vector3(s, s, 1f);
+            }
+
             // Ara sıra karakterlerden biri sevinç dansı yapar (sahne canlı görünsün).
             if (_animators.Count == 0 || Time.unscaledTime < _nextCheer)
             {

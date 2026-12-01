@@ -14,7 +14,7 @@ namespace Kaos.UI
         /// <summary>Başlık: kalın kontur + aşağı doğru gölge.</summary>
         public static void ApplyTitle(TMP_Text text)
         {
-            if (text == null || !Application.isPlaying)
+            if (text == null || !Application.isPlaying || text.fontSharedMaterial == null)
             {
                 return;
             }

@@ -22,9 +22,17 @@ namespace Kaos.UI
         [SerializeField] private UITheme theme;
         [SerializeField] private Role role = Role.Button;
 
+        private bool _validating;
+
         private void OnEnable() => Apply();
 
-        private void OnValidate() => Apply();
+        private void OnValidate()
+        {
+            // Doğrulama sırasında yalnızca renk/boyut; malzeme kopyası ve bileşen ekleme yapılmaz (Unity buna izin vermez).
+            _validating = true;
+            Apply();
+            _validating = false;
+        }
 
         /// <summary>Yuvarlak köşe (F11.7): temada köşe dokusu varsa görüntü 9 parçalı (sliced) olarak onu kullanır.</summary>
         private void ApplyShape(Image image, float cornerScale)
@@ -55,7 +63,7 @@ namespace Kaos.UI
                         ApplyShape(panel, theme.PanelCornerScale);
                     }
 
-                    if (Application.isPlaying && GetComponent<UiPopIn>() == null)
+                    if (Application.isPlaying && !_validating && GetComponent<UiPopIn>() == null)
                     {
                         gameObject.AddComponent<UiPopIn>(); // Açılış animasyonu (yalnızca oyunda).
                     }
@@ -77,11 +85,14 @@ namespace Kaos.UI
                         }
                     }
 
-                    StyleText(GetComponentInChildren<TMP_Text>(true), theme.ButtonTextSize);
+                    StyleText(GetComponentInChildren<TMP_Text>(true), theme.ButtonTextSize, heading: true);
                     break;
                 case Role.Title:
-                    StyleText(GetComponent<TMP_Text>(), theme.TitleSize);
-                    TextStyle.ApplyTitle(GetComponent<TMP_Text>()); // Kontur + gölge (yalnızca oyunda).
+                    StyleText(GetComponent<TMP_Text>(), theme.TitleSize, heading: true);
+                    if (!_validating)
+                    {
+                        TextStyle.ApplyTitle(GetComponent<TMP_Text>()); // Kontur + gölge (yalnızca oyunda).
+                    }
                     break;
                 case Role.Body:
                     StyleText(GetComponent<TMP_Text>(), theme.BodySize);
@@ -89,7 +100,7 @@ namespace Kaos.UI
             }
         }
 
-        private void StyleText(TMP_Text text, float size)
+        private void StyleText(TMP_Text text, float size, bool heading = false)
         {
             if (text == null)
             {
@@ -97,10 +108,25 @@ namespace Kaos.UI
             }
 
             text.color = theme.TextColor;
-            text.fontSize = size;
-            if (theme.Font != null)
+            text.fontSize = heading ? size * theme.HeadingScale : size;
+            TMP_FontAsset font = heading ? theme.HeadingFont : theme.Font;
+            if (font != null)
             {
-                text.font = theme.Font;
+                text.font = font;
+            }
+
+            if (heading)
+            {
+                // Geniş harfli başlık fontu: tek satırda kalır, sığmazsa küçülür (alt satıra taşmaz).
+                text.textWrappingMode = TextWrappingModes.NoWrap;
+                text.fontSizeMax = text.fontSize;
+                text.fontSizeMin = Mathf.Min(16f, text.fontSize);
+                text.enableAutoSizing = true;
+            }
+
+            if (heading && Application.isPlaying && !_validating && text.GetComponent<TurkishCaps>() == null)
+            {
+                text.gameObject.AddComponent<TurkishCaps>(); // Büyük harf fontunda Türkçe "İ".
             }
         }
     }

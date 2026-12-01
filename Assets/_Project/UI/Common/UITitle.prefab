@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8779002837504450160}
   - component: {fileID: 5213051924119214183}
   - component: {fileID: 4001612850830452720}
+  - component: {fileID: -183681035277016952}
   m_Layer: 0
   m_Name: UITitle
   m_TagString: Untagged
@@ -68,8 +69,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "Ba\u015Fl\u0131k"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: 0}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -93,8 +94,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 51.2
+  m_fontSizeBase: 51.2
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -152,3 +153,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 2
+--- !u!114 &-183681035277016952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7033247494754764732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps

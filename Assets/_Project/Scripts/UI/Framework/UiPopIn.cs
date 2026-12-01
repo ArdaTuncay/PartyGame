@@ -34,14 +34,19 @@ namespace Kaos.UI
             }
 
             _startedAt = Time.unscaledTime;
+            _done = false;
             Step();
         }
 
+        private bool _done;
+
         private void Update()
         {
-            if (Time.unscaledTime - _startedAt <= Seconds + 0.05f)
+            // Süre dolunca son kare kesin çizilir (arada kare atlansa da panel yarı saydam kalmaz).
+            if (!_done)
             {
                 Step();
+                _done = Time.unscaledTime - _startedAt >= Seconds;
             }
         }
 

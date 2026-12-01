@@ -36,6 +36,15 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
+        public void TurkishCaps_OnlyInTurkish_DotsLowercaseI()
+        {
+            Assert.That(TurkishCaps.Fix("İtiş Ringi", true), Is.EqualTo("İtİş Rİngİ"));
+            Assert.That(TurkishCaps.Fix("Hızlı Oyun", true), Is.EqualTo("Hızlı Oyun"));
+            Assert.That(TurkishCaps.Fix("Quick Play is fun", false), Is.EqualTo("Quick Play is fun"));
+            Assert.That(TurkishCaps.Fix(null, true), Is.Null);
+        }
+
+        [Test]
         public void Credits_ListEveryThirdPartySource()
         {
             var credits = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Resources/Credits.txt");

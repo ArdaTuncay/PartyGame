@@ -48,5 +48,14 @@ namespace Kaos.UI
         public float BodySize => bodySize;
         public float ButtonTextSize => buttonTextSize;
         public TMP_FontAsset Font => font;
+
+        [Tooltip("Başlık ve düğme yazı tipi (Bungee). Boşsa Font kullanılır.")]
+        [SerializeField] private TMP_FontAsset headingFont;
+
+        [Tooltip("Başlık yazı tipi geniş harfli olduğu için boyut çarpanı.")]
+        [SerializeField] private float headingScale = 0.8f;
+
+        public TMP_FontAsset HeadingFont => headingFont != null ? headingFont : font;
+        public float HeadingScale => headingFont != null ? headingScale : 1f;
     }
 }
