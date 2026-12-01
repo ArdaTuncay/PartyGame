@@ -1,6 +1,6 @@
 # Devam planı (2026-11-27)
 
-## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (2026-12-01 gece)
+## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (2026-12-02)
 
 **Oyunun adı: Hurly Burly** (karar: `docs/kararlar/2026-12-01_oyun_adi.md`; teknik ürün adı bilerek hâlâ KAOS).
 Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama tek tek, "en gelişmiş ve profesyonel" şekilde yapılıyor.
@@ -11,6 +11,11 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
   - A3 sesler: sentez denendi, beğenilmedi → CC0 kayıtlı sesler (`VoiceBank`); proje sahibi isteğiyle **yalnızca elenince "ağğğh"**;
     Kenney sunucu sesi (Round, 3-2-1-Go, Sudden death, Winner)
   - Ek: Çöken Zemin'de alt kata düşünce üst kat saydam; Maçın Yıldızları; emote (1/2 tuşu)
+- **Ara iş (2026-12-02) — hemen elenmeye karşı: ✅ BİTTİ, push bekliyor** (`66aaa70`, `ce222b3`, `db446f6`)
+  - Tüm arenalar ×1,5; düşürme oyunlarında 1,2 m alçak korkuluk (`ArenaBarrier`, 20-45. sn parça parça yıkılır; İtiş Ringi'nde dış halkayla),
+    Yankı/Gizli Av'da yıkılmayan duvar; fırlatma gücü 6-14, açı 30°; fırlatılınca havada **yalnızca yön** (zıplama YOK, proje sahibi reddetti)
+  - Bot ölçümü (kurtarma zıplaması varken): Yankı 90, Çöken Zemin 44, Sıcak Bomba 53, Tahterevalli 27, Smaç 75 sn (önce 7-15 sn)
+  - 👤 Proje sahibi oynayıp hissi söyleyecek (korkuluk yüksekliği / yıkılma zamanı ayarlanabilir); diğer 6 oyunun süresi henüz ölçülmedi
 - **Aşama B — Uzun süre oynatan yapı: ⬜ SIRADAKİ**
   - B1 "Kaos Turnuvası" masa modu (Pummel Party tarzı harita, zar, ödül/tuzak, araya mini oyunlar) — en büyük satış eklentisi
   - B2 takım modları (2v2) · B3 özel oyun kuralları (oda sahibi yerçekimi/hız/süre/liste ayarlar) · B4 günlük/haftalık görevler, sezonluk kostümler
@@ -22,7 +27,7 @@ saydamlık oranı %18, sunucu sesi); 2 bilgisayarlı ağ testleri; kopan oyuncun
 
 **Çalışma notları:** indirme sınırı toplam 150 MB (bu oturumda ~13 MB ses + font kullanıldı); commit serbest, push proje sahibine sorulur;
 uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme (Unity derleyip keser).
-Testler: EditMode 642, PlayMode 45.
+Testler: EditMode 643, PlayMode 45.
 
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.
