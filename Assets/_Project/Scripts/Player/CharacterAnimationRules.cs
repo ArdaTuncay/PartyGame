@@ -11,6 +11,7 @@ namespace Kaos.Player
         Held = 2,
         Thrown = 3,
         Stunned = 4,
+        Celebrate = 5,
     }
 
     /// <summary>
@@ -20,16 +21,26 @@ namespace Kaos.Player
     public static class CharacterAnimationRules
     {
         /// <summary>Tutulan, uçan ve sersemleyen karakterin animasyonu oyuncunun hareketinden önce gelir.</summary>
-        public static CharacterAnimState StateFor(CharacterAction action, bool grounded)
+        /// <param name="celebrating">Tur kazananı sonuç ekranında: yerdeyken ve bir şeye karışmıyorken sevinç dansı yapar.</param>
+        public static CharacterAnimState StateFor(CharacterAction action, bool grounded, bool celebrating = false)
         {
             switch (action)
             {
                 case CharacterAction.Held: return CharacterAnimState.Held;
                 case CharacterAction.Thrown: return CharacterAnimState.Thrown;
                 case CharacterAction.Stunned: return CharacterAnimState.Stunned;
-                default: return grounded ? CharacterAnimState.Locomotion : CharacterAnimState.Airborne;
+                default:
+                    if (!grounded)
+                    {
+                        return CharacterAnimState.Airborne;
+                    }
+
+                    return celebrating && action == CharacterAction.Normal ? CharacterAnimState.Celebrate : CharacterAnimState.Locomotion;
             }
         }
+
+        /// <summary>Kollar katmanının hedef ağırlığı: bir şey/birini tutarken kollar öne uzanır.</summary>
+        public static float ArmsWeight(CharacterAction action) => action == CharacterAction.Holding ? 1f : 0f;
 
         /// <summary>Koşu karışımının değeri (0 = durma, 1 = en yüksek hız): yalnızca yatay hız sayılır.</summary>
         public static float SpeedParam(Vector3 velocity, float maxSpeed)

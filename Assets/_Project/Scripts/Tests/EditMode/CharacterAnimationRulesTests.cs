@@ -39,5 +39,16 @@ namespace Kaos.Tests.EditMode
             Assert.That(CharacterAnimationRules.IsThrowRelease(CharacterAction.Normal, CharacterAction.Normal), Is.False);
             Assert.That(CharacterAnimationRules.IsThrowRelease(CharacterAction.Stunned, CharacterAction.Normal), Is.False);
         }
+
+        [Test]
+        public void Celebrate_OnlyWhenGroundedAndFree_ArmsOnlyWhileHolding()
+        {
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Normal, true, true), Is.EqualTo(CharacterAnimState.Celebrate));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Normal, false, true), Is.EqualTo(CharacterAnimState.Airborne));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Held, true, true), Is.EqualTo(CharacterAnimState.Held));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Holding, true, true), Is.EqualTo(CharacterAnimState.Locomotion));
+            Assert.That(CharacterAnimationRules.ArmsWeight(CharacterAction.Holding), Is.EqualTo(1f));
+            Assert.That(CharacterAnimationRules.ArmsWeight(CharacterAction.Normal), Is.EqualTo(0f));
+        }
     }
 }

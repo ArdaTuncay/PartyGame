@@ -49,6 +49,27 @@ namespace Kaos.Network
         private bool _shownColorblind;
         private int _shownLoadout;
         private bool _wasGrounded = true;
+        private float _armsWeight;
+
+        /// <summary>Tur sonucu ekranındayız ve bu karakter turu birinci bitirdi mi? (sevinç dansı)</summary>
+        private bool IsCelebrating()
+        {
+            Match.MatchManager match = Match.MatchManager.Instance;
+            if (_body == null || match == null || match.State != Kaos.Match.MatchState.RoundResult)
+            {
+                return false;
+            }
+
+            foreach (Kaos.Match.PlayerPlacement p in match.LastRoundResult())
+            {
+                if (p.PlayerId == _body.PlayerId)
+                {
+                    return p.Place == 1;
+                }
+            }
+
+            return false;
+        }
         private ICharacterMotionSource _motion;
         private PlayerGrab _grab;
         private CharacterAction _lastAction;
@@ -200,7 +221,12 @@ namespace Kaos.Network
             }
 
             CharacterAction action = _grab != null ? _grab.Action : CharacterAction.Normal;
-            CharacterAnimState state = CharacterAnimationRules.StateFor(action, _motion.IsGrounded);
+            CharacterAnimState state = CharacterAnimationRules.StateFor(action, _motion.IsGrounded, IsCelebrating());
+            if (_animator.layerCount > 1)
+            {
+                _armsWeight = Mathf.MoveTowards(_armsWeight, CharacterAnimationRules.ArmsWeight(action), Time.deltaTime * 8f);
+                _animator.SetLayerWeight(1, _armsWeight);
+            }
             float target = CharacterAnimationRules.SpeedParam(_motion.Velocity, _motion.MaxSpeed);
             _speed = Mathf.MoveTowards(_speed, target, Time.deltaTime * 6f); // Ani hız değişimi titremesin.
 
