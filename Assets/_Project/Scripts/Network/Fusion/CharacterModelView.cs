@@ -242,6 +242,7 @@ namespace Kaos.Network
                 _freezeUntil = Time.unscaledTime + HitFreezeSeconds; // Yere/duvara çarptı.
                 ScreenShake.Add(local ? ScreenShake.LocalLanded : NearbyShake());
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Impact, at);
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Impact, at + Vector3.up * 0.2f);
             }
             else if (current == CharacterAction.Held)
             {
@@ -251,6 +252,7 @@ namespace Kaos.Network
                 }
 
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Grab, at);
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Sparkle, at + Vector3.up * 1.6f);
             }
             else if (CharacterAnimationRules.IsThrowRelease(previous, current))
             {
@@ -286,10 +288,12 @@ namespace Kaos.Network
             if (!grounded && _motion.Velocity.y > 1f)
             {
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Jump, transform.position, scale);
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Dust, transform.position + Vector3.up * 0.05f);
             }
             else if (grounded)
             {
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Land, transform.position, scale * 0.7f);
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Dust, transform.position + Vector3.up * 0.05f);
             }
         }
 

@@ -227,6 +227,8 @@ namespace Kaos.Network.Match
             {
                 // Bomba oyun sürerken kayboldu: patladı (yeni bomba birazdan gelir).
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.BombExplode, bombVisual.transform.position);
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Explosion, bombVisual.transform.position);
+                Kaos.Network.ScreenShake.Add(Kaos.Network.ScreenShake.Nearby * 2f);
             }
 
             _bombWasVisible = visible;

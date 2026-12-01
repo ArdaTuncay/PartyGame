@@ -327,6 +327,13 @@ namespace Kaos.Network.Spike
                 ScreenShake.Add(ScreenShake.LocalEliminated);
             }
 
+            if (eliminated)
+            {
+                Color tint = Settings.PlayerPalette.ColorOf(Slot);
+                tint.a = 1f;
+                Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Poof, transform.position + Vector3.up, tint);
+            }
+
             if (eliminated && !HasInputAuthority)
             {
                 // Başkası elendi (kendi elenmenin sesi "Elendin" ekranıyla çalar).
@@ -357,17 +364,13 @@ namespace Kaos.Network.Spike
                 }
             }
 
-            if (Match.MatchManager.ActiveMinigame == null)
-            {
-                return;
-            }
-
             // Gerçek karakter modeli varsa (F11.5) kapsül yerine o gösterilir: kostüm (F12) ya da koltuğa göre model ve ayak altı
-            // renk halkası. Kostüm sonradan gelebilir ya da dolapta değişebilir; Show aynı istekte bir şey yapmaz.
+            // renk halkası. Lobide de (mini oyun yokken) gösterilir. Kostüm sonradan gelebilir ya da dolapta değişebilir;
+            // Show aynı istekte bir şey yapmaz.
             _modelView ??= GetComponent<CharacterModelView>();
             if (_modelView != null && _modelView.HasModels)
             {
-                Material uniform = Match.MatchManager.ActiveMinigame.UniformLook;
+                Material uniform = Match.MatchManager.ActiveMinigame != null ? Match.MatchManager.ActiveMinigame.UniformLook : null;
                 int packed = Match.MatchManager.Instance != null &&
                              Match.MatchManager.Instance.TryGetLoadout(PlayerId, out Kaos.Cosmetics.CharacterLoadout loadout)
                     ? loadout.Pack()
@@ -376,7 +379,7 @@ namespace Kaos.Network.Spike
                 return;
             }
 
-            if (_lookApplied)
+            if (_lookApplied || Match.MatchManager.ActiveMinigame == null)
             {
                 return;
             }

@@ -84,13 +84,30 @@ namespace Kaos.Minigames.CokenZemin
             }
         }
 
+        private TileState[] _lastStates;
+
         /// <summary>Karoları ızgaranın bu tick'teki durumuna göre gösterir.</summary>
         public void Apply(TileGrid grid, int tick)
         {
+            if (_lastStates == null || _lastStates.Length != _tiles.Length)
+            {
+                _lastStates = new TileState[_tiles.Length];
+            }
+
             for (int tile = 0; tile < _tiles.Length; tile++)
             {
                 Transform t = _tiles[tile];
-                switch (grid.GetState(tile))
+                TileState state = grid.GetState(tile);
+                if (state != _lastStates[tile] && _lastStates[tile] == TileState.Trembling && state != TileState.Solid)
+                {
+                    // Karo çöktü: taş tozu ve çatırtı (F11.4 / F11.6; yalnızca görüntü/ses).
+                    Vector3 at = t.parent != null ? t.parent.TransformPoint(_restPositions[tile]) : _restPositions[tile];
+                    Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Crumble, at);
+                    Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.TileCrack, at);
+                }
+
+                _lastStates[tile] = state;
+                switch (state)
                 {
                     case TileState.Solid:
                         _colliders[tile].enabled = true;
