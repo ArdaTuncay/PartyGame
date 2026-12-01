@@ -120,9 +120,10 @@ namespace Kaos.Network.Spike
                 hasInput = true;
                 humanInput = true;
             }
-            else if (!hasInput && HasStateAuthority && IsBotControlled)
+            else if ((!hasInput || Match.MatchManager.DebugAutoPlayHost) && HasStateAuthority && IsBotControlled)
             {
                 hasInput = TryReadBotInput(out input);
+                humanInput = false;
             }
 
             // Tanıtım ve 3-2-1 sırasında karakter hareket edemez, zıplayamaz, tutamaz ("Başla!" denene kadar kilit).

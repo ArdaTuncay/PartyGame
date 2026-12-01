@@ -187,9 +187,16 @@ namespace Kaos.Network
             }
 
             Match.MatchManager match = Match.MatchManager.Instance;
+            var connected = new HashSet<int>();
+            foreach (PlayerRef player in runner.ActivePlayers)
+            {
+                connected.Add(player.PlayerId);
+            }
+
             foreach (int id in match.Participants)
             {
-                if (match.IsBotControlled(id))
+                // Bağlı oyuncunun karakteri zaten kendi girdisiyle doğar (bot onu yalnızca yönetir; ikinci karakter doğmaz).
+                if (match.IsBotControlled(id) && !connected.Contains(id))
                 {
                     SpawnCharacter(runner, PlayerRef.None, id, SlotOf(id, 0));
                 }

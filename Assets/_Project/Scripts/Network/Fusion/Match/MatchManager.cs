@@ -137,7 +137,8 @@ namespace Kaos.Network.Match
         /// Bu kimliği bot mu oynatıyor (yalnızca host'ta anlamlı)? Gerçek botlar (1001+) ve maç sırasında çıkan oyuncular.
         /// </summary>
         public bool IsBotControlled(int playerId) =>
-            playerId >= LobbyState.FirstBotId || _departed.Contains(playerId);
+            playerId >= LobbyState.FirstBotId || _departed.Contains(playerId) ||
+            (DebugAutoPlayHost && Runner != null && playerId == Runner.LocalPlayer.PlayerId);
 
         /// <summary>Lobide seçilen bot zorluğu (yalnızca host'ta anlamlı).</summary>
         public BotDifficulty CurrentBotDifficulty
@@ -566,6 +567,7 @@ namespace Kaos.Network.Match
             if (_flow.State == MatchState.Playing && _activeMinigame != null &&
                 _activeMinigame.TryTakeResult(out IReadOnlyList<PlayerPlacement> result))
             {
+                LogBalance(result);
                 _flow.ReportRoundResult(result);
             }
 
@@ -582,6 +584,23 @@ namespace Kaos.Network.Match
             }
 
             Mirror();
+        }
+
+        /// <summary>
+        /// Geliştirici aracı (denge ölçümü): açıksa host'un kendi karakterini de bot oynatır; tüm maç botlarla, ekran başında kimse
+        /// olmadan oynanabilir. Oyunda hiçbir menüden açılmaz (yalnızca editörden/MCP ile).
+        /// </summary>
+        public static bool DebugAutoPlayHost { get; set; }
+
+        /// <summary>Denge günlüğü: her tur sonunda oyun, süre, süre sınırına takıldı mı ve sıralama (editör konsolunda "[Denge]").</summary>
+        private void LogBalance(IReadOnlyList<PlayerPlacement> result)
+        {
+            MinigameDefinition definition = CurrentDefinition;
+            float seconds = _activeMinigame.PlayElapsed;
+            bool timeUp = definition != null && definition.HasTimeLimit && seconds >= definition.TimeLimitSeconds - 0.05f;
+            string ranking = string.Join(" ", result.OrderBy(p => p.Place).Select(p => $"{p.PlayerId}:{p.Place}"));
+            Debug.Log($"[Denge] oyun={(definition != null ? definition.Id : "?")} süre={seconds:0.0} sınır={timeUp} " +
+                      $"zorluk={(_lobby != null ? _lobby.BotLevel.ToString() : "?")} sıralama={ranking}");
         }
 
         private void OnFlowStateChanged(MatchState previous, MatchState next)

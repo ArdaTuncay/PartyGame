@@ -254,7 +254,7 @@ Görsel işe başlamadan önce "neyi, nereden, kaça" alacağımızı belirler. 
   - ☐ **Lisans defteri** `docs/lisanslar.md`: her asset/font/ses için kaynak, lisans türü, fiyat, tarih. Ticari satışta şart
   - ☐ Bütçe tablosu (K11) 👤 onayı → alımlar 👤 yapar
 
-#### F11 Görsel/ses cila ⬜ (8)
+#### F11 Görsel/ses cila 🔶 %70 (8)
 Oynanış kodu değişmez; görsel katman ayrıdır.
 - **F11.1 Görüntü altyapısı**
   - ☐ Toon shader (karakter + çevre), kenar çizgisi (renderer feature), post-processing profilleri
@@ -266,24 +266,25 @@ Oynanış kodu değişmez; görsel katman ayrıdır.
 - **F11.3 Oyun hissi**
   - ☑ (2026-12-01) Ekran sarsıntısı (`ShakeModel` + Cinemachine eklentisi `ScreenShakeExtension`): fırlatılınca, yere çarpınca, tutulunca, fırlatınca ve elenince; kendi karakterin belirgin, yakındakiler hafif; "Hareketi azalt" açıksa kapalı · vuruşta kısa donma (yalnızca animasyon, 0,08 sn) · basılıp uzama zaten vardı (`CharacterVisual`: zıplama/iniş)
   - ☐ Önemli anlarda görsel ağır çekim (`Time.timeScale` kullanılmaz, ağ bozulur)
-- **F11.4 Efektler:** ☐ toz, yıldız, patlama, konfeti, karo çatlama, elenme efekti (F05'ten devreden)
-- **F11.5 Animasyon:** 🔶 (2026-12-01) geçici KayKit karakterleri (CC0) oyunda: koltuğa göre model (şövalye, büyücü, hırsız, barbar; Kalabalık'ta herkes kapüşonlu ve gri), ayak altında oyuncu rengi halkası; animasyonlar: durma/yürüme/koşma karışımı, havada, tutulunca yatık, fırlatılınca darbe, sersemleme, fırlatma (`CharacterModelView`, `CharacterAnimationRules`, `KaosCharacter.controller`) · ☐ tutarken kollar yukarı, kutlama (final), elenme, ölçek/kadraj ayarı · ☐ kalıcı karakter F14/F12 kararıyla
+- **F11.4 Efektler:** ☑ (2026-12-01) `VfxService` (dosyasız, koddan parçacık sistemleri): zıplama/iniş tozu, çarpma yıldızları, tutma parıltısı, elenme parçacıkları (oyuncu renginde), Sıcak Bomba patlaması (ateş + duman + sarsıntı), Çöken Zemin karo çöküş tozu; Hareketi azalt açıksa parçacık yarıya iner · konfeti zaten vardı (final kürsüsü)
+- **F11.5 Animasyon:** 🔶 (2026-12-01) geçici KayKit karakterleri (CC0) oyunda: koltuğa göre model (şövalye, büyücü, hırsız, barbar; Kalabalık'ta herkes kapüşonlu ve gri), ayak altında oyuncu rengi halkası; animasyonlar: durma/yürüme/koşma karışımı, havada, tutulunca yatık, fırlatılınca darbe, sersemleme, fırlatma (`CharacterModelView`, `CharacterAnimationRules`, `KaosCharacter.controller`) · ☑ (2026-12-01) tutarken kollar öne (yalnızca kol katmanı, `ArmsMask`), tur birincisi sonuç ekranında sevinç dansı (`Cheering`) · ☑ karakter F12 kostüm sistemiyle (KAOS + KayKit teması, karar 2026-12-01) · ☐ elenme animasyonu (karakter hemen kalkıyor; yerine parçacık var)
 - **F11.6 Ses**
-  - ☐ Audio Mixer (Master/Music/SFX) + F10 kaydırıcılarına bağlama
-  - ☐ Karakter, menü ve mini oyun sesleri; müzik (**yayıncılar için telif sorunu çıkarmayan** lisans)
-  - ☐ Ses dosyası optimizasyonu
-- **F11.7 Arayüz görsel kaplaması:** ☐ F09 ekranlarına oyunun stili (paneller, simgeler, geçiş animasyonları, menü arka planı)
+  - ☑ (2026-12-01) Ses düzeyleri: genel ses `AudioListener`'da, müzik ve efekt `AudioService` kaynaklarında (kodla Audio Mixer dosyası güvenilir kurulamadığı için mixer yerine; kaydırıcılar anında etkiler)
+  - ☑ (2026-12-01) Kenney CC0 efektleri (arayüz, zıplama/iniş, tutma/fırlatma, çarpma, sersemleme, elenme, 3-2-1/Başla, tur sonu, zafer, bomba tik-tak/patlama, karo, satın alma, ödül) + 5 CC0 müzik (menü, lobi, maçta oyuna göre 3 parça; `MatchAudio` seçer); lisanslar `docs/lisanslar.md`
+  - ☑ Efektler mono + açılışta çözülür, müzik akışla (Vorbis); konumlu efektler kameraya uzaklıkla kısılır
+  - ☐ Mini oyuna özel sesler (Yankı, Kara Delik, Kutuplar...) ve ayak sesi
+- **F11.7 Arayüz görsel kaplaması:** ☑ (2026-12-01) ana menü yeniden düzenlendi (üst üste binmiş 6 düğme hatası düzeltildi, sol sütun + gamepad gezinmesi) ve sağda kostümlü karakterlerle 3B sahne (`MenuDiorama`) · ☑ kostüm dolabı ekranı (3B önizlemeli) · ☑ ödül bildirimi (+XP · +altın, seviye, açılan kostüm) · ☐ panel/simge stili, ekran geçiş animasyonları
 - **F11.8 Kontrol:** ☐ 60 FPS korunuyor · ☐ 👤 "vizyondaki tarza yakın" onayı
 
-#### F12 Modüler karakter ⬜ (5)
-- ☐ F12.1 Model kuralları (ölçek, pivot, iskelet, bağlantı noktaları)
-- ☐ F12.2 Veri yapıları (`CosmeticItem`, `CosmeticCatalog`, `CharacterLoadout`)
-- ☐ F12.3 Takma sistemi (`CharacterAppearance`; kozmetikte çarpışma kutusu yasak)
-- ☐ F12.4 Yüz ifadeleri (normal, mutlu, şaşkın, kızgın, sersem, elenmiş) → oyun olaylarına bağlı
-- ☐ F12.5 Ağda eşleme + geç katılım testi
-- ☐ F12.6 Lobide kostüm/renk seçimi + önizleme + yerel kayıt
-- ☐ F12.7 Kilit altyapısı (`IUnlockProvider`, K4'e göre)
-- ☐ F12.8 Yayın için başlangıç kostüm seti (ör. slot başına 4-6 parça) → **M3**
+#### F12 Modüler karakter 🔶 %85 (5)
+- ☑ F12.1 Model kuralları: KayKit Rig_Medium iskeleti ortak; el yuvaları `handslot.r/l`; başlık/sırt parçaları ad sonekinden tanınır (`_Hat`, `_Helmet`, `_Cape`...)
+- ☑ F12.2 Veri yapıları (`CosmeticItem`, `CosmeticCatalog` → `Resources/CosmeticCatalog`, `CharacterLoadout` 5 yuva × 6 bit tek tamsayı)
+- ☑ F12.3 Takma sistemi (`CharacterAppearance`): başka karakterin başlık/pelerini kemik adlarıyla aktarılır; el nesneleri yuvaya takılır; çarpışma kutuları silinir
+- ☐ F12.4 Yüz ifadeleri: KayKit modellerinde yüz iskeleti/doku seti yok; kalıcı karakter (F14) gelince
+- ☑ F12.5 Ağda eşleme: `MatchManager` oyuncu kimliği → kostüm paketi (NetworkDictionary); herkes kendi kostümünü yollar, host yalnızca katalog sınırına çeker; botlara rastgele kostüm. Geç katılan sözlüğü hazır alır (2 bilgisayarlı deneme 👤)
+- ☑ F12.6 Kostüm dolabı: ana menü ve duraklatma menüsünde (lobide de değiştirilebilir), dönen 3B önizleme, yerel kayıt (profil v2)
+- ☑ F12.7 Kilitler (karar 2026-12-01 #5): ücretsiz, seviye, oyun içi altın (tur/maç kazandırır, yalnızca botlarla yarısı), mağaza (`Premium`, 'Yakında'; Steam ile F20.5)
+- ☑ F12.8 Başlangıç seti: 41 parça (6 karakter, 6 başlık, 8 sırt, 10 sağ el, 11 sol el); fiyat/seviye dengesi oyuncu geri bildirimiyle ayarlanacak 👤
 
 ### AŞAMA F — İÇERİK VE OYUNCU DENEYİMİ (ağırlık 20) → **M4 Beta**
 
@@ -341,14 +342,14 @@ Binlerce oyuncu = arkadaşı olmayanlar da oynayabilmeli, sistem kalabalığı k
   - 🔶 Oda sahibi oyuncu atabilir ✅ (lobide insan oyuncu kartında "Çıkar"; çıkarılana "Oda sahibi seni odadan çıkardı" yazar; 2 oyunculu deneme 👤) · ☐ oyuncu adı küfür filtresi: oyuncular henüz özel ad girmiyor (Oyuncu N); Steam adı gelince (F20.4) yapılır
 - **F19.2 Bağlantı dayanıklılığı**
   - ☐ Kopan oyuncu aynı maça geri dönebilir (bot ona yerini bırakır)
-  - ☐ Host göçü kararı (HATIRLATMALAR #4): host çıkınca maç bitmesin mi
+  - ☑ Host göçü kararı (2026-12-01 #4): yapılmaz; host çıkınca oda kapanır, diğerleri "Oda sahibi ayrıldı" mesajıyla menüye döner (zaten çalışıyordu)
 - **F19.3 Kapasite ve maliyet** 💰
   - ☐ Photon CCU hesabı (aynı anda bağlı oyuncu): ücretsiz 100 CCU binlerce oyuncuya yetmez; güncel fiyatlar o gün doğrulanır
   - ☐ Bant genişliği ölçümü (oyuncu başına saatte kaç MB) → aylık maliyet tahmini
 - **F19.4 Gözlem** (K10)
-  - ☐ Çökme raporlama: hata olunca otomatik rapor gelir
+  - 🔶 Yerel hata günlüğü (2026-12-01, `ErrorLog`): her hata/istisna sürüm ve zamanla `%USERPROFILE%/AppData/LocalLow/KAOS Studio/KAOS/logs/errors.txt` dosyasına yazılır, internete bir şey gitmez · ☐ otomatik rapor servisi (K10, yayın öncesi)
   - ☐ Anonim, izinli analitik: hangi mini oyun ne kadar oynanıyor, maçlar nerede bırakılıyor
-- **F19.5 Güvenlik:** ☐ host yetkisinin kötüye kullanımı sınırlı (kozmetikler/ilerleme host'tan gelmez) · ☐ App ID'nin build'de korunması
+- **F19.5 Güvenlik:** ☑ kozmetik ve ilerleme host'tan gelmez (profil her oyuncunun kendi dosyasında; host kostüm paketini yalnızca katalog sınırına çeker; lobi istekleri gönderen kimliğiyle doğrulanıyor) · ☐ App ID: istemci oyunlarında App ID gizlenemez (Photon'da normaldir); korunma Photon panelinden (izinli bölgeler, CCU sınırı) yapılır 👤 · ☐ Mağaza kostümleri gelince sahiplik Steam'den doğrulanmalı (şu an elle düzenlenmiş profil kilitli parçayı kuşanamaz ama satın alınmış sayılabilir; altın tek oyunculu, avantaj vermez)
 
 #### F20 Steamworks entegrasyonu 🆕 ⬜ (3)
 (Eski F13 adım 6-7 buraya taşındı.)
