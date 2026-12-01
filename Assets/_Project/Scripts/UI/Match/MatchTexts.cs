@@ -53,9 +53,26 @@ namespace Kaos.UI
             _ => null,
         };
 
+        // Maçın yıldızları (final ekranı).
+        public const string AwardsTitle = "match.awards_title";          // Maçın Yıldızları
+        public const string AwardLine = "match.award_line";              // {0} · {1} kez
+        public const string AwardThrower = "match.award_thrower";        // Fırlatma Ustası
+        public const string AwardGrabber = "match.award_grabber";        // Yapışkan Eller
+        public const string AwardEscaper = "match.award_escaper";        // Kaçış Sanatçısı
+        public const string AwardRoundWinner = "match.award_round_winner"; // Tur Canavarı
+
+        public static string AwardName(Kaos.Match.AwardKind kind) => kind switch
+        {
+            Kaos.Match.AwardKind.Thrower => AwardThrower,
+            Kaos.Match.AwardKind.Grabber => AwardGrabber,
+            Kaos.Match.AwardKind.Escaper => AwardEscaper,
+            _ => AwardRoundWinner,
+        };
+
         /// <summary>Tüm anahtarlar (testler için).</summary>
         public static readonly string[] All =
         {
+            AwardsTitle, AwardLine, AwardThrower, AwardGrabber, AwardEscaper, AwardRoundWinner,
             RoundLabel, TiebreakerLabel, Playing, Go,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
             PlayerName, BotName, PointsGained, PointsTotal, PlayAgain, BackToLobby, Eliminated,

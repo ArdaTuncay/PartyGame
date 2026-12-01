@@ -57,6 +57,8 @@ namespace Kaos.UI
         public const string Cancel = "settings.cancel";
         public const string Region = "settings.region";                    // Hızlı oyun bölgesi: {0}
         public const string Accessibility = "settings.accessibility";
+        public const string Credits = "settings.credits";                // Emeği Geçenler ve Lisanslar
+        public const string CreditsIntro = "settings.credits_intro";
         public const string ColorblindOn = "settings.colorblind_on";
         public const string ColorblindOff = "settings.colorblind_off";
         public const string ReduceMotionOn = "settings.reduce_motion_on";
@@ -67,6 +69,7 @@ namespace Kaos.UI
 
         public static readonly string[] All =
         {
+            Credits, CreditsIntro,
             Open, Title, Language, LanguageNamePrefix + "tr", LanguageNamePrefix + "en", Master, Music, Sfx,
             FullscreenOn, FullscreenOff, VSyncOn, VSyncOff, Quality, Resolution, Controls, Back, Keyboard, Gamepad,
             MoveUp, MoveDown, MoveLeft, MoveRight, Jump, Grab, BindingRow, PressKey, Reset,

@@ -1143,6 +1143,38 @@ MonoBehaviour:
     m_Key: reward.level_up
     m_Metadata:
       m_Items: []
+  - m_Id: 2773747109978112
+    m_Key: match.awards_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726848
+    m_Key: match.award_line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726849
+    m_Key: match.award_thrower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726850
+    m_Key: match.award_grabber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726851
+    m_Key: match.award_escaper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726852
+    m_Key: match.award_round_winner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726853
+    m_Key: settings.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726854
+    m_Key: settings.credits_intro
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

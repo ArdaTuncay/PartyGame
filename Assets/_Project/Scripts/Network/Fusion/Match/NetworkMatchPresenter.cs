@@ -119,6 +119,7 @@ namespace Kaos.Network.Match
                     break;
                 case MatchState.Final:
                     screens.ShowFinal(match.Standings());
+                    screens.ShowAwards(match.Awards());
                     break;
                 default:
                     screens.HideAll();

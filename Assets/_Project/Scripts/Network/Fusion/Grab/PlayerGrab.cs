@@ -47,6 +47,15 @@ namespace Kaos.Network.Grab
         /// </summary>
         public static event System.Action<PlayerGrab, PlayerGrab> CharacterGrabbed;
 
+        /// <summary>Host: bir karakter tuttuğu karakteri fırlattı (fırlatan, fırlatılan). Maç ödülleri sayar.</summary>
+        public static event System.Action<PlayerGrab, PlayerGrab> CharacterThrown;
+
+        /// <summary>Host: tutulan karakter kurtuldu. Maç ödülleri sayar.</summary>
+        public static event System.Action<PlayerGrab> CharacterEscaped;
+
+        /// <summary>Bu karakterin oyuncu kimliği (yoksa 0).</summary>
+        public int OwnerId => TryGetComponent(out Spike.PlayerCharacterKcc body) ? body.PlayerId : 0;
+
         /// <summary>Host: bu karakter tuttuğunu bırakır ve sersemler (ör. Kalabalık'ta yanlış kişiyi tutmanın cezası).</summary>
         public void ForceStun()
         {
@@ -302,6 +311,10 @@ namespace Kaos.Network.Grab
             ThrowArmed = false;
             ChargeSeconds = 0f;
             partner?.OnThrown(velocity);
+            if (partner is PlayerGrab victim)
+            {
+                CharacterThrown?.Invoke(this, victim);
+            }
         }
 
         /// <summary>Elindekini fırlatmadan bırakır (host).</summary>
@@ -347,6 +360,7 @@ namespace Kaos.Network.Grab
                 SetState(CharacterActionState.Normal);
                 Partner = null;
                 PushAwayFrom(holder);
+                CharacterEscaped?.Invoke(this);
                 return;
             }
 

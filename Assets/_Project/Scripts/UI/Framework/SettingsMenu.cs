@@ -28,6 +28,7 @@ namespace Kaos.UI
             Main,
             Controls,
             Accessibility,
+            Credits,
             Profile,
             Language,
             LanguageConfirm,
@@ -119,6 +120,7 @@ namespace Kaos.UI
             {
                 case Page.Controls:
                 case Page.Accessibility:
+                case Page.Credits:
                 case Page.Profile:
                 case Page.Language:
                     _selectedRow = 0;
@@ -200,6 +202,9 @@ namespace Kaos.UI
                 case Page.Accessibility:
                     BuildAccessibility();
                     break;
+                case Page.Credits:
+                    BuildCredits();
+                    break;
                 case Page.Profile:
                     BuildProfile();
                     break;
@@ -258,6 +263,7 @@ namespace Kaos.UI
                 () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
             AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
             AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
+            AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); });
             AddRow(UiText.Get(SettingsTexts.Back), Close);
         }
 
@@ -289,6 +295,25 @@ namespace Kaos.UI
         }
 
         // ---------------- Erişilebilirlik (F17) ----------------
+
+        // ---------------- Emeği geçenler ve lisanslar ----------------
+
+        /// <summary>
+        /// Krediler: oyunda kullanılan ücretsiz paketler, fontlar ve müzikler (OFL font lisansı oyunla birlikte anılmasını ister).
+        /// Liste Resources/Credits.txt dosyasındadır (özel adlar çevrilmez); başlıklar çeviri tablosundandır.
+        /// </summary>
+        private void BuildCredits()
+        {
+            AddTitle(UiText.Get(SettingsTexts.Credits));
+            AddText(UiText.Get(SettingsTexts.CreditsIntro));
+            TextAsset credits = Resources.Load<TextAsset>("Credits");
+            if (credits != null)
+            {
+                AddText("<size=75%>" + credits.text.Trim() + "</size>");
+            }
+
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+        }
 
         private void BuildAccessibility()
         {

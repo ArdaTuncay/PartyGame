@@ -87,6 +87,11 @@ namespace Kaos.Network.Match
         [Networked, Capacity(LookCapacity)] private NetworkDictionary<int, int> PlayerLooks => default;
         private readonly System.Random _lookRandom = new System.Random();
 
+        // Maçın yıldızları (ödüller): host sayar, final ekranı için ağa yazar (tür sırasıyla; 0 = ödül yok).
+        [Networked, Capacity(MatchAwards.KindCount)] private NetworkArray<int> AwardPlayer => default;
+        [Networked, Capacity(MatchAwards.KindCount)] private NetworkArray<int> AwardValue => default;
+        private readonly MatchAwards _awards = new MatchAwards();
+
         /// <summary>Koltuktaki oyuncu (0 = boş). Lobide lobi sırası, maçta puan tablosu sırası.</summary>
         public int PlayerInSlot(int slot) => slot >= 0 && slot < MaxSlots ? SlotPlayer[slot] : 0;
 
@@ -172,6 +177,10 @@ namespace Kaos.Network.Match
                 return;
             }
 
+            Grab.PlayerGrab.CharacterGrabbed += OnCharacterGrabbed;
+            Grab.PlayerGrab.CharacterThrown += OnCharacterThrown;
+            Grab.PlayerGrab.CharacterEscaped += OnCharacterEscaped;
+
             _flow = new MatchFlow(settings, minigames.Length, Random.Range(int.MinValue, int.MaxValue));
             _flow.StateChanged += OnFlowStateChanged;
             _lobby = new LobbyState(Runner.LocalPlayer.PlayerId, Mathf.Min(minigames.Length, LobbyState.MaxMinigames));
@@ -193,6 +202,9 @@ namespace Kaos.Network.Match
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
             Kaos.Cosmetics.CosmeticService.LoadoutChanged -= OnLocalLoadoutChanged;
+            Grab.PlayerGrab.CharacterGrabbed -= OnCharacterGrabbed;
+            Grab.PlayerGrab.CharacterThrown -= OnCharacterThrown;
+            Grab.PlayerGrab.CharacterEscaped -= OnCharacterEscaped;
             if (Instance == this)
             {
                 Instance = null;
@@ -210,6 +222,13 @@ namespace Kaos.Network.Match
             }
 
             _flow.ChaosRulesEnabled = _lobby.ChaosRules;
+            _awards.Clear();
+            for (int i = 0; i < MatchAwards.KindCount; i++)
+            {
+                AwardPlayer.Set(i, 0);
+                AwardValue.Set(i, 0);
+            }
+
             _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
             Mirror();
             return true;
@@ -568,6 +587,14 @@ namespace Kaos.Network.Match
                 _activeMinigame.TryTakeResult(out IReadOnlyList<PlayerPlacement> result))
             {
                 LogBalance(result);
+                foreach (PlayerPlacement p in result)
+                {
+                    if (p.Place == 1)
+                    {
+                        _awards.Record(AwardKind.RoundWinner, p.PlayerId);
+                    }
+                }
+
                 _flow.ReportRoundResult(result);
             }
 
@@ -612,6 +639,9 @@ namespace Kaos.Network.Match
                 case MatchState.Intro:
                     LoadScene(minigames[_flow.CurrentMinigame].SceneName);
                     break;
+                case MatchState.Final:
+                    PublishAwards();
+                    break;
                 case MatchState.Lobby:
                     DropDepartedPlayers();
                     if (!_skipHubLoad)
@@ -621,6 +651,70 @@ namespace Kaos.Network.Match
 
                     break;
             }
+        }
+
+        // ---------------- Maçın yıldızları ----------------
+
+        private bool CountsForAwards(int playerId) =>
+            playerId != 0 && _flow != null && _flow.State == MatchState.Playing && SlotOf(playerId) >= 0;
+
+        private void OnCharacterGrabbed(Grab.PlayerGrab holder, Grab.PlayerGrab victim)
+        {
+            int id = holder.OwnerId;
+            if (CountsForAwards(id) && CountsForAwards(victim.OwnerId))
+            {
+                _awards.Record(AwardKind.Grabber, id);
+            }
+        }
+
+        private void OnCharacterThrown(Grab.PlayerGrab thrower, Grab.PlayerGrab victim)
+        {
+            int id = thrower.OwnerId;
+            if (CountsForAwards(id) && CountsForAwards(victim.OwnerId))
+            {
+                _awards.Record(AwardKind.Thrower, id);
+            }
+        }
+
+        private void OnCharacterEscaped(Grab.PlayerGrab escapee)
+        {
+            int id = escapee.OwnerId;
+            if (CountsForAwards(id))
+            {
+                _awards.Record(AwardKind.Escaper, id);
+            }
+        }
+
+        private void PublishAwards()
+        {
+            Dictionary<int, int> places = _flow.FinalStandings().ToDictionary(s => s.PlayerId, s => s.Place);
+            List<Award> awards = _awards.Pick(places.Keys, id => places.TryGetValue(id, out int place) ? place : int.MaxValue);
+            for (int i = 0; i < MatchAwards.KindCount; i++)
+            {
+                AwardPlayer.Set(i, 0);
+                AwardValue.Set(i, 0);
+            }
+
+            foreach (Award award in awards)
+            {
+                AwardPlayer.Set((int)award.Kind, award.PlayerId);
+                AwardValue.Set((int)award.Kind, award.Value);
+            }
+        }
+
+        /// <summary>Maçın yıldızları (final ekranı için; herkes okur). Ödül verilmeyen türler listede yoktur.</summary>
+        public IReadOnlyList<Award> Awards()
+        {
+            var list = new List<Award>();
+            for (int i = 0; i < MatchAwards.KindCount; i++)
+            {
+                if (AwardPlayer[i] != 0 && AwardValue[i] > 0)
+                {
+                    list.Add(new Award((AwardKind)i, AwardPlayer[i], AwardValue[i]));
+                }
+            }
+
+            return list;
         }
 
         /// <summary>Maç sürerken odaya yeni oyuncu katılamaz (F04.3); lobiye dönünce yeniden açılır.</summary>

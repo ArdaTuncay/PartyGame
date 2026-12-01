@@ -571,6 +571,68 @@ namespace Kaos.UI
             {
                 _podium.Hide();
             }
+
+            if (_awardsText != null)
+            {
+                _awardsText.gameObject.SetActive(false);
+            }
+        }
+
+        private TMP_Text _awardsText;
+
+        /// <summary>
+        /// Final ekranının sağında "Maçın Yıldızları": en çok fırlatan, tutan, kurtulan ve tur kazanan (verilmeyen ödül yazılmaz).
+        /// Final ekranı açıkken çağrılır; başka ekrana geçilince gizlenir.
+        /// </summary>
+        public void ShowAwards(IReadOnlyList<Award> awards)
+        {
+            if (awards == null || awards.Count == 0 || CurrentScreen != MatchScreen.Final)
+            {
+                if (_awardsText != null)
+                {
+                    _awardsText.gameObject.SetActive(false);
+                }
+
+                return;
+            }
+
+            if (_awardsText == null)
+            {
+                var go = new GameObject("MatchAwards", typeof(RectTransform));
+                go.transform.SetParent(transform, false);
+                var rect = (RectTransform)go.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
+                rect.pivot = new Vector2(1f, 0.5f);
+                rect.anchoredPosition = new Vector2(-40f, 40f);
+                rect.sizeDelta = new Vector2(460f, 360f);
+                var bg = go.AddComponent<UnityEngine.UI.Image>();
+                bg.color = new Color(0.08f, 0.07f, 0.18f, 0.82f);
+                bg.raycastTarget = false;
+                var label = new GameObject("Text", typeof(RectTransform));
+                var labelRect = (RectTransform)label.transform;
+                labelRect.SetParent(rect, false);
+                labelRect.anchorMin = Vector2.zero;
+                labelRect.anchorMax = Vector2.one;
+                labelRect.offsetMin = new Vector2(20f, 16f);
+                labelRect.offsetMax = new Vector2(-20f, -16f);
+                _awardsText = label.AddComponent<TextMeshProUGUI>();
+                _awardsText.fontSize = 28f;
+                _awardsText.alignment = TextAlignmentOptions.TopLeft;
+                _awardsText.raycastTarget = false;
+            }
+
+            var sb = new System.Text.StringBuilder();
+            sb.Append("<size=120%><color=#FFD35A>").Append(Text(MatchTexts.AwardsTitle)).Append("</color></size>\n");
+            foreach (Award award in awards)
+            {
+                sb.Append("\n<b>").Append(Text(MatchTexts.AwardName(award.Kind))).Append("</b>\n")
+                  .Append(Text(MatchTexts.AwardLine, PlayerName(award.PlayerId), award.Value)).Append('\n');
+            }
+
+            _awardsText.text = sb.ToString();
+            _awardsText.transform.parent.gameObject.SetActive(true);
+            _awardsText.gameObject.SetActive(true);
+            _awardsText.transform.parent.SetAsLastSibling();
         }
 
         /// <summary>Liste animasyonu sürüyor mu (testler için).</summary>

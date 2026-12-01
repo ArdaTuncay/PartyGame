@@ -1202,6 +1202,39 @@ MonoBehaviour:
     m_Localized: Seviye {0}!
     m_Metadata:
       m_Items: []
+  - m_Id: 2773747109978112
+    m_Localized: "Ma\xE7\u0131n Y\u0131ld\u0131zlar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726848
+    m_Localized: "{0} \xB7 {1} kez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726849
+    m_Localized: "F\u0131rlatma Ustas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726850
+    m_Localized: "Yap\u0131\u015Fkan Eller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726851
+    m_Localized: "Ka\xE7\u0131\u015F Sanat\xE7\u0131s\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726852
+    m_Localized: "Tur Canavar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726853
+    m_Localized: "Eme\u011Fi Ge\xE7enler ve Lisanslar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726854
+    m_Localized: "Bu oyunda \u015Fu \xFCcretsiz eserler kullan\u0131ld\u0131. Hepsine
+      te\u015Fekk\xFCrler!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1185,6 +1185,38 @@ MonoBehaviour:
     m_Localized: Level {0}!
     m_Metadata:
       m_Items: []
+  - m_Id: 2773747109978112
+    m_Localized: Stars of the Match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726848
+    m_Localized: "{0} \xB7 {1} times"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726849
+    m_Localized: Master Thrower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726850
+    m_Localized: Sticky Hands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726851
+    m_Localized: Escape Artist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726852
+    m_Localized: Round Monster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726853
+    m_Localized: Credits and Licenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726854
+    m_Localized: This game uses the following free works. Thanks to all of them!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
