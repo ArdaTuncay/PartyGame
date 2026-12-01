@@ -17,7 +17,7 @@ MonoBehaviour:
   phaseSeconds: 8
   fastMultiplier: 1.5
   mudMultiplier: 0.5
-  bounceSpeed: 11
+  bounceSpeed: 8
   bounceCooldown: 1
   conveyorSpeed: 2
   conveyorInterval: 1.2

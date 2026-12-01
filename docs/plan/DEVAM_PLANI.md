@@ -135,6 +135,14 @@ bağlanacak. Bu yüzden sıradaki iş Faz 1'in kalan adımlarıdır.
 
 Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'e commit onayı.
 
+19. ✅ **Uzun çalışma (2026-12-01, kararlar `docs/kararlar/2026-12-01_uzun_calisma_kararlari.md`):** F12 kostüm sistemi (41 parça, seviye + altın, dolap, ağda eşleme) ·
+    F11.6 ses ve müzik (CC0) · F11.4 efektler · F11.5 tutma/kutlama animasyonları · ana menü düzeltmesi + 3B karakter sahnesi · ödül bildirimi ·
+    Maçın Yıldızları · Krediler sayfası · sahne geçişi · yerel hata günlüğü · denge: botlar tur başında 1 sn (Kara Delik 4,5 sn) tutmaz, Kara Delik açılış süresi
+    ve yumuşak çekim, Kaos Zemini zıplatma 11→8, Tahterevalli kayma yumuşatıldı. Bot ölçüm turları (Orta): çoğu oyun 15-45 sn; Tahterevalli ~10 sn ve
+    Kara Delik 8-18 sn hâlâ kısa → 👤 insanlarla denenip ayarlanacak. EditMode 632, PlayMode 45.
+    **⏭️ SIRADAKİ:** 👤 oyna + kostüm fiyat/seviye ve tur süreleri hakkında yorum; push onayı; F11.1 toon görünüm, F11.7 panel stili,
+    lobide emote, Sandbox merkez sahnesinin süslenmesi, kopan oyuncunun maça geri dönmesi (F19.2).
+
 ### 3b. Son testler (👤 en sona bıraktı — 2026-11-28)
 Hazırlık: `NetworkProjectConfig.fusion` → `NetworkConditions.Enabled = true` (60 ms + 60 ms, %1 kayıp; değerler dosyada hazır).
 Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB (👤'e söylenir).

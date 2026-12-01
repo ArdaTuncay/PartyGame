@@ -54,6 +54,11 @@ namespace Kaos.Network.Match
             }
         }
 
+        private const float OpeningSeconds = 3f;
+
+        /// <summary>Delik açılırken (ilk saniyeler) ve biraz sonrasına kadar botlar kimseyi tutmaz.</summary>
+        public override float BotGrabDelaySeconds => OpeningSeconds + 1.5f;
+
         protected override void OnTick()
         {
             if (settings == null)
@@ -61,13 +66,16 @@ namespace Kaos.Network.Match
                 return;
             }
 
+            // Açılış süresi (denge, 2026-12-01): ilk saniyelerde delik kimseyi yutmaz ve çekmez; oyuncular yerleşsin,
+            // doğar doğmaz deliğe atılıp tur 2 saniyede bitmesin.
+            bool opening = Elapsed < OpeningSeconds;
             Vector2 center = HoleCenter;
             float radius = HoleRadius;
             List<int> fallen = null;
             foreach (PlayerCharacterKcc body in Characters().Where(c => Tracker.IsAlive(c.PlayerId)).ToList())
             {
                 Vector2 position = Flat(body.transform.position);
-                bool swallowed = KaraDelikRules.IsSwallowed(position, center, radius, settings);
+                bool swallowed = !opening && KaraDelikRules.IsSwallowed(position, center, radius, settings);
                 if ((swallowed || body.transform.position.y < settings.EliminationHeight) && Eliminate(body.PlayerId))
                 {
                     (fallen ??= new List<int>()).Add(body.PlayerId);
@@ -75,7 +83,10 @@ namespace Kaos.Network.Match
                     continue;
                 }
 
-                ApplyPull(body, position, center, radius);
+                if (!opening)
+                {
+                    ApplyPull(body, position, center, radius);
+                }
             }
 
             // Aynı adımda elenenler aynı sırayı paylaşır: ayakta kalanların hemen arkası.

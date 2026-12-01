@@ -75,6 +75,9 @@ namespace Kaos.Network.Match
         /// <summary>Host: mini oyunun kullandığı Tut tuşunun bu adımdaki durumu (basılı mı).</summary>
         public virtual void OnCapturedGrab(PlayerCharacterKcc body, bool grabHeld) { }
 
+        /// <summary>Tur başında botların Tut tuşunu kullanmadığı süre (sn). Denge için mini oyun değiştirebilir.</summary>
+        public virtual float BotGrabDelaySeconds => 1f;
+
         /// <summary>Koşma hızı çarpanı (ör. bombayı taşıyan biraz hızlı). Host ve istemcide aynı olmalı.</summary>
         public virtual float SpeedMultiplier(int playerId) => 1f;
 

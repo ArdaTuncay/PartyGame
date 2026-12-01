@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Tahterevalli.TahterevalliSettings
   platformRadius: 8
   eliminationHeight: -5
-  fullTiltDistance: 3.5
-  slideSpeed: 3.2
+  fullTiltDistance: 4.5
+  slideSpeed: 2.2
   slideInterval: 0.7
-  gainStart: 1
+  gainStart: 0.7
   gainEnd: 2

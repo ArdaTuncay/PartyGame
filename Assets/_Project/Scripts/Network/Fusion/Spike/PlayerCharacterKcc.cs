@@ -255,7 +255,8 @@ namespace Kaos.Network.Spike
             InputFrame frame = _botBrain.ReadFrame();
             input.Move = frame.Move;
             input.Buttons.Set(InputButton.Jump, frame.JumpHeld);
-            input.Buttons.Set(InputButton.Grab, frame.GrabHeld);
+            // Denge (2026-12-01): tur başında botlar kısa süre kimseyi tutmaz; ilk saniyede fırlatılıp elenme olmasın.
+            input.Buttons.Set(InputButton.Grab, frame.GrabHeld && minigame.PlayElapsed >= minigame.BotGrabDelaySeconds);
             return true;
         }
 
