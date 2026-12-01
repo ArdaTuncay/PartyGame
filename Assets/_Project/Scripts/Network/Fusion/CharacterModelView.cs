@@ -55,7 +55,7 @@ namespace Kaos.Network
         private CharacterAnimState _lastState;
         private float _voiceReadyAt;
 
-        /// <summary>Karakter sesi (Aşama A3): karakter tipinin kendi perdesiyle sentezlenmiş mırıldanma; kısa beklemeli.</summary>
+        /// <summary>Karakter sesi (Aşama A3): CC0 kayıtlı bağırış/homurtu, karakter tipine göre seslendirmeci ve perde; kısa beklemeli.</summary>
         private void Say(Kaos.Audio.VoiceLine line, bool force = false)
         {
             if (_model == null || (!force && Time.unscaledTime < _voiceReadyAt))
@@ -66,8 +66,14 @@ namespace Kaos.Network
             _voiceReadyAt = Time.unscaledTime + 0.45f;
             int body = CharacterLoadout.TryUnpack(_shownLoadout, out CharacterLoadout loadout) ? loadout.Body : Mathf.Max(0, _shownSlot);
             float volume = IsLocal ? 0.55f : 0.4f;
-            Kaos.Audio.AudioService.PlayClipAt(Kaos.Audio.CartoonVoice.Get(body, line), transform.position + Vector3.up, volume,
-                Random.Range(0.97f, 1.04f));
+            Kaos.Audio.VoiceBank bank = Kaos.Audio.VoiceBank.Load();
+            if (bank == null)
+            {
+                return;
+            }
+
+            (AudioClip clip, float pitch) = bank.Pick(body, line);
+            Kaos.Audio.AudioService.PlayClipAt(clip, transform.position + Vector3.up, volume, pitch * Random.Range(0.97f, 1.04f));
         }
 
         /// <summary>Göz ifadesi: uçarken/tutulurken fal taşı, sersemken fırıl fırıl, sevinirken "^^".</summary>

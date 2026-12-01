@@ -32,6 +32,13 @@ namespace Kaos.Audio
         Purchase = 40,
         LevelUp = 41,
         Reward = 42,
+        AnnounceOne = 50,
+        AnnounceTwo = 51,
+        AnnounceThree = 52,
+        AnnounceGo = 53,
+        AnnounceWinner = 54,
+        AnnounceSuddenDeath = 55,
+        AnnounceRound = 56,
     }
 
     /// <summary>Müzik parçaları.</summary>

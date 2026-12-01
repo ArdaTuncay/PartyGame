@@ -273,6 +273,11 @@ namespace Kaos.UI
         public void ShowIntro(MinigameDefinition minigame, int roundNumber, int roundCount, bool isTiebreaker,
             float secondsLeft = 0f)
         {
+            if (CurrentScreen != MatchScreen.Intro)
+            {
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.AnnounceRound); // "Round!"
+            }
+
             if (minigame == null)
             {
                 throw new ArgumentNullException(nameof(minigame));
@@ -308,6 +313,12 @@ namespace Kaos.UI
             {
                 _popStart = Time.unscaledTime;
                 Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.CountdownTick);
+                // Sunucu sesi: "üç, iki, bir" (Kenney CC0).
+                if (number >= 1 && number <= 3)
+                {
+                    Kaos.Audio.AudioService.Play(number == 3 ? Kaos.Audio.SoundId.AnnounceThree
+                        : number == 2 ? Kaos.Audio.SoundId.AnnounceTwo : Kaos.Audio.SoundId.AnnounceOne);
+                }
             }
         }
 
@@ -327,6 +338,7 @@ namespace Kaos.UI
                 _popStart = Time.unscaledTime;
                 _goUntil = Time.unscaledTime + goSeconds;
                 Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.CountdownGo);
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.AnnounceGo);
             }
         }
 
@@ -463,6 +475,11 @@ namespace Kaos.UI
         /// <summary>"Final Düellosu!" duyurusu: berabere kalan birinciler ve puanları.</summary>
         public void ShowTiebreaker(IReadOnlyList<MatchStanding> tiedPlayers)
         {
+            if (CurrentScreen != MatchScreen.Tiebreaker)
+            {
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.AnnounceSuddenDeath);
+            }
+
             ShowList(MatchScreen.Tiebreaker, MatchTexts.TitleTiebreaker, 0f, _ => StandingRows(tiedPlayers));
         }
 
@@ -472,6 +489,7 @@ namespace Kaos.UI
             if (CurrentScreen != MatchScreen.Final)
             {
                 Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Victory);
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.AnnounceWinner);
             }
 
             // İlk üç kürsüde (ad + puan); listede yalnızca 4. sıra kalır ki kürsüye yer açılsın.
