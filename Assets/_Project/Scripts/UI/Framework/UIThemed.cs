@@ -22,6 +22,9 @@ namespace Kaos.UI
         [SerializeField] private UITheme theme;
         [SerializeField] private Role role = Role.Button;
 
+        [Tooltip("Düğmenin renklerini kod belirliyorsa (seçili/seçili değil göstergesi) tema rengi uygulanmaz; yalnızca yazı ve şekil.")]
+        [SerializeField] private bool keepColors;
+
         private bool _validating;
 
         private void OnEnable() => Apply();
@@ -70,7 +73,11 @@ namespace Kaos.UI
 
                     break;
                 case Role.Button:
-                    if (TryGetComponent(out Button button))
+                    if (TryGetComponent(out Button button) && keepColors && button.targetGraphic is Image keptImage)
+                    {
+                        ApplyShape(keptImage, theme.ButtonCornerScale);
+                    }
+                    else if (button != null)
                     {
                         ColorBlock colors = button.colors;
                         colors.normalColor = theme.ButtonNormal;
@@ -107,7 +114,10 @@ namespace Kaos.UI
                 return;
             }
 
-            text.color = theme.TextColor;
+            if (!keepColors)
+            {
+                text.color = theme.TextColor;
+            }
             text.fontSize = heading ? size * theme.HeadingScale : size;
             TMP_FontAsset font = heading ? theme.HeadingFont : theme.Font;
             if (font != null)

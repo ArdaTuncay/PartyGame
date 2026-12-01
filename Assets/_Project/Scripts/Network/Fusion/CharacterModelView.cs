@@ -52,6 +52,23 @@ namespace Kaos.Network
         private float _armsWeight;
         private Kaos.Effects.FlailRig _flail;
         private Kaos.Effects.GooglyEyes _eyes;
+        private CharacterAnimState _lastState;
+        private float _voiceReadyAt;
+
+        /// <summary>Karakter sesi (Aşama A3): karakter tipinin kendi perdesiyle sentezlenmiş mırıldanma; kısa beklemeli.</summary>
+        private void Say(Kaos.Audio.VoiceLine line, bool force = false)
+        {
+            if (_model == null || (!force && Time.unscaledTime < _voiceReadyAt))
+            {
+                return;
+            }
+
+            _voiceReadyAt = Time.unscaledTime + 0.45f;
+            int body = CharacterLoadout.TryUnpack(_shownLoadout, out CharacterLoadout loadout) ? loadout.Body : Mathf.Max(0, _shownSlot);
+            float volume = IsLocal ? 0.55f : 0.4f;
+            Kaos.Audio.AudioService.PlayClipAt(Kaos.Audio.CartoonVoice.Get(body, line), transform.position + Vector3.up, volume,
+                Random.Range(0.97f, 1.04f));
+        }
 
         /// <summary>Göz ifadesi: uçarken/tutulurken fal taşı, sersemken fırıl fırıl, sevinirken "^^".</summary>
         private static Kaos.Effects.EyeMood MoodFor(CharacterAction action, CharacterAnimState state)
@@ -257,6 +274,20 @@ namespace Kaos.Network
             float target = CharacterAnimationRules.SpeedParam(_motion.Velocity, _motion.MaxSpeed);
             _speed = Mathf.MoveTowards(_speed, target, Time.deltaTime * 6f); // Ani hız değişimi titremesin.
 
+            if (state != _lastState)
+            {
+                if (state == CharacterAnimState.Celebrate)
+                {
+                    Say(Kaos.Audio.VoiceLine.Cheer);
+                }
+                else if (state == CharacterAnimState.Wave)
+                {
+                    Say(Kaos.Audio.VoiceLine.Wave);
+                }
+
+                _lastState = state;
+            }
+
             _animator.SetInteger(StateId, (int)state);
             if (_flail != null)
             {
@@ -290,6 +321,15 @@ namespace Kaos.Network
         /// </summary>
         private void PlayFeel(CharacterAction previous, CharacterAction current)
         {
+            if (previous == CharacterAction.Held && current == CharacterAction.Normal)
+            {
+                Say(Kaos.Audio.VoiceLine.Escape); // Kurtuldu.
+            }
+            else if (current == CharacterAction.Holding && previous != CharacterAction.Holding)
+            {
+                Say(Kaos.Audio.VoiceLine.Grab);
+            }
+
             if (previous == current)
             {
                 return;
@@ -301,6 +341,7 @@ namespace Kaos.Network
             {
                 ScreenShake.Add(local ? ScreenShake.LocalThrown : NearbyShake());
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Thrown, at);
+                Say(Kaos.Audio.VoiceLine.Thrown, force: true);
             }
             else if (previous == CharacterAction.Thrown)
             {
@@ -317,6 +358,7 @@ namespace Kaos.Network
                 }
 
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Grab, at);
+                Say(Kaos.Audio.VoiceLine.Grabbed, force: true);
                 Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Sparkle, at + Vector3.up * 1.6f);
             }
             else if (CharacterAnimationRules.IsThrowRelease(previous, current))
@@ -345,6 +387,7 @@ namespace Kaos.Network
                 return;
             }
 
+            Say(Kaos.Audio.VoiceLine.Eliminated, force: true);
             GameObject model = _model;
             _model = null;
             _animator = null;
@@ -389,6 +432,10 @@ namespace Kaos.Network
             if (!grounded && _motion.Velocity.y > 1f)
             {
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Jump, transform.position, scale);
+                if (Random.value < 0.45f)
+                {
+                    Say(Kaos.Audio.VoiceLine.Jump);
+                }
                 Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Dust, transform.position + Vector3.up * 0.05f);
             }
             else if (grounded)

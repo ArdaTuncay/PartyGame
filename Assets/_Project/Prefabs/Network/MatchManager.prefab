@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8521185894431666000}
   - component: {fileID: 3592425358997134639}
   - component: {fileID: 7041327245616591643}
+  - component: {fileID: 7757393428552318936}
   m_Layer: 5
   m_Name: KickButton
   m_TagString: Untagged
@@ -68,7 +69,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -77,7 +78,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &3592425358997134639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -142,6 +143,21 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7757393428552318936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205837393870178102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &226676229760933869
 GameObject:
   m_ObjectHideFlags: 0
@@ -153,6 +169,7 @@ GameObject:
   - component: {fileID: 8657605683464281920}
   - component: {fileID: 7043864485610417423}
   - component: {fileID: 3012242601335162953}
+  - component: {fileID: 4966691001025700934}
   m_Layer: 5
   m_Name: NameText
   m_TagString: Untagged
@@ -279,6 +296,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4966691001025700934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 226676229760933869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b512b373a80e740b2efde8428a4a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.HeadingText
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  sizeScale: 0.85
 --- !u!1 &411110693412304094
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,6 +323,7 @@ GameObject:
   - component: {fileID: 2702253487497239984}
   - component: {fileID: 1264373253138093437}
   - component: {fileID: 9170369922518141022}
+  - component: {fileID: 6696114140672411946}
   m_Layer: 5
   m_Name: LobbyPanel
   m_TagString: Untagged
@@ -352,14 +384,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14901961, g: 0.14901961, b: 0.2, a: 0.9607843}
+  m_Color: {r: 0.08, g: 0.09, b: 0.13, a: 0.92}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -368,7 +400,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!114 &1264373253138093437
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,6 +441,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &6696114140672411946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411110693412304094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 0
+  keepColors: 0
 --- !u!1 &525494215603496454
 GameObject:
   m_ObjectHideFlags: 0
@@ -634,8 +681,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -659,12 +706,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -676,7 +723,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -897,15 +944,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4280819230
-  m_fontColor: {r: 0.11764706, g: 0.11764706, b: 0.15686275, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -922,12 +969,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -939,7 +986,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -980,6 +1027,7 @@ GameObject:
   - component: {fileID: 6392280690797639748}
   - component: {fileID: 3333240122805600774}
   - component: {fileID: 5305752842076116401}
+  - component: {fileID: 8117063546872829962}
   m_Layer: 5
   m_Name: ChaosButton
   m_TagString: Untagged
@@ -1035,7 +1083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1044,7 +1092,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &3333240122805600774
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1109,6 +1157,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &8117063546872829962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 983116100989701105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &1117757105225398631
 GameObject:
   m_ObjectHideFlags: 0
@@ -1258,6 +1321,7 @@ GameObject:
   - component: {fileID: 5229400283682158604}
   - component: {fileID: 5748804110583395159}
   - component: {fileID: 1337658278452619419}
+  - component: {fileID: 5272632207527007827}
   m_Layer: 5
   m_Name: Rounds10Button
   m_TagString: Untagged
@@ -1313,7 +1377,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1322,7 +1386,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &5748804110583395159
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1387,6 +1451,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5272632207527007827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350194624136829625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &1484836068269785881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1454,8 +1533,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1479,12 +1558,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -1496,7 +1575,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -1800,6 +1879,7 @@ GameObject:
   - component: {fileID: 7479283359909286829}
   - component: {fileID: 6530151405866192290}
   - component: {fileID: 4997497783460340156}
+  - component: {fileID: 2997115742295246316}
   m_Layer: 5
   m_Name: IntroPanel
   m_TagString: Untagged
@@ -1852,14 +1932,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14901961, g: 0.14901961, b: 0.2, a: 0.9607843}
+  m_Color: {r: 0.08, g: 0.09, b: 0.13, a: 0.92}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1868,7 +1948,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!114 &6530151405866192290
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1909,6 +1989,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &2997115742295246316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726316045655985385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 0
+  keepColors: 0
 --- !u!1 &1739650721967067581
 GameObject:
   m_ObjectHideFlags: 0
@@ -1976,8 +2071,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2001,12 +2096,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 26
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -2018,7 +2113,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2707,8 +2802,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2732,12 +2827,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 26
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -2749,7 +2844,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2790,6 +2885,7 @@ GameObject:
   - component: {fileID: 8076845734261220187}
   - component: {fileID: 3820185028420192317}
   - component: {fileID: 5643041887836790808}
+  - component: {fileID: 7681343305738671764}
   m_Layer: 5
   m_Name: PlayAgainButton
   m_TagString: Untagged
@@ -2845,7 +2941,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2854,7 +2950,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &3820185028420192317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2876,11 +2972,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.9254902, b: 0.7019608, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.8392157, b: 0.4, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
+    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
+    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -2919,6 +3015,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &7681343305738671764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2437564858389006004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 0
 --- !u!1 &2777856403424938373
 GameObject:
   m_ObjectHideFlags: 0
@@ -2932,6 +3043,7 @@ GameObject:
   - component: {fileID: 2332372503951144219}
   - component: {fileID: 7115587790765382495}
   - component: {fileID: 2171359121554654447}
+  - component: {fileID: 6746672808282164011}
   m_Layer: 5
   m_Name: CopyButton
   m_TagString: Untagged
@@ -2987,7 +3099,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2996,7 +3108,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &7115587790765382495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3061,6 +3173,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6746672808282164011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777856403424938373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &2953776934367419714
 GameObject:
   m_ObjectHideFlags: 0
@@ -3170,6 +3297,7 @@ GameObject:
   - component: {fileID: 2416189497245454342}
   - component: {fileID: 8716928711362021953}
   - component: {fileID: 7815698298667877849}
+  - component: {fileID: 4599449525934879688}
   m_Layer: 5
   m_Name: Rounds5Button
   m_TagString: Untagged
@@ -3225,7 +3353,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3234,7 +3362,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &8716928711362021953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3299,6 +3427,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4599449525934879688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3104098695160337868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &3173053642538626730
 GameObject:
   m_ObjectHideFlags: 0
@@ -3366,8 +3509,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3391,12 +3534,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -3408,7 +3551,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -4356,6 +4499,7 @@ GameObject:
   - component: {fileID: 5068835320162114809}
   - component: {fileID: 2441069561831810703}
   - component: {fileID: 5740030826258227719}
+  - component: {fileID: 9220895114945736227}
   m_Layer: 5
   m_Name: MinigameButtonTemplate
   m_TagString: Untagged
@@ -4411,7 +4555,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4420,7 +4564,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &2441069561831810703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4485,6 +4629,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &9220895114945736227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3818296577677974015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &4166911546310415074
 GameObject:
   m_ObjectHideFlags: 0
@@ -4498,6 +4657,7 @@ GameObject:
   - component: {fileID: 3925151164597494764}
   - component: {fileID: 5338671589115471980}
   - component: {fileID: 2898675603016431858}
+  - component: {fileID: 2386051638038923243}
   m_Layer: 5
   m_Name: KickButton
   m_TagString: Untagged
@@ -4553,7 +4713,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4562,7 +4722,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &5338671589115471980
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4627,6 +4787,21 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2386051638038923243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4166911546310415074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &4226997462491269495
 GameObject:
   m_ObjectHideFlags: 0
@@ -4640,6 +4815,7 @@ GameObject:
   - component: {fileID: 5814828784610915127}
   - component: {fileID: 2171567415377905309}
   - component: {fileID: 5532532656670828807}
+  - component: {fileID: 5861041979757367021}
   m_Layer: 5
   m_Name: KickButton
   m_TagString: Untagged
@@ -4695,7 +4871,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4704,7 +4880,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &2171567415377905309
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4769,6 +4945,21 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5861041979757367021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4226997462491269495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &4276319936061015282
 GameObject:
   m_ObjectHideFlags: 0
@@ -4962,8 +5153,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4987,12 +5178,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 34
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -5045,6 +5236,7 @@ GameObject:
   - component: {fileID: 731278243969009527}
   - component: {fileID: 7289161590092601950}
   - component: {fileID: 960817683821967733}
+  - component: {fileID: 2693157859505893443}
   m_Layer: 5
   m_Name: ReadyButton
   m_TagString: Untagged
@@ -5100,7 +5292,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5109,7 +5301,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &7289161590092601950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5174,6 +5366,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &2693157859505893443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4495907613857504793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &4734310509201492960
 GameObject:
   m_ObjectHideFlags: 0
@@ -5306,8 +5513,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5331,12 +5538,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -5348,7 +5555,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -5895,6 +6102,7 @@ GameObject:
   - component: {fileID: 476273477900104833}
   - component: {fileID: 6304158228053152845}
   - component: {fileID: 580229977040490859}
+  - component: {fileID: 5111605501057615358}
   m_Layer: 5
   m_Name: LobbyTitle
   m_TagString: Untagged
@@ -6021,6 +6229,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5111605501057615358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6124106112136098576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b512b373a80e740b2efde8428a4a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.HeadingText
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  sizeScale: 0.85
 --- !u!1 &6302296299286749841
 GameObject:
   m_ObjectHideFlags: 0
@@ -6034,6 +6256,7 @@ GameObject:
   - component: {fileID: 5192591190130703408}
   - component: {fileID: 8156123336476197761}
   - component: {fileID: 1159953775204443231}
+  - component: {fileID: 3089859147324130696}
   m_Layer: 5
   m_Name: ListPanel
   m_TagString: Untagged
@@ -6087,14 +6310,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.14901961, g: 0.14901961, b: 0.2, a: 0.9607843}
+  m_Color: {r: 0.08, g: 0.09, b: 0.13, a: 0.92}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6103,7 +6326,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 0.8
 --- !u!114 &8156123336476197761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6144,6 +6367,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &3089859147324130696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302296299286749841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 0
+  keepColors: 0
 --- !u!1 &6619830448103901841
 GameObject:
   m_ObjectHideFlags: 0
@@ -6318,6 +6556,7 @@ GameObject:
   - component: {fileID: 3070881421549285212}
   - component: {fileID: 8117160147035943481}
   - component: {fileID: 7557945106283676936}
+  - component: {fileID: 1293751647215792927}
   m_Layer: 5
   m_Name: BotsButton
   m_TagString: Untagged
@@ -6373,7 +6612,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6382,7 +6621,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &8117160147035943481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6447,6 +6686,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &1293751647215792927
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6827310522944077270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &6928993589545208089
 GameObject:
   m_ObjectHideFlags: 0
@@ -6514,8 +6768,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6539,12 +6793,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 26
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -6556,7 +6810,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -6595,6 +6849,7 @@ GameObject:
   - component: {fileID: 3498934706567208327}
   - component: {fileID: 7506839426882090182}
   - component: {fileID: 6074003900866861110}
+  - component: {fileID: 1144612980692376900}
   m_Layer: 5
   m_Name: CountdownText
   m_TagString: Untagged
@@ -6721,6 +6976,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1144612980692376900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7110040627133085571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b512b373a80e740b2efde8428a4a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.HeadingText
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  sizeScale: 0.85
 --- !u!1 &7247804390702686491
 GameObject:
   m_ObjectHideFlags: 0
@@ -7027,6 +7296,7 @@ GameObject:
   - component: {fileID: 1477252639872926305}
   - component: {fileID: 5096004672846603536}
   - component: {fileID: 2080098890149107291}
+  - component: {fileID: 1052379194812347303}
   m_Layer: 5
   m_Name: ListTitle
   m_TagString: Untagged
@@ -7153,6 +7423,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1052379194812347303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7303448378083501243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08b512b373a80e740b2efde8428a4a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.HeadingText
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  sizeScale: 0.85
 --- !u!1 &7313540557746154104
 GameObject:
   m_ObjectHideFlags: 0
@@ -7220,8 +7504,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7245,12 +7529,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -7262,7 +7546,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -7683,6 +7967,7 @@ GameObject:
   - component: {fileID: 7253852647735634014}
   - component: {fileID: 5788739187564580224}
   - component: {fileID: 5645086439869951097}
+  - component: {fileID: 6501436301542203410}
   m_Layer: 5
   m_Name: BotLevelButton
   m_TagString: Untagged
@@ -7738,7 +8023,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7747,7 +8032,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &5788739187564580224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7812,6 +8097,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6501436301542203410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8229198720025949079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &8403682983919459334
 GameObject:
   m_ObjectHideFlags: 0
@@ -7879,8 +8179,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7904,12 +8204,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 26
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -7921,7 +8221,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8026,6 +8326,7 @@ GameObject:
   - component: {fileID: 6163895281802961391}
   - component: {fileID: 5659645600155658735}
   - component: {fileID: 7933873924959654265}
+  - component: {fileID: 6397507789798429637}
   m_Layer: 5
   m_Name: LobbyButton
   m_TagString: Untagged
@@ -8081,7 +8382,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8090,7 +8391,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &5659645600155658735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8112,11 +8413,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 1, g: 0.9254902, b: 0.7019608, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 1, g: 0.8392157, b: 0.4, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
+    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
+    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -8155,6 +8456,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6397507789798429637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8493703897760707125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 0
 --- !u!1 &8508618143587073257
 GameObject:
   m_ObjectHideFlags: 0
@@ -8359,8 +8675,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8384,12 +8700,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 14
-  m_fontSizeMax: 34
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8442,6 +8758,7 @@ GameObject:
   - component: {fileID: 4765552706739169552}
   - component: {fileID: 4958167940467133080}
   - component: {fileID: 4257087763740792543}
+  - component: {fileID: 4257854351924230880}
   m_Layer: 5
   m_Name: Rounds15Button
   m_TagString: Untagged
@@ -8497,7 +8814,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8506,7 +8823,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &4958167940467133080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8571,6 +8888,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &4257854351924230880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8907350159231242682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &8973447994951121252
 GameObject:
   m_ObjectHideFlags: 0
@@ -8638,15 +8970,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4280819230
-  m_fontColor: {r: 0.11764706, g: 0.11764706, b: 0.15686275, a: 1}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8663,12 +8995,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8680,7 +9012,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8775,8 +9107,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8800,12 +9132,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
+  m_fontSize: 30.4
   m_fontSizeBase: 34
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 16
-  m_fontSizeMax: 30
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -8817,7 +9149,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -8858,6 +9190,7 @@ GameObject:
   - component: {fileID: 4392659383811158025}
   - component: {fileID: 8363357848085358976}
   - component: {fileID: 8223229150675462378}
+  - component: {fileID: 5566358526437443589}
   m_Layer: 5
   m_Name: KickButton
   m_TagString: Untagged
@@ -8913,7 +9246,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8922,7 +9255,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.4
 --- !u!114 &8363357848085358976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8987,6 +9320,21 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &5566358526437443589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9078648542003795801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a62a3daf39dc08d4ba80f01ee1680724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UIThemed
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  role: 1
+  keepColors: 1
 --- !u!1 &9194873820103248394
 GameObject:
   m_ObjectHideFlags: 0
@@ -9054,8 +9402,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Label
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
-  m_sharedMaterial: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+  m_sharedMaterial: {fileID: -2481431972446308383, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9079,12 +9427,12 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 34
-  m_fontSizeBase: 34
+  m_fontSize: 30.4
+  m_fontSizeBase: 30.4
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 16
+  m_fontSizeMax: 30.4
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
@@ -9096,7 +9444,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}

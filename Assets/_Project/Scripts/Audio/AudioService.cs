@@ -97,6 +97,31 @@ namespace Kaos.Audio
             }
         }
 
+        /// <summary>Hazır bir sesi (ör. sentezlenmiş karakter sesi) konumlu çalar; efekt düzeyine uyar.</summary>
+        public static void PlayClipAt(AudioClip clip, Vector3 position, float volume, float pitch = 1f)
+        {
+            if (_instance == null || clip == null)
+            {
+                return;
+            }
+
+            Camera camera = Camera.main;
+            float falloff = camera != null
+                ? AudioRules.DistanceFalloff(Vector3.Distance(camera.transform.position, position), FullDistance, MaxDistance)
+                : 1f;
+            if (falloff <= 0.01f)
+            {
+                return;
+            }
+
+            AudioSource source = _instance._pool[_instance._next];
+            _instance._next = (_instance._next + 1) % _instance._pool.Count;
+            source.pitch = pitch;
+            source.volume = AudioRules.Volume(volume * falloff, GameSettings.Current.sfxVolume);
+            source.clip = clip;
+            source.Play();
+        }
+
         /// <summary>Müziği değiştirir (aynı parça çalıyorsa bir şey yapmaz). None = müzik susar.</summary>
         public static void PlayMusic(MusicId id)
         {
