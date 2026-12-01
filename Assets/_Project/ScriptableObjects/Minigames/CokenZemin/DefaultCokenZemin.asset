@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0de78207ab98c14e9a8f57dcf4801d2, type: 3}
   m_Name: DefaultCokenZemin
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.CokenZemin.CokenZeminSettings
-  tilesPerSide: 12
+  tilesPerSide: 18
   tileSize: 1.5
   floorCount: 2
   floorSpacing: 6

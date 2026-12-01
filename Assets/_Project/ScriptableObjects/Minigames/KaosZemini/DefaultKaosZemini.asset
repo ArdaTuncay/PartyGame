@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31d3c0d385337684e9f2dafb9e8c6bd7, type: 3}
   m_Name: DefaultKaosZemini
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.KaosZemini.KaosZeminiSettings
-  platformRadius: 8
+  platformRadius: 12
   eliminationHeight: -5
   phaseSeconds: 8
   fastMultiplier: 1.5

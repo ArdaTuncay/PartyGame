@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c403e1032ab9fa42bba1f31f48799e7, type: 3}
   m_Name: DefaultItisRingi
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.ItisRingi.ItisRingiSettings
-  platformRadius: 8
-  minRadius: 2.5
+  platformRadius: 12
+  minRadius: 3.75
   fallingRingCount: 3
   firstFallTime: 20
   fallInterval: 15

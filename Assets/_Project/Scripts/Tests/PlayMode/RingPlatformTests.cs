@@ -88,7 +88,7 @@ namespace Kaos.Tests.PlayMode
             // Dış halkanın üstüne bırakılan bir küre önce durur, halka düşünce aşağı düşer (çarpışma gerçekten kapanıyor mu?).
             _platform.Apply(0f);
             var ball = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-            ball.transform.position = new Vector3(7.2f, 1f, 0f);
+            ball.transform.position = new Vector3(10.8f, 1f, 0f);
             ball.AddComponent<Rigidbody>();
 
             yield return new WaitForSeconds(1f);

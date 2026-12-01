@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c8fc8b43dbfd754c9ceda0b5db38e4e, type: 3}
   m_Name: DefaultKutuplar
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Kutuplar.KutuplarSettings
-  platformRadius: 8
+  platformRadius: 12
   eliminationHeight: -5
   phaseSeconds: 10
-  range: 4
+  range: 5.5
   forceSpeed: 3.4
   forceInterval: 0.8

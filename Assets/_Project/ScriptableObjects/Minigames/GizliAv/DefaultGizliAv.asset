@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d92e36b41319341a427f5ce28a418e, type: 3}
   m_Name: DefaultGizliAv
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.GizliAv.GizliAvSettings
-  platformRadius: 8
+  platformRadius: 12
   eliminationHeight: -5
   huntPoints: 3
   survivalBonus: 2

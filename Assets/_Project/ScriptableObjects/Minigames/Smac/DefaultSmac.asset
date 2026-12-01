@@ -12,15 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8756b72a4fa9d1e4e96c7612be944ece, type: 3}
   m_Name: DefaultSmac
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Smac.SmacSettings
-  arenaHalfSize: 7
+  arenaHalfSize: 10.5
   hoopRadius: 1.8
   hoopMinHeight: 0.35
   hoopSpots:
   - {x: 0, y: 0}
-  - {x: -4.5, y: 4.5}
-  - {x: 4.5, y: 4.5}
-  - {x: 4.5, y: -4.5}
-  - {x: -4.5, y: -4.5}
+  - {x: -6.75, y: 6.75}
+  - {x: 6.75, y: 6.75}
+  - {x: 6.75, y: -6.75}
+  - {x: -6.75, y: -6.75}
   smashPoints: 3
   creditSeconds: 5
   victimCooldownSeconds: 2

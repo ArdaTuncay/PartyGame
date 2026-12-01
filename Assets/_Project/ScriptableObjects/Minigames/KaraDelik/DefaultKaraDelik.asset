@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9e90ad40aa8f8240ba7f467c9bdeaa0, type: 3}
   m_Name: DefaultKaraDelik
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.KaraDelik.KaraDelikSettings
-  platformRadius: 8
+  platformRadius: 12
   eliminationHeight: -5
-  startRadius: 0.9
-  endRadius: 3.2
-  orbitRadius: 3.5
+  startRadius: 1.35
+  endRadius: 4.8
+  orbitRadius: 5.25
   orbitSpeed: {x: 0.38, y: 0.55}
   swallowFraction: 0.85
-  pullRange: 3
+  pullRange: 4.5
   pullSpeed: 1.7
   pullInterval: 0.9

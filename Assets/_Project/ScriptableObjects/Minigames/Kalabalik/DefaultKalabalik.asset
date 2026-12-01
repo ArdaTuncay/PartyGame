@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7dc4d4177dcb42b47906cc71da6ae36f, type: 3}
   m_Name: DefaultKalabalik
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Kalabalik.KalabalikSettings
-  arenaHalfSize: 7
+  arenaHalfSize: 10.5
   crowdSize: 12
   realGrabPoints: 2
   crowdGrabPenalty: 1

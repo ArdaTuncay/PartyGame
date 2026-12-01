@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6497b45fa6ed1764f8e8c26de885f766, type: 3}
   m_Name: DefaultYanki
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Yanki.YankiSettings
-  platformRadius: 9
+  platformRadius: 13.5
   eliminationHeight: -5
   cycleSeconds: 8
   sampleSeconds: 0.0625

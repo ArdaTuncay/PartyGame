@@ -16,9 +16,9 @@ MonoBehaviour:
   grabMaxAngle: 90
   maxHoldTime: 2.5
   chargeTime: 0.8
-  minThrowSpeed: 8
-  maxThrowSpeed: 18
-  throwUpAngle: 35
+  minThrowSpeed: 6
+  maxThrowSpeed: 14
+  throwUpAngle: 30
   stunDuration: 1.2
   escapePresses: 8
   carryHeight: 2.2

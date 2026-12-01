@@ -19,4 +19,4 @@ MonoBehaviour:
   looseTimeout: 3
   carrierSpeedMultiplier: 1.1
   touchDistance: 1.1
-  arenaHalfSize: 7
+  arenaHalfSize: 10.5

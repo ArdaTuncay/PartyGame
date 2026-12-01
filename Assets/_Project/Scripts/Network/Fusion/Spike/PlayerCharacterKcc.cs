@@ -182,6 +182,8 @@ namespace Kaos.Network.Spike
 
             bool knockedBack = !KnockbackLock.ExpiredOrNotRunning(Runner);
             bool locked = knockedBack || !grab.CanMove;
+            Vector2 steer = move;          // Havada yön kontrolü için kilitlenmeden önceki girdi.
+            bool recoveryPressed = jumpPressed || BotWantsRecovery(grounded);
             if (locked)
             {
                 move = Vector2.zero;
@@ -203,6 +205,25 @@ namespace Kaos.Network.Spike
                     : Kaos.Player.Grab.ThrowMath.RemoveBlocked(HorizontalVelocity, RequestedHorizontal, _kcc.RealVelocity)
                 : _motor.StepVelocity(HorizontalVelocity, move, grounded && !locked, dt, speedScale);
             SkipBlockCheck = false;
+
+            // Havada yön kontrolü (2026-12-02): fırlatılan/savrulan karakter havadayken biraz yön verebilir; tamamen çaresiz kalmaz.
+            if ((grab.Ballistic || knockedBack) && !grounded)
+            {
+                horizontal += new Vector3(steer.x, 0f, steer.y) * (AirSteerAcceleration * dt);
+            }
+
+            // Kurtarma zıplaması: kenarın dışına düşerken bir kez Zıpla ile arenaya geri sıçrar (yere değince yenilenir).
+            bool recovered = false;
+            if (grounded)
+            {
+                RecoveryUsed = false;
+            }
+            else if (!RecoveryUsed && recoveryPressed && TryRecover(ref horizontal))
+            {
+                recovered = true;
+                jumpPressed = false;
+            }
+
             horizontal.y = 0f;
             HorizontalVelocity = horizontal;
 
@@ -218,6 +239,11 @@ namespace Kaos.Network.Spike
             float impulse = jumped ? _motor.JumpVelocity : 0f;
             impulse += PendingLift;
             PendingLift = 0f;
+            if (recovered)
+            {
+                _kcc.ResetVelocity(); // Düşüş hızı sıfırlanır; kurtarma itkisi her seferinde aynı yüksekliğe çıkarır.
+                impulse = RecoveryLift;
+            }
             _kcc.Move(horizontal, impulse);
             RequestedHorizontal = horizontal;
 
@@ -274,6 +300,66 @@ namespace Kaos.Network.Spike
             _kcc.Move(Vector3.zero, 0f);
             _kcc.ResetVelocity();
             _kcc.SetPosition(anchor, false);
+        }
+
+        private const float AirSteerAcceleration = 7f;
+        private const float RecoveryLift = 14f;
+        private const float RecoverySpeed = 6.5f;
+
+        [Networked] private NetworkBool RecoveryUsed { get; set; }
+
+        private bool _botRecoveryRolled;
+        private bool _botRecoveryWanted;
+
+        /// <summary>
+        /// Bot kurtarma kararı (yalnızca host): her havaya kalkışta bir kez zorluğa göre zar atar
+        /// (Kolay %30, Orta %60, Zor %90). Böylece botlar da kenardan dönebilir ama her seferinde değil.
+        /// </summary>
+        private bool BotWantsRecovery(bool grounded)
+        {
+            if (grounded)
+            {
+                _botRecoveryRolled = false;
+                return false;
+            }
+
+            if (!HasStateAuthority || !IsBotControlled || Match.MatchManager.Instance == null)
+            {
+                return false;
+            }
+
+            if (!_botRecoveryRolled)
+            {
+                _botRecoveryRolled = true;
+                float chance = Match.MatchManager.Instance.LobbyBotLevel == Kaos.Bots.BotLevel.Easy ? 0.3f
+                    : Match.MatchManager.Instance.LobbyBotLevel == Kaos.Bots.BotLevel.Hard ? 0.9f : 0.6f;
+                _botRecoveryWanted = Random.value < chance;
+            }
+
+            return _botRecoveryWanted;
+        }
+
+        /// <summary>Arenanın kenarındaysa içeri doğru kurtarma sıçraması hazırlar (host ve tahmin eden istemci aynı hesaplar).</summary>
+        private bool TryRecover(ref Vector3 horizontal)
+        {
+            Match.ArenaBarrier arena = Match.ArenaBarrier.For(transform.position);
+            if (arena == null || !arena.AllowRecovery)
+            {
+                return false;
+            }
+
+            Vector3 p = transform.position;
+            if (!Kaos.Minigames.ArenaRules.CanRecover(p, _kcc.RealVelocity.y, arena.Center, arena.Shape, arena.Size, arena.TopY))
+            {
+                return false;
+            }
+
+            RecoveryUsed = true;
+            Vector2 inward = Kaos.Minigames.ArenaRules.InwardDirection(new Vector2(p.x, p.z), arena.Center, arena.Shape);
+            horizontal = new Vector3(inward.x, 0f, inward.y) * RecoverySpeed;
+            SkipBlockCheck = true;
+            KnockbackLock = TickTimer.CreateFromSeconds(Runner, 0.35f); // Sıçrama boyunca hız korunur.
+            return true;
         }
 
         public void ApplyKnockback(Vector3 velocity)

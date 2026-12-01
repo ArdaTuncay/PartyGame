@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: db3d9ecbebc567843ac5647ca0d57dd0, type: 3}
   m_Name: DefaultTahterevalli
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.Tahterevalli.TahterevalliSettings
-  platformRadius: 8
+  platformRadius: 12
   eliminationHeight: -5
-  fullTiltDistance: 4.5
+  fullTiltDistance: 6.75
   slideSpeed: 2.2
   slideInterval: 0.7
   gainStart: 0.7
