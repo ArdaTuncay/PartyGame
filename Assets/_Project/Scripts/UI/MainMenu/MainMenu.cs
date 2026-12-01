@@ -315,6 +315,8 @@ namespace Kaos.UI
         {
             StatusKey = key;
             status.SetEntry(key);
+            // Boştaki ipucu ("Bir oda kur ya da kodla katıl") gösterilmez; yalnızca bağlanma ve hata mesajları görünür.
+            status.gameObject.SetActive(key != DevLobbyTexts.StatusIdle);
         }
 
         private void SetControlsInteractable(bool value)
