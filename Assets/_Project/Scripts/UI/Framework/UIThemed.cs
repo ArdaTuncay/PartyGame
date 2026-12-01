@@ -26,6 +26,19 @@ namespace Kaos.UI
 
         private void OnValidate() => Apply();
 
+        /// <summary>Yuvarlak köşe (F11.7): temada köşe dokusu varsa görüntü 9 parçalı (sliced) olarak onu kullanır.</summary>
+        private void ApplyShape(Image image, float cornerScale)
+        {
+            if (theme.RoundedSprite == null || image == null)
+            {
+                return;
+            }
+
+            image.sprite = theme.RoundedSprite;
+            image.type = Image.Type.Sliced;
+            image.pixelsPerUnitMultiplier = cornerScale;
+        }
+
         public void Apply()
         {
             if (theme == null)
@@ -39,6 +52,7 @@ namespace Kaos.UI
                     if (TryGetComponent(out Image panel))
                     {
                         panel.color = theme.PanelColor;
+                        ApplyShape(panel, theme.PanelCornerScale);
                     }
 
                     break;
@@ -52,6 +66,10 @@ namespace Kaos.UI
                         colors.pressedColor = theme.ButtonPressed;
                         colors.disabledColor = theme.ButtonDisabled;
                         button.colors = colors;
+                        if (button.targetGraphic is Image buttonImage)
+                        {
+                            ApplyShape(buttonImage, theme.ButtonCornerScale);
+                        }
                     }
 
                     StyleText(GetComponentInChildren<TMP_Text>(true), theme.ButtonTextSize);

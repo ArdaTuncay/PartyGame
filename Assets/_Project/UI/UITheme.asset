@@ -22,3 +22,6 @@ MonoBehaviour:
   bodySize: 32
   buttonTextSize: 34
   font: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
+  roundedSprite: {fileID: 21300000, guid: 2a5d403dcff9dc641ae8f5d00c3a2223, type: 3}
+  panelCornerScale: 0.8
+  buttonCornerScale: 1.4

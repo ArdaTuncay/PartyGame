@@ -27,6 +27,17 @@ namespace Kaos.UI
         [Tooltip("Boşsa TextMesh Pro varsayılan fontu (Türkçe destekli font F09.2'de gelir).")]
         [SerializeField] private TMP_FontAsset font;
 
+        [Tooltip("Panel ve düğmelerin yuvarlak köşe dokusu (9 parçalı). Boşsa köşeli kalır.")]
+        [SerializeField] private Sprite roundedSprite;
+
+        [Tooltip("Köşe yuvarlaklığı ölçeği: büyük sayı = küçük köşe.")]
+        [SerializeField] private float panelCornerScale = 0.8f;
+        [SerializeField] private float buttonCornerScale = 1.4f;
+
+        public Sprite RoundedSprite => roundedSprite;
+        public float PanelCornerScale => panelCornerScale;
+        public float ButtonCornerScale => buttonCornerScale;
+
         public Color PanelColor => panelColor;
         public Color ButtonNormal => buttonNormal;
         public Color ButtonHighlighted => buttonHighlighted;
