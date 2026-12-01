@@ -50,6 +50,26 @@ namespace Kaos.Network
         private int _shownLoadout;
         private bool _wasGrounded = true;
         private float _armsWeight;
+        private Kaos.Effects.FlailRig _flail;
+        private Kaos.Effects.GooglyEyes _eyes;
+
+        /// <summary>Göz ifadesi: uçarken/tutulurken fal taşı, sersemken fırıl fırıl, sevinirken "^^".</summary>
+        private static Kaos.Effects.EyeMood MoodFor(CharacterAction action, CharacterAnimState state)
+        {
+            if (action == CharacterAction.Thrown || action == CharacterAction.Held)
+            {
+                return Kaos.Effects.EyeMood.Wide;
+            }
+
+            if (action == CharacterAction.Stunned)
+            {
+                return Kaos.Effects.EyeMood.Dizzy;
+            }
+
+            return state == CharacterAnimState.Celebrate || state == CharacterAnimState.Wave
+                ? Kaos.Effects.EyeMood.Happy
+                : Kaos.Effects.EyeMood.Normal;
+        }
 
         /// <summary>Tur sonucu ekranındayız ve bu karakter turu birinci bitirdi mi? (sevinç dansı)</summary>
         private bool IsCelebrating()
@@ -170,7 +190,14 @@ namespace Kaos.Network
 
             _animator.runtimeAnimatorController = animatorController;
             _animator.applyRootMotion = false;
-            _animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            _animator.cullingMode = AnimatorCullingMode.AlwaysAnimate; // Yaylı iskelet her karede animasyon pozu ister.
+            _flail = _model.GetComponent<Kaos.Effects.FlailRig>();
+            if (_flail == null && uniformLook == null)
+            {
+                _flail = _model.AddComponent<Kaos.Effects.FlailRig>(); // Aşama A1: savrulan uzuvlar.
+            }
+
+            _eyes = _model.GetComponentInChildren<Kaos.Effects.GooglyEyes>();
 
             if (placeholderRenderers != null)
             {
@@ -231,6 +258,17 @@ namespace Kaos.Network
             _speed = Mathf.MoveTowards(_speed, target, Time.deltaTime * 6f); // Ani hız değişimi titremesin.
 
             _animator.SetInteger(StateId, (int)state);
+            if (_flail != null)
+            {
+                (float weight, float flail) = Kaos.Effects.FlailRig.For(action == CharacterAction.Thrown, action == CharacterAction.Held,
+                    action == CharacterAction.Stunned, !_motion.IsGrounded);
+                _flail.SetTarget(weight, flail);
+            }
+
+            if (_eyes != null)
+            {
+                _eyes.SetMood(MoodFor(action, state));
+            }
             _animator.SetFloat(SpeedId, _speed);
             if (CharacterAnimationRules.IsThrowRelease(_lastAction, action))
             {
@@ -310,7 +348,11 @@ namespace Kaos.Network
             GameObject model = _model;
             _model = null;
             _animator = null;
-            Kaos.Effects.EliminationFlight.Launch(model);
+            // Aşama A1: gerçek fizikli ragdoll; karakterin hızıyla ve biraz yukarı savrulur.
+            Vector3 velocity = _motion != null ? _motion.Velocity : Vector3.zero;
+            velocity.y = Mathf.Max(velocity.y, 0f) + 5f;
+            _flail = null;
+            Kaos.Effects.DeathRagdoll.Launch(model, velocity);
         }
 
         /// <summary>Ayak sesi (F11.6): yalnızca bu bilgisayarın karakteri, yerde koşarken her ~1,6 m'de bir.</summary>

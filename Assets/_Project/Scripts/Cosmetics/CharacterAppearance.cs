@@ -78,6 +78,30 @@ namespace Kaos.Cosmetics
             AttachHandItem(catalog.At(CosmeticSlot.LeftHand, loadout.LeftHand), model, LeftHandBone);
             StripColliders(model);
             AddOutline(model);
+            ApplySignature(model);
+        }
+
+        /// <summary>Kafa büyütme oranı (KAOS'un sevimli, iri kafalı görünümü).</summary>
+        public const float HeadScale = 1.18f;
+
+        /// <summary>
+        /// KAOS imzası (Aşama A2): biraz daha iri kafa ve oynak gözler. Hem oyundaki karakterde hem menü/dolap önizlemesinde.
+        /// </summary>
+        public static void ApplySignature(GameObject model)
+        {
+            foreach (Transform t in model.GetComponentsInChildren<Transform>(true))
+            {
+                if (t.name == "head")
+                {
+                    t.localScale = Vector3.one * HeadScale;
+                    break;
+                }
+            }
+
+            if (model.GetComponentInChildren<Kaos.Effects.GooglyEyes>(true) == null)
+            {
+                Kaos.Effects.GooglyEyes.Attach(model);
+            }
         }
 
         private static Material _outline;
