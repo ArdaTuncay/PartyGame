@@ -43,7 +43,7 @@ namespace Kaos.Tests.EditMode
         {
             var library = AssetDatabase.LoadAssetAtPath<SoundLibrary>("Assets/_Project/Resources/SoundLibrary.asset");
             Assert.That(library, Is.Not.Null);
-            foreach (SoundId id in Enum.GetValues(typeof(SoundId)).Cast<SoundId>().Where(i => i != SoundId.Footstep))
+            foreach (SoundId id in Enum.GetValues(typeof(SoundId)).Cast<SoundId>())
             {
                 SoundEntry entry = library.Find(id);
                 Assert.That(entry, Is.Not.Null, id.ToString());

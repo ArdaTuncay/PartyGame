@@ -55,6 +55,11 @@ namespace Kaos.UI
                         ApplyShape(panel, theme.PanelCornerScale);
                     }
 
+                    if (Application.isPlaying && GetComponent<UiPopIn>() == null)
+                    {
+                        gameObject.AddComponent<UiPopIn>(); // Açılış animasyonu (yalnızca oyunda).
+                    }
+
                     break;
                 case Role.Button:
                     if (TryGetComponent(out Button button))

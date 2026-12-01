@@ -239,6 +239,7 @@ namespace Kaos.Network
 
             PlayFeel(_lastAction, action);
             PlayStepSounds(_motion.IsGrounded);
+            PlayFootsteps();
             _lastAction = action;
 
             // Vuruşta kısa donma: animasyon bir an durur, sonra devam eder (Time.timeScale kullanılmaz; ağ bozulmaz).
@@ -293,6 +294,38 @@ namespace Kaos.Network
             if (current == CharacterAction.Stunned)
             {
                 Kaos.Audio.AudioService.PlayAt(Kaos.Audio.SoundId.Stunned, at, 0.7f);
+            }
+        }
+
+        private float _stepDistance;
+
+        /// <summary>Elenince modeli karakterden ayırıp elenme animasyonuyla uçurur (karakter nesnesi birazdan silinir).</summary>
+        public void DetachForElimination()
+        {
+            if (_model == null)
+            {
+                return;
+            }
+
+            GameObject model = _model;
+            _model = null;
+            _animator = null;
+            Kaos.Effects.EliminationFlight.Launch(model);
+        }
+
+        /// <summary>Ayak sesi (F11.6): yalnızca bu bilgisayarın karakteri, yerde koşarken her ~1,6 m'de bir.</summary>
+        private void PlayFootsteps()
+        {
+            if (!IsLocal || !_motion.IsGrounded || _lastAction != CharacterAction.Normal && _lastAction != CharacterAction.Holding)
+            {
+                return;
+            }
+
+            _stepDistance += new Vector2(_motion.Velocity.x, _motion.Velocity.z).magnitude * Time.deltaTime;
+            if (_stepDistance >= 1.6f)
+            {
+                _stepDistance = 0f;
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Footstep, 0.35f);
             }
         }
 

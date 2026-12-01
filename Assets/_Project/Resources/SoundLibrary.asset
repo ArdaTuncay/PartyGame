@@ -166,6 +166,15 @@ MonoBehaviour:
     volume: 0.6
     pitchJitter: 0.03
     cooldown: 0.3
+  - id: 18
+    clips:
+    - {fileID: 8300000, guid: 79a2eddb1dc185348a17fe0f596d030a, type: 3}
+    - {fileID: 8300000, guid: 1576f76c49a814c48aadef1dfba6eef4, type: 3}
+    - {fileID: 8300000, guid: 9c45cdfe3ea777c4e9e062f362e638ba, type: 3}
+    - {fileID: 8300000, guid: e93aff1fa842fc046a670259d8f194d8, type: 3}
+    volume: 0.5
+    pitchJitter: 0.1
+    cooldown: 0.12
   music:
   - id: 1
     clip: {fileID: 8300000, guid: 5f518315a4458fb4296c14bdab43934f, type: 3}

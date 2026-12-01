@@ -18,6 +18,24 @@ namespace Kaos.Tests.EditMode
         }
 
         [Test]
+        public void PopIn_GrowsAndFades_ReduceMotionOnlyFades()
+        {
+            Assert.That(UiPopIn.At(0f, false).Scale, Is.LessThan(1f));
+            Assert.That(UiPopIn.At(0f, false).Alpha, Is.EqualTo(0f));
+            Assert.That(UiPopIn.At(1f, false).Scale, Is.EqualTo(1f));
+            Assert.That(UiPopIn.At(1f, false).Alpha, Is.EqualTo(1f));
+            Assert.That(UiPopIn.At(0.05f, true).Scale, Is.EqualTo(1f));
+        }
+
+        [Test]
+        public void EliminationFlight_RisesShrinks_CalmOnlyShrinks()
+        {
+            Assert.That(Kaos.Effects.EliminationFlight.At(0.4f, false).Rise, Is.GreaterThan(0.5f));
+            Assert.That(Kaos.Effects.EliminationFlight.At(0.8f, false).Scale, Is.EqualTo(0f));
+            Assert.That(Kaos.Effects.EliminationFlight.At(0.4f, true).Rise, Is.EqualTo(0f));
+        }
+
+        [Test]
         public void Credits_ListEveryThirdPartySource()
         {
             var credits = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Resources/Credits.txt");

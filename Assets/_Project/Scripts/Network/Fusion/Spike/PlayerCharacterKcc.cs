@@ -339,6 +339,10 @@ namespace Kaos.Network.Spike
                 Color tint = Settings.PlayerPalette.ColorOf(Slot);
                 tint.a = 1f;
                 Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Poof, transform.position + Vector3.up, tint);
+                if (TryGetComponent(out CharacterModelView view))
+                {
+                    view.DetachForElimination();
+                }
             }
 
             if (eliminated && !HasInputAuthority)
