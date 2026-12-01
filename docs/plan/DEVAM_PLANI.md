@@ -143,6 +143,9 @@ Her adımın sonunda: derleme temiz, testler geçiyor, MCP ile Play testi, 👤'
     **⏭️ SIRADAKİ:** 👤 oyna + kostüm fiyat/seviye ve tur süreleri hakkında yorum; push onayı; F11.1 toon görünüm, F11.7 panel stili,
     lobide emote, Sandbox merkez sahnesinin süslenmesi, kopan oyuncunun maça geri dönmesi (F19.2).
 
+20. ✅ **2026-12-01 akşam:** emote (1 selam / 2 sevinç; gamepad D-pad sol/aşağı), Sandbox pastel süsleme, toon kenar çizgisi (`Kaos/Outline`),
+    yuvarlak köşeli arayüz (UITheme). F19.2 geri dönme tasarımı 01_ANA_PLAN'a yazıldı (uygulanmadı, 2 bilgisayarlı testle yapılmalı).
+
 ### 3b. Son testler (👤 en sona bıraktı — 2026-11-28)
 Hazırlık: `NetworkProjectConfig.fusion` → `NetworkConditions.Enabled = true` (60 ms + 60 ms, %1 kayıp; değerler dosyada hazır).
 Test bitince yeniden `false` yapılır. İnternet: 2 oyuncu, 10 dk ≈ 10-25 MB (👤'e söylenir).

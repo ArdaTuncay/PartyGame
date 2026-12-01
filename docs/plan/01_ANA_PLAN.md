@@ -341,7 +341,7 @@ Binlerce oyuncu = arkadaşı olmayanlar da oynayabilmeli, sistem kalabalığı k
   - ☑ Bölge: Ayarlar'da "Hızlı oyun bölgesi" (Otomatik / Avrupa / Türkiye / ABD...). Kodlu odalar proje ayarındaki sabit bölgede (`eu`) kalır; bu seçim yalnızca hızlı oyunu etkiler
   - 🔶 Oda sahibi oyuncu atabilir ✅ (lobide insan oyuncu kartında "Çıkar"; çıkarılana "Oda sahibi seni odadan çıkardı" yazar; 2 oyunculu deneme 👤) · ☐ oyuncu adı küfür filtresi: oyuncular henüz özel ad girmiyor (Oyuncu N); Steam adı gelince (F20.4) yapılır
 - **F19.2 Bağlantı dayanıklılığı**
-  - ☐ Kopan oyuncu aynı maça geri dönebilir (bot ona yerini bırakır)
+  - ☐ Kopan oyuncu aynı maça geri dönebilir (bot ona yerini bırakır). **Tasarım (2026-12-01, uygulanmadı):** (1) cihaz başına kalıcı kimlik (PlayerPrefs GUID) Fusion `ConnectionToken` olarak gönderilir; (2) maç sırasında oda açık kalır, host `OnConnectRequest`'te yalnızca çıkmış oyuncunun jetonunu kabul eder, diğerlerine "maç sürüyor" der; (3) ağda "bağlantı numarası → oyuncu kimliği" eşlemesi (NetworkDictionary) tutulur, puan/koltuk/ekran/ilerleme her yerde bu kimliği kullanır (bugün `PlayerRef.PlayerId` doğrudan kullanılıyor: MatchManager, PlayerSpawner, sunucular, ProfileRecorder, LobbyView); (4) dönen oyuncuya botun oynattığı karakter `AssignInputAuthority` ile verilir. Büyük ve ağın her yerine dokunan bir değişiklik; 2 bilgisayarlı testle birlikte yapılmalı.
   - ☑ Host göçü kararı (2026-12-01 #4): yapılmaz; host çıkınca oda kapanır, diğerleri "Oda sahibi ayrıldı" mesajıyla menüye döner (zaten çalışıyordu)
 - **F19.3 Kapasite ve maliyet** 💰
   - ☐ Photon CCU hesabı (aynı anda bağlı oyuncu): ücretsiz 100 CCU binlerce oyuncuya yetmez; güncel fiyatlar o gün doğrulanır
