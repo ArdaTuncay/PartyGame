@@ -12,6 +12,7 @@ namespace Kaos.Player
         Thrown = 3,
         Stunned = 4,
         Celebrate = 5,
+        Wave = 6,
     }
 
     /// <summary>
@@ -37,6 +38,15 @@ namespace Kaos.Player
 
                     return celebrating && action == CharacterAction.Normal ? CharacterAnimState.Celebrate : CharacterAnimState.Locomotion;
             }
+        }
+
+        /// <summary>Emote'u da hesaba katar: 1 = selam, 2 = sevinç (yalnızca yerde ve serbestken; hareket ağ tarafında emote'u bitirir).</summary>
+        public static CharacterAnimState StateFor(CharacterAction action, bool grounded, bool celebrating, int emote)
+        {
+            CharacterAnimState state = StateFor(action, grounded, celebrating || emote == 2);
+            return state == CharacterAnimState.Locomotion && emote == 1 && action == CharacterAction.Normal
+                ? CharacterAnimState.Wave
+                : state;
         }
 
         /// <summary>Kollar katmanının hedef ağırlığı: bir şey/birini tutarken kollar öne uzanır.</summary>

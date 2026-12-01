@@ -21,6 +21,10 @@ namespace Kaos.Player
         /// <summary>Tut/Fırlat tuşu bu adımda basılı mı. Basılı tutma süresi fırlatma gücünü belirler (Faz 3).</summary>
         public bool GrabHeld;
 
+        /// <summary>Emote tuşları basılı mı (selam / sevinç). Botlar kullanmaz.</summary>
+        public bool EmoteWaveHeld;
+        public bool EmoteCheerHeld;
+
         /// <summary>Zıpla bu adımda yeni mi basıldı (önceki adımda basılı değildi)?</summary>
         public bool JumpPressed(in InputFrame previous) => JumpHeld && !previous.JumpHeld;
 

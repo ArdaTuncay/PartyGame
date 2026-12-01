@@ -113,7 +113,11 @@ namespace Kaos.Network.Spike
             if (HasStateAuthority && PlayerId != 0 && LocalPlayers.TryGetSource(PlayerId, out ICharacterInputSource localSource))
             {
                 InputFrame local = localSource.ReadFrame();
+                bool wave = hasInput && input.Buttons.IsSet(InputButton.EmoteWave);
+                bool cheer = hasInput && input.Buttons.IsSet(InputButton.EmoteCheer);
                 input = default;
+                input.Buttons.Set(InputButton.EmoteWave, wave || local.EmoteWaveHeld); // Emote: cihazdan ya da ağ girdisinden.
+                input.Buttons.Set(InputButton.EmoteCheer, cheer || local.EmoteCheerHeld);
                 input.Move = local.Move;
                 input.Buttons.Set(InputButton.Jump, local.JumpHeld);
                 input.Buttons.Set(InputButton.Grab, local.GrabHeld);
@@ -138,6 +142,7 @@ namespace Kaos.Network.Spike
             {
                 move = input.Move;
                 jumpPressed = input.Buttons.WasPressed(PreviousButtons, InputButton.Jump);
+                UpdateEmote(input, move, jumpPressed);
                 PreviousButtons = input.Buttons;
             }
 
@@ -346,6 +351,30 @@ namespace Kaos.Network.Spike
             {
                 _idleAlertShown = false;
                 UI.MinigameHint.ClearAlert(); // Karakter kalkınca (elendi) uyarı da kalkar.
+            }
+        }
+
+        /// <summary>Emote (selam/sevinç): 0 = yok, 1 = selam, 2 = sevinç. Herkes görür (ağ durumu); hareket edince ya da süre dolunca biter.</summary>
+        [Networked] public int Emote { get; private set; }
+        [Networked] private TickTimer EmoteTimer { get; set; }
+
+        private const float EmoteSeconds = 2.5f;
+
+        private void UpdateEmote(NetworkInputData input, Vector2 move, bool jumpPressed)
+        {
+            if (input.Buttons.WasPressed(PreviousButtons, InputButton.EmoteWave))
+            {
+                Emote = 1;
+                EmoteTimer = TickTimer.CreateFromSeconds(Runner, EmoteSeconds);
+            }
+            else if (input.Buttons.WasPressed(PreviousButtons, InputButton.EmoteCheer))
+            {
+                Emote = 2;
+                EmoteTimer = TickTimer.CreateFromSeconds(Runner, EmoteSeconds);
+            }
+            else if (Emote != 0 && (move.sqrMagnitude > 0.04f || jumpPressed || EmoteTimer.ExpiredOrNotRunning(Runner)))
+            {
+                Emote = 0;
             }
         }
 

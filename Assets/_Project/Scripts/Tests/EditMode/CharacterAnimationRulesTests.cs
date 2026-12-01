@@ -49,6 +49,10 @@ namespace Kaos.Tests.EditMode
             Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Holding, true, true), Is.EqualTo(CharacterAnimState.Locomotion));
             Assert.That(CharacterAnimationRules.ArmsWeight(CharacterAction.Holding), Is.EqualTo(1f));
             Assert.That(CharacterAnimationRules.ArmsWeight(CharacterAction.Normal), Is.EqualTo(0f));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Normal, true, false, 1), Is.EqualTo(CharacterAnimState.Wave));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Normal, true, false, 2), Is.EqualTo(CharacterAnimState.Celebrate));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Held, true, false, 1), Is.EqualTo(CharacterAnimState.Held));
+            Assert.That(CharacterAnimationRules.StateFor(CharacterAction.Normal, false, false, 1), Is.EqualTo(CharacterAnimState.Airborne));
         }
     }
 }

@@ -41,6 +41,8 @@ namespace Kaos.Player
             _spectatePrevious = map.FindAction(InputActionNames.SpectatePrevious, throwIfNotFound: true);
             _spectateNext = map.FindAction(InputActionNames.SpectateNext, throwIfNotFound: true);
             _spectateOverview = map.FindAction(InputActionNames.SpectateOverview, throwIfNotFound: true);
+            _emoteWave = map.FindAction(InputActionNames.EmoteWave, throwIfNotFound: false);
+            _emoteCheer = map.FindAction(InputActionNames.EmoteCheer, throwIfNotFound: false);
         }
 
         /// <summary>İzleyici modu: bu karede "önceki oyuncu" basıldı mı.</summary>
@@ -50,6 +52,15 @@ namespace Kaos.Player
         public bool SpectateNextPressed => _spectateNext != null && _spectateNext.WasPressedThisFrame();
 
         /// <summary>İzleyici modu: bu karede "ortak görünüm" basıldı mı.</summary>
+        private UnityEngine.InputSystem.InputAction _emoteWave;
+        private UnityEngine.InputSystem.InputAction _emoteCheer;
+
+        /// <summary>Selam emote tuşu basılı mı (1 / D-pad sol).</summary>
+        public bool EmoteWaveHeld => _emoteWave != null && _emoteWave.IsPressed();
+
+        /// <summary>Sevinç emote tuşu basılı mı (2 / D-pad aşağı).</summary>
+        public bool EmoteCheerHeld => _emoteCheer != null && _emoteCheer.IsPressed();
+
         public bool SpectateOverviewPressed => _spectateOverview != null && _spectateOverview.WasPressedThisFrame();
 
         private void OnDisable()
@@ -82,11 +93,14 @@ namespace Kaos.Player
         /// </summary>
         public InputFrame ReadFrame()
         {
-            return InputFrameBuilder.Build(
+            InputFrame frame = InputFrameBuilder.Build(
                 _move.ReadValue<Vector2>(),
                 CameraYaw(),
                 _jumpLatch.Consume(_jump.IsPressed()),
                 _grabLatch.Consume(_grab.IsPressed()));
+            frame.EmoteWaveHeld = EmoteWaveHeld;
+            frame.EmoteCheerHeld = EmoteCheerHeld;
+            return frame;
         }
 
         private float CameraYaw()

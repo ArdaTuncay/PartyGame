@@ -8,6 +8,8 @@ namespace Kaos.Network
     {
         Jump = 0,
         Grab = 1,
+        EmoteWave = 2,
+        EmoteCheer = 3,
     }
 
     /// <summary>

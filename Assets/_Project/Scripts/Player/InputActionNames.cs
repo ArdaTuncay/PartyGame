@@ -18,5 +18,9 @@ namespace Kaos.Player
         public const string SpectatePrevious = "SpectatePrevious";
         public const string SpectateNext = "SpectateNext";
         public const string SpectateOverview = "SpectateOverview";
+
+        // Emote (selam / sevinç).
+        public const string EmoteWave = "EmoteWave";
+        public const string EmoteCheer = "EmoteCheer";
     }
 }

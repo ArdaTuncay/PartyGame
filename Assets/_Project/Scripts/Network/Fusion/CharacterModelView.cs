@@ -221,7 +221,7 @@ namespace Kaos.Network
             }
 
             CharacterAction action = _grab != null ? _grab.Action : CharacterAction.Normal;
-            CharacterAnimState state = CharacterAnimationRules.StateFor(action, _motion.IsGrounded, IsCelebrating());
+            CharacterAnimState state = CharacterAnimationRules.StateFor(action, _motion.IsGrounded, IsCelebrating(), _body != null && _body.Object != null && _body.Object.IsValid ? _body.Emote : 0);
             if (_animator.layerCount > 1)
             {
                 _armsWeight = Mathf.MoveTowards(_armsWeight, CharacterAnimationRules.ArmsWeight(action), Time.deltaTime * 8f);

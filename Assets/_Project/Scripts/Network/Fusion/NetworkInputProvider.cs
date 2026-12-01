@@ -39,6 +39,8 @@ namespace Kaos.Network
             var data = new NetworkInputData { Move = frame.Move };
             data.Buttons.Set(InputButton.Jump, frame.JumpHeld);
             data.Buttons.Set(InputButton.Grab, frame.GrabHeld);
+            data.Buttons.Set(InputButton.EmoteWave, frame.EmoteWaveHeld);
+            data.Buttons.Set(InputButton.EmoteCheer, frame.EmoteCheerHeld);
             input.Set(data);
         }
     }
