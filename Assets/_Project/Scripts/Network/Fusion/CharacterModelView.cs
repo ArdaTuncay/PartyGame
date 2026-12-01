@@ -1,3 +1,4 @@
+using Kaos.Cosmetics;
 using Kaos.Network.Grab;
 using Kaos.Player;
 using Kaos.Player.Grab;
@@ -46,6 +47,7 @@ namespace Kaos.Network
         private int _shownSlot = int.MinValue;
         private Material _shownUniform;
         private bool _shownColorblind;
+        private int _shownLoadout;
         private ICharacterMotionSource _motion;
         private PlayerGrab _grab;
         private CharacterAction _lastAction;
@@ -72,11 +74,15 @@ namespace Kaos.Network
             _netObject = GetComponent<Fusion.NetworkObject>();
         }
 
-        /// <summary>Koltuğa (ya da ortak görünüme) göre modeli gösterir. Aynı istek tekrar gelirse bir şey yapmaz.</summary>
-        public void Show(int slot, Material uniformLook)
+        /// <summary>
+        /// Koltuğa, kostüme (F12) ya da ortak görünüme göre modeli gösterir. Aynı istek tekrar gelirse bir şey yapmaz.
+        /// <paramref name="loadoutPacked"/> 0 ise (kostüm henüz gelmedi) koltuğa göre varsayılan kostüm giyilir.
+        /// </summary>
+        public void Show(int slot, Material uniformLook, int loadoutPacked = 0)
         {
             bool colorblind = GameSettings.Current.colorblindColors;
-            if (!HasModels || (slot == _shownSlot && uniformLook == _shownUniform && colorblind == _shownColorblind && _model != null))
+            if (!HasModels || (slot == _shownSlot && uniformLook == _shownUniform && colorblind == _shownColorblind &&
+                               loadoutPacked == _shownLoadout && _model != null))
             {
                 return;
             }
@@ -84,16 +90,33 @@ namespace Kaos.Network
             _shownSlot = slot;
             _shownUniform = uniformLook;
             _shownColorblind = colorblind;
+            _shownLoadout = loadoutPacked;
 
             if (_model != null)
             {
                 Destroy(_model);
+                _model = null;
             }
 
-            GameObject source = uniformLook != null && uniformModel != null
-                ? uniformModel
-                : slotModels[((slot % slotModels.Length) + slotModels.Length) % slotModels.Length];
-            _model = Instantiate(source, modelParent, false);
+            CosmeticCatalog catalog = CosmeticService.Catalog;
+            if (uniformLook == null && catalog != null)
+            {
+                if (!CharacterLoadout.TryUnpack(loadoutPacked, out CharacterLoadout loadout))
+                {
+                    loadout = CharacterLoadout.DefaultForSeat(slot, catalog.ItemsOf(CosmeticSlot.Body).Count);
+                }
+
+                _model = CharacterAppearance.Build(catalog, loadout, modelParent);
+            }
+
+            if (_model == null)
+            {
+                GameObject source = uniformLook != null && uniformModel != null
+                    ? uniformModel
+                    : slotModels[((slot % slotModels.Length) + slotModels.Length) % slotModels.Length];
+                _model = Instantiate(source, modelParent, false);
+            }
+
             _model.name = "Model";
             _model.transform.localPosition = Vector3.zero;
             _model.transform.localRotation = Quaternion.identity;

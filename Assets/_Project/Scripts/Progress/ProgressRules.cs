@@ -70,6 +70,63 @@ namespace Kaos.Progress
             return otherHumans ? xp : Math.Max(1, (int)(xp * BotsOnlyMultiplier));
         }
 
+        // Altın (karar 2026-12-01 #5): kostüm satın almak için; oynanışa etkisi yoktur.
+        public const int RoundBaseGold = 5;
+        public const int RoundBeatenBonusGold = 2;
+        public const int RoundWinBonusGold = 5;
+        public const int MatchBaseGold = 20;
+        public const int MatchFirstBonusGold = 30;
+        public const int MatchSecondBonusGold = 15;
+        public const int MatchThirdBonusGold = 5;
+
+        /// <summary>Altının üst sınırı (bozuk dosya ya da taşma olmasın).</summary>
+        public const int MaxGold = 999999;
+
+        /// <summary>Bir turdan kazanılan altın (XP gibi: yalnızca botlarla oynanırsa yarısı).</summary>
+        public static int GoldForRound(int place, int playerCount, bool otherHumans)
+        {
+            if (place < 1 || playerCount < 1)
+            {
+                return 0;
+            }
+
+            int beaten = Math.Max(0, playerCount - Math.Min(place, playerCount));
+            int gold = RoundBaseGold + beaten * RoundBeatenBonusGold + (place == 1 ? RoundWinBonusGold : 0);
+            return Scale(gold, otherHumans);
+        }
+
+        /// <summary>Bir maçın sonunda kazanılan altın.</summary>
+        public static int GoldForMatch(int place, int playerCount, bool otherHumans)
+        {
+            if (place < 1 || playerCount < 1)
+            {
+                return 0;
+            }
+
+            int bonus = 0;
+            if (place == 1)
+            {
+                bonus = MatchFirstBonusGold;
+            }
+            else if (playerCount >= 3 && place == 2)
+            {
+                bonus = MatchSecondBonusGold;
+            }
+            else if (playerCount >= 4 && place == 3)
+            {
+                bonus = MatchThirdBonusGold;
+            }
+
+            return Scale(MatchBaseGold + bonus, otherHumans);
+        }
+
+        /// <summary>Altın ekler; üst sınırı aşmaz.</summary>
+        public static int AddGold(int current, int gained)
+        {
+            long sum = (long)Math.Max(0, current) + Math.Max(0, gained);
+            return (int)Math.Min(sum, MaxGold);
+        }
+
         /// <summary>XP ekler; üst sınırı aşmaz.</summary>
         public static int AddXp(int current, int gained)
         {

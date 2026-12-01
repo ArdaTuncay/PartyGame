@@ -22,6 +22,9 @@ namespace Kaos.Progress
         /// <summary>Seviye atlandı (yeni seviye).</summary>
         public static event Action<int> LeveledUp;
 
+        /// <summary>Bir tur ya da maç kaydedildi (kazanılan XP, altın, seviye değişimi; ödül bildirimi için).</summary>
+        public static event Action<ProgressResult> Recorded;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap() => _current = null;
 
@@ -53,6 +56,7 @@ namespace Kaos.Progress
         {
             ProfileStore.Save(FilePath, Current);
             Changed?.Invoke();
+            Recorded?.Invoke(result);
             if (result.LeveledUp)
             {
                 LeveledUp?.Invoke(result.LevelAfter);

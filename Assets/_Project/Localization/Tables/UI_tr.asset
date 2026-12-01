@@ -184,9 +184,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2};
-      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
-      h\u0131zl\u0131 bas, kurtul."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
@@ -200,9 +200,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2};
-      bas\u0131l\u0131 tutup b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara
-      h\u0131zl\u0131 bas, kurtul."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
@@ -218,8 +218,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Bomba sendeyse
-      {2} f\u0131rlat\u0131r (bas, b\u0131rak); de\u011Filse rakibini tutar."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Bomba sendeyse {2} f\u0131rlat\u0131r
+      (bas, b\u0131rak); de\u011Filse rakibini tutar."
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608
@@ -521,8 +521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168257
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat:
-      {2}."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168258
@@ -537,8 +536,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168260
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Yak\u0131ndakini
-      tut: {2}."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Yak\u0131ndakini tut: {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168261
@@ -553,8 +551,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168263
-    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat:
-      {2}."
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2}."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261848354816
@@ -570,31 +567,40 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657986
-    m_Localized: 'Oyunlar ({0}/{1})'
+    m_Localized: Oyunlar ({0}/{1})
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657987
-    m_Localized: 'Smaç!'
+    m_Localized: "Sma\xE7!"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657988
-    m_Localized: 'Rakibi tut ve parlayan potaya fırlat! Fırlattığın oyuncu potaya girerse puanı sen alırsın, pota başka yere geçer. En çok puan toplayan kazanır.'
+    m_Localized: "Rakibi tut ve parlayan potaya f\u0131rlat! F\u0131rlatt\u0131\u011F\u0131n
+      oyuncu potaya girerse puan\u0131 sen al\u0131rs\u0131n, pota ba\u015Fka yere
+      ge\xE7er. En \xE7ok puan toplayan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657989
-    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut ve fırlat: {2} (bas = tut, basılı tut = güç, bırak = fırlat). Tutulursan tuşa art arda bas.'
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2} (bas = tut,
+      bas\u0131l\u0131 tut = g\xFC\xE7, b\u0131rak = f\u0131rlat). Tutulursan tu\u015Fa
+      art arda bas."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657990
-    m_Localized: 'Kaos Zemini'
+    m_Localized: Kaos Zemini
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657991
-    m_Localized: 'Zemin dört renkli bölgeye ayrılmış ve etkileri sürekli yer değiştiriyor: yeşil hızlandırır, kahverengi yavaşlatır, pembe zıplatır, turuncu seni kenara kaydırır. Platformdan düşme, son kalan kazanır!'
+    m_Localized: "Zemin d\xF6rt renkli b\xF6lgeye ayr\u0131lm\u0131\u015F ve etkileri
+      s\xFCrekli yer de\u011Fi\u015Ftiriyor: ye\u015Fil h\u0131zland\u0131r\u0131r,
+      kahverengi yava\u015Flat\u0131r, pembe z\u0131plat\u0131r, turuncu seni kenara
+      kayd\u0131r\u0131r. Platformdan d\xFC\u015Fme, son kalan kazan\u0131r!"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657992
-    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657993
@@ -602,55 +608,70 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657994
-    m_Localized: 'Hızlı'
+    m_Localized: "H\u0131zl\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657995
-    m_Localized: 'Çamur'
+    m_Localized: "\xC7amur"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657996
-    m_Localized: 'Zıplatan'
+    m_Localized: "Z\u0131platan"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657997
-    m_Localized: 'Kayan bant'
+    m_Localized: Kayan bant
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657998
-    m_Localized: 'Kara Delik'
+    m_Localized: Kara Delik
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657999
-    m_Localized: 'Platformda dolaşan kara delik giderek büyüyor ve etrafındakileri kendine çekiyor. Deliğe girenler elenir! Hem kaç hem de rakibi tutup deliğe fırlat. Son kalan kazanır.'
+    m_Localized: "Platformda dola\u015Fan kara delik giderek b\xFCy\xFCyor ve etraf\u0131ndakileri
+      kendine \xE7ekiyor. Deli\u011Fe girenler elenir! Hem ka\xE7 hem de rakibi tutup
+      deli\u011Fe f\u0131rlat. Son kalan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658000
-    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658001
-    m_Localized: 'Tahterevalli'
+    m_Localized: Tahterevalli
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658002
-    m_Localized: 'Platform, oyuncuların toplandığı yöne doğru eğilir ve herkesi o yöne kaydırır. Kalabalıkla aynı tarafta durma, dengeyi koru! Eğim her saniye artıyor. Platformdan düşme, son kalan kazanır.'
+    m_Localized: "Platform, oyuncular\u0131n topland\u0131\u011F\u0131 y\xF6ne do\u011Fru
+      e\u011Filir ve herkesi o y\xF6ne kayd\u0131r\u0131r. Kalabal\u0131kla ayn\u0131
+      tarafta durma, dengeyi koru! E\u011Fim her saniye art\u0131yor. Platformdan
+      d\xFC\u015Fme, son kalan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658003
-    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658004
-    m_Localized: 'Kutuplar'
+    m_Localized: Kutuplar
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658005
-    m_Localized: 'Herkesin başında bir kutup işareti var: turuncu elmas artı, camgöbeği çubuk eksi. Zıt kutuplar birbirini çeker, aynı kutuplar iter! Kutuplar her 10 saniyede karışır, işaretler yanıp sönünce değişim geliyor. Platformdan düşme, son kalan kazanır.'
+    m_Localized: "Herkesin ba\u015F\u0131nda bir kutup i\u015Fareti var: turuncu
+      elmas art\u0131, camg\xF6be\u011Fi \xE7ubuk eksi. Z\u0131t kutuplar birbirini
+      \xE7eker, ayn\u0131 kutuplar iter! Kutuplar her 10 saniyede kar\u0131\u015F\u0131r,
+      i\u015Faretler yan\u0131p s\xF6n\xFCnce de\u011Fi\u015Fim geliyor. Platformdan
+      d\xFC\u015Fme, son kalan kazan\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658006
-    m_Localized: 'Hareket: {0}. Zıpla: {1}. Tut: {2}; basılı tutup bırakınca fırlatır. Tutulursan tuşlara hızlı bas, kurtul.'
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut: {2}; bas\u0131l\u0131 tutup
+      b\u0131rak\u0131nca f\u0131rlat\u0131r. Tutulursan tu\u015Flara h\u0131zl\u0131
+      bas, kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658007
@@ -658,115 +679,115 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658008
-    m_Localized: 'Artı (+)'
+    m_Localized: "Art\u0131 (+)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658009
-    m_Localized: 'Eksi (−)'
+    m_Localized: "Eksi (\u2212)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658010
-    m_Localized: 'Kaos Kuralı: {0}'
+    m_Localized: "Kaos Kural\u0131: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658011
-    m_Localized: 'Hızlı Tur'
+    m_Localized: "H\u0131zl\u0131 Tur"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658012
-    m_Localized: 'Herkes %25 daha hızlı koşar!'
+    m_Localized: "Herkes %25 daha h\u0131zl\u0131 ko\u015Far!"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658013
-    m_Localized: 'Ağır Tur'
+    m_Localized: "A\u011F\u0131r Tur"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658014
-    m_Localized: 'Herkes %20 daha yavaş koşar.'
+    m_Localized: "Herkes %20 daha yava\u015F ko\u015Far."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658015
-    m_Localized: 'Çifte Puan'
+    m_Localized: "\xC7ifte Puan"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658016
-    m_Localized: 'Bu turun puanları iki katı!'
+    m_Localized: "Bu turun puanlar\u0131 iki kat\u0131!"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658017
-    m_Localized: 'Kaos Kuralları: Açık'
+    m_Localized: "Kaos Kurallar\u0131: A\xE7\u0131k"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658018
-    m_Localized: 'Kaos Kuralları: Kapalı'
+    m_Localized: "Kaos Kurallar\u0131: Kapal\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658019
-    m_Localized: 'Erişilebilirlik'
+    m_Localized: "Eri\u015Filebilirlik"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658020
-    m_Localized: 'Renk körü renkleri: Açık'
+    m_Localized: "Renk k\xF6r\xFC renkleri: A\xE7\u0131k"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658021
-    m_Localized: 'Renk körü renkleri: Kapalı'
+    m_Localized: "Renk k\xF6r\xFC renkleri: Kapal\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658022
-    m_Localized: 'Hareketi azalt: Açık'
+    m_Localized: "Hareketi azalt: A\xE7\u0131k"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658023
-    m_Localized: 'Hareketi azalt: Kapalı'
+    m_Localized: "Hareketi azalt: Kapal\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658024
-    m_Localized: 'Arayüz boyutu: %{0}'
+    m_Localized: "Aray\xFCz boyutu: %{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658025
-    m_Localized: 'Hareketsizlik uyarısı: Açık'
+    m_Localized: "Hareketsizlik uyar\u0131s\u0131: A\xE7\u0131k"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658026
-    m_Localized: 'Hareketsizlik uyarısı: Kapalı'
+    m_Localized: "Hareketsizlik uyar\u0131s\u0131: Kapal\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658027
-    m_Localized: 'Hareketsiz görünüyorsun, hareket et!'
+    m_Localized: "Hareketsiz g\xF6r\xFCn\xFCyorsun, hareket et!"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658028
-    m_Localized: 'Sol çubuk'
+    m_Localized: "Sol \xE7ubuk"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658029
-    m_Localized: 'Çarpı'
+    m_Localized: "\xC7arp\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658030
-    m_Localized: 'Kare'
+    m_Localized: Kare
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658031
-    m_Localized: 'Daire'
+    m_Localized: Daire
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658032
-    m_Localized: 'Üçgen'
+    m_Localized: "\xDC\xE7gen"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658033
-    m_Localized: 'Profil · Seviye {0}'
+    m_Localized: "Profil \xB7 Seviye {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658034
-    m_Localized: 'Profil'
+    m_Localized: Profil
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658035
-    m_Localized: 'Seviye {0}'
+    m_Localized: Seviye {0}
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658036
@@ -774,15 +795,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658037
-    m_Localized: 'Deneyim: {0} (en yüksek seviye)'
+    m_Localized: "Deneyim: {0} (en y\xFCksek seviye)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658038
-    m_Localized: 'Maç: {0} oynandı · {1} galibiyet'
+    m_Localized: "Ma\xE7: {0} oynand\u0131 \xB7 {1} galibiyet"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658039
-    m_Localized: 'Tur: {0} oynandı · {1} galibiyet'
+    m_Localized: "Tur: {0} oynand\u0131 \xB7 {1} galibiyet"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658040
@@ -790,7 +811,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658041
-    m_Localized: 'En iyi mini oyunların (galibiyet / oynanan):'
+    m_Localized: "En iyi mini oyunlar\u0131n (galibiyet / oynanan):"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658042
@@ -798,11 +819,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658043
-    m_Localized: 'Antrenman'
+    m_Localized: Antrenman
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658044
-    m_Localized: 'Antrenman {0}/{1}'
+    m_Localized: Antrenman {0}/{1}
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658045
@@ -810,39 +831,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658046
-    m_Localized: 'Zıpla: {0}'
+    m_Localized: "Z\u0131pla: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658047
-    m_Localized: 'Bir kutuyu ya da kuklayı tut: {0}'
+    m_Localized: "Bir kutuyu ya da kuklay\u0131 tut: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658048
-    m_Localized: 'Tuşu basılı tutup bırakarak fırlat (ne kadar basılı tutarsan o kadar uzağa)'
+    m_Localized: "Tu\u015Fu bas\u0131l\u0131 tutup b\u0131rakarak f\u0131rlat (ne
+      kadar bas\u0131l\u0131 tutarsan o kadar uza\u011Fa)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658049
-    m_Localized: 'Kuklayı parlayan halkaya fırlat'
+    m_Localized: "Kuklay\u0131 parlayan halkaya f\u0131rlat"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658050
-    m_Localized: 'Antrenman tamamlandı! Sağ üstteki Ayrıl ile menüye dönebilir ya da denemeye devam edebilirsin.'
+    m_Localized: "Antrenman tamamland\u0131! Sa\u011F \xFCstteki Ayr\u0131l ile men\xFCye
+      d\xF6nebilir ya da denemeye devam edebilirsin."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658051
-    m_Localized: 'İpucu: biri seni tutarsa tuşlara art arda basıp kurtul.'
+    m_Localized: "\u0130pucu: biri seni tutarsa tu\u015Flara art arda bas\u0131p
+      kurtul."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658052
-    m_Localized: 'Kukla'
+    m_Localized: Kukla
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658053
-    m_Localized: 'Yerel Oyun'
+    m_Localized: Yerel Oyun
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658054
-    m_Localized: 'Yerel oyun: katılmak için A (klavyede Space), başlatmak için Start (klavyede Enter) bas'
+    m_Localized: "Yerel oyun: kat\u0131lmak i\xE7in A (klavyede Space), ba\u015Flatmak
+      i\xE7in Start (klavyede Enter) bas"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658055
@@ -850,79 +875,331 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658056
-    m_Localized: 'Gamepad'
+    m_Localized: Gamepad
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658057
-    m_Localized: 'Klavye'
+    m_Localized: Klavye
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658058
-    m_Localized: 'Hızlı Oyun'
+    m_Localized: "H\u0131zl\u0131 Oyun"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658059
-    m_Localized: 'Çıkar'
+    m_Localized: "\xC7\u0131kar"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658060
-    m_Localized: 'Oda sahibi seni odadan çıkardı.'
+    m_Localized: "Oda sahibi seni odadan \xE7\u0131kard\u0131."
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658061
-    m_Localized: 'Hızlı oyun bölgesi: {0}'
+    m_Localized: "H\u0131zl\u0131 oyun b\xF6lgesi: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658062
-    m_Localized: 'Otomatik (en yakın)'
+    m_Localized: "Otomatik (en yak\u0131n)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658063
-    m_Localized: 'Avrupa'
+    m_Localized: Avrupa
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658064
-    m_Localized: 'Türkiye'
+    m_Localized: "T\xFCrkiye"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658065
-    m_Localized: 'ABD Doğu'
+    m_Localized: "ABD Do\u011Fu"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658066
-    m_Localized: 'ABD Batı'
+    m_Localized: "ABD Bat\u0131"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658067
-    m_Localized: 'Asya'
+    m_Localized: Asya
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658068
-    m_Localized: 'Güney Amerika'
+    m_Localized: "G\xFCney Amerika"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658069
-    m_Localized: 'Japonya'
+    m_Localized: Japonya
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658070
-    m_Localized: 'Güney Kore'
+    m_Localized: "G\xFCney Kore"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658071
-    m_Localized: 'Hindistan'
+    m_Localized: Hindistan
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658072
-    m_Localized: 'Avustralya'
+    m_Localized: Avustralya
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658073
-    m_Localized: 'Güney Afrika'
+    m_Localized: "G\xFCney Afrika"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658074
-    m_Localized: 'Kanada'
+    m_Localized: Kanada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311521579008
+    m_Localized: "Kost\xFCm Dolab\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522048
+    m_Localized: "Kost\xFCm Dolab\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522049
+    m_Localized: "Alt\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522050
+    m_Localized: Karakter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522051
+    m_Localized: "Sa\u011F el"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522052
+    m_Localized: Sol el
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522053
+    m_Localized: "Ba\u015Fl\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522054
+    m_Localized: "S\u0131rt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522055
+    m_Localized: "[Ku\u015Fan\u0131ld\u0131]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522056
+    m_Localized: "Ku\u015Fan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522057
+    m_Localized: Seviye {0} gerekli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522058
+    m_Localized: "Sat\u0131n al: {0} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522059
+    m_Localized: "{0} alt\u0131n (yetmiyor)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522060
+    m_Localized: "Yak\u0131nda (ma\u011Faza)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522061
+    m_Localized: "Sat\u0131n al\u0131nd\u0131 ve ku\u015Fan\u0131ld\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522062
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522063
+    m_Localized: <
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522064
+    m_Localized: '>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522065
+    m_Localized: "Yeni kost\xFCm a\xE7\u0131ld\u0131: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522066
+    m_Localized: "+{0} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522067
+    m_Localized: "\u015E\xF6valye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522068
+    m_Localized: "B\xFCy\xFCc\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522069
+    m_Localized: "H\u0131rs\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522070
+    m_Localized: Barbar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522071
+    m_Localized: Korucu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522072
+    m_Localized: "Kap\xFC\u015Fonlu H\u0131rs\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522073
+    m_Localized: Karakterin kendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522074
+    m_Localized: Yok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522075
+    m_Localized: "\u015E\xF6valye kask\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522076
+    m_Localized: "B\xFCy\xFCc\xFC \u015Fapkas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522077
+    m_Localized: "Ay\u0131 postu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522078
+    m_Localized: Gizemli maske
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522079
+    m_Localized: Karakterin kendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522080
+    m_Localized: Yok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522081
+    m_Localized: "\u015E\xF6valye pelerini"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522082
+    m_Localized: "B\xFCy\xFCc\xFC pelerini"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522083
+    m_Localized: "H\u0131rs\u0131z pelerini"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522084
+    m_Localized: Korucu pelerini
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522085
+    m_Localized: "Ok k\u0131l\u0131f\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522086
+    m_Localized: "Kap\xFC\u015Fonlu pelerin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522087
+    m_Localized: "Bo\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522088
+    m_Localized: "K\u0131l\u0131\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522089
+    m_Localized: "Han\xE7er"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522090
+    m_Localized: Balta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522091
+    m_Localized: "Sihirli de\u011Fnek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522092
+    m_Localized: Dolu kupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522093
+    m_Localized: Asa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522094
+    m_Localized: "A\xE7\u0131k b\xFCy\xFC kitab\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522095
+    m_Localized: "Tatar yay\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522096
+    m_Localized: "Renkli dev k\u0131l\u0131\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522097
+    m_Localized: "Bo\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522098
+    m_Localized: Yuvarlak kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522099
+    m_Localized: "Armal\u0131 kalkan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522100
+    m_Localized: "B\xFCy\xFC kitab\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522101
+    m_Localized: "Bo\u015F kupa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522102
+    m_Localized: "Duman bombas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522103
+    m_Localized: Kare kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522104
+    m_Localized: Dikenli kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522105
+    m_Localized: Renkli yuvarlak kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522106
+    m_Localized: "Renkli armal\u0131 kalkan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522107
+    m_Localized: Renkli dikenli kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598946414592
+    m_Localized: "+{0} XP  \xB7  +{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598988357632
+    m_Localized: Seviye {0}!
     m_Metadata:
       m_Items: []
   references:

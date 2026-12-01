@@ -350,7 +350,26 @@ namespace Kaos.Network.Spike
                 }
             }
 
-            if (_lookApplied || Match.MatchManager.ActiveMinigame == null)
+            if (Match.MatchManager.ActiveMinigame == null)
+            {
+                return;
+            }
+
+            // Gerçek karakter modeli varsa (F11.5) kapsül yerine o gösterilir: kostüm (F12) ya da koltuğa göre model ve ayak altı
+            // renk halkası. Kostüm sonradan gelebilir ya da dolapta değişebilir; Show aynı istekte bir şey yapmaz.
+            _modelView ??= GetComponent<CharacterModelView>();
+            if (_modelView != null && _modelView.HasModels)
+            {
+                Material uniform = Match.MatchManager.ActiveMinigame.UniformLook;
+                int packed = Match.MatchManager.Instance != null &&
+                             Match.MatchManager.Instance.TryGetLoadout(PlayerId, out Kaos.Cosmetics.CharacterLoadout loadout)
+                    ? loadout.Pack()
+                    : 0;
+                _modelView.Show(Slot, uniform, packed);
+                return;
+            }
+
+            if (_lookApplied)
             {
                 return;
             }
@@ -359,16 +378,11 @@ namespace Kaos.Network.Spike
             ApplyPlayerColor();
         }
 
+        private CharacterModelView _modelView;
+
         private void ApplyPlayerColor()
         {
             Material uniform = Match.MatchManager.ActiveMinigame != null ? Match.MatchManager.ActiveMinigame.UniformLook : null;
-
-            // Gerçek karakter modeli varsa (F11.5) kapsül yerine o gösterilir; koltuğa göre model ve ayak altı renk halkası.
-            if (TryGetComponent(out CharacterModelView modelView) && modelView.HasModels)
-            {
-                modelView.Show(Slot, uniform);
-                return;
-            }
 
             if (bodyRenderer != null && uniform != null)
             {

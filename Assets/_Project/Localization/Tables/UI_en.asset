@@ -182,8 +182,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103142
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and
-      release to throw. If you get grabbed, mash buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103150
@@ -197,8 +197,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103152
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and
-      release to throw. If you get grabbed, mash buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      you get grabbed, mash buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103160
@@ -214,8 +214,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 34779910103162
-    m_Localized: 'Move: {0}. Jump: {1}. With the bomb, {2}
-      throws it (press, release); without it, {2} grabs a rival.'
+    m_Localized: 'Move: {0}. Jump: {1}. With the bomb, {2} throws it (press, release);
+      without it, {2} grabs a rival.'
     m_Metadata:
       m_Items: []
   - m_Id: 1082468256964608
@@ -529,8 +529,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168260
-    m_Localized: 'Move: {0}. Jump: {1}. Grab whoever is close:
-      {2}.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab whoever is close: {2}.'
     m_Metadata:
       m_Items: []
   - m_Id: 2207823139168261
@@ -561,31 +560,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657986
-    m_Localized: 'Games ({0}/{1})'
+    m_Localized: Games ({0}/{1})
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657987
-    m_Localized: 'Slam!'
+    m_Localized: Slam!
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657988
-    m_Localized: 'Grab a rival and throw them into the glowing hoop! If your throw lands in the hoop, you score and the hoop moves. Most points wins.'
+    m_Localized: Grab a rival and throw them into the glowing hoop! If your throw
+      lands in the hoop, you score and the hoop moves. Most points wins.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657989
-    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold = power, release = throw). If grabbed, mash the button.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold =
+      power, release = throw). If grabbed, mash the button.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657990
-    m_Localized: 'Chaos Floor'
+    m_Localized: Chaos Floor
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657991
-    m_Localized: 'The floor is split into four colored zones and their effects keep swapping: green speeds you up, brown slows you down, pink bounces you, orange slides you toward the edge. Don''t fall off - last one standing wins!'
+    m_Localized: 'The floor is split into four colored zones and their effects keep
+      swapping: green speeds you up, brown slows you down, pink bounces you, orange
+      slides you toward the edge. Don''t fall off - last one standing wins!'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657992
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657993
@@ -593,55 +597,65 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657994
-    m_Localized: 'Fast'
+    m_Localized: Fast
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657995
-    m_Localized: 'Mud'
+    m_Localized: Mud
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657996
-    m_Localized: 'Bounce'
+    m_Localized: Bounce
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657997
-    m_Localized: 'Conveyor'
+    m_Localized: Conveyor
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657998
-    m_Localized: 'Black Hole'
+    m_Localized: Black Hole
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919657999
-    m_Localized: 'A black hole roams the platform, growing and pulling everything toward it. Fall in and you''re out! Stay away - and grab rivals and throw them in. Last one standing wins.'
+    m_Localized: A black hole roams the platform, growing and pulling everything
+      toward it. Fall in and you're out! Stay away - and grab rivals and throw them
+      in. Last one standing wins.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658000
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658001
-    m_Localized: 'Seesaw'
+    m_Localized: Seesaw
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658002
-    m_Localized: 'The platform tilts toward where the players gather and slides everyone that way. Don''t crowd one side - keep it balanced! The tilt grows over time. Don''t fall off; last one standing wins.'
+    m_Localized: The platform tilts toward where the players gather and slides everyone
+      that way. Don't crowd one side - keep it balanced! The tilt grows over time.
+      Don't fall off; last one standing wins.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658003
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658004
-    m_Localized: 'Polarity'
+    m_Localized: Polarity
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658005
-    m_Localized: 'Everyone has a pole marker above their head: an orange diamond is plus, a cyan bar is minus. Opposite poles attract, matching poles repel! Poles reshuffle every 10 seconds - markers blink right before a change. Don''t fall off; last one standing wins.'
+    m_Localized: 'Everyone has a pole marker above their head: an orange diamond
+      is plus, a cyan bar is minus. Opposite poles attract, matching poles repel!
+      Poles reshuffle every 10 seconds - markers blink right before a change. Don''t
+      fall off; last one standing wins.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658006
-    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If grabbed, mash the buttons to break free.'
+    m_Localized: 'Move: {0}. Jump: {1}. Grab: {2}; hold and release to throw. If
+      grabbed, mash the buttons to break free.'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658007
@@ -649,11 +663,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658008
-    m_Localized: 'Plus (+)'
+    m_Localized: Plus (+)
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658009
-    m_Localized: 'Minus (−)'
+    m_Localized: "Minus (\u2212)"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658010
@@ -661,27 +675,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658011
-    m_Localized: 'Fast Round'
+    m_Localized: Fast Round
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658012
-    m_Localized: 'Everyone runs 25% faster!'
+    m_Localized: Everyone runs 25% faster!
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658013
-    m_Localized: 'Slow Round'
+    m_Localized: Slow Round
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658014
-    m_Localized: 'Everyone runs 20% slower.'
+    m_Localized: Everyone runs 20% slower.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658015
-    m_Localized: 'Double Points'
+    m_Localized: Double Points
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658016
-    m_Localized: 'Points from this round count double!'
+    m_Localized: Points from this round count double!
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658017
@@ -693,7 +707,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658019
-    m_Localized: 'Accessibility'
+    m_Localized: Accessibility
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658020
@@ -725,39 +739,39 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658027
-    m_Localized: 'You look idle - get moving!'
+    m_Localized: You look idle - get moving!
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658028
-    m_Localized: 'Left stick'
+    m_Localized: Left stick
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658029
-    m_Localized: 'Cross'
+    m_Localized: Cross
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658030
-    m_Localized: 'Square'
+    m_Localized: Square
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658031
-    m_Localized: 'Circle'
+    m_Localized: Circle
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658032
-    m_Localized: 'Triangle'
+    m_Localized: Triangle
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658033
-    m_Localized: 'Profile · Level {0}'
+    m_Localized: "Profile \xB7 Level {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658034
-    m_Localized: 'Profile'
+    m_Localized: Profile
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658035
-    m_Localized: 'Level {0}'
+    m_Localized: Level {0}
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658036
@@ -769,11 +783,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658038
-    m_Localized: 'Matches: {0} played · {1} won'
+    m_Localized: "Matches: {0} played \xB7 {1} won"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658039
-    m_Localized: 'Rounds: {0} played · {1} won'
+    m_Localized: "Rounds: {0} played \xB7 {1} won"
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658040
@@ -789,11 +803,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658043
-    m_Localized: 'Training'
+    m_Localized: Training
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658044
-    m_Localized: 'Training {0}/{1}'
+    m_Localized: Training {0}/{1}
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658045
@@ -809,15 +823,17 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658048
-    m_Localized: 'Hold the button and release to throw (the longer you hold, the farther it goes)'
+    m_Localized: Hold the button and release to throw (the longer you hold, the farther
+      it goes)
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658049
-    m_Localized: 'Throw the dummy into the glowing ring'
+    m_Localized: Throw the dummy into the glowing ring
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658050
-    m_Localized: 'Training complete! Use Leave (top right) to return to the menu, or keep practicing.'
+    m_Localized: Training complete! Use Leave (top right) to return to the menu,
+      or keep practicing.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658051
@@ -825,15 +841,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658052
-    m_Localized: 'Dummy'
+    m_Localized: Dummy
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658053
-    m_Localized: 'Local Play'
+    m_Localized: Local Play
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658054
-    m_Localized: 'Local play: press A (Space on keyboard) to join, Start (Enter on keyboard) to begin'
+    m_Localized: 'Local play: press A (Space on keyboard) to join, Start (Enter on
+      keyboard) to begin'
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658055
@@ -841,23 +858,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658056
-    m_Localized: 'Gamepad'
+    m_Localized: Gamepad
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658057
-    m_Localized: 'Keyboard'
+    m_Localized: Keyboard
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658058
-    m_Localized: 'Quick Play'
+    m_Localized: Quick Play
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658059
-    m_Localized: 'Kick'
+    m_Localized: Kick
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658060
-    m_Localized: 'The host removed you from the room.'
+    m_Localized: The host removed you from the room.
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658061
@@ -865,55 +882,307 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658062
-    m_Localized: 'Automatic (nearest)'
+    m_Localized: Automatic (nearest)
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658063
-    m_Localized: 'Europe'
+    m_Localized: Europe
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658064
-    m_Localized: 'Turkey'
+    m_Localized: Turkey
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658065
-    m_Localized: 'US East'
+    m_Localized: US East
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658066
-    m_Localized: 'US West'
+    m_Localized: US West
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658067
-    m_Localized: 'Asia'
+    m_Localized: Asia
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658068
-    m_Localized: 'South America'
+    m_Localized: South America
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658069
-    m_Localized: 'Japan'
+    m_Localized: Japan
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658070
-    m_Localized: 'South Korea'
+    m_Localized: South Korea
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658071
-    m_Localized: 'India'
+    m_Localized: India
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658072
-    m_Localized: 'Australia'
+    m_Localized: Australia
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658073
-    m_Localized: 'South Africa'
+    m_Localized: South Africa
     m_Metadata:
       m_Items: []
   - m_Id: 2209261919658074
-    m_Localized: 'Canada'
+    m_Localized: Canada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311521579008
+    m_Localized: Wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522048
+    m_Localized: Wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522049
+    m_Localized: 'Gold: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522050
+    m_Localized: Character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522051
+    m_Localized: Right hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522052
+    m_Localized: Left hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522053
+    m_Localized: Headwear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522054
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522055
+    m_Localized: '[Equipped]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522056
+    m_Localized: Equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522057
+    m_Localized: Requires level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522058
+    m_Localized: 'Buy: {0} gold'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522059
+    m_Localized: '{0} gold (not enough)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522060
+    m_Localized: Coming soon (store)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522061
+    m_Localized: Bought and equipped!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522062
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522063
+    m_Localized: <
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522064
+    m_Localized: '>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522065
+    m_Localized: 'New cosmetic unlocked: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522066
+    m_Localized: +{0} gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522067
+    m_Localized: Knight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522068
+    m_Localized: Mage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522069
+    m_Localized: Rogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522070
+    m_Localized: Barbarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522071
+    m_Localized: Ranger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522072
+    m_Localized: Hooded Rogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522073
+    m_Localized: Character's own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522074
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522075
+    m_Localized: Knight helmet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522076
+    m_Localized: Mage hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522077
+    m_Localized: Bear hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522078
+    m_Localized: Mystery mask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522079
+    m_Localized: Character's own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522080
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522081
+    m_Localized: Knight cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522082
+    m_Localized: Mage cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522083
+    m_Localized: Rogue cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522084
+    m_Localized: Ranger cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522085
+    m_Localized: Quiver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522086
+    m_Localized: Hooded cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522087
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522088
+    m_Localized: Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522089
+    m_Localized: Dagger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522090
+    m_Localized: Axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522091
+    m_Localized: Wand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522092
+    m_Localized: Full mug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522093
+    m_Localized: Staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522094
+    m_Localized: Open spellbook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522095
+    m_Localized: Crossbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522096
+    m_Localized: Colorful greatsword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522097
+    m_Localized: Empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522098
+    m_Localized: Round shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522099
+    m_Localized: Crest shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522100
+    m_Localized: Spellbook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522101
+    m_Localized: Empty mug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522102
+    m_Localized: Smoke bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522103
+    m_Localized: Square shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522104
+    m_Localized: Spiked shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522105
+    m_Localized: Colorful round shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522106
+    m_Localized: Colorful crest shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522107
+    m_Localized: Colorful spiked shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598946414592
+    m_Localized: "+{0} XP  \xB7  +{1} gold"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598988357632
+    m_Localized: Level {0}!
     m_Metadata:
       m_Items: []
   references:

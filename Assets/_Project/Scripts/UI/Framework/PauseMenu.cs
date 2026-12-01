@@ -26,6 +26,7 @@ namespace Kaos.UI
         private RectTransform _panel;
         private InputAction _cancel;
         private SettingsMenu _settings;
+        private CosmeticMenu _cosmetics;
 
         /// <summary>Oda sahibi mi? Onay sorusundaki uyarı metni buna göre seçilir (ağ kodu bağlar).</summary>
         public Func<bool> IsHost { get; set; }
@@ -52,6 +53,12 @@ namespace Kaos.UI
                 _settings.Closed += OnSettingsClosed;
             }
 
+            _cosmetics = GetComponent<CosmeticMenu>();
+            if (_cosmetics != null)
+            {
+                _cosmetics.Closed += OnSettingsClosed;
+            }
+
             _flow.Changed += Redraw;
             var module = FindFirstObjectByType<InputSystemUIInputModule>();
             _cancel = module != null && module.cancel != null ? module.cancel.action : null;
@@ -66,6 +73,11 @@ namespace Kaos.UI
             if (_settings != null)
             {
                 _settings.Closed -= OnSettingsClosed;
+            }
+
+            if (_cosmetics != null)
+            {
+                _cosmetics.Closed -= OnSettingsClosed;
             }
 
             _flow.Changed -= Redraw;
@@ -85,6 +97,11 @@ namespace Kaos.UI
         {
             // Ayar ekranı açıkken ya da aynı Geri tuşuyla az önce kapandıysa duraklatma menüsü tepki vermez.
             if (_settings != null && (_settings.IsOpen || _settings.LastCloseFrame == Time.frameCount))
+            {
+                return;
+            }
+
+            if (_cosmetics != null && (_cosmetics.IsOpen || _cosmetics.LastCloseFrame == Time.frameCount))
             {
                 return;
             }
@@ -128,6 +145,11 @@ namespace Kaos.UI
                 if (_settings != null)
                 {
                     AddButton(UiText.Get(SettingsTexts.Open), _settings.Open);
+                }
+
+                if (_cosmetics != null && Kaos.Cosmetics.CosmeticService.Catalog != null)
+                {
+                    AddButton(UiText.Get(Kaos.Cosmetics.CosmeticTexts.Open), _cosmetics.Open);
                 }
 
                 AddButton(UiText.Get(PauseTexts.Leave), _flow.AskLeave);

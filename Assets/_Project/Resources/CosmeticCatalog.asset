@@ -1,0 +1,302 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dfdc6afaf5e67041806efb74dc06005, type: 3}
+  m_Name: CosmeticCatalog
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.Cosmetics.CosmeticCatalog
+  items:
+  - id: body_knight
+    slot: 0
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: body_mage
+    slot: 0
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: body_rogue
+    slot: 0
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: c14eba865c03ab94586ff4d628d170a7, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: body_barbarian
+    slot: 0
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: f5c6f26f94601e74cbed85d9cc6df329, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: body_ranger
+    slot: 0
+    unlock: 1
+    value: 5
+    prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: body_rogue_hooded
+    slot: 0
+    unlock: 2
+    value: 300
+    prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: head_own
+    slot: 3
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 1
+  - id: head_none
+    slot: 3
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 0
+  - id: head_knight_helmet
+    slot: 3
+    unlock: 1
+    value: 3
+    prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
+    partNames: Knight_Helmet,Knight_HelmetVisor
+    keepOwn: 0
+  - id: head_mage_hat
+    slot: 3
+    unlock: 1
+    value: 7
+    prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
+    partNames: Mage_Hat
+    keepOwn: 0
+  - id: head_bear_hat
+    slot: 3
+    unlock: 2
+    value: 250
+    prefab: {fileID: 919132149155446097, guid: f5c6f26f94601e74cbed85d9cc6df329, type: 3}
+    partNames: Barbarian_BearHat
+    keepOwn: 0
+  - id: head_mask
+    slot: 3
+    unlock: 2
+    value: 150
+    prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
+    partNames: RogueHooded_Mask
+    keepOwn: 0
+  - id: back_own
+    slot: 4
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 1
+  - id: back_none
+    slot: 4
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 0
+  - id: back_knight_cape
+    slot: 4
+    unlock: 1
+    value: 2
+    prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
+    partNames: Knight_Cape
+    keepOwn: 0
+  - id: back_mage_cape
+    slot: 4
+    unlock: 2
+    value: 150
+    prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
+    partNames: Mage_Cape
+    keepOwn: 0
+  - id: back_rogue_cape
+    slot: 4
+    unlock: 1
+    value: 9
+    prefab: {fileID: 919132149155446097, guid: c14eba865c03ab94586ff4d628d170a7, type: 3}
+    partNames: Rogue_Cape
+    keepOwn: 0
+  - id: back_ranger_cape
+    slot: 4
+    unlock: 1
+    value: 12
+    prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
+    partNames: Ranger_Cape
+    keepOwn: 0
+  - id: back_quiver
+    slot: 4
+    unlock: 2
+    value: 200
+    prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
+    partNames: Ranger_Quiver
+    keepOwn: 0
+  - id: back_hooded_cape
+    slot: 4
+    unlock: 2
+    value: 250
+    prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
+    partNames: RogueHooded_Cape
+    keepOwn: 0
+  - id: right_none
+    slot: 1
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 0
+  - id: right_sword
+    slot: 1
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: 0c405b6590950e04fa20eaca24d7a402, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_dagger
+    slot: 1
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: bae950fa7e6f9a541a7d0f58d2843a54, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_axe
+    slot: 1
+    unlock: 1
+    value: 4
+    prefab: {fileID: 919132149155446097, guid: 16c21b8d017281241bfabdceac15aee8, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_wand
+    slot: 1
+    unlock: 1
+    value: 6
+    prefab: {fileID: 919132149155446097, guid: 6bb9e24479ed5bf4c89b7e2c08c0ad64, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_mug
+    slot: 1
+    unlock: 2
+    value: 120
+    prefab: {fileID: 919132149155446097, guid: 58450a1409acba94d9bdcd68b79edb66, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_staff
+    slot: 1
+    unlock: 2
+    value: 300
+    prefab: {fileID: 919132149155446097, guid: 301ca370eee3dab47a74c75f8a736bf3, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_spellbook
+    slot: 1
+    unlock: 1
+    value: 10
+    prefab: {fileID: 919132149155446097, guid: dbea9083fa2881e4d855243859051c87, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_crossbow
+    slot: 1
+    unlock: 1
+    value: 15
+    prefab: {fileID: 919132149155446097, guid: a1ac8ae25c138c44abae3731592b707c, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_big_sword
+    slot: 1
+    unlock: 3
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: 2d355095e98ef6046ba9f34a092e7a50, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_none
+    slot: 2
+    unlock: 0
+    value: 0
+    prefab: {fileID: 0}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_round
+    slot: 2
+    unlock: 0
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: ac921ab06e9fa0c43a6d7154879d27e6, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_badge
+    slot: 2
+    unlock: 1
+    value: 3
+    prefab: {fileID: 919132149155446097, guid: 29c946fab0d49f54bb7ec7e32a3a0dc0, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_book
+    slot: 2
+    unlock: 1
+    value: 8
+    prefab: {fileID: 919132149155446097, guid: f27541e34dd3b9645a7448e8ebced09b, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_mug
+    slot: 2
+    unlock: 2
+    value: 100
+    prefab: {fileID: 919132149155446097, guid: c58b67c770a39064f8853a87adf9c962, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_smokebomb
+    slot: 2
+    unlock: 2
+    value: 180
+    prefab: {fileID: 919132149155446097, guid: ef17219010565454ca7bfa27b516d024, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_square
+    slot: 2
+    unlock: 1
+    value: 11
+    prefab: {fileID: 919132149155446097, guid: 85fdea2942136e54e99c4ec509b9f116, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_spikes
+    slot: 2
+    unlock: 2
+    value: 350
+    prefab: {fileID: 919132149155446097, guid: c80df043843661f43b97095cdf53d399, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_round_color
+    slot: 2
+    unlock: 1
+    value: 14
+    prefab: {fileID: 919132149155446097, guid: f6dfd4fd4b4f9234ea318bd777d84f47, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_badge_color
+    slot: 2
+    unlock: 2
+    value: 400
+    prefab: {fileID: 919132149155446097, guid: 89d15d3d7e7d1c349bd999ebc6f64fd6, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_spikes_color
+    slot: 2
+    unlock: 3
+    value: 0
+    prefab: {fileID: 919132149155446097, guid: 54b55e28e2fec1b478c864a94cc3e94f, type: 3}
+    partNames: 
+    keepOwn: 0

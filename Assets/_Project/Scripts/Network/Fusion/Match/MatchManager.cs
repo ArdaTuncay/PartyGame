@@ -81,6 +81,12 @@ namespace Kaos.Network.Match
         public float ModifierSpeedMultiplier => State == MatchState.Playing ? RoundModifiers.SpeedMultiplier(CurrentModifier) : 1f;
         [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotReady => default;
 
+        // Kostümler (F12.5): oyuncu kimliği → kostüm paketi (CharacterLoadout.Pack). Her oyuncu kendi kostümünü gönderir;
+        // host yalnızca parça sıralarını katalogla sınırlar (profil o oyuncunundur, host'tan gelmez). Botlara host rastgele kostüm verir.
+        private const int LookCapacity = 16;
+        [Networked, Capacity(LookCapacity)] private NetworkDictionary<int, int> PlayerLooks => default;
+        private readonly System.Random _lookRandom = new System.Random();
+
         /// <summary>Koltuktaki oyuncu (0 = boş). Lobide lobi sırası, maçta puan tablosu sırası.</summary>
         public int PlayerInSlot(int slot) => slot >= 0 && slot < MaxSlots ? SlotPlayer[slot] : 0;
 
@@ -157,9 +163,11 @@ namespace Kaos.Network.Match
         {
             Instance = this;
             Runner.MakeDontDestroyOnLoad(gameObject);
+            Kaos.Cosmetics.CosmeticService.LoadoutChanged += OnLocalLoadoutChanged;
 
             if (!HasStateAuthority)
             {
+                SendLocalLoadout();
                 return;
             }
 
@@ -175,11 +183,15 @@ namespace Kaos.Network.Match
             }
 
             RefillBots();
+            SendLocalLoadout();
             Mirror();
         }
 
+        private void OnLocalLoadoutChanged(Kaos.Cosmetics.CharacterLoadout loadout) => SendLocalLoadout();
+
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
+            Kaos.Cosmetics.CosmeticService.LoadoutChanged -= OnLocalLoadoutChanged;
             if (Instance == this)
             {
                 Instance = null;
@@ -354,6 +366,102 @@ namespace Kaos.Network.Match
             if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby)
             {
                 AddToLobby(player);
+            }
+        }
+
+        // ---------------- Kostümler (F12.5) ----------------
+
+        /// <summary>Oyuncunun kostümü (yoksa false: karakter koltuğuna göre varsayılan görünür).</summary>
+        public bool TryGetLoadout(int playerId, out Kaos.Cosmetics.CharacterLoadout loadout)
+        {
+            loadout = default;
+            return Object != null && Object.IsValid && PlayerLooks.TryGet(playerId, out int packed) &&
+                   Kaos.Cosmetics.CharacterLoadout.TryUnpack(packed, out loadout);
+        }
+
+        /// <summary>Bu bilgisayarın oyuncusunun kostümünü odaya gönderir (girince ve dolapta değişince).</summary>
+        public void SendLocalLoadout()
+        {
+            if (Object != null && Object.IsValid && Kaos.Cosmetics.CosmeticService.TryGetCurrent(out Kaos.Cosmetics.CharacterLoadout loadout))
+            {
+                RPC_SetLoadout(loadout.Pack());
+            }
+        }
+
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_SetLoadout(int packed, RpcInfo info = default)
+        {
+            StoreLoadout(SenderId(info), packed);
+        }
+
+        private void StoreLoadout(int playerId, int packed)
+        {
+            if (playerId == 0 || !Kaos.Cosmetics.CharacterLoadout.TryUnpack(packed, out Kaos.Cosmetics.CharacterLoadout loadout))
+            {
+                return;
+            }
+
+            loadout = Kaos.Cosmetics.CosmeticService.Clamp(Kaos.Cosmetics.CosmeticService.Catalog, loadout);
+            if (!PlayerLooks.ContainsKey(playerId) && PlayerLooks.Count >= LookCapacity)
+            {
+                PruneLooks();
+            }
+
+            if (PlayerLooks.ContainsKey(playerId) || PlayerLooks.Count < LookCapacity)
+            {
+                PlayerLooks.Set(playerId, loadout.Pack());
+            }
+        }
+
+        /// <summary>Host: botlara ve yerel ek oyunculara kostüm verir; odada olmayanların kostümünü siler.</summary>
+        private void UpdateLooks(IReadOnlyList<int> players)
+        {
+            var catalog = Kaos.Cosmetics.CosmeticService.Catalog;
+            if (catalog == null)
+            {
+                return;
+            }
+
+            foreach (int id in players)
+            {
+                bool generated = id >= LobbyState.FirstBotId || LocalPlayers.IsExtra(id);
+                if (generated && !PlayerLooks.ContainsKey(id))
+                {
+                    StoreLoadout(id, Kaos.Cosmetics.CosmeticService.RandomFor(catalog, _lookRandom).Pack());
+                }
+            }
+
+            if (PlayerLooks.Count >= LookCapacity - MaxSlots)
+            {
+                PruneLooks();
+            }
+        }
+
+        private void PruneLooks()
+        {
+            var keep = new HashSet<int>();
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                keep.Add(SlotPlayer[i]);
+            }
+
+            foreach (PlayerRef player in Runner.ActivePlayers)
+            {
+                keep.Add(player.PlayerId);
+            }
+
+            var remove = new List<int>();
+            foreach (var pair in PlayerLooks)
+            {
+                if (!keep.Contains(pair.Key))
+                {
+                    remove.Add(pair.Key);
+                }
+            }
+
+            foreach (int id in remove)
+            {
+                PlayerLooks.Remove(id);
             }
         }
 
@@ -551,6 +659,8 @@ namespace Kaos.Network.Match
                 SlotInRound.Set(i, id != 0 && inRound.Contains(id));
                 SlotReady.Set(i, id != 0 && _lobby.IsReady(id));
             }
+
+            UpdateLooks(players);
         }
 
         // ---------------- Ekranlar için okuma (herkes) ----------------

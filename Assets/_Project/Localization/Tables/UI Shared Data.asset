@@ -891,6 +891,258 @@ MonoBehaviour:
     m_Key: settings.region_cae
     m_Metadata:
       m_Items: []
+  - m_Id: 2765311521579008
+    m_Key: cosmetic.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522048
+    m_Key: cosmetic.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522049
+    m_Key: cosmetic.gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522050
+    m_Key: cosmetic.slot_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522051
+    m_Key: cosmetic.slot_right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522052
+    m_Key: cosmetic.slot_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522053
+    m_Key: cosmetic.slot_head
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522054
+    m_Key: cosmetic.slot_back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522055
+    m_Key: cosmetic.equipped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522056
+    m_Key: cosmetic.equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522057
+    m_Key: cosmetic.locked_level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522058
+    m_Key: cosmetic.buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522059
+    m_Key: cosmetic.not_enough_gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522060
+    m_Key: cosmetic.coming_soon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522061
+    m_Key: cosmetic.bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522062
+    m_Key: cosmetic.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522063
+    m_Key: cosmetic.previous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522064
+    m_Key: cosmetic.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522065
+    m_Key: cosmetic.unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522066
+    m_Key: cosmetic.gold_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522067
+    m_Key: cosmetic.item_body_knight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522068
+    m_Key: cosmetic.item_body_mage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522069
+    m_Key: cosmetic.item_body_rogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522070
+    m_Key: cosmetic.item_body_barbarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522071
+    m_Key: cosmetic.item_body_ranger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522072
+    m_Key: cosmetic.item_body_rogue_hooded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522073
+    m_Key: cosmetic.item_head_own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522074
+    m_Key: cosmetic.item_head_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522075
+    m_Key: cosmetic.item_head_knight_helmet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522076
+    m_Key: cosmetic.item_head_mage_hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522077
+    m_Key: cosmetic.item_head_bear_hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522078
+    m_Key: cosmetic.item_head_mask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522079
+    m_Key: cosmetic.item_back_own
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522080
+    m_Key: cosmetic.item_back_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522081
+    m_Key: cosmetic.item_back_knight_cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522082
+    m_Key: cosmetic.item_back_mage_cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522083
+    m_Key: cosmetic.item_back_rogue_cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522084
+    m_Key: cosmetic.item_back_ranger_cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522085
+    m_Key: cosmetic.item_back_quiver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522086
+    m_Key: cosmetic.item_back_hooded_cape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522087
+    m_Key: cosmetic.item_right_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522088
+    m_Key: cosmetic.item_right_sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522089
+    m_Key: cosmetic.item_right_dagger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522090
+    m_Key: cosmetic.item_right_axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522091
+    m_Key: cosmetic.item_right_wand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522092
+    m_Key: cosmetic.item_right_mug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522093
+    m_Key: cosmetic.item_right_staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522094
+    m_Key: cosmetic.item_right_spellbook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522095
+    m_Key: cosmetic.item_right_crossbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522096
+    m_Key: cosmetic.item_right_big_sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522097
+    m_Key: cosmetic.item_left_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522098
+    m_Key: cosmetic.item_left_shield_round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522099
+    m_Key: cosmetic.item_left_shield_badge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522100
+    m_Key: cosmetic.item_left_book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522101
+    m_Key: cosmetic.item_left_mug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522102
+    m_Key: cosmetic.item_left_smokebomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522103
+    m_Key: cosmetic.item_left_shield_square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522104
+    m_Key: cosmetic.item_left_shield_spikes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522105
+    m_Key: cosmetic.item_left_shield_round_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522106
+    m_Key: cosmetic.item_left_shield_badge_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522107
+    m_Key: cosmetic.item_left_shield_spikes_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598946414592
+    m_Key: reward.gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598988357632
+    m_Key: reward.level_up
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -36,6 +36,10 @@ namespace Kaos.UI
         [SerializeField] private Button settingsButton;
         [SerializeField] private SettingsMenu settingsMenu;
 
+        [Tooltip("Kostüm dolabı düğmesi ve ekranı (F12.6; isteğe bağlı).")]
+        [SerializeField] private Button cosmeticsButton;
+        [SerializeField] private CosmeticMenu cosmeticMenu;
+
         [Header("Katıl ekranı")]
         [SerializeField] private TMP_InputField codeInput;
         [SerializeField] private Button joinButton;
@@ -144,6 +148,20 @@ namespace Kaos.UI
                 settingsButton.onClick.AddListener(settingsMenu.Open);
                 settingsMenu.Closed += OnSettingsClosed;
             }
+
+            if (cosmeticsButton != null && cosmeticMenu != null)
+            {
+                cosmeticsButton.onClick.AddListener(cosmeticMenu.Open);
+                cosmeticMenu.Closed += OnCosmeticsClosed;
+            }
+        }
+
+        private void OnCosmeticsClosed()
+        {
+            if (UnityEngine.EventSystems.EventSystem.current != null && cosmeticsButton != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(cosmeticsButton.gameObject);
+            }
         }
 
         private void OnDisable()
@@ -179,6 +197,12 @@ namespace Kaos.UI
             {
                 settingsButton.onClick.RemoveListener(settingsMenu.Open);
                 settingsMenu.Closed -= OnSettingsClosed;
+            }
+
+            if (cosmeticsButton != null && cosmeticMenu != null)
+            {
+                cosmeticsButton.onClick.RemoveListener(cosmeticMenu.Open);
+                cosmeticMenu.Closed -= OnCosmeticsClosed;
             }
         }
 
