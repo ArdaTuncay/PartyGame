@@ -81,6 +81,7 @@ namespace Kaos.UI
                     break;
                 case Role.Title:
                     StyleText(GetComponent<TMP_Text>(), theme.TitleSize);
+                    TextStyle.ApplyTitle(GetComponent<TMP_Text>()); // Kontur + gölge (yalnızca oyunda).
                     break;
                 case Role.Body:
                     StyleText(GetComponent<TMP_Text>(), theme.BodySize);

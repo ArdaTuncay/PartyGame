@@ -14,7 +14,7 @@ namespace Kaos.Network
     public sealed class PlayerNameTag : MonoBehaviour
     {
         private const float Height = 2.4f;
-        private const float FontSize = 3.5f;
+        private const float FontSize = 4.2f;
 
         private PlayerCharacterKcc _character;
         private TextMeshPro _label;
@@ -101,9 +101,11 @@ namespace Kaos.Network
             text.fontSize = FontSize;
             text.alignment = TextAlignmentOptions.Center;
             text.textWrappingMode = TextWrappingModes.NoWrap;
-            text.outlineWidth = 0.25f;
-            text.outlineColor = new Color32(0, 0, 0, 255);
+            text.fontStyle = FontStyles.Bold;
+            text.outlineWidth = 0.3f;
+            text.outlineColor = new Color32(20, 14, 40, 255);
             text.sortingOrder = 10;
+            UI.TextStyle.AddShadow(text.fontMaterial, 0.9f); // Netlik: koyu kontur + alt gölge, her zeminde okunur.
             return text;
         }
     }
