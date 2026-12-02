@@ -50,7 +50,7 @@ namespace Kaos.Network.Match
 
         protected override void OnBegin(IReadOnlyList<int> participants)
         {
-            _rules = new CokenZeminRules(settings, participants, Definition != null ? Definition.TimeLimitSeconds : 0f,
+            _rules = new CokenZeminRules(settings, participants, TimeLimit,
                 Runner.DeltaTime, Runner.Tick.Raw);
 
             // Karakteri olmayan oyuncu (ör. sahne yüklenirken koptu) baştan elenmiş sayılır; yoksa tur bitmez.

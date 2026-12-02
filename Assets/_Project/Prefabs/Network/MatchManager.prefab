@@ -1029,7 +1029,7 @@ GameObject:
   - component: {fileID: 5305752842076116401}
   - component: {fileID: 8117063546872829962}
   m_Layer: 5
-  m_Name: ChaosButton
+  m_Name: RulesButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2315,6 +2315,7 @@ GameObject:
   - component: {fileID: 3938978544295600534}
   - component: {fileID: 1147227595558126516}
   - component: {fileID: 9125760475444140429}
+  - component: {fileID: 3069242843078251778}
   m_Layer: 5
   m_Name: MatchFlowCanvas
   m_TagString: Untagged
@@ -2498,10 +2499,13 @@ MonoBehaviour:
   - {fileID: 3592425358997134639}
   - {fileID: 8363357848085358976}
   - {fileID: 2171567415377905309}
-  chaosButton: {fileID: 3333240122805600774}
-  chaosLabel: {fileID: 7778268701763623665}
+  chaosButton: {fileID: 0}
+  chaosLabel: {fileID: 0}
   modeButton: {fileID: 8120647215145719052}
   modeLabel: {fileID: 3314086641874313173}
+  rulesButton: {fileID: 3333240122805600774}
+  rulesLabel: {fileID: 7778268701763623665}
+  rulesPanel: {fileID: 3069242843078251778}
   selectedRoundColor: {r: 1, g: 0.83, b: 0.35, a: 1}
   playerCards:
   - {fileID: 7372455787991630397}
@@ -2542,6 +2546,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Kaos.Network::Kaos.Network.Match.NetworkLobbyPresenter
   screen: {fileID: 1147227595558126516}
+--- !u!114 &3069242843078251778
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2155730913960351541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef71b311a3292234baa17b6b6839442c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.LobbyRulesPanel
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
 --- !u!1 &2157519904939576138
 GameObject:
   m_ObjectHideFlags: 0
@@ -2741,6 +2758,10 @@ MonoBehaviour:
     RawValue: 0
   _LobbyMode: 0
   _ActiveMode: 0
+  _LobbyTeams:
+    RawValue: 0
+  _ActiveTeams:
+    RawValue: 0
   _CurrentModifier: 0
 --- !u!114 &1886134447125808199
 MonoBehaviour:

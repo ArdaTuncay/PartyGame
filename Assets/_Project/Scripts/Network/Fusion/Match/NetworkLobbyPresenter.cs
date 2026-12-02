@@ -35,6 +35,8 @@ namespace Kaos.Network.Match
             screen.MinigameToggled += OnMinigameToggled;
             screen.ChaosToggled += OnChaosToggled;
             screen.ModeToggled += OnModeToggled;
+            screen.TeamsToggled += OnTeamsToggled;
+            screen.RuleCycled += OnRuleCycled;
             screen.KickRequested += OnKickRequested;
         }
 
@@ -47,6 +49,8 @@ namespace Kaos.Network.Match
             screen.MinigameToggled -= OnMinigameToggled;
             screen.ChaosToggled -= OnChaosToggled;
             screen.ModeToggled -= OnModeToggled;
+            screen.TeamsToggled -= OnTeamsToggled;
+            screen.RuleCycled -= OnRuleCycled;
             screen.KickRequested -= OnKickRequested;
         }
 
@@ -98,6 +102,10 @@ namespace Kaos.Network.Match
         private static void OnChaosToggled() => ReadyMatch()?.RPC_ToggleChaosRules();
 
         private static void OnModeToggled() => ReadyMatch()?.RPC_ToggleMode();
+
+        private static void OnTeamsToggled() => ReadyMatch()?.RPC_ToggleTeams();
+
+        private static void OnRuleCycled(RuleKind kind) => ReadyMatch()?.RPC_CycleRule((int)kind);
 
         private static void OnKickRequested(int playerId) => ReadyMatch()?.RPC_KickPlayer(playerId);
     }

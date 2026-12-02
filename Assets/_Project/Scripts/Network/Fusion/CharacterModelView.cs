@@ -45,6 +45,7 @@ namespace Kaos.Network
         private Transform _ring;
         private Material _ringMaterial;
         private int _shownSlot = int.MinValue;
+        private int _shownColorSlot = int.MinValue;
         private Material _shownUniform;
         private bool _shownColorblind;
         private int _shownLoadout;
@@ -142,16 +143,23 @@ namespace Kaos.Network
         /// Koltuğa, kostüme (F12) ya da ortak görünüme göre modeli gösterir. Aynı istek tekrar gelirse bir şey yapmaz.
         /// <paramref name="loadoutPacked"/> 0 ise (kostüm henüz gelmedi) koltuğa göre varsayılan kostüm giyilir.
         /// </summary>
-        public void Show(int slot, Material uniformLook, int loadoutPacked = 0)
+        /// <param name="colorSlot">Ayak halkasının renk koltuğu (takım modunda takım rengi); verilmezse <paramref name="slot"/>.</param>
+        public void Show(int slot, Material uniformLook, int loadoutPacked = 0, int colorSlot = -1)
         {
             bool colorblind = GameSettings.Current.colorblindColors;
-            if (!HasModels || (slot == _shownSlot && uniformLook == _shownUniform && colorblind == _shownColorblind &&
+            if (colorSlot < 0)
+            {
+                colorSlot = slot;
+            }
+
+            if (!HasModels || (slot == _shownSlot && colorSlot == _shownColorSlot && uniformLook == _shownUniform && colorblind == _shownColorblind &&
                                loadoutPacked == _shownLoadout && _model != null))
             {
                 return;
             }
 
             _shownSlot = slot;
+            _shownColorSlot = colorSlot;
             _shownUniform = uniformLook;
             _shownColorblind = colorblind;
             _shownLoadout = loadoutPacked;
@@ -232,7 +240,7 @@ namespace Kaos.Network
                 }
             }
 
-            UpdateRing(slot, uniformLook == null);
+            UpdateRing(_shownColorSlot, uniformLook == null);
         }
 
         /// <summary>Ayak altında oyuncu renginde düz halka: kim kim, renkten de anlaşılsın (Kalabalık'ta gizli).</summary>

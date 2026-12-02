@@ -1370,6 +1370,80 @@ MonoBehaviour:
     m_Localized: "{0} ba\u015Flang\u0131\xE7ta dinleniyor"
     m_Metadata:
       m_Items: []
+  - m_Id: 3138893166665728
+    m_Localized: Kurallar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134720
+    m_Localized: "Oyun Kurallar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134721
+    m_Localized: Kapat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134722
+    m_Localized: "Tak\u0131mlar (2v2): A\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134723
+    m_Localized: "Tak\u0131mlar (2v2): Kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134724
+    m_Localized: "Tak\u0131mlar 4 oyuncuyla oynan\u0131r: 1-2. oyuncu K\u0131rm\u0131z\u0131,
+      3-4. oyuncu Mavi tak\u0131m. Tak\u0131m\u0131n puan\u0131 iki \xFCyenin toplam\u0131d\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134725
+    m_Localized: "Kaos Turnuvas\u0131 tak\u0131ms\u0131z oynan\u0131r; tak\u0131mlar
+      yaln\u0131zca Klasik modda ge\xE7erli."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134726
+    m_Localized: "Tak\u0131m modu i\xE7in tam 4 oyuncu gerekir (botla doldurabilirsin)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134727
+    m_Localized: "Yer\xE7ekimi: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134728
+    m_Localized: "H\u0131z: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134729
+    m_Localized: "S\xFCre: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134730
+    m_Localized: "D\xFC\u015F\xFCk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134731
+    m_Localized: "Y\xFCksek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134732
+    m_Localized: "Yava\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134733
+    m_Localized: "H\u0131zl\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134734
+    m_Localized: "K\u0131sa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134735
+    m_Localized: Uzun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134736
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

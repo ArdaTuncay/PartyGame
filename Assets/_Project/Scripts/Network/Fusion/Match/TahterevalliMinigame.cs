@@ -31,7 +31,7 @@ namespace Kaos.Network.Match
         private Transform _head;
         private Material _arrowInstance;
 
-        private float Duration => Definition != null ? Definition.TimeLimitSeconds : 0f;
+        private float Duration => TimeLimit;
 
         protected override void OnBegin(IReadOnlyList<int> participants)
         {

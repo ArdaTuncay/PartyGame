@@ -34,8 +34,17 @@ namespace Kaos.Network.Match
         /// <summary>Kalan süre (sn); mini oyunun süre sınırı yoksa -1. Her bilgisayarda okunabilir.</summary>
         public float RemainingSeconds =>
             definition != null && definition.HasTimeLimit
-                ? Mathf.Max(0f, definition.TimeLimitSeconds - PlayElapsed)
+                ? Mathf.Max(0f, TimeLimit - PlayElapsed)
                 : -1f;
+
+        /// <summary>
+        /// Bu turun süre sınırı (sn): tanımdaki süre × özel kural "Süre" çarpanı (B3); sınır yoksa 0.
+        /// Herkes aynı ağ alanından okuduğu için her bilgisayarda aynıdır.
+        /// </summary>
+        public float TimeLimit =>
+            definition != null && definition.HasTimeLimit
+                ? definition.TimeLimitSeconds * (MatchManager.Instance != null ? MatchManager.Instance.RuleTimeScale : 1f)
+                : 0f;
 
         /// <summary>Oyun başladığından beri geçen süre (sn, yalnızca host'ta).</summary>
         protected float Elapsed { get; private set; }
@@ -135,7 +144,7 @@ namespace Kaos.Network.Match
                 return;
             }
 
-            bool timeUp = definition != null && definition.HasTimeLimit && Elapsed >= definition.TimeLimitSeconds;
+            bool timeUp = definition != null && definition.HasTimeLimit && Elapsed >= TimeLimit;
             if (Tracker.IsFinished(timeUp))
             {
                 Finish(BuildRanking(timeUp));

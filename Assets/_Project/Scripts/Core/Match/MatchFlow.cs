@@ -75,9 +75,15 @@ namespace Kaos.Match
         public MatchMode Mode { get; private set; } = MatchMode.Classic;
 
         /// <summary>Final düellosu ve genel sıralamanın kaynağı: klasikte puan tablosu, masada yıldız + altın.</summary>
-        public IMatchRanking Ranking => _boardRanking ?? (IMatchRanking)Scoreboard;
+        public IMatchRanking Ranking => _boardRanking ?? _teamRanking ?? (IMatchRanking)Scoreboard;
+
+        /// <summary>Takım modu (B2) açık mı? Yalnızca klasik modda ve tam 4 oyuncuyla.</summary>
+        public bool Teams => _teamRanking != null;
+
+        public TeamRanking TeamRanking => _teamRanking;
 
         private IMatchRanking _boardRanking;
+        private TeamRanking _teamRanking;
 
         /// <summary>
         /// Mini oyun uygunluğu (F15.1): (mini oyun sıra numarası, bu turun oyuncu sayısı) → oynanabilir mi.
@@ -99,7 +105,7 @@ namespace Kaos.Match
         public void StartMatch(IEnumerable<int> players, int roundCount) => StartMatch(players, roundCount, MatchMode.Classic, null);
 
         /// <summary>Lobiden maçı belirli modda başlatır. Masa modunda <paramref name="boardRanking"/> (yıldız + altın) zorunludur.</summary>
-        public void StartMatch(IEnumerable<int> players, int roundCount, MatchMode mode, IMatchRanking boardRanking)
+        public void StartMatch(IEnumerable<int> players, int roundCount, MatchMode mode, IMatchRanking boardRanking, bool teams = false)
         {
             if (mode == MatchMode.Board && boardRanking == null)
             {
@@ -125,6 +131,10 @@ namespace Kaos.Match
             Scoreboard = new MatchScoreboard(list); // Aynı kimlik iki kez verilirse burada hata verir.
             Mode = mode;
             _boardRanking = mode == MatchMode.Board ? boardRanking : null;
+            // Takım modu (B2): yalnızca klasik modda ve tam 4 oyuncuyla; aksi hâlde sessizce bireysel oynanır.
+            _teamRanking = teams && mode == MatchMode.Classic && list.Count == TeamRanking.RequiredPlayers
+                ? new TeamRanking(Scoreboard)
+                : null;
             RoundCount = roundCount;
             RoundIndex = -1;
             TiebreakerWinner = -1;
@@ -225,9 +235,14 @@ namespace Kaos.Match
             List<IEnumerable<int>> groups = ranking.GroupsBestFirst().ToList();
             if (TiebreakerWinner >= 0)
             {
-                var others = groups[0].Where(id => id != TiebreakerWinner).ToList();
-                groups[0] = new[] { TiebreakerWinner };
-                groups.Insert(1, others);
+                // Takım modunda düelloyu kazananın takımı birlikte birinci olur.
+                IReadOnlyList<int> winners = ranking is ITeamRanking team ? team.TeamOf(TiebreakerWinner) : new[] { TiebreakerWinner };
+                var others = groups[0].Where(id => !winners.Contains(id)).ToList();
+                groups[0] = winners.ToList();
+                if (others.Count > 0)
+                {
+                    groups.Insert(1, others);
+                }
             }
 
             return RankingCalculator.FromGroups(groups)
@@ -285,7 +300,9 @@ namespace Kaos.Match
                 return;
             }
 
-            IReadOnlyList<int> leaders = Ranking.GroupsBestFirst().First().ToList();
+            IReadOnlyList<int> leaders = Ranking is ITeamRanking teams
+                ? teams.TiedLeaderPlayers()
+                : Ranking.GroupsBestFirst().First().ToList();
             if (leaders.Count > 1)
             {
                 StartTiebreaker(leaders);
@@ -300,7 +317,9 @@ namespace Kaos.Match
         {
             // Düelloda yine birden fazla kişi birinci olduysa (ör. aynı anda düştüler) yalnızca onlarla tekrar edilir.
             var winners = _lastRoundResult.Where(p => p.Place == 1).Select(p => p.PlayerId).ToList();
-            if (winners.Count > 1)
+            // Takım modunda birinciler aynı takımdansa o takım kazanmıştır.
+            bool sameTeam = _teamRanking != null && winners.All(id => _teamRanking.TeamIndexOf(id) == _teamRanking.TeamIndexOf(winners[0]));
+            if (winners.Count > 1 && !sameTeam)
             {
                 StartTiebreaker(winners);
                 return;

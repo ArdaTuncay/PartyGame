@@ -32,7 +32,7 @@ namespace Kaos.Network.Match
         private Transform _disc;
         private Transform _ring;
 
-        private float Duration => Definition != null ? Definition.TimeLimitSeconds : 0f;
+        private float Duration => TimeLimit;
 
         private Vector2 HoleCenter => KaraDelikRules.HolePosition(PlayElapsed, settings);
 

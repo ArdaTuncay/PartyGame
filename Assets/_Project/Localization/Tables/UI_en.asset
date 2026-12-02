@@ -1351,6 +1351,79 @@ MonoBehaviour:
     m_Localized: '{0} rests at the start'
     m_Metadata:
       m_Items: []
+  - m_Id: 3138893166665728
+    m_Localized: Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134720
+    m_Localized: Game Rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134721
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134722
+    m_Localized: 'Teams (2v2): On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134723
+    m_Localized: 'Teams (2v2): Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134724
+    m_Localized: 'Teams need 4 players: players 1-2 are Red, 3-4 are Blue. A team
+      scores the sum of both members.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134725
+    m_Localized: Chaos Tournament is played solo; teams apply only in Classic mode.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134726
+    m_Localized: Team mode needs exactly 4 players (fill with bots).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134727
+    m_Localized: 'Gravity: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134728
+    m_Localized: 'Speed: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134729
+    m_Localized: 'Time: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134730
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134731
+    m_Localized: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134732
+    m_Localized: Slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134733
+    m_Localized: Fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134734
+    m_Localized: Short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134735
+    m_Localized: Long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134736
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

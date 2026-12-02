@@ -85,11 +85,54 @@ namespace Kaos.Network.Match
         /// <summary>Sürmekte olan (ya da son) maçın modu; ekranlar puan mı yıldız mı yazacağını buradan bilir.</summary>
         [Networked] public MatchMode ActiveMode { get; private set; }
 
+        /// <summary>Lobide takım modu (B2) seçili mi?</summary>
+        [Networked] public NetworkBool LobbyTeams { get; private set; }
+
+        /// <summary>Bu maç takımlı mı oynanıyor (klasik, 4 oyuncu)? Lobide false.</summary>
+        [Networked] public NetworkBool ActiveTeams { get; private set; }
+
+        /// <summary>Lobideki özel kurallar (B3) ve maçta geçerli olanlar (lobide hepsi Normal).</summary>
+        [Networked, Capacity(CustomRules.KindCount)] private NetworkArray<RuleLevel> LobbyRules => default;
+        [Networked, Capacity(CustomRules.KindCount)] private NetworkArray<RuleLevel> ActiveRules => default;
+
+        private readonly RuleLevel[] _matchRules = { RuleLevel.Normal, RuleLevel.Normal, RuleLevel.Normal };
+
+        public RuleLevel LobbyRule(RuleKind kind) => (int)kind >= 0 && (int)kind < CustomRules.KindCount ? LobbyRules[(int)kind] : RuleLevel.Normal;
+
+        public RuleLevel ActiveRule(RuleKind kind) => (int)kind >= 0 && (int)kind < CustomRules.KindCount ? ActiveRules[(int)kind] : RuleLevel.Normal;
+
+        /// <summary>Özel kural: yerçekimi çarpanı (maç sırasında; lobide 1).</summary>
+        public float RuleGravityScale => Object != null && Object.IsValid ? CustomRules.GravityScale(ActiveRule(RuleKind.Gravity)) : 1f;
+
+        /// <summary>Özel kural: mini oyun süre sınırı çarpanı.</summary>
+        public float RuleTimeScale => Object != null && Object.IsValid ? CustomRules.TimeScale(ActiveRule(RuleKind.Time)) : 1f;
+
+        /// <summary>Takım modunda oyuncunun takımı (0 Kırmızı, 1 Mavi); takımsızsa -1. Takım, maçtaki koltuk sırasından gelir.</summary>
+        public int TeamOf(int playerId)
+        {
+            if (Object == null || !Object.IsValid || !ActiveTeams)
+            {
+                return -1;
+            }
+
+            int slot = SlotOf(playerId);
+            return slot < 0 ? -1 : TeamRanking.TeamOfIndex(slot);
+        }
+
+        /// <summary>Oyuncunun renk koltuğu: takım modunda takım rengi (Kırmızı = 0, Mavi = 1 koltuğunun rengi), değilse kendi koltuğu.</summary>
+        public int ColorSlotOf(int playerId, int fallbackSlot)
+        {
+            int team = TeamOf(playerId);
+            return team >= 0 ? team : fallbackSlot;
+        }
+
         /// <summary>Şu anki turun Kaos Kuralı (herkes okur; hız ve puan çarpanı buna göre).</summary>
         [Networked] public RoundModifier CurrentModifier { get; private set; }
 
         /// <summary>Şu an oyun sürüyorsa koşma hızına uygulanacak Kaos Kuralı çarpanı (herkeste aynı).</summary>
-        public float ModifierSpeedMultiplier => State == MatchState.Playing ? RoundModifiers.SpeedMultiplier(CurrentModifier) : 1f;
+        public float ModifierSpeedMultiplier => State == MatchState.Playing
+            ? RoundModifiers.SpeedMultiplier(CurrentModifier) * CustomRules.SpeedScale(ActiveRule(RuleKind.Speed))
+            : 1f;
         [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotReady => default;
 
         // Kostümler (F12.5): oyuncu kimliği → kostüm paketi (CharacterLoadout.Pack). Her oyuncu kendi kostümünü gönderir;
@@ -254,7 +297,12 @@ namespace Kaos.Network.Match
             else
             {
                 _board = null;
-                _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
+                _flow.StartMatch(_lobby.Players, _lobby.RoundCount, MatchMode.Classic, null, _lobby.Teams);
+            }
+
+            for (int k = 0; k < CustomRules.KindCount; k++)
+            {
+                _matchRules[k] = _lobby.RuleOf((RuleKind)k);
             }
 
             Mirror();
@@ -370,6 +418,27 @@ namespace Kaos.Network.Match
             if (InLobby)
             {
                 _lobby.TrySetChaosRules(SenderId(info), !_lobby.ChaosRules);
+            }
+        }
+
+        /// <summary>Oda sahibi: takım modunu açar/kapatır (B2).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_ToggleTeams(RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetTeams(SenderId(info), !_lobby.Teams);
+            }
+        }
+
+        /// <summary>Oda sahibi: özel kuralın seviyesini bir sonrakine geçirir (B3).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_CycleRule(int kind, RpcInfo info = default)
+        {
+            if (InLobby && kind >= 0 && kind < CustomRules.KindCount)
+            {
+                var rule = (RuleKind)kind;
+                _lobby.TrySetRule(SenderId(info), rule, CustomRules.Next(_lobby.RuleOf(rule)));
             }
         }
 
@@ -680,7 +749,7 @@ namespace Kaos.Network.Match
         {
             MinigameDefinition definition = CurrentDefinition;
             float seconds = _activeMinigame.PlayElapsed;
-            bool timeUp = definition != null && definition.HasTimeLimit && seconds >= definition.TimeLimitSeconds - 0.05f;
+            bool timeUp = definition != null && definition.HasTimeLimit && seconds >= _activeMinigame.TimeLimit - 0.05f;
             string ranking = string.Join(" ", result.OrderBy(p => p.Place).Select(p => $"{p.PlayerId}:{p.Place}"));
             Debug.Log($"[Denge] oyun={(definition != null ? definition.Id : "?")} süre={seconds:0.0} sınır={timeUp} " +
                       $"zorluk={(_lobby != null ? _lobby.BotLevel.ToString() : "?")} sıralama={ranking}");
@@ -818,6 +887,14 @@ namespace Kaos.Network.Match
             LobbyChaosRules = _lobby.ChaosRules;
             LobbyMode = _lobby.Mode;
             ActiveMode = _flow.Mode;
+            LobbyTeams = _lobby.Teams;
+            bool inMatch = _flow.State != MatchState.Lobby;
+            ActiveTeams = inMatch && _flow.Teams;
+            for (int k = 0; k < CustomRules.KindCount; k++)
+            {
+                LobbyRules.Set(k, _lobby.RuleOf((RuleKind)k));
+                ActiveRules.Set(k, inMatch ? _matchRules[k] : RuleLevel.Normal);
+            }
             CurrentModifier = _flow.CurrentModifier;
             Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
             Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);

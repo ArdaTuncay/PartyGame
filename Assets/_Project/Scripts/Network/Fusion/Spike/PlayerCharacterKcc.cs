@@ -49,7 +49,8 @@ namespace Kaos.Network.Spike
         [Networked] private int Slot { get; set; }
 
         /// <summary>Oyuncu renginin sırası (isim etiketi ve arayüz aynı rengi kullansın diye açık).</summary>
-        public int ColorSlot => Slot;
+        /// <summary>Renk koltuğu: takım modunda (B2) takımın rengi, değilse kendi koltuğu.</summary>
+        public int ColorSlot => Match.MatchManager.Instance != null ? Match.MatchManager.Instance.ColorSlotOf(PlayerId, Slot) : Slot;
 
         /// <summary>Doğmadan hemen önce host çağırır (Runner.Spawn onBeforeSpawned).</summary>
         public void InitIdentity(int playerId, int slot)
@@ -75,7 +76,9 @@ namespace Kaos.Network.Spike
             _kcc = GetComponent<SimpleKCC>();
             _grab = GetComponent<PlayerGrab>();
             _motor = new CharacterMotor(movement);
-            _kcc.SetGravity(movement.Gravity);
+            // Özel kural (B3): maçta düşük/yüksek yerçekimi (lobide 1). Zıplama hızı aynı kaldığı için zıplama yüksekliği değişir.
+            float gravityScale = Match.MatchManager.Instance != null ? Match.MatchManager.Instance.RuleGravityScale : 1f;
+            _kcc.SetGravity(movement.Gravity * gravityScale);
 
             if (HasStateAuthority)
             {
@@ -346,7 +349,7 @@ namespace Kaos.Network.Spike
 
             if (eliminated)
             {
-                Color tint = Settings.PlayerPalette.ColorOf(Slot);
+                Color tint = Settings.PlayerPalette.ColorOf(ColorSlot);
                 tint.a = 1f;
                 Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Poof, transform.position + Vector3.up, tint);
                 if (TryGetComponent(out CharacterModelView view))
@@ -420,7 +423,7 @@ namespace Kaos.Network.Spike
                              Match.MatchManager.Instance.TryGetLoadout(PlayerId, out Kaos.Cosmetics.CharacterLoadout loadout)
                     ? loadout.Pack()
                     : 0;
-                _modelView.Show(Slot, uniform, packed);
+                _modelView.Show(Slot, uniform, packed, ColorSlot);
                 return;
             }
 

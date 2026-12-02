@@ -30,12 +30,12 @@ namespace Kaos.Network.Match
         /// <summary>Ani ölümde ortadaki dairenin düştüğü an (her bilgisayar aynı hesaplar).</summary>
         private float CenterFallTime =>
             settings != null && settings.SuddenDeath && Definition != null && Definition.HasTimeLimit
-                ? Definition.TimeLimitSeconds
+                ? TimeLimit
                 : float.PositiveInfinity;
 
         protected override void OnBegin(IReadOnlyList<int> participants)
         {
-            _rules = new ItisRingiRules(settings, participants, Definition != null ? Definition.TimeLimitSeconds : 0f);
+            _rules = new ItisRingiRules(settings, participants, TimeLimit);
 
             // Karakteri olmayan oyuncu (ör. sahne yüklenirken koptu) baştan elenmiş sayılır; yoksa tur bitmez.
             var withBody = new HashSet<int>(Characters().Select(c => c.PlayerId));

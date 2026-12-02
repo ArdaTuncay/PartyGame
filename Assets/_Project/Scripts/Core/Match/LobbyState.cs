@@ -57,6 +57,50 @@ namespace Kaos.Match
             return true;
         }
 
+        private readonly RuleLevel[] _rules = { RuleLevel.Normal, RuleLevel.Normal, RuleLevel.Normal };
+
+        /// <summary>Takım modu (B2). Açıkken klasik maç tam 4 oyuncuyla başlar.</summary>
+        public bool Teams { get; private set; }
+
+        /// <summary>Takım modu klasik modda geçerli: o zaman lobide tam 4 oyuncu gerekir.</summary>
+        public bool TeamsApply => Teams && Mode == MatchMode.Classic;
+
+        public RuleLevel RuleOf(RuleKind kind) => (int)kind >= 0 && (int)kind < _rules.Length ? _rules[(int)kind] : RuleLevel.Normal;
+
+        /// <summary>Oda sahibi takım modunu açar/kapatır.</summary>
+        public bool TrySetTeams(int requesterId, bool enabled)
+        {
+            if (requesterId != HostId)
+            {
+                return false;
+            }
+
+            if (Teams != enabled)
+            {
+                Teams = enabled;
+                Changed?.Invoke();
+            }
+
+            return true;
+        }
+
+        /// <summary>Oda sahibi özel kuralın seviyesini seçer (B3).</summary>
+        public bool TrySetRule(int requesterId, RuleKind kind, RuleLevel level)
+        {
+            if (requesterId != HostId || !CustomRules.IsValid(kind, level))
+            {
+                return false;
+            }
+
+            if (_rules[(int)kind] != level)
+            {
+                _rules[(int)kind] = level;
+                Changed?.Invoke();
+            }
+
+            return true;
+        }
+
         /// <summary>Maç modu (Klasik / Kaos Turnuvası). Varsayılan Klasik.</summary>
         public MatchMode Mode { get; private set; } = MatchMode.Classic;
 
@@ -174,7 +218,8 @@ namespace Kaos.Match
         public bool IsBot(int playerId) => _bots.Contains(playerId);
 
         /// <summary>Herkes hazır ve en az 2 oyuncu var mı?</summary>
-        public bool CanStart => _players.Count >= MatchFlowSettings.MinPlayers && _players.All(_ready.Contains);
+        public bool CanStart => _players.Count >= MatchFlowSettings.MinPlayers && _players.All(_ready.Contains) &&
+                                (!TeamsApply || _players.Count == TeamRanking.RequiredPlayers);
 
         public bool IsReady(int playerId) => _ready.Contains(playerId);
 

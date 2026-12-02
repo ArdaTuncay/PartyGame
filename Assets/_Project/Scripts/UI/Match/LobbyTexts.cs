@@ -26,6 +26,41 @@ namespace Kaos.UI
         public const string ChaosOff = "lobby.chaos_off";             // Kaos Kuralları: Kapalı
         public const string ModeClassic = "lobby.mode_classic";       // Mod: Klasik
         public const string ModeBoard = "lobby.mode_board";           // Mod: Kaos Turnuvası
+        public const string Rules = "lobby.rules";                    // Kurallar
+        public const string RulesTitle = "lobby.rules_title";         // Oyun Kuralları
+        public const string Close = "lobby.close";                    // Kapat
+        public const string TeamsOn = "lobby.teams_on";               // Takımlar (2v2): Açık
+        public const string TeamsOff = "lobby.teams_off";             // Takımlar (2v2): Kapalı
+        public const string TeamsHint = "lobby.teams_hint";           // Takımlar 4 oyuncuyla: 1-2. Kırmızı, 3-4. Mavi
+        public const string TeamsBoardHint = "lobby.teams_board_hint"; // Kaos Turnuvası takımsız oynanır
+        public const string TeamsNeedFour = "lobby.teams_need_four";  // Takım modu için 4 oyuncu gerekir
+        public const string Gravity = "lobby.gravity";                // Yerçekimi: {0}
+        public const string Speed = "lobby.speed";                    // Hız: {0}
+        public const string Time = "lobby.time";                      // Süre: {0}
+        public const string GravityLow = "lobby.gravity_low";
+        public const string GravityHigh = "lobby.gravity_high";
+        public const string SpeedLow = "lobby.speed_low";
+        public const string SpeedHigh = "lobby.speed_high";
+        public const string TimeLow = "lobby.time_low";
+        public const string TimeHigh = "lobby.time_high";
+        public const string RuleNormal = "lobby.rule_normal";
+
+        /// <summary>Özel kural seviyesinin çeviri anahtarı (ör. yerçekimi düşük → "Düşük").</summary>
+        public static string LevelKey(Kaos.Match.RuleKind kind, Kaos.Match.RuleLevel level)
+        {
+            if (level == Kaos.Match.RuleLevel.Normal)
+            {
+                return RuleNormal;
+            }
+
+            bool low = level == Kaos.Match.RuleLevel.Low;
+            return kind switch
+            {
+                Kaos.Match.RuleKind.Gravity => low ? GravityLow : GravityHigh,
+                Kaos.Match.RuleKind.Speed => low ? SpeedLow : SpeedHigh,
+                _ => low ? TimeLow : TimeHigh,
+            };
+        }
 
         /// <summary>Bot zorluğunun çeviri anahtarı.</summary>
         public static string LevelName(Kaos.Bots.BotLevel level) => level switch
@@ -41,6 +76,8 @@ namespace Kaos.UI
             Title, RoundCount, PlayerReady, PlayerWaiting, HostName, ReadyButton, CancelReady, Hint,
             FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
             RoomCode, Copy, Copied, Minigames, Kick, ChaosOn, ChaosOff, ModeClassic, ModeBoard,
+            Rules, RulesTitle, Close, TeamsOn, TeamsOff, TeamsHint, TeamsBoardHint, TeamsNeedFour, Gravity, Speed, Time,
+            GravityLow, GravityHigh, SpeedLow, SpeedHigh, TimeLow, TimeHigh, RuleNormal,
         };
     }
 }

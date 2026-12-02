@@ -1307,6 +1307,78 @@ MonoBehaviour:
     m_Key: board.ev.start
     m_Metadata:
       m_Items: []
+  - m_Id: 3138893166665728
+    m_Key: lobby.rules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134720
+    m_Key: lobby.rules_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134721
+    m_Key: lobby.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134722
+    m_Key: lobby.teams_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134723
+    m_Key: lobby.teams_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134724
+    m_Key: lobby.teams_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134725
+    m_Key: lobby.teams_board_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134726
+    m_Key: lobby.teams_need_four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134727
+    m_Key: lobby.gravity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134728
+    m_Key: lobby.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134729
+    m_Key: lobby.time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134730
+    m_Key: lobby.gravity_low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134731
+    m_Key: lobby.gravity_high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134732
+    m_Key: lobby.speed_low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134733
+    m_Key: lobby.speed_high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134734
+    m_Key: lobby.time_low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134735
+    m_Key: lobby.time_high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134736
+    m_Key: lobby.rule_normal
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

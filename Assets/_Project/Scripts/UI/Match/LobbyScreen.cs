@@ -49,6 +49,11 @@ namespace Kaos.UI
         [SerializeField] private UnityEngine.UI.Button modeButton;
         [SerializeField] private TMP_Text modeLabel;
 
+        [Header("Kurallar penceresi (isteğe bağlı, B2-B3): takımlar, yerçekimi, hız, süre, Kaos Kuralları")]
+        [SerializeField] private UnityEngine.UI.Button rulesButton;
+        [SerializeField] private TMP_Text rulesLabel;
+        [SerializeField] private LobbyRulesPanel rulesPanel;
+
         [Tooltip("Seçili tur sayısı düğmesinin rengi.")]
         [SerializeField] private Color selectedRoundColor = new Color(1f, 0.83f, 0.35f);
 
@@ -119,6 +124,12 @@ namespace Kaos.UI
         /// <summary>Oda sahibi mod düğmesine bastı (Klasik ↔ Kaos Turnuvası).</summary>
         public event Action ModeToggled;
 
+        /// <summary>Oda sahibi takım modunu açtı/kapattı (Kurallar penceresi).</summary>
+        public event Action TeamsToggled;
+
+        /// <summary>Oda sahibi bir özel kuralın seviyesini değiştirdi (Kurallar penceresi).</summary>
+        public event Action<RuleKind> RuleCycled;
+
         /// <summary>Oda sahibi bir mini oyunun düğmesine bastı (açıksa kapat, kapalıysa aç); değer: oyunun sıra numarası.</summary>
         public event Action<int> MinigameToggled;
 
@@ -183,6 +194,19 @@ namespace Kaos.UI
                 modeButton.onClick.AddListener(OnModeClicked);
             }
 
+            if (rulesButton != null)
+            {
+                rulesButton.onClick.AddListener(OnRulesClicked);
+            }
+
+            if (rulesPanel != null)
+            {
+                rulesPanel.ChaosToggled += OnChaosClicked;
+                rulesPanel.TeamsToggled += OnTeamsClicked;
+                rulesPanel.RuleCycled += OnRuleCycled;
+                rulesPanel.Closed += OnRulesClosed;
+            }
+
             for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
             {
                 int card = i;
@@ -215,6 +239,20 @@ namespace Kaos.UI
             if (modeButton != null)
             {
                 modeButton.onClick.RemoveListener(OnModeClicked);
+            }
+
+            if (rulesButton != null)
+            {
+                rulesButton.onClick.RemoveListener(OnRulesClicked);
+            }
+
+            if (rulesPanel != null)
+            {
+                rulesPanel.ChaosToggled -= OnChaosClicked;
+                rulesPanel.TeamsToggled -= OnTeamsClicked;
+                rulesPanel.RuleCycled -= OnRuleCycled;
+                rulesPanel.Closed -= OnRulesClosed;
+                rulesPanel.Close();
             }
 
             for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
@@ -427,6 +465,31 @@ namespace Kaos.UI
                     modeLabel.text = UiText.Get(_lobby.Mode == MatchMode.Board ? LobbyTexts.ModeBoard : LobbyTexts.ModeClassic);
                 }
             }
+
+            if (rulesLabel != null)
+            {
+                rulesLabel.text = UiText.Get(LobbyTexts.Rules);
+            }
+
+            if (rulesPanel != null)
+            {
+                rulesPanel.Redraw(_lobby, isHost);
+            }
+
+            // Takım modunda koltuk renkleri takım rengini gösterir (1-2. Kırmızı, 3-4. Mavi).
+            bool teams = _lobby.Teams && _lobby.Mode == MatchMode.Classic;
+            for (int i = 0; teams && playerSwatches != null && i < playerSwatches.Length; i++)
+            {
+                if (playerSwatches[i] != null)
+                {
+                    playerSwatches[i].color = PlayerColors[TeamRanking.TeamOfIndex(i) % PlayerColors.Length];
+                }
+            }
+
+            if (teams && _lobby.Players.Count != TeamRanking.RequiredPlayers)
+            {
+                hint.text = UiText.Get(LobbyTexts.TeamsNeedFour);
+            }
         }
 
         private void RedrawMinigames(bool isHost)
@@ -534,6 +597,26 @@ namespace Kaos.UI
         private void OnChaosClicked() => ChaosToggled?.Invoke();
 
         private void OnModeClicked() => ModeToggled?.Invoke();
+
+        private void OnTeamsClicked() => TeamsToggled?.Invoke();
+
+        private void OnRuleCycled(RuleKind kind) => RuleCycled?.Invoke(kind);
+
+        private void OnRulesClicked()
+        {
+            if (rulesPanel != null && _lobby != null)
+            {
+                rulesPanel.Open(_lobby, _localPlayerId == _lobby.HostId);
+            }
+        }
+
+        private void OnRulesClosed()
+        {
+            if (rulesButton != null && UnityEngine.EventSystems.EventSystem.current != null)
+            {
+                UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(rulesButton.gameObject);
+            }
+        }
 
         private void OnKickClicked(int card)
         {

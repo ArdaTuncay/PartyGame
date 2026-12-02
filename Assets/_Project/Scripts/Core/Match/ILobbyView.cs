@@ -29,6 +29,12 @@ namespace Kaos.Match
         /// <summary>Maç modu: Klasik ya da Kaos Turnuvası (masa).</summary>
         MatchMode Mode { get; }
 
+        /// <summary>Takım modu (2v2) açık mı? Yalnızca klasik modda ve 4 oyuncuyla uygulanır.</summary>
+        bool Teams { get; }
+
+        /// <summary>Özel kural seviyesi (yerçekimi, hız, süre).</summary>
+        RuleLevel RuleOf(RuleKind kind);
+
         /// <summary>Lobideki mini oyun listesinin uzunluğu (0 = liste ayarı yok).</summary>
         int MinigameCount { get; }
 
