@@ -50,6 +50,7 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
 - **Aşama E — Görsel cila (2026-12-02'de başladı; proje sahibi: "yeni özellik değil, görünüş güzelleşsin")** ⬜
   Kural: bu aşamada yeni oyun özelliği eklenmez; yalnızca yazı tipi, arayüz ve dünya görünümü. Her adımda önce/sonra ekran görüntüsü.
   - E0 Görsel denetim: MCP ile tüm ekranların görüntüsü (ana menü, lobi, ayarlar, kostüm, masa HUD, maç HUD, sonuç, podyum) + sorun listesi
+  - ✅ İlk adım (`98cf5ad`): şeker düğmeler (`ButtonJuice`), mor/sarı tema, panel gölgesi, logo (`MenuLogo`), fontlar tam Distance Field (kontur görünür), ayar etiketleri tek satır. Tarz: canlı parti (öneri a, sahip seçmedi)
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı
   - E2 Renk ve tema: `UITheme` genişler (ana/vurgu/başarı/uyarı, oyuncu renkleri), panel gradyanı + gölge + kenarlık,
