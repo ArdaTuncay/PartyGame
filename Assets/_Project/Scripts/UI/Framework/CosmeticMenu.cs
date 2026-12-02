@@ -389,13 +389,20 @@ namespace Kaos.UI
             _dim.anchorMin = Vector2.zero;
             _dim.anchorMax = Vector2.one;
             _dim.offsetMin = _dim.offsetMax = Vector2.zero;
-            go.GetComponent<Image>().color = new Color(0.05f, 0.04f, 0.12f, 1f);
+            // E4: düz siyah yerine mordan koyuya renk geçişi.
+            Image backdrop = go.GetComponent<Image>();
+            backdrop.sprite = UiGradients.Vertical(new Color(0.24f, 0.15f, 0.48f), new Color(0.05f, 0.03f, 0.13f));
+            backdrop.color = Color.white;
 
             // Kendi çizim sırası: menüdeki diğer ekranların (ayrı tuvalli olsalar da) üstünde kalsın.
             var canvas = go.AddComponent<Canvas>();
             canvas.overrideSorting = true;
             canvas.sortingOrder = 50;
             go.AddComponent<GraphicRaycaster>();
+
+            // Önizlemenin arkasında sıcak hale, ayak altında yumuşak gölge (sahne ışığı hissi).
+            AddSoftCircle("PreviewGlow", new Vector2(0f, 20f), new Vector2(820f, 820f), new Color(1f, 0.82f, 0.5f, 0.32f));
+            AddSoftCircle("PreviewFloorShadow", new Vector2(0f, -200f), new Vector2(360f, 80f), new Color(0f, 0f, 0f, 0.55f));
 
             // Solda önizleme, sağda liste.
             var preview = new GameObject("Preview", typeof(RectTransform), typeof(RawImage));
@@ -416,6 +423,20 @@ namespace Kaos.UI
             {
                 layout.spacing = RowSpacing;
             }
+        }
+
+        private void AddSoftCircle(string name, Vector2 offset, Vector2 size, Color color)
+        {
+            var rect = new GameObject(name, typeof(RectTransform), typeof(RawImage)).GetComponent<RectTransform>();
+            rect.SetParent(_dim, false);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.27f, 0.5f); // Önizlemeyle aynı merkez.
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = offset;
+            rect.sizeDelta = size;
+            var image = rect.GetComponent<RawImage>();
+            image.texture = UiGradients.Radial();
+            image.color = color;
+            image.raycastTarget = false;
         }
     }
 }
