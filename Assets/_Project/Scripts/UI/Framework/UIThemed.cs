@@ -60,6 +60,7 @@ namespace Kaos.UI
                 return;
             }
 
+            UITheme.Active = theme;
             switch (role)
             {
                 case Role.Panel:

@@ -12,9 +12,10 @@ namespace Kaos.Tests.EditMode
         public void SceneFade_StartsDark_EndsClear()
         {
             Assert.That(SceneFader.AlphaAt(0f), Is.EqualTo(1f));
-            Assert.That(SceneFader.AlphaAt(0.2f), Is.InRange(0.01f, 0.99f));
+            Assert.That(SceneFader.AlphaAt(0.2f), Is.EqualTo(1f), "logo kısa bir an tam görünür");
+            Assert.That(SceneFader.AlphaAt(0.55f), Is.InRange(0.01f, 0.99f));
             Assert.That(SceneFader.AlphaAt(5f), Is.EqualTo(0f));
-            Assert.That(SceneFader.AlphaAt(0.1f), Is.GreaterThan(SceneFader.AlphaAt(0.3f)));
+            Assert.That(SceneFader.AlphaAt(0.45f), Is.GreaterThan(SceneFader.AlphaAt(0.65f)));
         }
 
         [Test]

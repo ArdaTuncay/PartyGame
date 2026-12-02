@@ -61,6 +61,9 @@ namespace Kaos.UI
         [SerializeField] private TMP_FontAsset iconFont;
 
         public TMP_FontAsset IconFont => iconFont;
+
+        /// <summary>Oyunda son uygulanan tema (UIThemed doldurur); temaya bağlantısı olmayan ekranlar için.</summary>
+        public static UITheme Active { get; set; }
         public float HeadingScale => headingFont != null ? headingScale : 1f;
     }
 }
