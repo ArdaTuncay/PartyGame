@@ -11,28 +11,33 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
   - A3 sesler: sentez denendi, beğenilmedi → CC0 kayıtlı sesler (`VoiceBank`); proje sahibi isteğiyle **yalnızca elenince "ağğğh"**;
     Kenney sunucu sesi (Round, 3-2-1-Go, Sudden death, Winner)
   - Ek: Çöken Zemin'de alt kata düşünce üst kat saydam; Maçın Yıldızları; emote (1/2 tuşu)
-- **Ara iş (2026-12-02) — hemen elenmeye karşı: ✅ BİTTİ, push bekliyor** (`66aaa70`, `ce222b3`, `db446f6`)
-  - Tüm arenalar ×1,5; düşürme oyunlarında 1,2 m alçak korkuluk (`ArenaBarrier`, 20-45. sn parça parça yıkılır; İtiş Ringi'nde dış halkayla),
-    Yankı/Gizli Av'da yıkılmayan duvar; fırlatma gücü 6-14, açı 30°; fırlatılınca havada **yalnızca yön** (zıplama YOK, proje sahibi reddetti)
-  - Bot ölçümü (kurtarma zıplaması varken): Yankı 90, Çöken Zemin 44, Sıcak Bomba 53, Tahterevalli 27, Smaç 75 sn (önce 7-15 sn)
-  - 👤 Proje sahibi oynayıp hissi söyleyecek (korkuluk yüksekliği / yıkılma zamanı ayarlanabilir); diğer 6 oyunun süresi henüz ölçülmedi
-- **Aşama B — Uzun süre oynatan yapı: 🔶 SÜRÜYOR**
-  - 🔶 B1 "Kaos Turnuvası" masa modu — **ilk sürüm çalışıyor (2026-12-02)**. Karar: `docs/kararlar/2026-12-02_kaos_turnuvasi_masa_modu.md`
-    (vizyon Bölüm 15 güncellendi). Lobide "Mod" düğmesi; her tur masa (zar 1-6, dallı "Kaos Adası" 44 kare, Altın/Kayıp/Şans/Tuzak/Kaos,
-    20 altına yıldız) + mini oyun (1./2./3./4. → 10/6/3/1 altın); kazanan yıldız, eşitlikte altın. Kod: `Core/Board/` (ağsız kurallar,
-    23 test), `BoardDirector` (MatchManager prefab'ında, host), `BoardView` + `BoardHud` (sahne `Scenes/KaosTurnuvasi`).
-    MCP: 5 turluk bot maçı baştan sona hatasız, final yıldızla. **Kalan:** 👤 oynayıp his/sayı yorumu (5 tur kısa: 3 yıldız alındı → masada
-    varsayılan 10/15 tur?), masa dekoru (KayKit), piyonlara zıplama sesi/efekt, yerel oyunda gerçek gamepad ile zar, 2 PC ağ denemesi.
-  - B2 takım modları (2v2) · B3 özel oyun kuralları (oda sahibi yerçekimi/hız/süre/liste ayarlar) · B4 günlük/haftalık görevler, sezonluk kostümler
-- **Aşama C — Yayıncı/viral:** C1 "maçın anı" ağır çekim tekrarı · C2 Twitch izleyici oylaması (Kaos Kuralı) · C3 parti kodu paylaşımı cilası
-- **Aşama D — Satışa hazırlık (proje sahibi "şimdilik değil" dedi):** ücretsiz demo + Steam Next Fest, mağaza sayfası/fragman, Remote Play Together, Steam (F20)
+- **Ara iş (2026-12-02) — hemen elenmeye karşı: ✅ BİTTİ** (`66aaa70`, `ce222b3`, `db446f6`): arenalar ×1,5, alçak korkuluklar (`ArenaBarrier`),
+  fırlatılınca havada yalnızca yön. 👤 Korkuluk yüksekliği / yıkılma zamanı hissi.
+- **Aşama B — Uzun süre oynatan yapı: ✅ BİTTİ (2026-12-02)** (proje sahibi "kalan tüm aşamaları yap, sonradan onay isteme" dedi; toplu kararlar
+  `docs/kararlar/2026-12-02_kalan_asamalar_kararlari.md`; commit + push otomatik)
+  - B1 Kaos Turnuvası (`a5fd8ef`, cila `e3b3beb`): masa modu, dallı Kaos Adası, zar/yıldız/altın, kare olayları; masa seçilince 10 tur; KayKit dekor,
+    iniş tozu, yıldız parıltısı. Kod `Core/Board/`, `BoardDirector`, `BoardView`, `BoardHud`, sahne `Scenes/KaosTurnuvasi`.
+  - B2 Takım modu 2v2 + B3 özel kurallar (`310de4e`): lobide **Kurallar** penceresi (Kaos Kuralları, Takımlar, Yerçekimi, Hız, Süre).
+    Takım: 1-2. Kırmızı, 3-4. Mavi, puan toplamı, dost atış açık, eşitlikte 4 kişilik düello. Kurallar yalnızca maçta (`CustomRules`, `MinigameBase.TimeLimit`).
+  - B4 görevler + sezon (`c4f9646`): günde 3 / haftada 2 görev (`QuestBook`), altın + sezon puanı; her sezona 2 el süsü (KayKit Platformer);
+    profil sayfasında "Görevler ve Sezon".
+- **Aşama C — Yayıncı/viral: ✅ BİTTİ (2026-12-02)**
+  - C1 "Maçın anı" ağır çekim tekrarı (`a6acd48`): sonuç ekranının köşesinde son elenme, yarı hız, ayrı kamera + kopya karakter (ağ zamanı bozulmaz).
+  - C2 Twitch oylaması (`44c590e`): Ayarlar > Twitch; anonim sohbet okuma, !1-!4 ile sonraki turun Kaos Kuralı; gerçek sohbete bağlanma denendi.
+  - C3 parti kodu (`1c2d472`): Kopyala davet metnini kopyalar, katılma ekranı metinden kodu bulur, gamepad ile 6 rakam kutusu.
+- **Aşama D — Satışa hazırlık: 🔶 kodla yapılabilenler bitti (2026-12-02)**
+  - Demo sürümü (`GameEdition`, "KAOS_DEMO"): 4 mini oyun, en fazla 5 tur, kilitliler "Tam sürüm" etiketli, maç sonu tanıtım + istek listesi düğmesi
+    (`GameEdition.StoreUrl` doldurulunca); ana menüde sürüm etiketi; **KAOS > Derleme > Windows Tam Sürüm / Windows Demo** menüsü.
+  - Mağaza sayfası metni, etiketler, ekran görüntüsü ve fragman planı, Next Fest listesi: `docs/magaza/magaza_sayfasi_taslak.md`.
+  - **Kalan (👤 karar/para/indirme):** Steamworks hesabı + 100 USD, mağaza sayfası görselleri, Steamworks.NET (F20.1), Remote Play Together testi, Next Fest başvurusu.
 
-**Proje sahibinden bekleyenler (👤):** oyunu oynayıp yorum (kostüm fiyat/seviye, tur süreleri: Tahterevalli ~10 sn ve Kara Delik 8-18 sn hâlâ kısa,
-saydamlık oranı %18, sunucu sesi); 2 bilgisayarlı ağ testleri; kopan oyuncunun geri dönmesi (F19.2, tasarım `01_ANA_PLAN.md`'de) 2 PC ile.
+**Proje sahibinden bekleyenler (👤):** her şeyi oynayıp yorum (masa modu sayıları, takımlar, kurallar, görev ödülleri, sezon parçalarının elde duruşu,
+tekrar penceresi); kendi Twitch kanalıyla oylama denemesi; bir Windows Demo derlemesi alıp deneme; 2 bilgisayarlı ağ testleri; F19.2 geri dönme.
 
-**Çalışma notları:** indirme sınırı toplam 150 MB (bu oturumda ~13 MB ses + font kullanıldı); commit serbest, push proje sahibine sorulur;
-uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme (Unity derleyip keser).
-Testler: EditMode 668, PlayMode 45.
+**Çalışma notları:** indirme sınırı (B/C/D için CC0 ≤20 MB izinli, bu turda indirme yapılmadı); MCP bot maçlarında `ProfileService.FilePath` test profiline
+çevrilmeli (gerçek profil kirlenmesin); editörde gizli kalıcı nesneler (`HideAndDontSave`) oyundan çıkınca yaşar — açılışta eskisini temizle;
+uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme.
+Testler: EditMode 702, PlayMode 45.
 
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.

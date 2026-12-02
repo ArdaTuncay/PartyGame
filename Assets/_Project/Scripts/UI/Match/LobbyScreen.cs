@@ -406,7 +406,7 @@ namespace Kaos.UI
             for (int i = 0; i < roundButtons.Length; i++)
             {
                 bool selected = MatchFlowSettings.AllowedRoundCounts[i] == _lobby.RoundCount;
-                roundButtons[i].interactable = isHost;
+                roundButtons[i].interactable = isHost && MatchFlowSettings.AllowedRoundCounts[i] <= _lobby.MaxRoundCount;
                 roundButtons[i].image.color = selected ? selectedRoundColor : Color.white;
             }
 
@@ -520,12 +520,15 @@ namespace Kaos.UI
                 }
 
                 Button button = _minigameButtons[i];
-                button.interactable = isHost && i < _lobby.MinigameCount;
+                bool locked = _lobby.IsMinigameLocked(i);
+                button.interactable = isHost && i < _lobby.MinigameCount && !locked;
                 button.image.color = enabled ? selectedRoundColor : minigameOffColor;
                 TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
                 if (label != null)
                 {
-                    label.text = string.IsNullOrEmpty(_minigameNameKeys[i]) ? string.Empty : UiText.Get(_minigameNameKeys[i]);
+                    string name = string.IsNullOrEmpty(_minigameNameKeys[i]) ? string.Empty : UiText.Get(_minigameNameKeys[i]);
+                    // Demo: kilitli oyun "tam sürüm" işaretiyle görünür (ne kaçırdığını görsün).
+                    label.text = locked ? "<alpha=#88>" + name + " · " + UiText.Get(LobbyTexts.FullVersion) : name;
                 }
             }
 

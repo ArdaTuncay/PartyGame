@@ -1657,6 +1657,28 @@ MonoBehaviour:
     m_Localized: "Hurly Burly'de bana kat\u0131l! Oda kodu: {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 3145009866989568
+    m_Localized: "Tam s\xFCr\xFCm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126912
+    m_Localized: "S\xFCr\xFCm {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126913
+    m_Localized: DEMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126914
+    m_Localized: "Demoyu oynad\u0131\u011F\u0131n i\xE7in te\u015Fekk\xFCrler! Tam
+      s\xFCr\xFCmde 11 mini oyun, Kaos Turnuvas\u0131 (10-15 tur), 2v2 tak\u0131mlar,
+      \xF6zel kurallar, g\xFCnl\xFCk g\xF6revler ve sezon kost\xFCmleri seni bekliyor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126915
+    m_Localized: "\u0130stek listene ekle"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -40,5 +40,11 @@ namespace Kaos.Match
 
         /// <summary>Bu mini oyun maçta çıkabilir mi (oda sahibi kapatmadıysa)?</summary>
         bool IsMinigameEnabled(int index);
+
+        /// <summary>Bu mini oyun bu sürümde kilitli mi (demo)? Kilitli oyun açılamaz.</summary>
+        bool IsMinigameLocked(int index);
+
+        /// <summary>Seçilebilen en uzun maç (demoda 5, tam sürümde 15).</summary>
+        int MaxRoundCount { get; }
     }
 }

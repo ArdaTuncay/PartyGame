@@ -112,6 +112,31 @@ namespace Kaos.UI
             }
 
             codeInput.characterLimit = RoomCode.Length;
+            CreateVersionLabel();
+        }
+
+        /// <summary>Sağ altta sürüm (ve demoysa "Demo") yazısı (Aşama D).</summary>
+        private void CreateVersionLabel()
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null)
+            {
+                return;
+            }
+
+            var go = new GameObject("VersionLabel", typeof(RectTransform), typeof(TextMeshProUGUI));
+            var rect = (RectTransform)go.transform;
+            rect.SetParent(canvas.transform, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+            rect.anchoredPosition = new Vector2(-20f, 14f);
+            rect.sizeDelta = new Vector2(500f, 36f);
+            var label = go.GetComponent<TextMeshProUGUI>();
+            label.text = UiText.Get(MenuTexts.Version, Application.version) +
+                         (Kaos.GameEdition.IsDemo ? "  ·  " + UiText.Get(MenuTexts.Demo) : string.Empty);
+            label.fontSize = 22f;
+            label.alignment = TextAlignmentOptions.BottomRight;
+            label.color = new Color(1f, 1f, 1f, 0.6f);
+            label.raycastTarget = false;
         }
 
         private void OnEnable()

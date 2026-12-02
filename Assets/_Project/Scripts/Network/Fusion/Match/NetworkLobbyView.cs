@@ -33,6 +33,12 @@ namespace Kaos.Network.Match
 
         public bool Teams { get; private set; }
 
+        public int MaxRoundCount { get; private set; } = 15;
+
+        private int _lockedMinigames;
+
+        public bool IsMinigameLocked(int index) => index >= 0 && index < 32 && (_lockedMinigames & (1 << index)) != 0;
+
         private readonly RuleLevel[] _rules = { RuleLevel.Normal, RuleLevel.Normal, RuleLevel.Normal };
 
         public RuleLevel RuleOf(RuleKind kind) => (int)kind >= 0 && (int)kind < _rules.Length ? _rules[(int)kind] : RuleLevel.Normal;
@@ -60,6 +66,8 @@ namespace Kaos.Network.Match
             ChaosRules = match.LobbyChaosRules;
             Mode = match.LobbyMode;
             Teams = match.LobbyTeams;
+            _lockedMinigames = match.LobbyLockedMinigames;
+            MaxRoundCount = match.LobbyMaxRounds;
             for (int k = 0; k < _rules.Length; k++)
             {
                 _rules[k] = match.LobbyRule((RuleKind)k);
@@ -100,6 +108,8 @@ namespace Kaos.Network.Match
                 h = h * 31 + (match.LobbyChaosRules ? 1 : 0);
                 h = h * 31 + (int)match.LobbyMode;
                 h = h * 31 + (match.LobbyTeams ? 1 : 0);
+                h = h * 31 + match.LobbyLockedMinigames;
+                h = h * 31 + match.LobbyMaxRounds;
                 for (int k = 0; k < CustomRules.KindCount; k++)
                 {
                     h = h * 31 + (int)match.LobbyRule((RuleKind)k);

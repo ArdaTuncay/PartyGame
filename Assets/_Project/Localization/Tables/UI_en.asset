@@ -1634,6 +1634,28 @@ MonoBehaviour:
     m_Localized: 'Join me in Hurly Burly! Room code: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 3145009866989568
+    m_Localized: Full game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126912
+    m_Localized: Version {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126913
+    m_Localized: DEMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126914
+    m_Localized: Thanks for playing the demo! The full game has 11 minigames, the
+      Chaos Tournament (10-15 rounds), 2v2 teams, custom rules, daily quests and
+      seasonal outfits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126915
+    m_Localized: Add to wishlist
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

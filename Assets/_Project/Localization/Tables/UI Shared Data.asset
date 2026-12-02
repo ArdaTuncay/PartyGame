@@ -1587,6 +1587,26 @@ MonoBehaviour:
     m_Key: lobby.invite
     m_Metadata:
       m_Items: []
+  - m_Id: 3145009866989568
+    m_Key: lobby.full_version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126912
+    m_Key: menu.version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126913
+    m_Key: menu.demo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126914
+    m_Key: demo.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126915
+    m_Key: demo.wishlist
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

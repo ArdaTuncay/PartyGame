@@ -85,6 +85,10 @@ namespace Kaos.Network.Match
         /// <summary>Sürmekte olan (ya da son) maçın modu; ekranlar puan mı yıldız mı yazacağını buradan bilir.</summary>
         [Networked] public MatchMode ActiveMode { get; private set; }
 
+        /// <summary>Demo sürümünde kilitli mini oyunlar ve en uzun maç (Aşama D).</summary>
+        [Networked] public int LobbyLockedMinigames { get; private set; }
+        [Networked] public int LobbyMaxRounds { get; private set; }
+
         /// <summary>Lobide takım modu (B2) seçili mi?</summary>
         [Networked] public NetworkBool LobbyTeams { get; private set; }
 
@@ -251,6 +255,10 @@ namespace Kaos.Network.Match
             {
                 AddToLobby(player);
             }
+
+            // Aşama D: demo derlemesinde 4 mini oyun ve en fazla 5 tur.
+            _lobby.ApplyEdition(GameEdition.LockedMinigameMask(minigames.Select(m => m != null ? m.Id : string.Empty).ToList()),
+                GameEdition.MaxRoundCount);
 
             RefillBots();
             SendLocalLoadout();
@@ -898,6 +906,8 @@ namespace Kaos.Network.Match
             LobbyMode = _lobby.Mode;
             ActiveMode = _flow.Mode;
             LobbyTeams = _lobby.Teams;
+            LobbyLockedMinigames = _lobby.LockedMinigameMask;
+            LobbyMaxRounds = _lobby.MaxRoundCount;
             bool inMatch = _flow.State != MatchState.Lobby;
             ActiveTeams = inMatch && _flow.Teams;
             for (int k = 0; k < CustomRules.KindCount; k++)

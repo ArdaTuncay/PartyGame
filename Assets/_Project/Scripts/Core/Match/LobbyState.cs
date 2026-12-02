@@ -116,7 +116,7 @@ namespace Kaos.Match
             {
                 Mode = mode;
                 // Mod değişince tur sayısı o modun varsayılanına döner (oda sahibi sonra yine değiştirebilir).
-                RoundCount = mode == MatchMode.Board ? MatchFlowSettings.BoardDefaultRoundCount : MatchFlowSettings.AllowedRoundCounts[0];
+                RoundCount = ClampRounds(mode == MatchMode.Board ? MatchFlowSettings.BoardDefaultRoundCount : MatchFlowSettings.AllowedRoundCounts[0]);
                 Changed?.Invoke();
             }
 
@@ -125,6 +125,39 @@ namespace Kaos.Match
 
         /// <summary>Lobideki mini oyun listesinin uzunluğu.</summary>
         public int MinigameCount { get; }
+
+        /// <summary>Bu sürümde kilitli mini oyunlar (demo; bit i = i. oyun). Kilitliler her zaman kapalıdır.</summary>
+        public int LockedMinigameMask { get; private set; }
+
+        /// <summary>Seçilebilen en uzun maç (demoda 5).</summary>
+        public int MaxRoundCount { get; private set; } = 15;
+
+        public bool IsMinigameLocked(int index) => index >= 0 && index < 32 && (LockedMinigameMask & (1 << index)) != 0;
+
+        /// <summary>Sürüm kısıtlarını uygular (Aşama D demo): kilitli oyunlar kapanır, tur sayısı sınıra iner.</summary>
+        public void ApplyEdition(int lockedMinigameMask, int maxRoundCount)
+        {
+            LockedMinigameMask = lockedMinigameMask;
+            MaxRoundCount = Math.Max(MatchFlowSettings.AllowedRoundCounts[0], maxRoundCount);
+            DisabledMinigameMask |= lockedMinigameMask;
+            RoundCount = ClampRounds(RoundCount);
+            Changed?.Invoke();
+        }
+
+        /// <summary>İzin verilen tur sayılarından sınırı aşmayan en büyüğü.</summary>
+        private int ClampRounds(int wanted)
+        {
+            int best = MatchFlowSettings.AllowedRoundCounts[0];
+            foreach (int allowed in MatchFlowSettings.AllowedRoundCounts)
+            {
+                if (allowed <= MaxRoundCount && allowed <= wanted)
+                {
+                    best = Math.Max(best, allowed);
+                }
+            }
+
+            return best;
+        }
 
         /// <summary>Kapatılan mini oyunlar (bit i = i. oyun kapalı). 0 = hepsi açık (varsayılan).</summary>
         public int DisabledMinigameMask { get; private set; }
@@ -167,6 +200,11 @@ namespace Kaos.Match
                 return true;
             }
 
+            if (enabled && IsMinigameLocked(index))
+            {
+                return false; // Demo: tam sürümde açılır.
+            }
+
             if (!enabled && EnabledMinigameCount <= 1)
             {
                 return false;
@@ -185,9 +223,9 @@ namespace Kaos.Match
                 return false;
             }
 
-            if (DisabledMinigameMask != 0)
+            if (DisabledMinigameMask != LockedMinigameMask)
             {
-                DisabledMinigameMask = 0;
+                DisabledMinigameMask = LockedMinigameMask;
                 Changed?.Invoke();
             }
 
@@ -363,7 +401,7 @@ namespace Kaos.Match
         /// <summary>Tur sayısını değiştirir. Yalnızca oda sahibi ve yalnızca 5/10/15 kabul edilir.</summary>
         public bool TrySetRoundCount(int requesterId, int roundCount)
         {
-            if (requesterId != HostId || !MatchFlowSettings.IsAllowedRoundCount(roundCount))
+            if (requesterId != HostId || !MatchFlowSettings.IsAllowedRoundCount(roundCount) || roundCount > MaxRoundCount)
             {
                 return false;
             }
