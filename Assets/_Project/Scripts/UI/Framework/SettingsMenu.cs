@@ -953,7 +953,7 @@ namespace Kaos.UI
             _dim.anchorMin = Vector2.zero;
             _dim.anchorMax = Vector2.one;
             _dim.offsetMin = _dim.offsetMax = Vector2.zero;
-            go.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.92f);
+            go.GetComponent<Image>().color = new Color(0.06f, 0.03f, 0.15f, 0.82f); // Mor tonlu yarı saydam perde.
 
             GameObject panel = Instantiate(panelPrefab, _dim);
             _panel = (RectTransform)panel.transform;
