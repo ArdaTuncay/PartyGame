@@ -55,6 +55,12 @@ namespace Kaos.Network.Match
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
         {
+            // Editörde gizli nesneler oyundan çıkınca yaşamaya devam eder: önceki oturumun kopyası kaldırılır (çift kayıt olmasın).
+            foreach (MatchMomentReplay old in Resources.FindObjectsOfTypeAll<MatchMomentReplay>())
+            {
+                DestroyImmediate(old.gameObject);
+            }
+
             var go = new GameObject("MatchMomentReplay") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(go);
             go.AddComponent<MatchMomentReplay>();

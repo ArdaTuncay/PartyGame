@@ -284,7 +284,7 @@ namespace Kaos.UI
 
         private void OnJoinClicked()
         {
-            if (!RoomCode.TryNormalize(codeInput.text, out string code))
+            if (!RoomCode.TryExtract(codeInput.text, out string code))
             {
                 ShowError(DevLobbyTexts.ErrorInvalidCode);
                 return;

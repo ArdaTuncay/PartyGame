@@ -1653,6 +1653,10 @@ MonoBehaviour:
     m_Localized: "Kurals\u0131z"
     m_Metadata:
       m_Items: []
+  - m_Id: 3143784840814592
+    m_Localized: "Hurly Burly'de bana kat\u0131l! Oda kodu: {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

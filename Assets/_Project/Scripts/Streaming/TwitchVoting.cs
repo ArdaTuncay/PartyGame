@@ -62,6 +62,23 @@ namespace Kaos.Streaming
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
         {
+            // Editörde gizli nesneler oyundan çıkınca yaşamaya devam eder: önceki oturumun kopyası kapatılır.
+            foreach (TwitchVoting old in Resources.FindObjectsOfTypeAll<TwitchVoting>())
+            {
+                old.Disconnect();
+                DestroyImmediate(old.gameObject);
+            }
+
+            MatchStateProbe.InSession = false;
+            MatchStateProbe.Current = MatchState.Lobby;
+            Application.quitting += () =>
+            {
+                if (_instance != null)
+                {
+                    _instance.Disconnect();
+                }
+            };
+
             var go = new GameObject("TwitchVoting") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<TwitchVoting>();
@@ -80,6 +97,12 @@ namespace Kaos.Streaming
 
         private void Update()
         {
+            if (_instance != this)
+            {
+                Disconnect();
+                return;
+            }
+
             SettingsData s = GameSettings.Current;
             string channel = s.twitchVoting ? ChaosVote.NormalizeChannel(s.twitchChannel) : null;
             if (channel != _connectedChannel)

@@ -566,7 +566,8 @@ namespace Kaos.UI
                 return;
             }
 
-            CopyToClipboard(_roomCode);
+            // C3: kod tek başına değil, arkadaşa gönderilecek davet metniyle kopyalanır (katılma ekranı metinden kodu çıkarır).
+            CopyToClipboard(UiText.Get(LobbyTexts.Invite, _roomCode));
             _copiedUntil = Time.unscaledTime + copiedSeconds;
             RedrawRoomCode();
         }

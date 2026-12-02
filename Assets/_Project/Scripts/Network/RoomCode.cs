@@ -26,6 +26,56 @@ namespace Kaos.Network
         }
 
         /// <summary>
+        /// Yapıştırılan metinden kodu çıkarır (C3): önce tam kod olarak dener, olmazsa metindeki ilk 6 haneli sayıyı alır
+        /// (ör. "Hurly Burly'de bana katıl! Oda kodu: 042 917" → "042917"; aradaki tek boşluklar yok sayılır).
+        /// </summary>
+        public static bool TryExtract(string input, out string code)
+        {
+            if (TryNormalize(input, out code))
+            {
+                return true;
+            }
+
+            code = null;
+            if (string.IsNullOrEmpty(input))
+            {
+                return false;
+            }
+
+            var digits = new StringBuilder(Length);
+            for (int i = 0; i < input.Length; i++)
+            {
+                char c = input[i];
+                if (c >= '0' && c <= '9')
+                {
+                    digits.Append(c);
+                    continue;
+                }
+
+                bool innerSpace = c == ' ' && digits.Length > 0 && i + 1 < input.Length && input[i + 1] >= '0' && input[i + 1] <= '9';
+                if (innerSpace)
+                {
+                    continue;
+                }
+
+                if (digits.Length == Length)
+                {
+                    break;
+                }
+
+                digits.Clear();
+            }
+
+            if (digits.Length != Length)
+            {
+                return false;
+            }
+
+            code = digits.ToString();
+            return true;
+        }
+
+        /// <summary>
         /// Oyuncunun yazdığı kodu temizler (boşlukları atar) ve geçerliyse döndürür.
         /// Geçerli kod: tam 6 hane, yalnızca 0-9 rakamları.
         /// </summary>

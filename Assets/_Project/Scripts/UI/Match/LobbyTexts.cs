@@ -27,6 +27,7 @@ namespace Kaos.UI
         public const string ModeClassic = "lobby.mode_classic";       // Mod: Klasik
         public const string ModeBoard = "lobby.mode_board";           // Mod: Kaos Turnuvası
         public const string Rules = "lobby.rules";                    // Kurallar
+        public const string Invite = "lobby.invite";                  // Hurly Burly'de bana katıl! Oda kodu: {0}
         public const string RulesTitle = "lobby.rules_title";         // Oyun Kuralları
         public const string Close = "lobby.close";                    // Kapat
         public const string TeamsOn = "lobby.teams_on";               // Takımlar (2v2): Açık
@@ -76,7 +77,7 @@ namespace Kaos.UI
             Title, RoundCount, PlayerReady, PlayerWaiting, HostName, ReadyButton, CancelReady, Hint,
             FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
             RoomCode, Copy, Copied, Minigames, Kick, ChaosOn, ChaosOff, ModeClassic, ModeBoard,
-            Rules, RulesTitle, Close, TeamsOn, TeamsOff, TeamsHint, TeamsBoardHint, TeamsNeedFour, Gravity, Speed, Time,
+            Rules, Invite, RulesTitle, Close, TeamsOn, TeamsOff, TeamsHint, TeamsBoardHint, TeamsNeedFour, Gravity, Speed, Time,
             GravityLow, GravityHigh, SpeedLow, SpeedHigh, TimeLow, TimeHigh, RuleNormal,
         };
     }

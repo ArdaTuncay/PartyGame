@@ -132,7 +132,9 @@ namespace Kaos.Tests.PlayMode
 
                 string before = GameObject.Find("CopyButton").GetComponentInChildren<TMP_Text>().text;
                 Click("CopyButton");
-                Assert.That(copied, Is.EqualTo("042917"), "panoya boşluksuz kod gider");
+                Assert.That(copied, Does.Contain("042917"), "panoya davet metni ve boşluksuz kod gider");
+                Assert.That(Kaos.Network.RoomCode.TryExtract(copied, out string extracted), Is.True);
+                Assert.That(extracted, Is.EqualTo("042917"), "katılma ekranı davet metninden kodu çıkarır");
                 Assert.That(GameObject.Find("CopyButton").GetComponentInChildren<TMP_Text>().text, Is.Not.EqualTo(before), "\"Kopyalandı\" geri bildirimi");
 
                 _lobbyScreen.SetRoomCode(null);

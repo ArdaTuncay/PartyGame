@@ -1583,6 +1583,10 @@ MonoBehaviour:
     m_Key: stream.vote_none
     m_Metadata:
       m_Items: []
+  - m_Id: 3143784840814592
+    m_Key: lobby.invite
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

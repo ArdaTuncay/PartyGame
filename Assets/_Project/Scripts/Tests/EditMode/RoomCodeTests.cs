@@ -65,5 +65,23 @@ namespace Kaos.Tests.EditMode
             Assert.That(RoomCode.TryNormalize(input, out string code), Is.False);
             Assert.That(code, Is.Null);
         }
+
+        [TestCase("Hurly Burly'de bana katıl! Oda kodu: 042917", "042917")]
+        [TestCase("Join me in Hurly Burly! Room code: 042 917", "042917")]
+        [TestCase("042917", "042917")]
+        [TestCase("kod: 12 34 56", "123456")]
+        public void TryExtract_FindsCodeInInviteText(string text, string expected)
+        {
+            Assert.That(RoomCode.TryExtract(text, out string code), Is.True);
+            Assert.That(code, Is.EqualTo(expected));
+        }
+
+        [TestCase("1234567")]
+        [TestCase("davet yok")]
+        [TestCase("12345")]
+        public void TryExtract_RejectsWithoutSixDigits(string text)
+        {
+            Assert.That(RoomCode.TryExtract(text, out _), Is.False);
+        }
     }
 }

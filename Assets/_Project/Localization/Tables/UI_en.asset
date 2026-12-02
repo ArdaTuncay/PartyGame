@@ -1630,6 +1630,10 @@ MonoBehaviour:
     m_Localized: No rule
     m_Metadata:
       m_Items: []
+  - m_Id: 3143784840814592
+    m_Localized: 'Join me in Hurly Burly! Room code: {0}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

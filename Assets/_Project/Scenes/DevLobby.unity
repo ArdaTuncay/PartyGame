@@ -2054,6 +2054,7 @@ GameObject:
   - component: {fileID: 1050872949}
   - component: {fileID: 1050872948}
   - component: {fileID: 1050872950}
+  - component: {fileID: 1050872951}
   m_Layer: 5
   m_Name: CodeInput
   m_TagString: Untagged
@@ -2220,6 +2221,22 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &1050872951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1050872946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7077f3d726415d44c9f7c0cf9ec0e31b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.CodeDigitPicker
+  digitCount: 6
+  slotSize: {x: 64, y: 72}
+  slotColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+  selectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
 --- !u!1 &1086282763
 GameObject:
   m_ObjectHideFlags: 0
@@ -3176,12 +3193,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_fontSize
-      value: 26
+      value: 34
       objectReference: {fileID: 0}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
+      objectReference: {fileID: 11400000, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_fontSizeMax
       value: 26
@@ -3201,7 +3218,7 @@ PrefabInstance:
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-      objectReference: {fileID: 2009562848}
+      objectReference: {fileID: 2419150663505863946, guid: b77259c14bd3b4d418c19702385f3253, type: 2}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_TextWrappingMode
       value: 0
