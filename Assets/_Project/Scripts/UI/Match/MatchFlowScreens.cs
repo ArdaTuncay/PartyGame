@@ -81,6 +81,9 @@ namespace Kaos.UI
         private Func<float> _remainingSource;
         private TMP_Text _timerText;
 
+        [Tooltip("E4: süre göstergesinin hap kutusu ve ikonu için tema.")]
+        [SerializeField] private UITheme hudTheme;
+
         [Header("Oyun içi kalan süre")]
         [Tooltip("Kalan süre bu değerin altına inince yazı kırmızıya döner ve atar.")]
         [SerializeField] private float urgentSeconds = 10f;
@@ -198,8 +201,9 @@ namespace Kaos.UI
             RectTransform rect = text.rectTransform;
             rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(40f, -30f);
+            rect.anchoredPosition = new Vector2(150f, -36f); // Soldaki ikon ve kutu için pay.
             rect.sizeDelta = new Vector2(260f, 90f);
+            go.AddComponent<HudPill>().Setup(hudTheme, "e425", true); // Süre ikonu, iri konturlu rakamlar.
             return text;
         }
 

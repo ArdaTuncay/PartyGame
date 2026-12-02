@@ -2479,6 +2479,7 @@ MonoBehaviour:
   lobbyLabel: {fileID: 9177571052712714077}
   firstPlaceColor: {r: 1, g: 0.83, b: 0.35, a: 1}
   rowColor: {r: 1, g: 1, b: 1, a: 1}
+  hudTheme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   urgentSeconds: 10
   timerColor: {r: 1, g: 1, b: 1, a: 1}
   urgentColor: {r: 1, g: 0.35, b: 0.3, a: 1}
@@ -5872,6 +5873,7 @@ GameObject:
   - component: {fileID: 8352721994343358981}
   - component: {fileID: 1793697365213018626}
   - component: {fileID: 3891063361367651506}
+  - component: {fileID: 5450330467313845133}
   m_Layer: 5
   m_Name: PlayingText
   m_TagString: Untagged
@@ -5936,7 +5938,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292135112
-  m_fontColor: {r: 0.78431374, g: 0.78431374, b: 0.83137256, a: 1}
+  m_fontColor: {r: 0.95, g: 0.93, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5998,6 +6000,22 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5450330467313845133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5628451937981487158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57c161650cf03cd47a1115eae46ec764, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.HudPill
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  iconHex: 
+  headingFont: 0
+  padding: {x: 36, y: 14}
 --- !u!1 &5839129759015392580
 GameObject:
   m_ObjectHideFlags: 0
