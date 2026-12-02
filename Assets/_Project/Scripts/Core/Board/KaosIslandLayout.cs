@@ -8,7 +8,7 @@ namespace Kaos.Board
     /// dikdörtgen bir ana halka (saat yönünde), ortadan geçen riskli bir kestirme (tuzak ve kaos dolu) ve
     /// üstte şans kareli bir koy dolambacı. Yıldız adayları iki yola da dağıtılmıştır; böylece yol seçimi
     /// yıldızın nerede olduğuna göre değişir.
-    /// Kare kodları: S başlangıç, C altın, L kayıp, ? şans, T tuzak, K kaos; sonundaki * yıldız adayı demektir.
+    /// Kare kodları: S başlangıç, C altın, L kayıp, ? şans, T tuzak, K kaos, D dükkân; sonundaki * yıldız adayı demektir.
     /// </summary>
     public static class KaosIslandLayout
     {
@@ -19,11 +19,11 @@ namespace Kaos.Board
             var b = new BoardMapBuilder();
 
             // Alt kenar: soldan sağa (0,0) → (10,0). İlk kare başlangıç; (5,0) birinci yol ayrımı.
-            List<int> bottom = Segment(b, "S C C ? C C L C* K C C", i => (i, 0f));
+            List<int> bottom = Segment(b, "S C D ? C C L C* K C C", i => (i, 0f));
             // Sağ kenar: aşağıdan yukarı (10,1) → (10,7).
             List<int> right = Segment(b, "C L C ?* C T C", i => (10f, i + 1));
             // Üst kenar: sağdan sola (9,7) → (0,7). (5,7) kestirmenin bittiği, (3,7) ikinci yol ayrımı.
-            List<int> top = Segment(b, "C K C* C L C C ? C* C", i => (9 - i, 7f));
+            List<int> top = Segment(b, "C K C* C L D C ? C* C", i => (9 - i, 7f));
             // Sol kenar: yukarıdan aşağı (0,6) → (0,1); sonra başlangıca döner.
             List<int> left = Segment(b, "C T C C* L ?", i => (0f, 6 - i));
             // Orta kestirme: (5,1) → (5,6). Kısa ama riskli.
@@ -64,7 +64,7 @@ namespace Kaos.Board
             }
         }
 
-        private static List<int> Segment(BoardMapBuilder b, string codes, Func<int, (float x, float z)> position)
+        internal static List<int> Segment(BoardMapBuilder b, string codes, Func<int, (float x, float z)> position)
         {
             string[] tokens = codes.Split(' ');
             var ids = new List<int>(tokens.Length);
@@ -79,7 +79,7 @@ namespace Kaos.Board
             return ids;
         }
 
-        private static BoardTileType Parse(char code)
+        internal static BoardTileType Parse(char code)
         {
             switch (code)
             {
@@ -89,6 +89,7 @@ namespace Kaos.Board
                 case '?': return BoardTileType.Lucky;
                 case 'T': return BoardTileType.Trap;
                 case 'K': return BoardTileType.Chaos;
+                case 'D': return BoardTileType.Shop;
                 default: throw new ArgumentException($"Bilinmeyen kare kodu: {code}");
             }
         }

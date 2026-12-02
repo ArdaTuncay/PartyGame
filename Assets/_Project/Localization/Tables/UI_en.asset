@@ -1372,8 +1372,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3138893263134724
-    m_Localized: 'Teams need 4 players: players 1-2 are Red, 3-4 are Blue. A team
-      scores the sum of both members.'
+    m_Localized: 'Teams need 4 players: players 1-2 are Red, 3-4 are Blue. In Classic
+      the team scores both members'' points; in the Chaos Tournament both members''
+      stars.'
     m_Metadata:
       m_Items: []
   - m_Id: 3138893263134725
@@ -1654,6 +1655,90 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3145009913126915
     m_Localized: Add to wishlist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349853478912
+    m_Localized: '{0} stopped at the shop'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004864
+    m_Localized: '{0} bought {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004865
+    m_Localized: '{0} used {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004866
+    m_Localized: Shield! {0} blocked the bad luck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004867
+    m_Localized: Teleport! {0} jumped near the star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004868
+    m_Localized: Thief! {0} stole {1} coins from {2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004869
+    m_Localized: Lucky! {0} found a {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004870
+    m_Localized: '{0}: use {1} (Left/Right: switch)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004871
+    m_Localized: "Shop: {0} \xB7 Left/Right: choose \xB7 {1}: Buy \xB7 {2}: Skip"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004872
+    m_Localized: '{0} ({1} coins)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004873
+    m_Localized: Buy nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004874
+    m_Localized: '{0} is shopping...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004875
+    m_Localized: Double Dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004876
+    m_Localized: Teleport Card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004877
+    m_Localized: Coin Thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004878
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004879
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004880
+    m_Localized: Chaos Island
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004881
+    m_Localized: Chaos Ship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004882
+    m_Localized: 'Board map: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004883
+    m_Localized: Random
     m_Metadata:
       m_Items: []
   references:

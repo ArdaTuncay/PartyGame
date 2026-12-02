@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Fusion;
 using Kaos.Board;
@@ -70,6 +71,22 @@ namespace Kaos.Network.Match
 
         /// <summary>Zar sırası (oyuncu kimlikleri).</summary>
         [Networked, Capacity(MaxSlots)] private NetworkArray<int> TurnOrder => default;
+
+        private const int ItemCapacity = MaxSlots * BoardItems.MaxHeld;
+
+        /// <summary>Koltuk başına eşyalar (koltuk × <see cref="BoardItems.MaxHeld"/>; 0 = boş).</summary>
+        [Networked, Capacity(ItemCapacity)] private NetworkArray<int> SlotItems => default;
+
+        /// <summary>Koltuk başına "sonraki zar çift" işareti.</summary>
+        [Networked, Capacity(MaxSlots)] private NetworkArray<NetworkBool> SlotDoubleDice => default;
+
+        /// <summary>Oynanan masa haritası (BoardMaps sırası); istemciler aynı haritayı kurar.</summary>
+        [Networked] public int MapIndex { get; private set; }
+
+        public BoardItem ItemInSlot(int slot, int index) =>
+            InRange(slot) && index >= 0 && index < BoardItems.MaxHeld ? (BoardItem)SlotItems[slot * BoardItems.MaxHeld + index] : BoardItem.None;
+
+        public bool DoubleDiceInSlot(int slot) => InRange(slot) && SlotDoubleDice[slot];
 
         public int NodeInSlot(int slot) => InRange(slot) ? SlotNode[slot] : 0;
         public int CoinsInSlot(int slot) => InRange(slot) ? SlotCoins[slot] : 0;
@@ -170,8 +187,29 @@ namespace Kaos.Network.Match
             switch (game.Phase)
             {
                 case BoardPhase.WaitingRoll:
+                    // Bot zardan önce işine yarayacak eşyayı kullanır (bir kez düşünüp sonra atar).
+                    if (bot)
+                    {
+                        int itemSlot = BoardBot.ChooseItemToUse(game);
+                        if (itemSlot >= 0 && game.UseItem(itemSlot))
+                        {
+                            _wait = botThinkSeconds;
+                            return;
+                        }
+                    }
+
                     game.Roll(); // Bot düşündü ya da insanın süresi doldu.
                     break;
+                case BoardPhase.ShopOffer:
+                {
+                    BoardItem pick = bot ? BoardBot.ChooseShopItem(game, match.LobbyBotLevelOnHost, _botRandom) : BoardItem.None;
+                    if (!game.AnswerShop(pick))
+                    {
+                        game.AnswerShop(BoardItem.None);
+                    }
+
+                    break;
+                }
                 case BoardPhase.Moving:
                     game.Advance();
                     break;
@@ -210,6 +248,7 @@ namespace Kaos.Network.Match
                     break;
                 case BoardPhase.ChoosingPath:
                 case BoardPhase.StarOffer:
+                case BoardPhase.ShopOffer:
                     _wait = bot ? botThinkSeconds : humanChoiceTimeout;
                     break;
                 case BoardPhase.TurnResult:
@@ -222,7 +261,8 @@ namespace Kaos.Network.Match
         }
 
         private static bool IsDecision(BoardPhase phase) =>
-            phase == BoardPhase.WaitingRoll || phase == BoardPhase.ChoosingPath || phase == BoardPhase.StarOffer;
+            phase == BoardPhase.WaitingRoll || phase == BoardPhase.ChoosingPath || phase == BoardPhase.StarOffer ||
+            phase == BoardPhase.ShopOffer;
 
         // ---------------- İnsan kararları ----------------
 
@@ -234,6 +274,27 @@ namespace Kaos.Network.Match
             {
                 game.Roll();
                 OnPhaseStarted(game, match, BoardPhase.WaitingRoll);
+                Mirror(match, game);
+            }
+        }
+
+        /// <summary>Zardan önce eşya kullanır (eşya yuvası 0 ya da 1).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_UseItem(int playerId, int itemSlot, RpcInfo info = default)
+        {
+            if (TryHumanTurn(playerId, info, BoardPhase.WaitingRoll, out BoardGame game, out MatchManager match) && game.UseItem(itemSlot))
+            {
+                Mirror(match, game);
+            }
+        }
+
+        /// <summary>Dükkândan eşya alır (BoardItem sayısı; 0 = geç).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_BuyItem(int playerId, int item, RpcInfo info = default)
+        {
+            if (TryHumanTurn(playerId, info, BoardPhase.ShopOffer, out BoardGame game, out MatchManager match) && game.AnswerShop((BoardItem)item))
+            {
+                OnPhaseStarted(game, match, BoardPhase.ShopOffer);
                 Mirror(match, game);
             }
         }
@@ -295,6 +356,7 @@ namespace Kaos.Network.Match
 
             Phase = game.Phase;
             CurrentPlayer = game.CurrentPlayer;
+            MapIndex = match.ActiveBoardMap;
             Dice = game.Dice;
             StepsLeft = game.StepsLeft;
             StarNode = game.StarNode;
@@ -319,6 +381,12 @@ namespace Kaos.Network.Match
                 SlotStars.Set(i, known ? game.StarsOf(id) : 0);
                 SlotMinigameCoins.Set(i, known && game.LastMinigameCoins.TryGetValue(id, out int c) ? c : 0);
                 TurnOrder.Set(i, i < game.TurnOrder.Count ? game.TurnOrder[i] : 0);
+                SlotDoubleDice.Set(i, known && game.HasDoubleDice(id));
+                for (int k = 0; k < BoardItems.MaxHeld; k++)
+                {
+                    IReadOnlyList<BoardItem> items = known ? game.ItemsOf(id) : null;
+                    SlotItems.Set(i * BoardItems.MaxHeld + k, items != null && k < items.Count ? (int)items[k] : 0);
+                }
             }
         }
     }

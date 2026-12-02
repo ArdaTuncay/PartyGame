@@ -89,6 +89,10 @@ namespace Kaos.Network.Match
         [Networked] public int LobbyLockedMinigames { get; private set; }
         [Networked] public int LobbyMaxRounds { get; private set; }
 
+        /// <summary>Lobide seçili masa haritası (son değer rastgele) ve sürmekte olan maçın haritası.</summary>
+        [Networked] public int LobbyBoardMap { get; private set; }
+        [Networked] public int ActiveBoardMap { get; private set; }
+
         /// <summary>Lobide takım modu (B2) seçili mi?</summary>
         [Networked] public NetworkBool LobbyTeams { get; private set; }
 
@@ -309,8 +313,14 @@ namespace Kaos.Network.Match
 
             if (_lobby.Mode == MatchMode.Board)
             {
-                _board = new BoardGame(KaosIslandLayout.Create(), _lobby.Players, Random.Range(int.MinValue, int.MaxValue));
-                _flow.StartMatch(_lobby.Players, _lobby.RoundCount, MatchMode.Board, _board);
+                int map = _lobby.BoardMap >= BoardMaps.Count ? Random.Range(0, BoardMaps.Count) : _lobby.BoardMap;
+                ActiveBoardMap = map;
+                _board = new BoardGame(BoardMaps.Create(map), _lobby.Players, Random.Range(int.MinValue, int.MaxValue));
+                // Masada takım modu: takımın sırası iki üyenin yıldız + altın toplamına göre.
+                IMatchRanking ranking = _lobby.Teams && _lobby.Players.Count == TeamRanking.RequiredPlayers
+                    ? new TeamBoardRanking(_board)
+                    : (IMatchRanking)_board;
+                _flow.StartMatch(_lobby.Players, _lobby.RoundCount, MatchMode.Board, ranking);
             }
             else
             {
@@ -457,6 +467,16 @@ namespace Kaos.Network.Match
             {
                 var rule = (RuleKind)kind;
                 _lobby.TrySetRule(SenderId(info), rule, CustomRules.Next(_lobby.RuleOf(rule)));
+            }
+        }
+
+        /// <summary>Oda sahibi: masa haritasını değiştirir (Kaos Adası → Kaos Gemisi → Rastgele).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_CycleBoardMap(RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TryCycleBoardMap(SenderId(info));
             }
         }
 
@@ -906,6 +926,7 @@ namespace Kaos.Network.Match
             LobbyMode = _lobby.Mode;
             ActiveMode = _flow.Mode;
             LobbyTeams = _lobby.Teams;
+            LobbyBoardMap = _lobby.BoardMap;
             LobbyLockedMinigames = _lobby.LockedMinigameMask;
             LobbyMaxRounds = _lobby.MaxRoundCount;
             bool inMatch = _flow.State != MatchState.Lobby;

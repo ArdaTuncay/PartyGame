@@ -1607,6 +1607,90 @@ MonoBehaviour:
     m_Key: demo.wishlist
     m_Metadata:
       m_Items: []
+  - m_Id: 3207349853478912
+    m_Key: board.ev.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004864
+    m_Key: board.ev.item_bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004865
+    m_Key: board.ev.item_used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004866
+    m_Key: board.ev.shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004867
+    m_Key: board.ev.teleported
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004868
+    m_Key: board.ev.thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004869
+    m_Key: board.ev.lucky_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004870
+    m_Key: board.use_item_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004871
+    m_Key: board.shop_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004872
+    m_Key: board.shop_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004873
+    m_Key: board.shop_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004874
+    m_Key: board.shopping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004875
+    m_Key: board.item.double_dice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004876
+    m_Key: board.item.teleport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004877
+    m_Key: board.item.coin_thief
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004878
+    m_Key: board.item.shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004879
+    m_Key: board.item.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004880
+    m_Key: board.map.kaos_island
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004881
+    m_Key: board.map.kaos_ship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004882
+    m_Key: lobby.board_map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004883
+    m_Key: lobby.board_map_random
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -78,7 +78,7 @@ namespace Kaos.Match
         public IMatchRanking Ranking => _boardRanking ?? _teamRanking ?? (IMatchRanking)Scoreboard;
 
         /// <summary>Takım modu (B2) açık mı? Yalnızca klasik modda ve tam 4 oyuncuyla.</summary>
-        public bool Teams => _teamRanking != null;
+        public bool Teams => _teamRanking != null || _boardRanking is ITeamRanking;
 
         public TeamRanking TeamRanking => _teamRanking;
 
@@ -324,7 +324,8 @@ namespace Kaos.Match
             // Düelloda yine birden fazla kişi birinci olduysa (ör. aynı anda düştüler) yalnızca onlarla tekrar edilir.
             var winners = _lastRoundResult.Where(p => p.Place == 1).Select(p => p.PlayerId).ToList();
             // Takım modunda birinciler aynı takımdansa o takım kazanmıştır.
-            bool sameTeam = _teamRanking != null && winners.All(id => _teamRanking.TeamIndexOf(id) == _teamRanking.TeamIndexOf(winners[0]));
+            bool sameTeam = Ranking is ITeamRanking teamRanking &&
+                            winners.All(id => teamRanking.TeamOf(winners[0]).Contains(id));
             if (winners.Count > 1 && !sameTeam)
             {
                 StartTiebreaker(winners);

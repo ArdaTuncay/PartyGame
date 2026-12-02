@@ -50,6 +50,8 @@ namespace Kaos.Network.Match
             public TMP_Text Name;
             public TMP_Text Stars;
             public TMP_Text Coins;
+            public TMP_Text Items;
+            public Image Swatch;
             public TMP_Text Order;
             public TMP_Text Delta;
             public float DeltaUntil;
@@ -109,7 +111,7 @@ namespace Kaos.Network.Match
 
         private Card BuildCard(RectTransform root, Vector2 anchor, int slot)
         {
-            Vector2 size = new Vector2(380f, 132f);
+            Vector2 size = new Vector2(380f, 158f);
             Vector2 inward = new Vector2(anchor.x < 0.5f ? 1f : -1f, anchor.y < 0.5f ? 1f : -1f);
             Vector2 pos = new Vector2(inward.x * (size.x * 0.5f + 28f), inward.y * (size.y * 0.5f + (anchor.y > 0.5f ? 100f : 28f)));
             var card = new Card();
@@ -117,18 +119,22 @@ namespace Kaos.Network.Match
             card.Background = card.Root.GetComponent<Image>();
 
             Color color = LobbyScreen.PlayerColors[slot % LobbyScreen.PlayerColors.Length];
-            RectTransform swatch = Panel(card.Root, "Color", new Vector2(0f, 0.5f), new Vector2(26f, 0f), new Vector2(22f, 104f), color);
+            RectTransform swatch = Panel(card.Root, "Color", new Vector2(0f, 0.5f), new Vector2(26f, 0f), new Vector2(22f, 128f), color);
             swatch.SetAsLastSibling();
+            card.Swatch = swatch.GetComponent<Image>();
 
             card.Order = Label(card.Root, "Order", new Vector2(1f, 1f), new Vector2(-34f, -30f), new Vector2(60f, 40f), 28f, true);
             card.Order.color = new Color(1f, 1f, 1f, 0.6f);
             card.Name = Label(card.Root, "Name", new Vector2(0f, 1f), new Vector2(200f, -32f), new Vector2(300f, 44f), 32f, true);
             card.Name.alignment = TextAlignmentOptions.Left;
-            card.Stars = Label(card.Root, "Stars", new Vector2(0f, 0f), new Vector2(130f, 38f), new Vector2(160f, 40f), 28f, true);
+            card.Stars = Label(card.Root, "Stars", new Vector2(0f, 0f), new Vector2(130f, 64f), new Vector2(160f, 40f), 28f, true);
             card.Stars.alignment = TextAlignmentOptions.Left;
             card.Stars.color = Gold;
-            card.Coins = Label(card.Root, "Coins", new Vector2(0f, 0f), new Vector2(285f, 38f), new Vector2(160f, 40f), 28f, false);
+            card.Coins = Label(card.Root, "Coins", new Vector2(0f, 0f), new Vector2(285f, 64f), new Vector2(160f, 40f), 28f, false);
             card.Coins.alignment = TextAlignmentOptions.Left;
+            card.Items = Label(card.Root, "Items", new Vector2(0f, 0f), new Vector2(200f, 26f), new Vector2(320f, 34f), 22f, false);
+            card.Items.alignment = TextAlignmentOptions.Left;
+            card.Items.color = new Color(0.75f, 0.9f, 1f);
             card.Delta = Label(card.Root, "Delta", new Vector2(0.5f, anchor.y > 0.5f ? 0f : 1f),
                 new Vector2(60f, anchor.y > 0.5f ? -30f : 30f), new Vector2(240f, 50f), 40f, true);
             card.Delta.outlineWidth = 0.2f;
@@ -248,6 +254,9 @@ namespace Kaos.Network.Match
                 card.Stars.text = UiText.Get(BoardTexts.Stars, stars);
                 card.Coins.text = UiText.Get(BoardTexts.Coins, coins);
                 card.Order.text = OrderOf(director, id) > 0 ? OrderOf(director, id) + "." : string.Empty;
+                card.Items.text = ItemsLine(director, slot);
+                int colorSlot = match.ColorSlotOf(id, slot); // Takım modunda takım rengi.
+                card.Swatch.color = LobbyScreen.PlayerColors[colorSlot % LobbyScreen.PlayerColors.Length];
 
                 if (card.ShownCoins != int.MinValue && (coins != card.ShownCoins || stars != card.ShownStars))
                 {
@@ -279,6 +288,27 @@ namespace Kaos.Network.Match
                     card.Delta.alpha = Mathf.Clamp01(2f - t * 2f);
                 }
             }
+        }
+
+        /// <summary>Kartın alt satırı: eşyalar ve "x2" (çift zar hazır).</summary>
+        private static string ItemsLine(BoardDirector director, int slot)
+        {
+            var parts = new System.Collections.Generic.List<string>(3);
+            for (int i = 0; i < BoardItems.MaxHeld; i++)
+            {
+                BoardItem item = director.ItemInSlot(slot, i);
+                if (item != BoardItem.None)
+                {
+                    parts.Add(UiText.Get(BoardTexts.ItemName(item)));
+                }
+            }
+
+            if (director.DoubleDiceInSlot(slot))
+            {
+                parts.Add("<color=#FFD45A>x2</color>");
+            }
+
+            return string.Join(" · ", parts);
         }
 
         private static void ShowDelta(Card card, string text, Color color)
@@ -333,7 +363,7 @@ namespace Kaos.Network.Match
             int current = director.CurrentPlayer;
             bool decision = director.Active && current != 0 &&
                             (director.Phase == BoardPhase.WaitingRoll || director.Phase == BoardPhase.ChoosingPath ||
-                             director.Phase == BoardPhase.StarOffer);
+                             director.Phase == BoardPhase.StarOffer || director.Phase == BoardPhase.ShopOffer);
             _promptPanel.gameObject.SetActive(director.Active && current != 0);
             if (!_promptPanel.gameObject.activeSelf)
             {
@@ -352,7 +382,31 @@ namespace Kaos.Network.Match
                 {
                     case BoardPhase.WaitingRoll:
                         hint = mine ? UiText.Get(BoardTexts.RollHint, ControlGlyphs.Jump) : UiText.Get(BoardTexts.Thinking, name);
+                        if (mine)
+                        {
+                            int slot = match.SlotOf(current);
+                            BoardView view = BoardView.Instance;
+                            BoardItem item = director.ItemInSlot(slot, view != null ? view.SelectedItemSlot : 0);
+                            if (BoardItems.IsUsable(item))
+                            {
+                                hint += "  ·  " + UiText.Get(BoardTexts.UseItemHint, ControlGlyphs.Grab, UiText.Get(BoardTexts.ItemName(item)));
+                            }
+                        }
+
                         break;
+                    case BoardPhase.ShopOffer:
+                    {
+                        BoardView view = BoardView.Instance;
+                        int selection = view != null ? view.ShopSelection : 0;
+                        string choice = selection < BoardItems.ShopStock.Length
+                            ? UiText.Get(BoardTexts.ShopItem, UiText.Get(BoardTexts.ItemName(BoardItems.ShopStock[selection])),
+                                BoardItems.Price(BoardItems.ShopStock[selection]))
+                            : UiText.Get(BoardTexts.ShopSkip);
+                        hint = mine
+                            ? UiText.Get(BoardTexts.ShopHint, choice, ControlGlyphs.Jump, ControlGlyphs.Grab)
+                            : UiText.Get(BoardTexts.Shopping, name);
+                        break;
+                    }
                     case BoardPhase.ChoosingPath:
                         hint = mine ? UiText.Get(BoardTexts.PathHint, ControlGlyphs.Jump) : UiText.Get(BoardTexts.ChoosingPath, name);
                         break;
@@ -384,7 +438,11 @@ namespace Kaos.Network.Match
                 string key = BoardTexts.EventKey(director.EventKind);
                 if (!first && key != null && director.Active)
                 {
-                    _toast.text = UiText.Get(key, UiText.PlayerName(director.EventPlayer), director.EventAmount,
+                    // Eşya olaylarında {1} eşyanın adıdır, diğerlerinde miktar.
+                    object amount = BoardTexts.IsItemEvent(director.EventKind)
+                        ? UiText.Get(BoardTexts.ItemName((BoardItem)director.EventAmount))
+                        : (object)director.EventAmount;
+                    _toast.text = UiText.Get(key, UiText.PlayerName(director.EventPlayer), amount,
                         director.EventOther != 0 ? UiText.PlayerName(director.EventOther) : string.Empty);
                     int mood = BoardTexts.Mood(director.EventKind);
                     _toast.color = mood > 0 ? Good : mood < 0 ? Bad : ChaosTint;

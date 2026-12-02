@@ -402,6 +402,7 @@ namespace Kaos.Tests.EditMode
                             case BoardPhase.Moving: game.Advance(); break;
                             case BoardPhase.ChoosingPath: game.ChoosePath(BoardBot.ChoosePath(game, BotLevel.Medium, random)); break;
                             case BoardPhase.StarOffer: game.AnswerStarOffer(BoardBot.WantsStar(game)); break;
+                            case BoardPhase.ShopOffer: game.AnswerShop(BoardItem.None); break;
                             case BoardPhase.TurnResult: game.EndTurn(); break;
                         }
                     }
@@ -456,9 +457,11 @@ namespace Kaos.Tests.EditMode
         private static void PlayTurn(BoardGame game, int dice, bool endTurn = true)
         {
             game.Roll(dice);
-            while (game.Phase == BoardPhase.Moving || game.Phase == BoardPhase.StarOffer || game.Phase == BoardPhase.ChoosingPath)
+            while (game.Phase == BoardPhase.Moving || game.Phase == BoardPhase.StarOffer || game.Phase == BoardPhase.ChoosingPath ||
+                   game.Phase == BoardPhase.ShopOffer)
             {
-                if (game.Phase == BoardPhase.Moving) game.Advance();
+                if (game.Phase == BoardPhase.ShopOffer) game.AnswerShop(BoardItem.None);
+                else if (game.Phase == BoardPhase.Moving) game.Advance();
                 else if (game.Phase == BoardPhase.StarOffer) game.AnswerStarOffer(false);
                 else game.ChoosePath(0);
             }

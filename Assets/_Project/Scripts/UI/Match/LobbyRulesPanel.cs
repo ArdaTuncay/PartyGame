@@ -22,6 +22,9 @@ namespace Kaos.UI
         public event Action TeamsToggled;
         public event Action<RuleKind> RuleCycled;
 
+        /// <summary>Masa haritası satırına basıldı.</summary>
+        public event Action BoardMapCycled;
+
         /// <summary>Pencere kapandı (seçimi geri vermek için).</summary>
         public event Action Closed;
 
@@ -71,12 +74,14 @@ namespace Kaos.UI
             _rows[2].Label.text = UiText.Get(LobbyTexts.Gravity, UiText.Get(LobbyTexts.LevelKey(RuleKind.Gravity, lobby.RuleOf(RuleKind.Gravity))));
             _rows[3].Label.text = UiText.Get(LobbyTexts.Speed, UiText.Get(LobbyTexts.LevelKey(RuleKind.Speed, lobby.RuleOf(RuleKind.Speed))));
             _rows[4].Label.text = UiText.Get(LobbyTexts.Time, UiText.Get(LobbyTexts.LevelKey(RuleKind.Time, lobby.RuleOf(RuleKind.Time))));
+            _rows[5].Label.text = UiText.Get(LobbyTexts.BoardMap,
+                UiText.Get(lobby.BoardMap >= Kaos.Board.BoardMaps.Count ? LobbyTexts.BoardMapRandom : Kaos.Board.BoardMaps.NameKey(lobby.BoardMap)));
             foreach ((Button button, TMP_Text _) in _rows)
             {
                 button.interactable = isHost;
             }
 
-            _hint.text = UiText.Get(lobby.Mode == MatchMode.Board && lobby.Teams ? LobbyTexts.TeamsBoardHint : LobbyTexts.TeamsHint);
+            _hint.text = UiText.Get(LobbyTexts.TeamsHint);
         }
 
         private void Update()
@@ -109,14 +114,14 @@ namespace Kaos.UI
             dim.color = new Color(0f, 0f, 0f, 0.55f);
 
             RectTransform panel = NewRect("RulesPanel", _root);
-            panel.sizeDelta = new Vector2(640f, 720f);
+            panel.sizeDelta = new Vector2(640f, 800f);
             var panelImage = panel.gameObject.AddComponent<Image>();
             Style(panelImage, theme != null ? theme.PanelColor : new Color(0.08f, 0.09f, 0.13f, 0.95f), theme != null ? theme.PanelCornerScale : 1f);
 
             TMP_Text title = NewLabel(panel, UiText.Get(LobbyTexts.RulesTitle), theme != null ? theme.TitleSize * theme.HeadingScale : 48f, true);
-            ((RectTransform)title.transform).anchoredPosition = new Vector2(0f, 300f);
+            ((RectTransform)title.transform).anchoredPosition = new Vector2(0f, 340f);
 
-            float y = 210f;
+            float y = 250f;
             Action[] actions =
             {
                 () => ChaosToggled?.Invoke(),
@@ -124,6 +129,7 @@ namespace Kaos.UI
                 () => RuleCycled?.Invoke(RuleKind.Gravity),
                 () => RuleCycled?.Invoke(RuleKind.Speed),
                 () => RuleCycled?.Invoke(RuleKind.Time),
+                () => BoardMapCycled?.Invoke(),
             };
 
             foreach (Action action in actions)
@@ -135,11 +141,11 @@ namespace Kaos.UI
             _hint = NewLabel(panel, string.Empty, 22f, false);
             var hintRect = (RectTransform)_hint.transform;
             hintRect.sizeDelta = new Vector2(580f, 70f);
-            hintRect.anchoredPosition = new Vector2(0f, -195f);
+            hintRect.anchoredPosition = new Vector2(0f, -235f);
             _hint.textWrappingMode = TextWrappingModes.Normal;
             _hint.color = new Color(1f, 1f, 1f, 0.75f);
 
-            (Button close, TMP_Text closeLabel) = NewButton(panel, new Vector2(0f, -300f), Close);
+            (Button close, TMP_Text closeLabel) = NewButton(panel, new Vector2(0f, -340f), Close);
             closeLabel.text = UiText.Get(LobbyTexts.Close);
             _close = close;
         }

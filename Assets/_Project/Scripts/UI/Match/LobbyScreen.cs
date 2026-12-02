@@ -130,6 +130,9 @@ namespace Kaos.UI
         /// <summary>Oda sahibi bir özel kuralın seviyesini değiştirdi (Kurallar penceresi).</summary>
         public event Action<RuleKind> RuleCycled;
 
+        /// <summary>Oda sahibi masa haritasını değiştirdi (Kurallar penceresi).</summary>
+        public event Action BoardMapCycled;
+
         /// <summary>Oda sahibi bir mini oyunun düğmesine bastı (açıksa kapat, kapalıysa aç); değer: oyunun sıra numarası.</summary>
         public event Action<int> MinigameToggled;
 
@@ -204,6 +207,7 @@ namespace Kaos.UI
                 rulesPanel.ChaosToggled += OnChaosClicked;
                 rulesPanel.TeamsToggled += OnTeamsClicked;
                 rulesPanel.RuleCycled += OnRuleCycled;
+                rulesPanel.BoardMapCycled += OnBoardMapCycled;
                 rulesPanel.Closed += OnRulesClosed;
             }
 
@@ -251,6 +255,7 @@ namespace Kaos.UI
                 rulesPanel.ChaosToggled -= OnChaosClicked;
                 rulesPanel.TeamsToggled -= OnTeamsClicked;
                 rulesPanel.RuleCycled -= OnRuleCycled;
+                rulesPanel.BoardMapCycled -= OnBoardMapCycled;
                 rulesPanel.Closed -= OnRulesClosed;
                 rulesPanel.Close();
             }
@@ -477,7 +482,7 @@ namespace Kaos.UI
             }
 
             // Takım modunda koltuk renkleri takım rengini gösterir (1-2. Kırmızı, 3-4. Mavi).
-            bool teams = _lobby.Teams && _lobby.Mode == MatchMode.Classic;
+            bool teams = _lobby.Teams;
             for (int i = 0; teams && playerSwatches != null && i < playerSwatches.Length; i++)
             {
                 if (playerSwatches[i] != null)
@@ -605,6 +610,8 @@ namespace Kaos.UI
         private void OnTeamsClicked() => TeamsToggled?.Invoke();
 
         private void OnRuleCycled(RuleKind kind) => RuleCycled?.Invoke(kind);
+
+        private void OnBoardMapCycled() => BoardMapCycled?.Invoke();
 
         private void OnRulesClicked()
         {

@@ -33,6 +33,8 @@ namespace Kaos.Network.Match
 
         public bool Teams { get; private set; }
 
+        public int BoardMap { get; private set; }
+
         public int MaxRoundCount { get; private set; } = 15;
 
         private int _lockedMinigames;
@@ -66,6 +68,7 @@ namespace Kaos.Network.Match
             ChaosRules = match.LobbyChaosRules;
             Mode = match.LobbyMode;
             Teams = match.LobbyTeams;
+            BoardMap = match.LobbyBoardMap;
             _lockedMinigames = match.LobbyLockedMinigames;
             MaxRoundCount = match.LobbyMaxRounds;
             for (int k = 0; k < _rules.Length; k++)
@@ -108,6 +111,7 @@ namespace Kaos.Network.Match
                 h = h * 31 + (match.LobbyChaosRules ? 1 : 0);
                 h = h * 31 + (int)match.LobbyMode;
                 h = h * 31 + (match.LobbyTeams ? 1 : 0);
+                h = h * 31 + match.LobbyBoardMap;
                 h = h * 31 + match.LobbyLockedMinigames;
                 h = h * 31 + match.LobbyMaxRounds;
                 for (int k = 0; k < CustomRules.KindCount; k++)

@@ -37,6 +37,34 @@ namespace Kaos.UI
         public const string EvChaosEveryone = "board.ev.chaos_everyone";
         public const string EvChaosShare = "board.ev.chaos_share";
         public const string EvStart = "board.ev.start";
+        public const string EvShop = "board.ev.shop";
+        public const string EvItemBought = "board.ev.item_bought";
+        public const string EvItemUsed = "board.ev.item_used";
+        public const string EvShield = "board.ev.shield";
+        public const string EvTeleported = "board.ev.teleported";
+        public const string EvThief = "board.ev.thief";
+        public const string EvLuckyItem = "board.ev.lucky_item";
+
+        public const string UseItemHint = "board.use_item_hint";     // {0}: {1} kullan (Sağ/Sol: değiştir)
+        public const string ShopHint = "board.shop_hint";           // Dükkân: {0} · Sağ/Sol: seç · {1}: Al · {2}: Geç
+        public const string ShopItem = "board.shop_item";           // {0} ({1} altın)
+        public const string ShopSkip = "board.shop_skip";           // Hiçbir şey alma
+        public const string Shopping = "board.shopping";            // {0} dükkânda...
+
+        /// <summary>Eşyanın çeviri anahtarı.</summary>
+        public static string ItemName(BoardItem item) => item switch
+        {
+            BoardItem.DoubleDice => "board.item.double_dice",
+            BoardItem.Teleport => "board.item.teleport",
+            BoardItem.CoinThief => "board.item.coin_thief",
+            BoardItem.Shield => "board.item.shield",
+            _ => "board.item.none",
+        };
+
+        /// <summary>Olayın miktarı aslında eşya numarası mı?</summary>
+        public static bool IsItemEvent(BoardEventKind kind) =>
+            kind == BoardEventKind.ItemBought || kind == BoardEventKind.ItemUsed || kind == BoardEventKind.LuckyItem ||
+            kind == BoardEventKind.Teleported;
 
         /// <summary>Olayın metin anahtarı; ekranda duyurulmayan olaylar (zar) için null.</summary>
         public static string EventKey(BoardEventKind kind) => kind switch
@@ -56,6 +84,13 @@ namespace Kaos.UI
             BoardEventKind.ChaosEveryoneCoins => EvChaosEveryone,
             BoardEventKind.ChaosShareCoins => EvChaosShare,
             BoardEventKind.StartTile => EvStart,
+            BoardEventKind.ShopTile => EvShop,
+            BoardEventKind.ItemBought => EvItemBought,
+            BoardEventKind.ItemUsed => EvItemUsed,
+            BoardEventKind.ShieldBlocked => EvShield,
+            BoardEventKind.Teleported => EvTeleported,
+            BoardEventKind.ThiefStole => EvThief,
+            BoardEventKind.LuckyItem => EvLuckyItem,
             _ => null,
         };
 
@@ -63,7 +98,8 @@ namespace Kaos.UI
         public static int Mood(BoardEventKind kind) => kind switch
         {
             BoardEventKind.CoinTile or BoardEventKind.StarBought or BoardEventKind.LuckyCoins or BoardEventKind.LuckySteal
-                or BoardEventKind.LuckyExtraRoll => 1,
+                or BoardEventKind.LuckyExtraRoll or BoardEventKind.LuckyItem or BoardEventKind.ItemBought or BoardEventKind.ShieldBlocked
+                or BoardEventKind.ThiefStole => 1,
             BoardEventKind.LossTile or BoardEventKind.TrapLoseCoins or BoardEventKind.TrapPayRival
                 or BoardEventKind.StarTooExpensive => -1,
             _ => 0,
@@ -76,6 +112,8 @@ namespace Kaos.UI
             NextMinigame, StarPrice,
             EvCoin, EvLoss, EvStarBought, EvStarExpensive, EvStarDeclined, EvLuckyCoins, EvLuckySteal, EvLuckyExtra,
             EvTrapLose, EvTrapPay, EvChaosSwap, EvChaosStar, EvChaosEveryone, EvChaosShare, EvStart,
+            EvShop, EvItemBought, EvItemUsed, EvShield, EvTeleported, EvThief, EvLuckyItem, UseItemHint, ShopHint, ShopItem, ShopSkip, Shopping,
+            "board.item.double_dice", "board.item.teleport", "board.item.coin_thief", "board.item.shield", "board.item.none",
         };
     }
 }

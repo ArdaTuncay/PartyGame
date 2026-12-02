@@ -49,6 +49,7 @@ namespace Kaos.Network.Match
         private static readonly Color TrapColor = new Color(0.62f, 0.38f, 1f);
         private static readonly Color ChaosColor = new Color(1f, 0.62f, 0.22f);
         private static readonly Color StartColor = new Color(0.97f, 0.97f, 0.97f);
+        private static readonly Color ShopColor = new Color(0.98f, 0.78f, 0.28f);
         private static readonly Color PathColor = new Color(0.96f, 0.88f, 0.70f);
 
         private BoardMap _map;
@@ -68,6 +69,16 @@ namespace Kaos.Network.Match
         /// <summary>Yol ayrımında bu bilgisayarın seçtiği yön (ekran vurgusu için).</summary>
         public int SelectedPath => _selectedPath;
 
+        /// <summary>Kullanılmak üzere seçili eşya yuvası (0/1).</summary>
+        public int SelectedItemSlot { get; private set; }
+
+        /// <summary>Dükkânda seçili seçenek: <see cref="BoardItems.ShopStock"/> sırası; son seçenek "geç".</summary>
+        public int ShopSelection { get; private set; }
+
+        public static BoardView Instance { get; private set; }
+
+        private int _builtMap = -1;
+
         private sealed class Piece
         {
             public int PlayerId;
@@ -81,10 +92,43 @@ namespace Kaos.Network.Match
             public bool Landed = true;
         }
 
-        private void Start()
+        private void Awake()
         {
-            _map = KaosIslandLayout.Create();
+            Instance = this;
+        }
+
+        private void OnDestroy()
+        {
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        /// <summary>Haritayı ağdan gelen numaraya göre kurar (herkes aynı haritayı görür). Kaos Adası'nın sahne dekoru yalnızca onda açıktır.</summary>
+        private void BuildFor(int mapIndex)
+        {
+            _builtMap = mapIndex;
+            _map = BoardMaps.Create(mapIndex);
             BuildBoard();
+            GameObject islandDecor = GameObject.Find("Decor_Board");
+            if (islandDecor != null)
+            {
+                islandDecor.SetActive(mapIndex == 0);
+            }
+
+            // Kaos Gemisi suyun üstünde yüzer: ada zemini gizlenir.
+            GameObject island = GameObject.Find("Island");
+            if (island != null)
+            {
+                island.SetActive(mapIndex == 0);
+            }
+
+            if (mapIndex == 1)
+            {
+                BuildShipDecor();
+            }
+
             if (viewCamera == null)
             {
                 viewCamera = Camera.main;
@@ -95,6 +139,40 @@ namespace Kaos.Network.Match
                 viewCamera.transform.position = _boardCenter + overviewOffset;
                 viewCamera.transform.LookAt(_boardCenter);
             }
+        }
+
+        /// <summary>Kaos Gemisi: karelerin altında tahta güverte, ortada direk ve bayrak.</summary>
+        private void BuildShipDecor()
+        {
+            var root = new GameObject("Decor_Ship").transform;
+            root.SetParent(transform, false);
+            Vector3 min = Vector3.positiveInfinity;
+            Vector3 max = Vector3.negativeInfinity;
+            foreach (Vector3 p in _tilePositions.Values)
+            {
+                min = Vector3.Min(min, p);
+                max = Vector3.Max(max, p);
+            }
+
+            Vector3 center = (min + max) * 0.5f;
+            Vector3 size = max - min + new Vector3(6f, 0f, 6f);
+            GameObject deck = Primitive(PrimitiveType.Cube, root, "Deck", new Color(0.62f, 0.43f, 0.26f));
+            deck.transform.localPosition = new Vector3(center.x, -0.15f, center.z);
+            deck.transform.localScale = new Vector3(size.x, 0.3f, size.z);
+            GameObject hull = Primitive(PrimitiveType.Cube, root, "Hull", new Color(0.45f, 0.29f, 0.18f));
+            hull.transform.localPosition = new Vector3(center.x, -0.9f, center.z);
+            hull.transform.localScale = new Vector3(size.x + 1.2f, 1.2f, size.z + 1.2f);
+
+            Vector3 mastFoot = _tilePositions.Count > 1 ? _tilePositions[1] : center;
+            GameObject mast = Primitive(PrimitiveType.Cylinder, root, "Mast", new Color(0.5f, 0.33f, 0.2f));
+            mast.transform.localPosition = mastFoot + new Vector3(0f, 4f, 1.6f);
+            mast.transform.localScale = new Vector3(0.5f, 4f, 0.5f);
+            GameObject sail = Primitive(PrimitiveType.Cube, root, "Sail", new Color(0.97f, 0.95f, 0.88f));
+            sail.transform.localPosition = mastFoot + new Vector3(0f, 6.6f, 1.9f);
+            sail.transform.localScale = new Vector3(3.2f, 2.2f, 0.12f);
+            GameObject flag = Primitive(PrimitiveType.Cube, root, "Flag", new Color(1f, 0.36f, 0.36f));
+            flag.transform.localPosition = mastFoot + new Vector3(0.7f, 8.2f, 1.6f);
+            flag.transform.localScale = new Vector3(1.4f, 0.8f, 0.06f);
         }
 
         // ---------------- Kurulum ----------------
@@ -230,6 +308,7 @@ namespace Kaos.Network.Match
             BoardTileType.Lucky => LuckyColor,
             BoardTileType.Trap => TrapColor,
             BoardTileType.Chaos => ChaosColor,
+            BoardTileType.Shop => ShopColor,
             _ => StartColor,
         };
 
@@ -241,6 +320,7 @@ namespace Kaos.Network.Match
             BoardTileType.Lucky => "?",
             BoardTileType.Trap => "!",
             BoardTileType.Chaos => "!?",
+            BoardTileType.Shop => "$",
             _ => null,
         };
 
@@ -256,6 +336,16 @@ namespace Kaos.Network.Match
             if (match == null || director == null || director.Object == null || !director.Object.IsValid)
             {
                 return;
+            }
+
+            if (_builtMap != director.MapIndex)
+            {
+                if (_builtMap >= 0)
+                {
+                    return; // Harita sahne içinde değişmez.
+                }
+
+                BuildFor(Mathf.Clamp(director.MapIndex, 0, BoardMaps.Count - 1));
             }
 
             UpdatePieces(match, director);
@@ -564,12 +654,54 @@ namespace Kaos.Network.Match
             switch (director.Phase)
             {
                 case BoardPhase.WaitingRoll:
+                {
+                    int slot = match.SlotOf(current);
+                    float hItem = buttons.RawMoveValue.x;
+                    if (Mathf.Abs(hItem) > 0.5f && Mathf.Abs(_lastHorizontal) <= 0.5f)
+                    {
+                        SelectedItemSlot = 1 - SelectedItemSlot;
+                    }
+
+                    _lastHorizontal = hItem;
+                    if (director.ItemInSlot(slot, SelectedItemSlot) == BoardItem.None)
+                    {
+                        SelectedItemSlot = 0;
+                    }
+
                     if (buttons.JumpPressedThisFrame)
                     {
                         director.RPC_Roll(current);
                     }
+                    else if (buttons.GrabPressedThisFrame && BoardItems.IsUsable(director.ItemInSlot(slot, SelectedItemSlot)))
+                    {
+                        director.RPC_UseItem(current, SelectedItemSlot);
+                    }
 
                     break;
+                }
+                case BoardPhase.ShopOffer:
+                {
+                    int options = BoardItems.ShopStock.Length + 1;
+                    float hShop = buttons.RawMoveValue.x;
+                    if (Mathf.Abs(hShop) > 0.5f && Mathf.Abs(_lastHorizontal) <= 0.5f)
+                    {
+                        ShopSelection = (ShopSelection + (hShop > 0f ? 1 : options - 1)) % options;
+                        Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.UiMove);
+                    }
+
+                    _lastHorizontal = hShop;
+                    if (buttons.JumpPressedThisFrame)
+                    {
+                        BoardItem pick = ShopSelection < BoardItems.ShopStock.Length ? BoardItems.ShopStock[ShopSelection] : BoardItem.None;
+                        director.RPC_BuyItem(current, (int)pick);
+                    }
+                    else if (buttons.GrabPressedThisFrame)
+                    {
+                        director.RPC_BuyItem(current, (int)BoardItem.None);
+                    }
+
+                    break;
+                }
                 case BoardPhase.ChoosingPath:
                     float h = buttons.RawMoveValue.x;
                     if (Mathf.Abs(h) > 0.5f && Mathf.Abs(_lastHorizontal) <= 0.5f && director.PathOptionCount > 1)

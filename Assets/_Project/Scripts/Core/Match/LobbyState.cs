@@ -63,7 +63,26 @@ namespace Kaos.Match
         public bool Teams { get; private set; }
 
         /// <summary>Takım modu klasik modda geçerli: o zaman lobide tam 4 oyuncu gerekir.</summary>
-        public bool TeamsApply => Teams && Mode == MatchMode.Classic;
+        public bool TeamsApply => Teams;
+
+        /// <summary>Masa haritası seçimi: 0 Kaos Adası, 1 Kaos Gemisi, ... ; <see cref="BoardMapCount"/> = rastgele.</summary>
+        public int BoardMap { get; private set; }
+
+        /// <summary>Seçilebilen harita sayısı (rastgele hariç).</summary>
+        public int BoardMapCount { get; set; } = 2;
+
+        /// <summary>Oda sahibi masa haritasını sıradakine geçirir (son seçenek "rastgele").</summary>
+        public bool TryCycleBoardMap(int requesterId)
+        {
+            if (requesterId != HostId)
+            {
+                return false;
+            }
+
+            BoardMap = (BoardMap + 1) % (BoardMapCount + 1);
+            Changed?.Invoke();
+            return true;
+        }
 
         public RuleLevel RuleOf(RuleKind kind) => (int)kind >= 0 && (int)kind < _rules.Length ? _rules[(int)kind] : RuleLevel.Normal;
 

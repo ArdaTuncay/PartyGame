@@ -46,6 +46,8 @@ namespace Kaos.UI
         public const string TimeLow = "lobby.time_low";
         public const string TimeHigh = "lobby.time_high";
         public const string RuleNormal = "lobby.rule_normal";
+        public const string BoardMap = "lobby.board_map";             // Masa haritası: {0}
+        public const string BoardMapRandom = "lobby.board_map_random"; // Rastgele
 
         /// <summary>Özel kural seviyesinin çeviri anahtarı (ör. yerçekimi düşük → "Düşük").</summary>
         public static string LevelKey(Kaos.Match.RuleKind kind, Kaos.Match.RuleLevel level)
@@ -79,7 +81,8 @@ namespace Kaos.UI
             FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
             RoomCode, Copy, Copied, Minigames, Kick, ChaosOn, ChaosOff, ModeClassic, ModeBoard,
             Rules, Invite, FullVersion, RulesTitle, Close, TeamsOn, TeamsOff, TeamsHint, TeamsBoardHint, TeamsNeedFour, Gravity, Speed, Time,
-            GravityLow, GravityHigh, SpeedLow, SpeedHigh, TimeLow, TimeHigh, RuleNormal,
+            GravityLow, GravityHigh, SpeedLow, SpeedHigh, TimeLow, TimeHigh, RuleNormal, BoardMap, BoardMapRandom,
+            "board.map.kaos_island", "board.map.kaos_ship",
         };
     }
 }

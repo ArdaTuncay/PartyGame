@@ -18,6 +18,9 @@ namespace Kaos.Board
         Trap = 4,
         /// <summary>Kaos karesi: herkesi etkileyebilen rastgele olay.</summary>
         Chaos = 5,
+
+        /// <summary>Dükkân: içinden geçerken altınla eşya alınır.</summary>
+        Shop = 6,
     }
 
     /// <summary>Masada bir kare: türü, düzlemdeki yeri (kare birimiyle) ve ileri bağlantıları.</summary>

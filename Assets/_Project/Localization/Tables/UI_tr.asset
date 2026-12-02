@@ -1392,7 +1392,8 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3138893263134724
     m_Localized: "Tak\u0131mlar 4 oyuncuyla oynan\u0131r: 1-2. oyuncu K\u0131rm\u0131z\u0131,
-      3-4. oyuncu Mavi tak\u0131m. Tak\u0131m\u0131n puan\u0131 iki \xFCyenin toplam\u0131d\u0131r."
+      3-4. oyuncu Mavi. Klasikte tak\u0131m puan\u0131, Kaos Turnuvas\u0131'nda tak\u0131m
+      y\u0131ld\u0131z\u0131 iki \xFCyenin toplam\u0131d\u0131r."
     m_Metadata:
       m_Items: []
   - m_Id: 3138893263134725
@@ -1677,6 +1678,91 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3145009913126915
     m_Localized: "\u0130stek listene ekle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349853478912
+    m_Localized: "{0} d\xFCkk\xE2nda mola verdi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004864
+    m_Localized: "{0}: {1} ald\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004865
+    m_Localized: "{0}: {1} kulland\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004866
+    m_Localized: "Kalkan! {0} k\xF6t\xFC olaydan korundu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004867
+    m_Localized: "I\u015F\u0131nlanma! {0} y\u0131ld\u0131za yakla\u015Ft\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004868
+    m_Localized: "H\u0131rs\u0131z! {0}, {2} oyuncusundan {1} alt\u0131n \xE7ald\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004869
+    m_Localized: "\u015Eans! {0} bir {1} buldu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004870
+    m_Localized: "{0}: {1} kullan (Sa\u011F/Sol: de\u011Fi\u015Ftir)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004871
+    m_Localized: "D\xFCkk\xE2n: {0} \xB7 Sa\u011F/Sol: se\xE7 \xB7 {1}: Al \xB7 {2}:
+      Ge\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004872
+    m_Localized: "{0} ({1} alt\u0131n)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004873
+    m_Localized: "Hi\xE7bir \u015Fey alma"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004874
+    m_Localized: "{0} d\xFCkk\xE2nda..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004875
+    m_Localized: "\xC7ift Zar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004876
+    m_Localized: "I\u015F\u0131nlanma Kart\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004877
+    m_Localized: "Alt\u0131n H\u0131rs\u0131z\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004878
+    m_Localized: Kalkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004879
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004880
+    m_Localized: "Kaos Adas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004881
+    m_Localized: Kaos Gemisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004882
+    m_Localized: "Masa haritas\u0131: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004883
+    m_Localized: Rastgele
     m_Metadata:
       m_Items: []
   references:

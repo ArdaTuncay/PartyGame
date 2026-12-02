@@ -32,6 +32,9 @@ namespace Kaos.Match
         /// <summary>Takım modu (2v2) açık mı? Yalnızca klasik modda ve 4 oyuncuyla uygulanır.</summary>
         bool Teams { get; }
 
+        /// <summary>Masa haritası seçimi (son değer = rastgele).</summary>
+        int BoardMap { get; }
+
         /// <summary>Özel kural seviyesi (yerçekimi, hız, süre).</summary>
         RuleLevel RuleOf(RuleKind kind);
 

@@ -22,6 +22,9 @@ namespace Kaos.Board
         TurnResult = 5,
         /// <summary>Herkes oynadı; mini oyuna geçilecek.</summary>
         Finished = 6,
+
+        /// <summary>Dükkândan geçiyor: eşya alacak mı?</summary>
+        ShopOffer = 7,
     }
 
     /// <summary>
@@ -38,6 +41,8 @@ namespace Kaos.Board
         private readonly Dictionary<int, int> _coins = new Dictionary<int, int>();
         private readonly Dictionary<int, int> _stars = new Dictionary<int, int>();
         private readonly List<int> _pathOptions = new List<int>();
+        private readonly Dictionary<int, List<BoardItem>> _items = new Dictionary<int, List<BoardItem>>();
+        private readonly HashSet<int> _doubleDice = new HashSet<int>();
         private bool _extraRoll;
 
         public BoardGame(BoardMap map, IEnumerable<int> players, int seed)
@@ -56,6 +61,7 @@ namespace Kaos.Board
                 _node[id] = map.StartNode;
                 _coins[id] = BoardRules.StartCoins;
                 _stars[id] = 0;
+                _items[id] = new List<BoardItem>();
             }
 
             // Sıra maç başında rastgele belirlenir ve sabit kalır (Fisher-Yates).
@@ -109,6 +115,12 @@ namespace Kaos.Board
         public int CoinsOf(int playerId) => _coins[playerId];
         public int StarsOf(int playerId) => _stars[playerId];
 
+        /// <summary>Oyuncunun eşyaları (en fazla <see cref="BoardItems.MaxHeld"/>).</summary>
+        public IReadOnlyList<BoardItem> ItemsOf(int playerId) => _items[playerId];
+
+        /// <summary>Bir sonraki zarı çift zar mı?</summary>
+        public bool HasDoubleDice(int playerId) => _doubleDice.Contains(playerId);
+
         // ---------------- Akış ----------------
 
         /// <summary>Yeni masa aşaması: sıra baştan başlar.</summary>
@@ -133,17 +145,28 @@ namespace Kaos.Board
         }
 
         /// <summary>Sırası gelen oyuncu zar atar (1-6, tohumlu rastgele).</summary>
-        public int Roll() => Roll(_random.Next(BoardRules.MinDice, BoardRules.MaxDice + 1));
+        public int Roll()
+        {
+            int value = _random.Next(BoardRules.MinDice, BoardRules.MaxDice + 1);
+            if (_doubleDice.Contains(CurrentPlayer))
+            {
+                value += _random.Next(BoardRules.MinDice, BoardRules.MaxDice + 1);
+            }
+
+            return Roll(value);
+        }
 
         /// <summary>Belirli bir zar değeriyle (testler ve tekrar için).</summary>
         public int Roll(int value)
         {
             Require(BoardPhase.WaitingRoll);
-            if (value < BoardRules.MinDice || value > BoardRules.MaxDice)
+            int max = _doubleDice.Contains(CurrentPlayer) ? BoardRules.MaxDice * 2 : BoardRules.MaxDice;
+            if (value < BoardRules.MinDice || value > max)
             {
-                throw new ArgumentOutOfRangeException(nameof(value), value, "Zar 1-6 olmalı.");
+                throw new ArgumentOutOfRangeException(nameof(value), value, $"Zar 1-{max} olmalı.");
             }
 
+            _doubleDice.Remove(CurrentPlayer);
             Dice = value;
             StepsLeft = value;
             Phase = BoardPhase.Moving;
@@ -187,6 +210,119 @@ namespace Kaos.Board
             _pathOptions.Clear();
             Phase = BoardPhase.Moving;
             MoveTo(CurrentPlayer, target);
+        }
+
+        // ---------------- Eşyalar ve dükkân ----------------
+
+        /// <summary>Zardan önce eşya kullanır (yalnızca zar beklenirken). Kullanılabilir değilse false.</summary>
+        public bool UseItem(int slot)
+        {
+            Require(BoardPhase.WaitingRoll);
+            int player = CurrentPlayer;
+            List<BoardItem> items = _items[player];
+            if (slot < 0 || slot >= items.Count || !BoardItems.IsUsable(items[slot]))
+            {
+                return false;
+            }
+
+            BoardItem item = items[slot];
+            switch (item)
+            {
+                case BoardItem.DoubleDice:
+                    if (!_doubleDice.Add(player))
+                    {
+                        return false; // Zaten hazır.
+                    }
+
+                    Raise(BoardEventKind.ItemUsed, player, amount: (int)item);
+                    break;
+                case BoardItem.Teleport:
+                {
+                    List<int> targets = Map.Nodes
+                        .Where(n => n.Id != _node[player] && n.Type != BoardTileType.Start && n.Id != StarNode)
+                        .Where(n =>
+                        {
+                            int d = Map.Distance(n.Id, StarNode);
+                            return d >= BoardItems.TeleportMinDistance && d <= BoardItems.TeleportMaxDistance;
+                        })
+                        .Select(n => n.Id).ToList();
+                    if (targets.Count == 0)
+                    {
+                        return false;
+                    }
+
+                    _node[player] = targets[_random.Next(targets.Count)];
+                    Raise(BoardEventKind.Teleported, player, amount: (int)item);
+                    break;
+                }
+                case BoardItem.CoinThief:
+                {
+                    int victim = RichestRival(player);
+                    if (victim == 0)
+                    {
+                        return false;
+                    }
+
+                    if (TryShield(victim, player))
+                    {
+                        break;
+                    }
+
+                    int taken = Lose(victim, BoardItems.ThiefAmount);
+                    Gain(player, taken);
+                    Raise(BoardEventKind.ThiefStole, player, victim, taken);
+                    break;
+                }
+            }
+
+            items.RemoveAt(slot);
+            return true;
+        }
+
+        /// <summary>Dükkân teklifine yanıt: eşya ya da <see cref="BoardItem.None"/> (geç). Alınamıyorsa (para/yer yok) false ve teklif sürer.</summary>
+        public bool AnswerShop(BoardItem item)
+        {
+            Require(BoardPhase.ShopOffer);
+            int player = CurrentPlayer;
+            if (item != BoardItem.None)
+            {
+                int price = BoardItems.Price(item);
+                if (Array.IndexOf(BoardItems.ShopStock, item) < 0 || _coins[player] < price || _items[player].Count >= BoardItems.MaxHeld)
+                {
+                    return false;
+                }
+
+                _coins[player] -= price;
+                _items[player].Add(item);
+                Raise(BoardEventKind.ItemBought, player, amount: (int)item);
+            }
+
+            Phase = BoardPhase.Moving;
+            if (StepsLeft <= 0)
+            {
+                Land(player);
+            }
+
+            return true;
+        }
+
+        /// <summary>Dükkân teklif edilebilir mi (yer var ve en ucuzuna altın yetiyor)?</summary>
+        public bool CanShop(int playerId) =>
+            _items[playerId].Count < BoardItems.MaxHeld && _coins[playerId] >= BoardItems.CheapestPrice;
+
+        /// <summary>Kalkan varsa kötü olayı engeller ve kalkanı harcar.</summary>
+        private bool TryShield(int player, int attacker = 0)
+        {
+            List<BoardItem> items = _items[player];
+            int index = items.IndexOf(BoardItem.Shield);
+            if (index < 0)
+            {
+                return false;
+            }
+
+            items.RemoveAt(index);
+            Raise(BoardEventKind.ShieldBlocked, player, attacker);
+            return true;
         }
 
         /// <summary>Yıldız teklifine yanıt.</summary>
@@ -283,6 +419,12 @@ namespace Kaos.Board
         {
             _node[player] = node;
             StepsLeft--;
+            if (Map[node].Type == BoardTileType.Shop && CanShop(player))
+            {
+                Phase = BoardPhase.ShopOffer;
+                return;
+            }
+
             if (node == StarNode)
             {
                 if (_coins[player] >= BoardRules.StarPrice)
@@ -304,7 +446,14 @@ namespace Kaos.Board
                     Raise(BoardEventKind.CoinTile, player, amount: Gain(player, BoardRules.CoinTileAmount));
                     break;
                 case BoardTileType.Loss:
-                    Raise(BoardEventKind.LossTile, player, amount: Lose(player, BoardRules.LossTileAmount));
+                    if (!TryShield(player))
+                    {
+                        Raise(BoardEventKind.LossTile, player, amount: Lose(player, BoardRules.LossTileAmount));
+                    }
+
+                    break;
+                case BoardTileType.Shop:
+                    Raise(BoardEventKind.ShopTile, player);
                     break;
                 case BoardTileType.Lucky:
                     Lucky(player);
@@ -323,9 +472,15 @@ namespace Kaos.Board
 
         private void Lucky(int player)
         {
-            int roll = _random.Next(3);
+            int roll = _random.Next(4);
             int richest = RichestRival(player);
-            if (roll == 1 && richest != 0 && _coins[richest] > 0)
+            if (roll == 3 && _items[player].Count < BoardItems.MaxHeld)
+            {
+                BoardItem gift = BoardItems.ShopStock[_random.Next(BoardItems.ShopStock.Length)];
+                _items[player].Add(gift);
+                Raise(BoardEventKind.LuckyItem, player, amount: (int)gift);
+            }
+            else if (roll == 1 && richest != 0 && _coins[richest] > 0 && !TryShield(richest, player))
             {
                 int taken = Lose(richest, BoardRules.LuckyStealAmount);
                 Gain(player, taken);
@@ -345,6 +500,11 @@ namespace Kaos.Board
 
         private void Trap(int player)
         {
+            if (TryShield(player))
+            {
+                return;
+            }
+
             List<int> rivals = Rivals(player);
             if (_random.Next(2) == 1 && rivals.Count > 0)
             {

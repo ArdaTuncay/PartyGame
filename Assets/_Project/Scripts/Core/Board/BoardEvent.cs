@@ -13,6 +13,7 @@ namespace Kaos.Board
         LuckyCoins = 10,
         LuckySteal = 11,
         LuckyExtraRoll = 12,
+        LuckyItem = 13,
         TrapLoseCoins = 20,
         TrapPayRival = 21,
         ChaosSwap = 30,
@@ -20,6 +21,12 @@ namespace Kaos.Board
         ChaosEveryoneCoins = 32,
         ChaosShareCoins = 33,
         StartTile = 40,
+        ShopTile = 41,
+        ItemBought = 50,
+        ItemUsed = 51,
+        ShieldBlocked = 52,
+        Teleported = 53,
+        ThiefStole = 54,
     }
 
     /// <summary>Bir masa olayı: kim, (varsa) kiminle, kaç altın/adım.</summary>
