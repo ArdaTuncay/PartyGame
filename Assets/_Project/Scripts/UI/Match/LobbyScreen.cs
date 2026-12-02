@@ -559,6 +559,14 @@ namespace Kaos.UI
             if (roomCodeLabel != null)
             {
                 roomCodeLabel.text = UiText.Get(LobbyTexts.RoomCode, FormatCode(_roomCode));
+                // Kod tek satırda kalsın ("471 254" ikiye bölünmesin); sığmazsa yazı küçülür.
+                if (roomCodeLabel.textWrappingMode != TextWrappingModes.NoWrap)
+                {
+                    roomCodeLabel.textWrappingMode = TextWrappingModes.NoWrap;
+                    roomCodeLabel.fontSizeMax = roomCodeLabel.fontSize;
+                    roomCodeLabel.fontSizeMin = Mathf.Min(18f, roomCodeLabel.fontSize);
+                    roomCodeLabel.enableAutoSizing = true;
+                }
             }
 
             if (copyLabel != null)
