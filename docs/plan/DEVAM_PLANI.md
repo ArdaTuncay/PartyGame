@@ -51,6 +51,8 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
   Kural: bu aşamada yeni oyun özelliği eklenmez; yalnızca yazı tipi, arayüz ve dünya görünümü. Her adımda önce/sonra ekran görüntüsü.
   - E0 Görsel denetim: MCP ile tüm ekranların görüntüsü (ana menü, lobi, ayarlar, kostüm, masa HUD, maç HUD, sonuç, podyum) + sorun listesi
   - ✅ İlk adım (`98cf5ad`): şeker düğmeler (`ButtonJuice`), mor/sarı tema, panel gölgesi, logo (`MenuLogo`), fontlar tam Distance Field (kontur görünür), ayar etiketleri tek satır. Tarz: canlı parti (öneri a, sahip seçmedi)
+  - ✅ 2. tur (2026-12-03): ikon yazı tipi Material Icons Round indirildi (0,4 MB, onaylı) + ana menü ikonları (`c2f034d`); paneller ekrana sığar + lobi kartları (`8b42957`); maç göstergesi hap kutuları `HudPill` (`0dadb9d`); `Kaos/Sky` bulutlu gökyüzü (20 sahne) + `Kaos/Floor` karolu zemin + renk ayarı (`a3a0250`); Almanca taşma düzeltmesi. EditMode 731/731.
+  - Kalan: ayarlar sekmeli düzen, sonuç/podyum ekranı incelemesi, E5 sayaç/geçiş animasyonları, hareketli zeminler (Tahterevalli, Kaos Zemini), efektler — 👤 Kenney Particle Pack'i elle indirecek (onaylı, ~3 MB), yolu verince eklenecek.
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı
   - E2 Renk ve tema: `UITheme` genişler (ana/vurgu/başarı/uyarı, oyuncu renkleri), panel gradyanı + gölge + kenarlık,
