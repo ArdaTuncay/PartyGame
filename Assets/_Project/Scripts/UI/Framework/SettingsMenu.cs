@@ -261,22 +261,22 @@ namespace Kaos.UI
                     BuildVideoRows(s);
                     break;
                 case Tab.Game:
-                    AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
-                    AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
+                    ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); }), UiIcons.Gamepad);
+                    ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); }), UiIcons.Tune);
                     AddRow(UiText.Get(SettingsTexts.Region, UiText.Get(PhotonRegions.NameKey(s.quickPlayRegion))),
                         () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
                     break;
                 default:
-                    AddRow(UiText.Get(ProfileTexts.Open, ProfileService.Current.Level), () => { _selectedRow = 0; ShowPage(Page.Profile); });
+                    ButtonIcon.Attach(AddRow(UiText.Get(ProfileTexts.Open, ProfileService.Current.Level), () => { _selectedRow = 0; ShowPage(Page.Profile); }), UiIcons.Person);
 
                     // Dil: tıklayınca dil listesi açılır; seçim onaydan sonra uygulanır.
-                    AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); });
-                    AddRow(UiText.Get(StreamTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Twitch); });
-                    AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); });
+                    ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); }), UiIcons.Language);
+                    ButtonIcon.Attach(AddRow(UiText.Get(StreamTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Twitch); }), UiIcons.Tv);
+                    ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); }), UiIcons.Info);
                     break;
             }
 
-            AddRow(UiText.Get(SettingsTexts.Back), Close);
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), Close), UiIcons.Back);
         }
 
         private static readonly (Tab Tab, string Key)[] Tabs =
@@ -418,8 +418,8 @@ namespace Kaos.UI
                         (open ? "</color>" : string.Empty));
             }
 
-            AddRow(UiText.Get(QuestTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Quests); });
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(QuestTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Quests); }), UiIcons.Star);
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
         }
 
         // ---------------- Twitch izleyici oylaması (C2) ----------------
@@ -436,7 +436,7 @@ namespace Kaos.UI
                 Apply();
             });
             AddText(UiText.Get(StreamTexts.StatusKey(Kaos.Streaming.TwitchVoting.Status)));
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
         }
 
         /// <summary>Tek satırlık yazı alanı (Twitch kanal adı). Enter ya da odaktan çıkınca kaydeder.</summary>
@@ -516,7 +516,7 @@ namespace Kaos.UI
                 }
             }
 
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Profile); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Profile); }), UiIcons.Back);
         }
 
         /// <summary>Sezon ilerleme çubuğu: dolu kısım puan, ince çizgiler parçaların açıldığı eşikler.</summary>
@@ -591,7 +591,7 @@ namespace Kaos.UI
                 AddText("<size=75%>" + credits.text.Trim() + "</size>");
             }
 
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
         }
 
         private void BuildAccessibility()
@@ -608,7 +608,7 @@ namespace Kaos.UI
                 () => { s.afkWarning = !s.afkWarning; Apply(); });
             AddRow(UiText.Get(s.momentReplay ? SettingsTexts.ReplayOn : SettingsTexts.ReplayOff),
                 () => { s.momentReplay = !s.momentReplay; Apply(); });
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
         }
 
         // ---------------- Dil seçimi ----------------
@@ -631,7 +631,7 @@ namespace Kaos.UI
                 AddRow(name, () => OnLanguagePicked(captured));
             }
 
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
             _selectedRow = currentRow; // Açılınca seçili dil üstünde durur.
         }
 
@@ -653,7 +653,7 @@ namespace Kaos.UI
             AddTitle(UiText.Get(SettingsTexts.LanguageConfirmTitle));
             AddText(UiText.Get(SettingsTexts.LanguageConfirmBody, LanguageName(_pendingLanguage)));
             // İlk seçili "Vazgeç": yanlışlıkla dil değişmesin.
-            AddRow(UiText.Get(SettingsTexts.Cancel), () => { _selectedRow = 0; ShowPage(Page.Language); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Cancel), () => { _selectedRow = 0; ShowPage(Page.Language); }), UiIcons.Close);
             AddRow(UiText.Get(SettingsTexts.Confirm), () =>
             {
                 GameSettings.Current.language = _pendingLanguage;
@@ -806,7 +806,7 @@ namespace Kaos.UI
             AddBindingRow(SettingsTexts.Jump, InputActionNames.Jump, "Gamepad", null);
             AddBindingRow(SettingsTexts.Grab, InputActionNames.Grab, "Gamepad", null);
             AddRow(UiText.Get(SettingsTexts.Reset), ResetBindings);
-            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+            ButtonIcon.Attach(AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); }), UiIcons.Back);
         }
 
         private void EnsureWorkCopy()
@@ -921,7 +921,7 @@ namespace Kaos.UI
 
         private void AddText(string text) => Instantiate(bodyPrefab, _panel).GetComponentInChildren<TMP_Text>(true).text = text;
 
-        private void AddRow(string label, Action onClick)
+        private GameObject AddRow(string label, Action onClick)
         {
             GameObject go = Instantiate(buttonPrefab, _panel);
             go.GetComponentInChildren<TMP_Text>(true).text = label;
@@ -938,6 +938,7 @@ namespace Kaos.UI
                 onClick();
             });
             _rows.Add(go);
+            return go;
         }
 
         private void EnsureBuilt()

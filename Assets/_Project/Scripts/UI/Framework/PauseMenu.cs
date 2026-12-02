@@ -141,26 +141,26 @@ namespace Kaos.UI
             {
                 AddText(titlePrefab, UiText.Get(PauseTexts.Title));
                 AddText(bodyPrefab, UiText.Get(PauseTexts.OnlineNote));
-                first = AddButton(UiText.Get(PauseTexts.Resume), _flow.Resume);
+                first = ButtonIcon.Attach(AddButton(UiText.Get(PauseTexts.Resume), _flow.Resume), UiIcons.Play);
                 if (_settings != null)
                 {
-                    AddButton(UiText.Get(SettingsTexts.Open), _settings.Open);
+                    ButtonIcon.Attach(AddButton(UiText.Get(SettingsTexts.Open), _settings.Open), UiIcons.Settings);
                 }
 
                 if (_cosmetics != null && Kaos.Cosmetics.CosmeticService.Catalog != null)
                 {
-                    AddButton(UiText.Get(Kaos.Cosmetics.CosmeticTexts.Open), _cosmetics.Open);
+                    ButtonIcon.Attach(AddButton(UiText.Get(Kaos.Cosmetics.CosmeticTexts.Open), _cosmetics.Open), UiIcons.Wardrobe);
                 }
 
-                AddButton(UiText.Get(PauseTexts.Leave), _flow.AskLeave);
+                ButtonIcon.Attach(AddButton(UiText.Get(PauseTexts.Leave), _flow.AskLeave), UiIcons.Logout);
             }
             else
             {
                 bool host = IsHost != null && IsHost();
                 AddText(titlePrefab, UiText.Get(PauseTexts.ConfirmTitle));
                 AddText(bodyPrefab, UiText.Get(host ? PauseTexts.ConfirmHost : PauseTexts.ConfirmGuest));
-                first = AddButton(UiText.Get(PauseTexts.ConfirmNo), _flow.DeclineLeave); // Yanlışlıkla çıkmamak için ilk seçili: vazgeç.
-                AddButton(UiText.Get(PauseTexts.ConfirmYes), OnConfirmed);
+                first = ButtonIcon.Attach(AddButton(UiText.Get(PauseTexts.ConfirmNo), _flow.DeclineLeave), UiIcons.Close); // Yanlışlıkla çıkmamak için ilk seçili: vazgeç.
+                ButtonIcon.Attach(AddButton(UiText.Get(PauseTexts.ConfirmYes), OnConfirmed), UiIcons.Check);
             }
 
             if (EventSystem.current != null)

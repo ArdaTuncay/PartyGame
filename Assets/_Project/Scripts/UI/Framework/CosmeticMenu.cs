@@ -214,7 +214,7 @@ namespace Kaos.UI
                 });
             }
 
-            AddRow(UiText.Get(CosmeticTexts.Back), Close);
+            ButtonIcon.Attach(AddRow(UiText.Get(CosmeticTexts.Back), Close), UiIcons.Back);
         }
 
         private void BuildSlot(CosmeticRules rules, CosmeticSlot slot)
@@ -230,7 +230,7 @@ namespace Kaos.UI
                 AddRow(label, () => OnItemClicked(item, state));
             }
 
-            AddRow(UiText.Get(CosmeticTexts.Back), Back);
+            ButtonIcon.Attach(AddRow(UiText.Get(CosmeticTexts.Back), Back), UiIcons.Back);
         }
 
         private static string StateLabel(CosmeticItem item, CosmeticState state, bool isEquipped)
@@ -351,7 +351,7 @@ namespace Kaos.UI
 
         private void AddText(string text) => Instantiate(bodyPrefab, _panel).GetComponentInChildren<TMP_Text>(true).text = text;
 
-        private void AddRow(string label, Action onClick)
+        private GameObject AddRow(string label, Action onClick)
         {
             GameObject go = Instantiate(buttonPrefab, _panel);
             TMP_Text text = go.GetComponentInChildren<TMP_Text>(true);
@@ -374,6 +374,7 @@ namespace Kaos.UI
                 onClick();
             });
             _rows.Add(go);
+            return go;
         }
 
         private void EnsureBuilt()

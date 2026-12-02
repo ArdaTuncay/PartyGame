@@ -95,17 +95,18 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Intro_ShowsTranslatedMinigameTextsAndRound()
+        public IEnumerator Intro_ShowsOnlyTranslatedMinigameName()
         {
             _flow.StartMatch(FourPlayers, 5);
             yield return null;
 
+            // Sade tanıtım (proje sahibi isteği 2026-12-03): yalnızca mini oyunun adı görünür.
             Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.Intro));
             string name = TextOf("NameText");
             Assert.That(name, Is.Not.Empty.And.Not.EqualTo(_arena.NameKey), "anahtar değil çeviri görünmeli");
-            Assert.That(TextOf("DescriptionText"), Is.Not.EqualTo(_arena.DescriptionKey));
-            Assert.That(TextOf("ControlsText"), Is.Not.EqualTo(_arena.ControlsKey));
-            Assert.That(TextOf("RoundLabel"), Does.Contain("1").And.Contain("5"), "Tur 1 / 5");
+            Assert.That(GameObject.Find("DescriptionText"), Is.Null, "açıklama gizli");
+            Assert.That(GameObject.Find("ControlsText"), Is.Null, "kontroller gizli");
+            Assert.That(GameObject.Find("RoundLabel"), Is.Null, "tur yazısı gizli");
         }
 
         [UnityTest]
@@ -128,16 +129,11 @@ namespace Kaos.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator Intro_ShowsTimeBar_ThatDrains()
+        public IEnumerator Intro_HidesTimeBar_InCompactIntro()
         {
             _flow.StartMatch(FourPlayers, 5);
             yield return null;
-            float first = _screens.IntroTimeFill;
-            Assert.That(first, Is.GreaterThan(0.9f), "tanıtım yeni başladı: şerit dolu");
-            Assert.That(GameObject.Find("IntroTimeBar"), Is.Not.Null);
-
-            yield return new WaitForSeconds(0.5f);
-            Assert.That(_screens.IntroTimeFill, Is.LessThan(first), "şerit boşalıyor");
+            Assert.That(GameObject.Find("IntroTimeBar"), Is.Null, "sade tanıtımda süre şeridi yok");
         }
 
         [UnityTest]
@@ -341,7 +337,7 @@ namespace Kaos.Tests.PlayMode
 
             Advance(3f);
             Assert.That(_screens.CurrentScreen, Is.EqualTo(MatchScreen.Intro));
-            Assert.That(TextOf("RoundLabel"), Is.Not.EqualTo(MatchTexts.TiebreakerLabel));
+            Assert.That(TextOf("NameText"), Is.Not.Empty, "düello sonrası tanıtımda mini oyunun adı görünür");
 
             SkipToPlaying();
             _flow.ReportRoundResult(InOrder(2, 1));

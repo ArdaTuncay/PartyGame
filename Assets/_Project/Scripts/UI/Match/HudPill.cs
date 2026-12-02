@@ -83,6 +83,23 @@ namespace Kaos.UI
             }
         }
 
+        // Yazı gizlenince bu bileşenin LateUpdate'i de durur; kutu boş kalmasın diye burada kapatılır.
+        private void OnDisable()
+        {
+            if (_pill != null)
+            {
+                _pill.gameObject.SetActive(false);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_pill != null)
+            {
+                Destroy(_pill.gameObject);
+            }
+        }
+
         private void LateUpdate()
         {
             if (_pill == null)

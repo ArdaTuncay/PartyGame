@@ -76,6 +76,15 @@ namespace Kaos.UI
 
         public void SetPlace(int place) => _place = place;
 
+        // Satır gizlenince (az oyunculu maç) LateUpdate durur; kart boş kalmasın diye burada kapatılır.
+        private void OnDisable()
+        {
+            if (_card != null)
+            {
+                _card.gameObject.SetActive(false);
+            }
+        }
+
         private void LateUpdate()
         {
             if (_card == null)

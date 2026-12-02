@@ -324,6 +324,8 @@ GameObject:
   - component: {fileID: 1264373253138093437}
   - component: {fileID: 9170369922518141022}
   - component: {fileID: 6696114140672411946}
+  - component: {fileID: 1840872776622476782}
+  - component: {fileID: 5411948810733549505}
   m_Layer: 5
   m_Name: LobbyPanel
   m_TagString: Untagged
@@ -456,6 +458,33 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 0
   keepColors: 0
+--- !u!114 &1840872776622476782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411110693412304094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c335a0413a4c7a743b2e0e94e0464b3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UiPopIn
+--- !u!114 &5411948810733549505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411110693412304094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.04, g: 0.02, b: 0.12, a: 0.55}
+  m_EffectDistance: {x: 0, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &525494215603496454
 GameObject:
   m_ObjectHideFlags: 0
@@ -625,6 +654,7 @@ GameObject:
   - component: {fileID: 6817726351065453830}
   - component: {fileID: 2406108540797001433}
   - component: {fileID: 8393154574999779761}
+  - component: {fileID: 2699613637910534111}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -751,6 +781,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2699613637910534111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 569340762996983176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &679758223086502625
 GameObject:
   m_ObjectHideFlags: 0
@@ -904,6 +946,7 @@ GameObject:
   - component: {fileID: 6273011369924020891}
   - component: {fileID: 4641793629000638315}
   - component: {fileID: 9177571052712714077}
+  - component: {fileID: 7294489135453611035}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1030,6 +1073,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7294489135453611035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802877726924921747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &983116100989701105
 GameObject:
   m_ObjectHideFlags: 0
@@ -1044,6 +1099,7 @@ GameObject:
   - component: {fileID: 3333240122805600774}
   - component: {fileID: 5305752842076116401}
   - component: {fileID: 8117063546872829962}
+  - component: {fileID: 5461693054020549461}
   m_Layer: 5
   m_Name: RulesButton
   m_TagString: Untagged
@@ -1188,6 +1244,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &5461693054020549461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 983116100989701105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &1117757105225398631
 GameObject:
   m_ObjectHideFlags: 0
@@ -1338,6 +1406,7 @@ GameObject:
   - component: {fileID: 5748804110583395159}
   - component: {fileID: 1337658278452619419}
   - component: {fileID: 5272632207527007827}
+  - component: {fileID: 3192218783454381251}
   m_Layer: 5
   m_Name: Rounds10Button
   m_TagString: Untagged
@@ -1482,6 +1551,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &3192218783454381251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1350194624136829625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &1484836068269785881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1493,6 +1574,7 @@ GameObject:
   - component: {fileID: 1135708427848746169}
   - component: {fileID: 1087048664378983344}
   - component: {fileID: 3225414610535236114}
+  - component: {fileID: 5163326543840700397}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -1619,6 +1701,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5163326543840700397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1484836068269785881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &1574820592210418288
 GameObject:
   m_ObjectHideFlags: 0
@@ -1912,6 +2006,8 @@ GameObject:
   - component: {fileID: 6530151405866192290}
   - component: {fileID: 4997497783460340156}
   - component: {fileID: 2997115742295246316}
+  - component: {fileID: 4102904679324983614}
+  - component: {fileID: 2266037655033238270}
   m_Layer: 5
   m_Name: IntroPanel
   m_TagString: Untagged
@@ -2036,6 +2132,33 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 0
   keepColors: 0
+--- !u!114 &4102904679324983614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726316045655985385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c335a0413a4c7a743b2e0e94e0464b3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UiPopIn
+--- !u!114 &2266037655033238270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1726316045655985385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.04, g: 0.02, b: 0.12, a: 0.55}
+  m_EffectDistance: {x: 0, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1739650721967067581
 GameObject:
   m_ObjectHideFlags: 0
@@ -2479,6 +2602,7 @@ MonoBehaviour:
   lobbyLabel: {fileID: 9177571052712714077}
   firstPlaceColor: {r: 1, g: 0.83, b: 0.35, a: 1}
   rowColor: {r: 1, g: 1, b: 1, a: 1}
+  compactIntro: 1
   hudTheme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   urgentSeconds: 10
   timerColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2991,6 +3115,7 @@ GameObject:
   - component: {fileID: 3820185028420192317}
   - component: {fileID: 5643041887836790808}
   - component: {fileID: 7681343305738671764}
+  - component: {fileID: 7188778201394473901}
   m_Layer: 5
   m_Name: PlayAgainButton
   m_TagString: Untagged
@@ -3135,6 +3260,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 0
+--- !u!114 &7188778201394473901
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2437564858389006004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &2777856403424938373
 GameObject:
   m_ObjectHideFlags: 0
@@ -3149,6 +3286,7 @@ GameObject:
   - component: {fileID: 7115587790765382495}
   - component: {fileID: 2171359121554654447}
   - component: {fileID: 6746672808282164011}
+  - component: {fileID: 9181691007578583853}
   m_Layer: 5
   m_Name: CopyButton
   m_TagString: Untagged
@@ -3293,6 +3431,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &9181691007578583853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777856403424938373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &2953776934367419714
 GameObject:
   m_ObjectHideFlags: 0
@@ -3403,6 +3553,7 @@ GameObject:
   - component: {fileID: 8716928711362021953}
   - component: {fileID: 7815698298667877849}
   - component: {fileID: 4599449525934879688}
+  - component: {fileID: 7115700490353134411}
   m_Layer: 5
   m_Name: Rounds5Button
   m_TagString: Untagged
@@ -3547,6 +3698,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &7115700490353134411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3104098695160337868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &3173053642538626730
 GameObject:
   m_ObjectHideFlags: 0
@@ -3558,6 +3721,7 @@ GameObject:
   - component: {fileID: 7673716365115338654}
   - component: {fileID: 7653190152315422583}
   - component: {fileID: 3820349889970041626}
+  - component: {fileID: 4027087505444447347}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -3684,6 +3848,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4027087505444447347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3173053642538626730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &3485555395278300318
 GameObject:
   m_ObjectHideFlags: 0
@@ -5218,6 +5394,7 @@ GameObject:
   - component: {fileID: 7953962337927495243}
   - component: {fileID: 3827402498030892580}
   - component: {fileID: 6682024885070531904}
+  - component: {fileID: 1881475281265396845}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -5344,6 +5521,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1881475281265396845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4298235551821183759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &4495907613857504793
 GameObject:
   m_ObjectHideFlags: 0
@@ -5358,6 +5547,8 @@ GameObject:
   - component: {fileID: 7289161590092601950}
   - component: {fileID: 960817683821967733}
   - component: {fileID: 2693157859505893443}
+  - component: {fileID: 2132990131870458252}
+  - component: {fileID: 3564016848061054948}
   m_Layer: 5
   m_Name: ReadyButton
   m_TagString: Untagged
@@ -5502,6 +5693,32 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &2132990131870458252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4495907613857504793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
+--- !u!114 &3564016848061054948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4495907613857504793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e5ca
 --- !u!1 &4734310509201492960
 GameObject:
   m_ObjectHideFlags: 0
@@ -5581,6 +5798,7 @@ GameObject:
   - component: {fileID: 8120647215145719052}
   - component: {fileID: 4957376656951255563}
   - component: {fileID: 4402298079709976221}
+  - component: {fileID: 4602889387206529383}
   m_Layer: 5
   m_Name: ModeButton
   m_TagString: Untagged
@@ -5725,6 +5943,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &4602889387206529383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853478608398053443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &5007054752414489128
 GameObject:
   m_ObjectHideFlags: 0
@@ -5736,6 +5966,7 @@ GameObject:
   - component: {fileID: 843386384400143440}
   - component: {fileID: 1891705662688157885}
   - component: {fileID: 2700314330131431864}
+  - component: {fileID: 442843565122436882}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -5862,6 +6093,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &442843565122436882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5007054752414489128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &5628451937981487158
 GameObject:
   m_ObjectHideFlags: 0
@@ -6027,6 +6270,7 @@ GameObject:
   - component: {fileID: 6212078870492922676}
   - component: {fileID: 5756653446922431746}
   - component: {fileID: 3314086641874313173}
+  - component: {fileID: 2244480560735456518}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -6153,6 +6397,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &2244480560735456518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5839129759015392580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &5871723644037210678
 GameObject:
   m_ObjectHideFlags: 0
@@ -6690,6 +6946,8 @@ GameObject:
   - component: {fileID: 8156123336476197761}
   - component: {fileID: 1159953775204443231}
   - component: {fileID: 3089859147324130696}
+  - component: {fileID: 8696961500779864977}
+  - component: {fileID: 318563935228201959}
   m_Layer: 5
   m_Name: ListPanel
   m_TagString: Untagged
@@ -6815,6 +7073,33 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 0
   keepColors: 0
+--- !u!114 &8696961500779864977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302296299286749841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c335a0413a4c7a743b2e0e94e0464b3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UiPopIn
+--- !u!114 &318563935228201959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302296299286749841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0.04, g: 0.02, b: 0.12, a: 0.55}
+  m_EffectDistance: {x: 0, y: -10}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6619830448103901841
 GameObject:
   m_ObjectHideFlags: 0
@@ -6991,6 +7276,7 @@ GameObject:
   - component: {fileID: 8117160147035943481}
   - component: {fileID: 7557945106283676936}
   - component: {fileID: 1293751647215792927}
+  - component: {fileID: 2688277164222814065}
   m_Layer: 5
   m_Name: BotsButton
   m_TagString: Untagged
@@ -7135,6 +7421,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &2688277164222814065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6827310522944077270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &6928993589545208089
 GameObject:
   m_ObjectHideFlags: 0
@@ -7882,6 +8180,7 @@ GameObject:
   - component: {fileID: 5998618296076730381}
   - component: {fileID: 8858512874753538889}
   - component: {fileID: 6341729997471541936}
+  - component: {fileID: 7556239420160522785}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -8008,6 +8307,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7556239420160522785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7313540557746154104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &7368336454217111431
 GameObject:
   m_ObjectHideFlags: 0
@@ -8418,6 +8729,7 @@ GameObject:
   - component: {fileID: 5788739187564580224}
   - component: {fileID: 5645086439869951097}
   - component: {fileID: 6501436301542203410}
+  - component: {fileID: 5226507880539340614}
   m_Layer: 5
   m_Name: BotLevelButton
   m_TagString: Untagged
@@ -8562,6 +8874,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &5226507880539340614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8229198720025949079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &8403682983919459334
 GameObject:
   m_ObjectHideFlags: 0
@@ -8777,6 +9101,7 @@ GameObject:
   - component: {fileID: 5659645600155658735}
   - component: {fileID: 7933873924959654265}
   - component: {fileID: 6397507789798429637}
+  - component: {fileID: 4518764225068042599}
   m_Layer: 5
   m_Name: LobbyButton
   m_TagString: Untagged
@@ -8921,6 +9246,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 0
+--- !u!114 &4518764225068042599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8493703897760707125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &8508618143587073257
 GameObject:
   m_ObjectHideFlags: 0
@@ -9069,6 +9406,7 @@ GameObject:
   - component: {fileID: 5483138626918386536}
   - component: {fileID: 2099388079818793855}
   - component: {fileID: 7778268701763623665}
+  - component: {fileID: 5604281193649432124}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -9195,6 +9533,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5604281193649432124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8640907264060698601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &8907350159231242682
 GameObject:
   m_ObjectHideFlags: 0
@@ -9209,6 +9559,7 @@ GameObject:
   - component: {fileID: 4958167940467133080}
   - component: {fileID: 4257087763740792543}
   - component: {fileID: 4257854351924230880}
+  - component: {fileID: 3074988334488310483}
   m_Layer: 5
   m_Name: Rounds15Button
   m_TagString: Untagged
@@ -9353,6 +9704,18 @@ MonoBehaviour:
   theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
   role: 1
   keepColors: 1
+--- !u!114 &3074988334488310483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8907350159231242682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6852add532866d41b18b1db4ab60391, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonJuice
 --- !u!1 &8973447994951121252
 GameObject:
   m_ObjectHideFlags: 0
@@ -9364,6 +9727,7 @@ GameObject:
   - component: {fileID: 4286176608629293117}
   - component: {fileID: 2738038201632731518}
   - component: {fileID: 3616243106825332322}
+  - component: {fileID: 7899387453420971369}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -9490,6 +9854,18 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7899387453420971369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8973447994951121252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps
 --- !u!1 &9004249042553610563
 GameObject:
   m_ObjectHideFlags: 0
@@ -9796,6 +10172,7 @@ GameObject:
   - component: {fileID: 6258403079394349305}
   - component: {fileID: 1241212312210337650}
   - component: {fileID: 1512924560538067873}
+  - component: {fileID: 3729060591576371615}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -9922,3 +10299,15 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3729060591576371615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9194873820103248394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 040516a032b4b26498e4fc5b7f8589e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.TurkishCaps

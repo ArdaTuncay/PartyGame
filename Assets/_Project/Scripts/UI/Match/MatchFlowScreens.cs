@@ -81,6 +81,12 @@ namespace Kaos.UI
         private Func<float> _remainingSource;
         private TMP_Text _timerText;
 
+        [Tooltip("Sade tanıtım (proje sahibi isteği 2026-12-03): kutu, açıklama, kontroller ve tur yazısı gizli; " +
+                 "yalnızca mini oyunun adı ekranın ortasında büyük yazılır. Kaos Kuralı oyun sırasındaki yazıda görünmeye devam eder.")]
+        [SerializeField] private bool compactIntro = true;
+
+        private bool _compactApplied;
+
         [Tooltip("E4: süre göstergesinin hap kutusu ve ikonu için tema.")]
         [SerializeField] private UITheme hudTheme;
 
@@ -333,6 +339,47 @@ namespace Kaos.UI
                 // {0} hareket, {1} zıplama, {2} tut: cihaza göre (klavye tuşları / gamepad düğmeleri).
                 introControls.text = Text(minigame.ControlsKey, ControlGlyphs.Move, ControlGlyphs.Jump, ControlGlyphs.Grab);
             });
+
+            if (compactIntro && Application.isPlaying)
+            {
+                ApplyCompactIntro();
+            }
+        }
+
+        /// <summary>
+        /// Sade tanıtım: yazılar doldurulmaya devam eder (testler ve erişilebilirlik için) ama yalnızca ad görünür;
+        /// kutunun zemini ve gölgesi kapanır, ad büyür.
+        /// </summary>
+        private void ApplyCompactIntro()
+        {
+            introRoundLabel.gameObject.SetActive(false);
+            introDescription.gameObject.SetActive(false);
+            introControls.gameObject.SetActive(false);
+            if (introTimeBar != null)
+            {
+                introTimeBar.transform.parent.gameObject.SetActive(false);
+            }
+
+            if (_compactApplied)
+            {
+                return;
+            }
+
+            _compactApplied = true;
+            if (introPanel.TryGetComponent(out UnityEngine.UI.Image panelImage))
+            {
+                panelImage.enabled = false;
+            }
+
+            if (introPanel.TryGetComponent(out UnityEngine.UI.Shadow panelShadow))
+            {
+                panelShadow.enabled = false;
+            }
+
+            // Ad: iri, tek satır, kalın konturlu başlık.
+            introName.fontSize *= 1.8f;
+            introName.fontSizeMax = introName.fontSize;
+            TextStyle.ApplyTitle(introName);
         }
 
         /// <summary>3-2-1: büyük sayı. Sayı her saniye yeniden çağrılarak değiştirilir.</summary>

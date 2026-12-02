@@ -27,6 +27,9 @@ namespace Kaos.UI
 
         private bool _validating;
 
+        /// <summary>Bu parçanın teması (ikon gibi eklentiler buradan yazı tipi alır).</summary>
+        public UITheme Theme => theme;
+
         private void OnEnable() => Apply();
 
         private void OnValidate()

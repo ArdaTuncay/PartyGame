@@ -30,6 +30,24 @@ namespace Kaos.UI
         private TMP_Text _label;
         private TMP_Text _icon;
 
+        /// <summary>Koddan oluşturulan temalı düğmeye ikon ekler (tema düğmenin UIThemed'inden alınır). Düğmeyi geri verir.</summary>
+        public static GameObject Attach(GameObject button, int codepoint)
+        {
+            if (button == null || !button.TryGetComponent(out UIThemed themed) || themed.Theme == null)
+            {
+                return button;
+            }
+
+            ButtonIcon icon = button.GetComponent<ButtonIcon>();
+            if (icon == null)
+            {
+                icon = button.AddComponent<ButtonIcon>();
+            }
+
+            icon.Setup(themed.Theme, codepoint);
+            return button;
+        }
+
         public void Setup(UITheme uiTheme, int codepoint)
         {
             theme = uiTheme;
