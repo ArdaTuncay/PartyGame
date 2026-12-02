@@ -44,6 +44,13 @@ namespace Kaos.UI
             }
 
             _label = GetComponentInChildren<TMP_Text>(true);
+            if (_label != null)
+            {
+                // İki yandan eşit pay: yazı ortada kalır, ikonun üstüne binmez (uzun dillerde küçülür).
+                Vector4 m = _label.margin;
+                _label.margin = new Vector4(Mathf.Max(m.x, 58f), m.y, Mathf.Max(m.z, 58f), m.w);
+            }
+
             var rect = new GameObject("Icon", typeof(RectTransform)).GetComponent<RectTransform>();
             rect.SetParent(transform, false);
             rect.anchorMin = new Vector2(0f, 0f);
