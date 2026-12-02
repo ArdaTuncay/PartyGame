@@ -8,6 +8,10 @@ namespace Kaos.UI
         public const string SecretHuntTarget = "minigame.gizli_av.hint";            // Hedefin: {0} · Puanın: {1}
         public const string SecretHuntNoTarget = "minigame.gizli_av.hint_no_target"; // Hedefin yok · Puanın: {0}
         public const string CrowdScore = "minigame.kalabalik.hint";                  // Puanın: {0}
+        public const string KingSeconds = "minigame.tepe_krali.hint";               // Tepede: {0} sn
+        public const string SoccerGoals = "minigame.kaos_futbolu.hint";             // Golün: {0}
+        public const string DeliveryCount = "minigame.paket_teslimati.hint";        // Teslim ettiğin paket: {0}
+        public const string RaceProgress = "minigame.kaos_kosusu.hint";             // Sıran: {0} · Yol: %{1}
 
         public const string FloorHint = "minigame.kaos_zemini.hint";                 // Bu zemin: {0}
         public const string FloorFast = "minigame.kaos_zemini.effect.fast";
@@ -21,7 +25,7 @@ namespace Kaos.UI
 
         public static readonly string[] All =
         {
-            SecretHuntTarget, SecretHuntNoTarget, CrowdScore, FloorHint, FloorFast, FloorMud, FloorBounce, FloorConveyor,
+            SecretHuntTarget, SecretHuntNoTarget, CrowdScore, KingSeconds, SoccerGoals, DeliveryCount, RaceProgress, FloorHint, FloorFast, FloorMud, FloorBounce, FloorConveyor,
             PoleHint, PolePlus, PoleMinus,
         };
     }

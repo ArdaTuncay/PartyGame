@@ -1765,6 +1765,86 @@ MonoBehaviour:
     m_Localized: Rastgele
     m_Metadata:
       m_Items: []
+  - m_Id: 3210837253677056
+    m_Localized: "Tepe Kral\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620096
+    m_Localized: "Parlayan b\xF6lgede tek ba\u015F\u0131na dur, saniye topla! B\xF6lgede
+      iki ki\u015Fi varsa kimse puan alamaz: rakibini tutup d\u0131\u015Far\u0131
+      f\u0131rlat. B\xF6lge arada bir yer de\u011Fi\u015Ftirir. En uzun kalan kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620097
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2} (bas = tut,
+      bas\u0131l\u0131 tut = g\xFC\xE7, b\u0131rak = f\u0131rlat). Tutulursan tu\u015Fa
+      art arda bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620098
+    m_Localized: 'Tepede: {0} sn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620099
+    m_Localized: Kaos Futbolu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620100
+    m_Localized: "Topu kap ve rakip kaleye f\u0131rlat! Topu ta\u015F\u0131yan\u0131
+      tutarsan top d\xFC\u015Fer; rakibini de kaleye f\u0131rlatabilirsin, o da gol
+      say\u0131l\u0131r. Kendi kalene giren say\u0131lmaz. En \xE7ok gol atan kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620101
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2} (bas = tut,
+      bas\u0131l\u0131 tut = g\xFC\xE7, b\u0131rak = f\u0131rlat). Tutulursan tu\u015Fa
+      art arda bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620102
+    m_Localized: "Gol\xFCn: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620103
+    m_Localized: "Paket Teslimat\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620104
+    m_Localized: "Ortadaki paketleri kap ve kendi renkli \xFCss\xFCne getir! Ta\u015F\u0131yan\u0131
+      tutarsan paket d\xFC\u015Fer, kap\u0131p ka\xE7abilirsin. Dikkat: hangi \xFCsse
+      girerse o \xFCss\xFCn sahibi puan al\u0131r. En \xE7ok paket getiren kazan\u0131r."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620105
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2} (bas = tut,
+      bas\u0131l\u0131 tut = g\xFC\xE7, b\u0131rak = f\u0131rlat). Tutulursan tu\u015Fa
+      art arda bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620106
+    m_Localized: "Teslim etti\u011Fin paket: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620107
+    m_Localized: "Kaos Ko\u015Fusu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814400
+    m_Localized: "Engellerin aras\u0131ndan biti\u015F \xE7izgisine ko\u015F! Yan\u0131ndaki
+      rakibi tutup geriye f\u0131rlatabilirsin. Biti\u015Fe ilk varan kazan\u0131r;
+      s\xFCre dolarsa en ileri giden \xF6nde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814401
+    m_Localized: "Hareket: {0}. Z\u0131pla: {1}. Tut ve f\u0131rlat: {2} (bas = tut,
+      bas\u0131l\u0131 tut = g\xFC\xE7, b\u0131rak = f\u0131rlat). Tutulursan tu\u015Fa
+      art arda bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814402
+    m_Localized: "S\u0131ran: {0} \xB7 Yol: %{1}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

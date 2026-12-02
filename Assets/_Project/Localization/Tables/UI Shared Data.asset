@@ -1691,6 +1691,70 @@ MonoBehaviour:
     m_Key: lobby.board_map_random
     m_Metadata:
       m_Items: []
+  - m_Id: 3210837253677056
+    m_Key: minigame.tepe_krali.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620096
+    m_Key: minigame.tepe_krali.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620097
+    m_Key: minigame.tepe_krali.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620098
+    m_Key: minigame.tepe_krali.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620099
+    m_Key: minigame.kaos_futbolu.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620100
+    m_Key: minigame.kaos_futbolu.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620101
+    m_Key: minigame.kaos_futbolu.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620102
+    m_Key: minigame.kaos_futbolu.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620103
+    m_Key: minigame.paket_teslimati.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620104
+    m_Key: minigame.paket_teslimati.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620105
+    m_Key: minigame.paket_teslimati.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620106
+    m_Key: minigame.paket_teslimati.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620107
+    m_Key: minigame.kaos_kosusu.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814400
+    m_Key: minigame.kaos_kosusu.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814401
+    m_Key: minigame.kaos_kosusu.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814402
+    m_Key: minigame.kaos_kosusu.hint
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

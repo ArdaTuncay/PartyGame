@@ -1741,6 +1741,82 @@ MonoBehaviour:
     m_Localized: Random
     m_Metadata:
       m_Items: []
+  - m_Id: 3210837253677056
+    m_Localized: King of the Hill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620096
+    m_Localized: 'Stand alone in the glowing zone to collect seconds! If two players
+      are inside nobody scores: grab your rival and throw them out. The zone moves
+      now and then. Longest king wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620097
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold =
+      power, release = throw). If grabbed, mash the button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620098
+    m_Localized: 'King time: {0}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620099
+    m_Localized: Chaos Football
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620100
+    m_Localized: Grab the ball and throw it into an enemy goal! Grab the carrier
+      to make them drop it; throwing a rival into a goal counts too. Own goals don't
+      count. Most goals wins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620101
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold =
+      power, release = throw). If grabbed, mash the button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620102
+    m_Localized: 'Your goals: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620103
+    m_Localized: Parcel Panic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620104
+    m_Localized: 'Grab the parcels in the middle and bring them to your colored base!
+      Grab a carrier to make them drop it and run. Careful: whoever owns the base
+      a parcel lands in gets the point. Most parcels wins.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620105
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold =
+      power, release = throw). If grabbed, mash the button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620106
+    m_Localized: 'Parcels delivered: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620107
+    m_Localized: Chaos Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814400
+    m_Localized: Dash through the obstacles to the finish line! Grab the rival next
+      to you and throw them back. First across wins; if time runs out, furthest ahead
+      leads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814401
+    m_Localized: 'Move: {0}. Jump: {1}. Grab and throw: {2} (press = grab, hold =
+      power, release = throw). If grabbed, mash the button.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814402
+    m_Localized: "Place: {0} \xB7 Track: {1}%"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

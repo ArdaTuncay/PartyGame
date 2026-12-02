@@ -7,7 +7,7 @@ using Random = System.Random;
 namespace Kaos.Bots
 {
     /// <summary>
-    /// Rakibi tutup bir hedef noktaya fırlatan bot (Smaç!, ileride benzerleri). En yakın rakibi kovalar, tutar, hedefe döner,
+    /// Rakibi (ya da top/kutu gibi bir nesneyi) tutup bir hedef noktaya fırlatan bot (Smaç!, Kaos Futbolu, Paket Teslimatı, Tepe Kralı, Kaos Koşusu). En yakın rakibi kovalar, tutar, hedefe döner,
     /// uzaklığa göre gereken gücü doldurup bırakır; tutulunca kurtulmak için basar. Zorluk: Kolay rastgele güç ve geniş nişan hatası,
     /// Orta/Zor mesafeye göre güç hesaplar. İnsanla aynı InputFrame'i üretir; dünyayı verilen işlevlerden görür.
     /// </summary>
@@ -27,6 +27,7 @@ namespace Kaos.Bots
         private readonly Func<Vector2> _target;
         private readonly Func<Vector3> _avoid;
         private readonly float _edgeRadius;
+        private readonly Func<Vector2?> _home;
 
         private ThrowStep _throwStep;
         private float _throwTimer;
@@ -42,9 +43,10 @@ namespace Kaos.Bots
         /// <param name="avoid">İsteğe bağlı kaçınılacak bölge (x, z = merkez, y = yarıçap; ör. kara delik). Yarıçap ≤ 0 ise bölge yok.</param>
         /// <param name="edgeRadius">İsteğe bağlı: platform yarıçapı. 0 ise kenar yok (duvarlı arena); doluysa kenara yaklaşınca merkeze döner.</param>
         public TargetThrowBot(int seed, float stepSeconds, GrabThrowSettings grabSettings, BotDifficulty difficulty, float gravity,
-            Func<BotSnapshot> see, Func<Vector2> target, Func<Vector3> avoid = null, float edgeRadius = 0f)
+            Func<BotSnapshot> see, Func<Vector2> target, Func<Vector3> avoid = null, float edgeRadius = 0f, Func<Vector2?> home = null)
         {
             _avoid = avoid;
+            _home = home;
             _edgeRadius = edgeRadius;
             if (stepSeconds <= 0f)
             {
@@ -130,6 +132,14 @@ namespace Kaos.Bots
             bool chase = nearest >= 0 && distance <= ChaseRange;
             if (!chase)
             {
+                // Kovalanacak bir şey yoksa ev noktasına git (ör. Tepe Kralı bölgesi, yarışta sıradaki nokta); yoksa dolaş.
+                Vector2? home = _home?.Invoke();
+                if (home.HasValue)
+                {
+                    Vector2 toHome = home.Value - world.SelfPosition;
+                    return toHome.magnitude > 0.5f ? new InputFrame { Move = toHome.normalized * _difficulty.MoveInput } : default;
+                }
+
                 return new InputFrame { Move = _wander };
             }
 

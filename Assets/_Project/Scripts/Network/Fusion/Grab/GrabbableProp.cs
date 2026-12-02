@@ -19,6 +19,15 @@ namespace Kaos.Network.Grab
 
         [Networked] private NetworkObject Holder { get; set; }
 
+        /// <summary>En son tutan oyuncunun kimliği (bırakılınca/fırlatılınca da kalır; gol, teslimat için). 0 = kimse.</summary>
+        [Networked] public int LastHolderId { get; private set; }
+
+        /// <summary>Şu an biri tutuyor mu?</summary>
+        public bool IsHeld => Holder != null;
+
+        /// <summary>Tutan oyuncunun kimliği (tutulmuyorsa 0).</summary>
+        public int HolderId => Holder != null && Holder.TryGetComponent(out Spike.PlayerCharacterKcc body) ? body.PlayerId : 0;
+
         private Rigidbody _body;
 
         public bool CanBeGrabbed => Holder == null;
@@ -33,6 +42,7 @@ namespace Kaos.Network.Grab
         public void OnGrabbed(PlayerGrab holder)
         {
             Holder = holder.Object;
+            LastHolderId = holder.TryGetComponent(out Spike.PlayerCharacterKcc body) ? body.PlayerId : 0;
             _body.isKinematic = true;
         }
 
@@ -51,6 +61,21 @@ namespace Kaos.Network.Grab
             _body.isKinematic = false;
             _body.linearVelocity = velocity;
             _body.angularVelocity = transform.right * throwSpin;
+        }
+
+        /// <summary>Host: yerine geri koyar (gol/teslimattan sonra). Tutuluyorsa bir şey yapmaz.</summary>
+        public void ResetTo(Vector3 position)
+        {
+            if (!HasStateAuthority || Holder != null)
+            {
+                return;
+            }
+
+            LastHolderId = 0;
+            _body.linearVelocity = Vector3.zero;
+            _body.angularVelocity = Vector3.zero;
+            _body.position = position;
+            transform.position = position;
         }
 
         public override void FixedUpdateNetwork()

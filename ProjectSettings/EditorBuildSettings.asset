@@ -53,6 +53,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/KaosTurnuvasi.unity
     guid: 2dd3a5509ef26e24c892c2d5df5d9e5c
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/TepeKrali.unity
+    guid: 05a6d50030726a440854b3203515048e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/KaosFutbolu.unity
+    guid: 70cd0d76d556f3749b1f94ed32e27059
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/PaketTeslimati.unity
+    guid: e3960e83b3babde469f31c356c469aac
+  - enabled: 1
+    path: Assets/_Project/Scenes/Minigames/KaosKosusu.unity
+    guid: 68cc9f6f4bc080446b8ca9cda853f542
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 5da04c3e3bbfc9f4bbe4700d06fb6d3b, type: 2}
     com.unity.localization.settings: {fileID: 11400000, guid: 37b1f660dbf57c341b1eaa654af4320b, type: 2}

@@ -65,7 +65,8 @@ namespace Kaos.Network.Spike
         private ICharacterInputSource _botBrain;
 
         /// <summary>Düşünce doğduğu yere geri gelsin mi? Merkez sahnede evet; mini oyunda hayır (düşen elenir).</summary>
-        private bool respawnWhenFallen => FindFirstObjectByType<SpawnPoints>() == null;
+        private bool respawnWhenFallen => FindFirstObjectByType<SpawnPoints>() == null ||
+                                          (Match.MatchManager.ActiveMinigame != null && Match.MatchManager.ActiveMinigame.RespawnsFallen);
 
         public Vector3 Velocity => _kcc != null ? _kcc.RealVelocity : Vector3.zero;
         public bool IsGrounded => _kcc != null && _kcc.IsGrounded;

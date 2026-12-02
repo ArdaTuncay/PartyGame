@@ -72,6 +72,9 @@ namespace Kaos.Network.Match
         /// <summary>Doluysa bu mini oyunda tüm karakterler (oyuncu, bot, NPC) bu malzemeyle görünür (ör. Kalabalık). Her bilgisayarda aynı.</summary>
         public virtual Material UniformLook => null;
 
+        /// <summary>Düşen (boşluğa uçan) karakter doğduğu yere geri konur mu (elemesiz oyunlar, ör. Kaos Koşusu)?</summary>
+        public virtual bool RespawnsFallen => false;
+
         /// <summary>Bu mini oyunda karakterlerin başındaki isim etiketleri gizlenir mi?</summary>
         public virtual bool HidesNameTags => false;
 

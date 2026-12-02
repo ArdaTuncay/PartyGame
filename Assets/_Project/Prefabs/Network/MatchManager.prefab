@@ -2736,6 +2736,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db5eff27339e9094db8e1941bbe0980a, type: 2}
   - {fileID: 11400000, guid: b8f59135ebfc6a64f9cdfd532638bbef, type: 2}
   - {fileID: 11400000, guid: c60f4e85e4616b3439e71eb4dacb4f2e, type: 2}
+  - {fileID: 11400000, guid: 8bd18a68e2f1f414ea1a4af1ab509f73, type: 2}
+  - {fileID: 11400000, guid: 439f16e5684cd86439319c49f41b12f9, type: 2}
+  - {fileID: 11400000, guid: 45d10551fdd0ea645b7ea201c12fa261, type: 2}
+  - {fileID: 11400000, guid: 2ceddada7a02d0441abb17d8ec3a2379, type: 2}
   hubSceneName: Sandbox
   boardSceneName: KaosTurnuvasi
   fillWithBots: 1
@@ -2758,6 +2762,10 @@ MonoBehaviour:
     RawValue: 0
   _LobbyMode: 0
   _ActiveMode: 0
+  _LobbyLockedMinigames: 0
+  _LobbyMaxRounds: 0
+  _LobbyBoardMap: 0
+  _ActiveBoardMap: 0
   _LobbyTeams:
     RawValue: 0
   _ActiveTeams:
@@ -2798,6 +2806,7 @@ MonoBehaviour:
   _EventOther: 0
   _EventAmount: 0
   _EventSerial: 0
+  _MapIndex: 0
 --- !u!1 &2423733181556423938
 GameObject:
   m_ObjectHideFlags: 0
