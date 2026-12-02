@@ -30,12 +30,23 @@ namespace Kaos.Effects
         private const float PupilWidthRatio = 0.75f; // Gözbebeği de dikey oval (modelin gözü gibi).
         private const float PupilTravel = 0.18f;     // Gözbebeğinin göz içinde gidebileceği en uzak mesafe (göz akına göre).
 
+        // Yüz maskesi (ör. Kukuletalı Haydut maskesi, kostümle başka karakterlere de takılır) gözün altını örter: maskenin üst
+        // kenarı kafadan 0.324 yukarıda (ölçüldü). Maske takılıyken göz yukarı alınır ve küçülür; alt kenarı maskenin hemen üstünde kalır.
+        private const float MaskedEyeHeight = 0.41f;
+        private const float MaskedEyeSize = 0.165f;
+
         private static Material _white;
         private static Material _black;
         private static Mesh _disc;
 
         private Transform[] _eyes;
         private Transform[] _pupils;
+        private Vector3[] _localNormal;   // Gözlerin kafaya göre yeri: maskesiz / maskeli.
+        private Vector3[] _localMasked;
+        private float _sizeNormal;
+        private float _sizeMasked;
+        private Renderer[] _masks = new Renderer[0];
+        private bool _masked;
         private Vector2 _offset;      // Gözbebeğinin göz içindeki konumu (-1..1).
         private Vector2 _offsetVelocity;
         private Vector3 _lastPosition;
@@ -143,17 +154,35 @@ namespace Kaos.Effects
             Vector3 right = model.right;
             float scale = model.lossyScale.y;
             Vector3 center = head.position + (up * EyeHeight + forward * EyeForward) * scale;
+            Vector3 maskedCenter = head.position + (up * MaskedEyeHeight + forward * EyeForward) * scale;
 
+            var masks = new System.Collections.Generic.List<Renderer>();
+            foreach (Renderer r in model.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.name.EndsWith("_Mask", System.StringComparison.Ordinal))
+                {
+                    masks.Add(r);
+                }
+            }
+
+            _masks = masks.ToArray();
             _eyes = new Transform[2];
             _pupils = new Transform[2];
+            _localNormal = new Vector3[2];
+            _localMasked = new Vector3[2];
             for (int i = 0; i < 2; i++)
             {
                 float side = i == 0 ? -1f : 1f;
                 var eye = new GameObject(i == 0 ? "EyeL" : "EyeR");
                 eye.transform.SetParent(transform, false);
+                eye.transform.position = maskedCenter + right * side * EyeSpacing * scale;
+                _localMasked[i] = eye.transform.localPosition;
                 eye.transform.position = center + right * side * EyeSpacing * scale;
+                _localNormal[i] = eye.transform.localPosition;
                 eye.transform.rotation = Quaternion.LookRotation(-forward, up); // Disk yüzü öne baksın.
-                _baseSize = EyeSize * scale / Mathf.Max(0.0001f, transform.lossyScale.x);
+                _sizeNormal = EyeSize * scale / Mathf.Max(0.0001f, transform.lossyScale.x);
+                _sizeMasked = MaskedEyeSize * scale / Mathf.Max(0.0001f, transform.lossyScale.x);
+                _baseSize = _sizeNormal;
                 eye.transform.localScale = Vector3.one * _baseSize;
                 eye.AddComponent<MeshFilter>().sharedMesh = _disc;
                 eye.AddComponent<MeshRenderer>().sharedMaterial = _white;
@@ -171,6 +200,36 @@ namespace Kaos.Effects
 
             _lastPosition = head.position;
             _blinkAt = Time.time + Random.Range(2f, 5f);
+            ApplyMaskLayout(HasMask(), true);
+        }
+
+        private bool HasMask()
+        {
+            foreach (Renderer r in _masks)
+            {
+                if (r != null && r.enabled && r.gameObject.activeInHierarchy)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>Maske takılıysa gözler yukarı ve küçük, değilse modelin kendi gözlerinin üstünde.</summary>
+        private void ApplyMaskLayout(bool masked, bool force)
+        {
+            if (!force && masked == _masked)
+            {
+                return;
+            }
+
+            _masked = masked;
+            _baseSize = masked ? _sizeMasked : _sizeNormal;
+            for (int i = 0; i < 2; i++)
+            {
+                _eyes[i].localPosition = masked ? _localMasked[i] : _localNormal[i];
+            }
         }
 
         private void LateUpdate()
@@ -180,6 +239,8 @@ namespace Kaos.Effects
             {
                 return;
             }
+
+            ApplyMaskLayout(HasMask(), false); // Kostüm sonradan değişebilir (dolapta maske takılıp çıkarılır).
 
             // Kafanın hızlanmasının tersine, bir de yer çekimine doğru: gözbebeği geriden gelir ve aşağı sarkar.
             Vector3 velocity = (transform.position - _lastPosition) / dt;
