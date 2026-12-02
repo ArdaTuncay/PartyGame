@@ -4,7 +4,7 @@ Shader "Kaos/Water"
 {
     Properties
     {
-        _BaseColor ("Renk", Color) = (0.36, 0.72, 0.95, 1)
+        [MainColor] _BaseColor ("Renk", Color) = (0.36, 0.72, 0.95, 1)
         _DeepColor ("Uzak renk", Color) = (0.25, 0.55, 0.9, 1)
         _FoamColor ("Dalga rengi", Color) = (0.85, 0.96, 1, 1)
         _WaveScale ("Dalga ölçeği", Float) = 0.18

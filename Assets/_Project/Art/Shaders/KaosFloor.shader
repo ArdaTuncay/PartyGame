@@ -5,13 +5,14 @@ Shader "Kaos/Floor"
 {
     Properties
     {
-        _BaseColor ("Renk", Color) = (0.4, 0.8, 0.95, 1)
+        [MainColor] _BaseColor ("Renk", Color) = (0.4, 0.8, 0.95, 1)
         _TileSize ("Karo boyu (metre)", Float) = 2
         _LineWidth ("Çizgi kalınlığı", Range(0, 0.2)) = 0.045
         _LineStrength ("Çizgi koyuluğu", Range(0, 1)) = 0.22
         _CheckerStrength ("Dama farkı", Range(0, 0.3)) = 0.06
         _SideDarken ("Yan yüz koyuluğu", Range(0, 1)) = 0.22
         _ShadowTint ("Gölge rengi", Color) = (0.55, 0.5, 0.85, 1)
+        [Toggle] _ObjectSpace ("Nesneye bağlı desen (dönen/hareketli zemin)", Float) = 0
     }
 
     SubShader
@@ -41,6 +42,7 @@ Shader "Kaos/Floor"
                 half _CheckerStrength;
                 half _SideDarken;
                 half4 _ShadowTint;
+                float _ObjectSpace;
             CBUFFER_END
 
             struct Attributes
@@ -55,6 +57,8 @@ Shader "Kaos/Floor"
                 float3 positionWS : TEXCOORD0;
                 float3 normalWS : TEXCOORD1;
                 float fogFactor : TEXCOORD2;
+                float3 patternPos : TEXCOORD3; // Desen konumu: dünya ya da (ölçekli) nesne uzayı.
+                float patternUp : TEXCOORD4;   // Desenin "üst yüz" ölçüsü.
             };
 
             Varyings vert(Attributes v)
@@ -65,16 +69,24 @@ Shader "Kaos/Floor"
                 o.positionWS = p.positionWS;
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
                 o.fogFactor = ComputeFogFactor(p.positionCS.z);
+
+                // Nesne uzayında desen: nesneyle birlikte döner/kayar; ölçek çarpılır ki karolar her nesnede aynı boyda olsun.
+                float3 scale = float3(length(GetObjectToWorldMatrix()._m00_m10_m20),
+                                      length(GetObjectToWorldMatrix()._m01_m11_m21),
+                                      length(GetObjectToWorldMatrix()._m02_m12_m22));
+                float3 objPos = v.positionOS.xyz * scale;
+                o.patternPos = lerp(p.positionWS, objPos, _ObjectSpace);
+                o.patternUp = lerp(o.normalWS.y, normalize(v.normalOS).y, _ObjectSpace);
                 return o;
             }
 
             half4 frag(Varyings i) : SV_Target
             {
                 float3 n = normalize(i.normalWS);
-                half top = saturate((n.y - 0.6) * 2.5); // 1 = üst yüz.
+                half top = saturate((i.patternUp - 0.6) * 2.5); // 1 = üst yüz.
 
                 // Karo deseni: yumuşak kenarlı çizgiler + hafif dama.
-                float2 uv = i.positionWS.xz / max(_TileSize, 0.01);
+                float2 uv = i.patternPos.xz / max(_TileSize, 0.01);
                 float2 cell = frac(uv);
                 float2 edge = min(cell, 1.0 - cell);
                 float d = min(edge.x, edge.y);
