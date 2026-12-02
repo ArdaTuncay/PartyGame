@@ -1911,6 +1911,22 @@ MonoBehaviour:
     m_Key: settings.lang_fr
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779231617024
+    m_Key: settings.tab_general
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948672
+    m_Key: settings.tab_audio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948673
+    m_Key: settings.tab_video
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948674
+    m_Key: settings.tab_game
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

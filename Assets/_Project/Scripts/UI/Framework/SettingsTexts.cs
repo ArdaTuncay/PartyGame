@@ -68,10 +68,14 @@ namespace Kaos.UI
         public const string AfkWarningOff = "settings.afk_warning_off";
         public const string ReplayOn = "settings.replay_on";
         public const string ReplayOff = "settings.replay_off";
+        public const string TabGeneral = "settings.tab_general";
+        public const string TabAudio = "settings.tab_audio";
+        public const string TabVideo = "settings.tab_video";
+        public const string TabGame = "settings.tab_game";
 
         public static readonly string[] All =
         {
-            Credits, CreditsIntro,
+            Credits, CreditsIntro, TabGeneral, TabAudio, TabVideo, TabGame,
             Open, Title, Language, LanguageNamePrefix + "tr", LanguageNamePrefix + "en", Master, Music, Sfx,
             FullscreenOn, FullscreenOff, VSyncOn, VSyncOff, Quality, Resolution, Controls, Back, Keyboard, Gamepad,
             MoveUp, MoveDown, MoveLeft, MoveRight, Jump, Grab, BindingRow, PressKey, Reset,

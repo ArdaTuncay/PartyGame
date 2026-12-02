@@ -1987,6 +1987,22 @@ MonoBehaviour:
     m_Localized: "Fran\xE7ais"
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779231617024
+    m_Localized: Geral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948672
+    m_Localized: "\xC1udio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948673
+    m_Localized: "V\xEDdeo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948674
+    m_Localized: Jogo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -32,6 +32,9 @@ namespace Kaos.UI
         /// <summary>Kod renkleri belirleyen (seçili göstergeli) düğmelerde yazı rengi değiştirilmez.</summary>
         public bool KeepTextColor { get; set; }
 
+        /// <summary>Yazı rengi sabitlenir (ör. seçili sekme): başka bileşen değiştirse de her karede geri konur.</summary>
+        public Color? PinnedTextColor { get; set; }
+
         private void Awake()
         {
             _button = GetComponent<Button>();
@@ -98,6 +101,11 @@ namespace Kaos.UI
             {
                 float next = Mathf.MoveTowards(current, target, Time.unscaledDeltaTime * 1.2f);
                 transform.localScale = new Vector3(next, next, 1f);
+            }
+
+            if (PinnedTextColor.HasValue && _text != null && _text.color != PinnedTextColor.Value)
+            {
+                _text.color = PinnedTextColor.Value;
             }
 
             // Basılıyken dudak gölgesi kısalır: düğme "içeri girmiş" görünür.

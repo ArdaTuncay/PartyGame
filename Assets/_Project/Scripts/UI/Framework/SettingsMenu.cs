@@ -51,6 +51,17 @@ namespace Kaos.UI
         private RectTransform _panel;
         private InputAction _cancel;
         private Page _page = Page.Closed;
+
+        /// <summary>E4: ana sayfa sekmeleri (uzun tek liste yerine).</summary>
+        private enum Tab
+        {
+            General,
+            Audio,
+            Video,
+            Game,
+        }
+
+        private Tab _tab = Tab.General;
         private InputActionAsset _work;
         private InputActionRebindingExtensions.RebindingOperation _rebind;
         private int _selectedRow;
@@ -238,14 +249,100 @@ namespace Kaos.UI
         {
             SettingsData s = GameSettings.Current;
             AddTitle(UiText.Get(SettingsTexts.Title));
+            AddTabBar();
+            switch (_tab)
+            {
+                case Tab.Audio:
+                    AddSliderRow(SettingsTexts.Master, () => s.masterVolume, v => s.masterVolume = v);
+                    AddSliderRow(SettingsTexts.Music, () => s.musicVolume, v => s.musicVolume = v);
+                    AddSliderRow(SettingsTexts.Sfx, () => s.sfxVolume, v => s.sfxVolume = v);
+                    break;
+                case Tab.Video:
+                    BuildVideoRows(s);
+                    break;
+                case Tab.Game:
+                    AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
+                    AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
+                    AddRow(UiText.Get(SettingsTexts.Region, UiText.Get(PhotonRegions.NameKey(s.quickPlayRegion))),
+                        () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
+                    break;
+                default:
+                    AddRow(UiText.Get(ProfileTexts.Open, ProfileService.Current.Level), () => { _selectedRow = 0; ShowPage(Page.Profile); });
 
-            AddRow(UiText.Get(ProfileTexts.Open, ProfileService.Current.Level), () => { _selectedRow = 0; ShowPage(Page.Profile); });
+                    // Dil: tıklayınca dil listesi açılır; seçim onaydan sonra uygulanır.
+                    AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); });
+                    AddRow(UiText.Get(StreamTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Twitch); });
+                    AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); });
+                    break;
+            }
 
-            // Dil: tıklayınca dil listesi açılır; seçim onaydan sonra uygulanır.
-            AddRow(UiText.Get(SettingsTexts.Language, LanguageName(GameSettings.CurrentLanguage())), () => { _selectedRow = 0; ShowPage(Page.Language); });
-            AddSliderRow(SettingsTexts.Master, () => s.masterVolume, v => s.masterVolume = v);
-            AddSliderRow(SettingsTexts.Music, () => s.musicVolume, v => s.musicVolume = v);
-            AddSliderRow(SettingsTexts.Sfx, () => s.sfxVolume, v => s.sfxVolume = v);
+            AddRow(UiText.Get(SettingsTexts.Back), Close);
+        }
+
+        private static readonly (Tab Tab, string Key)[] Tabs =
+        {
+            (Tab.General, SettingsTexts.TabGeneral), (Tab.Audio, SettingsTexts.TabAudio),
+            (Tab.Video, SettingsTexts.TabVideo), (Tab.Game, SettingsTexts.TabGame),
+        };
+
+        /// <summary>Sekme çubuğu: seçili sekme sarı ve koyu yazılı; sekme düğmeleri satır listesinin başındadır (odak korunur).</summary>
+        private void AddTabBar()
+        {
+            var bar = new GameObject("TabBar", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+            bar.transform.SetParent(_panel, false);
+            LayoutElement barSize = bar.GetComponent<LayoutElement>();
+            barSize.minHeight = barSize.preferredHeight = RowHeight;
+            barSize.preferredWidth = 780f; // Dört sekme adı (uzun dillerde de) okunur boyda kalsın.
+            var layout = bar.GetComponent<HorizontalLayoutGroup>();
+            layout.spacing = 8f;
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = true;
+
+            foreach ((Tab tab, string key) in Tabs)
+            {
+                Tab captured = tab;
+                GameObject go = Instantiate(buttonPrefab, bar.transform);
+                TMP_Text label = go.GetComponentInChildren<TMP_Text>(true);
+                label.text = UiText.Get(key);
+                if (!go.TryGetComponent(out LayoutElement size))
+                {
+                    size = go.AddComponent<LayoutElement>();
+                }
+
+                size.minWidth = size.preferredWidth = 0f; // Sekmeler paneli genişletmez, satır genişliğini paylaşır.
+                size.flexibleWidth = 1f;
+                var button = go.GetComponent<Button>();
+                if (tab == _tab)
+                {
+                    ColorBlock colors = button.colors;
+                    colors.normalColor = colors.highlightedColor;
+                    button.colors = colors;
+                    label.color = ButtonJuice.DarkText;
+                    if (go.TryGetComponent(out ButtonJuice juice))
+                    {
+                        juice.KeepTextColor = true;
+                        juice.PinnedTextColor = ButtonJuice.DarkText;
+                    }
+                }
+
+                int row = _rows.Count;
+                button.onClick.AddListener(() =>
+                {
+                    _selectedRow = row;
+                    _tab = captured;
+                    ShowPage(Page.Main);
+                });
+                _rows.Add(go);
+            }
+
+            // Sekmelerle içerik arasında küçük boşluk.
+            var gap = new GameObject("TabGap", typeof(RectTransform), typeof(LayoutElement));
+            gap.transform.SetParent(_panel, false);
+            gap.GetComponent<LayoutElement>().minHeight = 10f;
+        }
+
+        private void BuildVideoRows(SettingsData s)
+        {
             AddRow(UiText.Get(s.fullscreen ? SettingsTexts.FullscreenOn : SettingsTexts.FullscreenOff), () => { s.fullscreen = !s.fullscreen; Apply(); });
             AddRow(UiText.Get(s.vSync ? SettingsTexts.VSyncOn : SettingsTexts.VSyncOff), () => { s.vSync = !s.vSync; Apply(); });
 
@@ -271,14 +368,6 @@ namespace Kaos.UI
                 s.resolutionHeight = h;
                 Apply();
             });
-
-            AddRow(UiText.Get(SettingsTexts.Region, UiText.Get(PhotonRegions.NameKey(s.quickPlayRegion))),
-                () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
-            AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
-            AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
-            AddRow(UiText.Get(StreamTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Twitch); });
-            AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); });
-            AddRow(UiText.Get(SettingsTexts.Back), Close);
         }
 
         // ---------------- Profil ve istatistikler (F16.4) ----------------
