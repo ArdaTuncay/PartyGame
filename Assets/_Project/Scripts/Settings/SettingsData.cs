@@ -48,6 +48,9 @@ namespace Kaos.Settings
         /// <summary>Hareketsiz oyuncuya uyarı gösterilsin mi (F17.5)?</summary>
         public bool afkWarning = true;
 
+        /// <summary>Tur sonunda "Maçın anı" ağır çekim tekrarı gösterilsin mi (C1)?</summary>
+        public bool momentReplay = true;
+
         /// <summary>Hızlı oyunun Photon bölgesi (PhotonRegions); boş = otomatik.</summary>
         public string quickPlayRegion = string.Empty;
         /// <summary>Bozuk/aralık dışı değerleri düzeltir (elle düzenlenmiş dosyaya karşı).</summary>

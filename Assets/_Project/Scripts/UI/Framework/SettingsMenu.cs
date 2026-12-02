@@ -389,6 +389,8 @@ namespace Kaos.UI
                 () => { s.uiScale = UiScaleApplier.NextScale(s.uiScale); Apply(); });
             AddRow(UiText.Get(s.afkWarning ? SettingsTexts.AfkWarningOn : SettingsTexts.AfkWarningOff),
                 () => { s.afkWarning = !s.afkWarning; Apply(); });
+            AddRow(UiText.Get(s.momentReplay ? SettingsTexts.ReplayOn : SettingsTexts.ReplayOff),
+                () => { s.momentReplay = !s.momentReplay; Apply(); });
             AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
         }
 

@@ -66,6 +66,8 @@ namespace Kaos.UI
         public const string UiScale = "settings.ui_scale";                 // Arayüz boyutu: %{0}
         public const string AfkWarningOn = "settings.afk_warning_on";
         public const string AfkWarningOff = "settings.afk_warning_off";
+        public const string ReplayOn = "settings.replay_on";
+        public const string ReplayOff = "settings.replay_off";
 
         public static readonly string[] All =
         {
@@ -74,7 +76,7 @@ namespace Kaos.UI
             FullscreenOn, FullscreenOff, VSyncOn, VSyncOff, Quality, Resolution, Controls, Back, Keyboard, Gamepad,
             MoveUp, MoveDown, MoveLeft, MoveRight, Jump, Grab, BindingRow, PressKey, Reset,
             LanguagePickTitle, LanguageCurrent, LanguageConfirmTitle, LanguageConfirmBody, Confirm, Cancel,
-            Region, Accessibility, ColorblindOn, ColorblindOff, ReduceMotionOn, ReduceMotionOff, UiScale, AfkWarningOn, AfkWarningOff,
+            Region, Accessibility, ColorblindOn, ColorblindOff, ReduceMotionOn, ReduceMotionOff, UiScale, AfkWarningOn, AfkWarningOff, ReplayOn, ReplayOff,
             Kaos.Settings.PhotonRegions.NameKey("eu"), Kaos.Settings.PhotonRegions.NameKey("tr"), Kaos.Settings.PhotonRegions.NameKey("us"),
             Kaos.Settings.PhotonRegions.NameKey("usw"), Kaos.Settings.PhotonRegions.NameKey("asia"), Kaos.Settings.PhotonRegions.NameKey("sa"),
             Kaos.Settings.PhotonRegions.NameKey("jp"), Kaos.Settings.PhotonRegions.NameKey("kr"), Kaos.Settings.PhotonRegions.NameKey("in"),

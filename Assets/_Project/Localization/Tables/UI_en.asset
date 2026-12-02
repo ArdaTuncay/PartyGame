@@ -1572,6 +1572,18 @@ MonoBehaviour:
     m_Localized: "{0} \u2014 unlocked!"
     m_Metadata:
       m_Items: []
+  - m_Id: 3141835126988800
+    m_Localized: 'Match moment replay: On'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514752
+    m_Localized: 'Match moment replay: Off'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514753
+    m_Localized: "MOMENT OF THE ROUND \xB7 SLOW-MO"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

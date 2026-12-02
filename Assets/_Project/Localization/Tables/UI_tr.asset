@@ -1593,6 +1593,18 @@ MonoBehaviour:
     m_Localized: "{0} \u2014 a\xE7\u0131ld\u0131!"
     m_Metadata:
       m_Items: []
+  - m_Id: 3141835126988800
+    m_Localized: "Ma\xE7\u0131n an\u0131 tekrar\u0131: A\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514752
+    m_Localized: "Ma\xE7\u0131n an\u0131 tekrar\u0131: Kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514753
+    m_Localized: "MA\xC7IN ANI \xB7 A\u011EIR \xC7EK\u0130M"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

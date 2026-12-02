@@ -22,6 +22,7 @@ namespace Kaos.UI
         public const string PointsTotal = "match.points_total";            // {0} puan
         public const string CoinsGained = "match.coins_gained";            // +{0} altın (Kaos Turnuvası)
         public const string StarsTotal = "match.stars_total";              // {0} yıldız (Kaos Turnuvası)
+        public const string MomentTitle = "match.moment_title";            // MAÇIN ANI · AĞIR ÇEKİM
         public const string PlayAgain = "match.play_again";
         public const string BackToLobby = "match.back_to_lobby";
         public const string Eliminated = "match.eliminated";               // Elendin — {0}. sıra
@@ -77,7 +78,7 @@ namespace Kaos.UI
             AwardsTitle, AwardLine, AwardThrower, AwardGrabber, AwardEscaper, AwardRoundWinner,
             RoundLabel, TiebreakerLabel, Playing, Go,
             TitleRoundResult, TitleScoreboard, TitleTiebreaker, TitleFinal,
-            PlayerName, BotName, PointsGained, PointsTotal, CoinsGained, StarsTotal, PlayAgain, BackToLobby, Eliminated,
+            PlayerName, BotName, PointsGained, PointsTotal, CoinsGained, StarsTotal, MomentTitle, PlayAgain, BackToLobby, Eliminated,
             SpectatingPlayer, SpectatingOverview, SpectateHint,
             IdleWarning, ModifierTitle, ModifierFast, ModifierFastInfo, ModifierSlow, ModifierSlowInfo, ModifierDouble, ModifierDoubleInfo,
         };
