@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using Kaos.Match;
 using UnityEngine;
 
 namespace Kaos.Minigames.Yanki
@@ -172,7 +174,36 @@ namespace Kaos.Minigames.Yanki
             }
 
             _lastHitTick[key] = tick;
+            _hits[playerId] = HitsOf(playerId) + 1;
             return true;
+        }
+
+        private readonly Dictionary<int, int> _hits = new Dictionary<int, int>();
+
+        /// <summary>Oyuncuya kaç kez hayalet çarptı (süre dolunca ayakta kalanlar arasında eşitlik bozucu: az çarpılan önde).</summary>
+        public int HitsOf(int playerId) => _hits.TryGetValue(playerId, out int n) ? n : 0;
+
+        /// <summary>
+        /// Süre dolunca sıralama: önce elenmeyenler, aralarında hayalete en az çarpılan önde (duvar yıkılmadığı için herkesin ayakta kaldığı
+        /// turlar berabere bitmesin); sonra elenenler eski sırasıyla.
+        /// </summary>
+        public static IReadOnlyList<PlayerPlacement> BreakSurvivorTies(IReadOnlyList<PlayerPlacement> ranking, Func<int, int> hitsOf)
+        {
+            var survivors = ranking.Where(p => p.Place == 1).Select(p => p.PlayerId).ToList();
+            if (survivors.Count <= 1)
+            {
+                return ranking;
+            }
+
+            IEnumerable<IEnumerable<int>> survivorGroups = survivors
+                .GroupBy(hitsOf)
+                .OrderBy(g => g.Key)
+                .Select(g => (IEnumerable<int>)g.ToList());
+            IEnumerable<IEnumerable<int>> rest = ranking.Where(p => p.Place > 1)
+                .GroupBy(p => p.Place)
+                .OrderBy(g => g.Key)
+                .Select(g => (IEnumerable<int>)g.Select(p => p.PlayerId).ToList());
+            return RankingCalculator.FromGroups(survivorGroups.Concat(rest));
         }
 
         /// <summary>Savrulma hızı: hayaletin gittiği yön (yavaşsa hayaletten uzağa), yatay hız + hafif yukarı.</summary>

@@ -31,19 +31,61 @@ namespace Kaos.Board
                 return random.Next(count);
             }
 
+            // Zor bot yolu puanlar: yıldıza uzaklık + önündeki birkaç karenin riski (tuzak/kayıp/kaos), parası boldsa dükkân artısı.
             int best = 0;
-            int bestDistance = int.MaxValue;
+            float bestScore = float.MaxValue;
             for (int i = 0; i < count; i++)
             {
                 int distance = game.Map.Distance(game.PathOptions[i], game.StarNode);
-                if (distance >= 0 && distance < bestDistance)
+                if (distance < 0)
+                {
+                    continue;
+                }
+
+                float score = distance;
+                if (level == BotLevel.Hard)
+                {
+                    score += PathRisk(game, game.PathOptions[i], RiskLookahead);
+                }
+
+                if (score < bestScore)
                 {
                     best = i;
-                    bestDistance = distance;
+                    bestScore = score;
                 }
             }
 
             return best;
+        }
+
+        /// <summary>Zor botun yol değerlendirmesinde bakılan kare sayısı.</summary>
+        public const int RiskLookahead = 6;
+
+        /// <summary>
+        /// Bir karadan başlayarak ilk birkaç karenin (ilk yol seçeneğini izleyerek) riski: tuzak 1,5, kayıp 1, kaos 0,5 kare "uzaklık" sayılır;
+        /// şans -0,5, dükkân (parası yetiyorsa) -1. Küçük olan iyidir.
+        /// </summary>
+        public static float PathRisk(BoardGame game, int startNode, int lookahead)
+        {
+            int me = game.CurrentPlayer;
+            bool canShop = me != 0 && game.CanShop(me);
+            float risk = 0f;
+            int node = startNode;
+            for (int step = 0; step < lookahead; step++)
+            {
+                switch (game.Map[node].Type)
+                {
+                    case BoardTileType.Trap: risk += 1.5f; break;
+                    case BoardTileType.Loss: risk += 1f; break;
+                    case BoardTileType.Chaos: risk += 0.5f; break;
+                    case BoardTileType.Lucky: risk -= 0.5f; break;
+                    case BoardTileType.Shop when canShop: risk -= 1f; break;
+                }
+
+                node = game.Map[node].Next[0];
+            }
+
+            return risk;
         }
 
         /// <summary>Yıldız teklifine yanıt: yıldız kazanmanın tek yolu olduğu için her zaman evet.</summary>

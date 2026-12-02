@@ -34,10 +34,10 @@ namespace Kaos.Tests.EditMode
         [Test]
         public void Presets_MatchPlan()
         {
-            Assert.That(Make(BotLevel.Easy).ReactionSeconds, Is.EqualTo(0.6f));
+            Assert.That(Make(BotLevel.Easy).ReactionSeconds, Is.EqualTo(0.7f));
             Assert.That(Make(BotLevel.Medium).ReactionSeconds, Is.EqualTo(0.3f));
             Assert.That(Make(BotLevel.Hard).ReactionSeconds, Is.EqualTo(0.12f));
-            Assert.That(Make(BotLevel.Easy).AimErrorDegrees, Is.EqualTo(30f));
+            Assert.That(Make(BotLevel.Easy).AimErrorDegrees, Is.EqualTo(34f));
             Assert.That(Make(BotLevel.Medium).AimErrorDegrees, Is.EqualTo(12f));
             Assert.That(Make(BotLevel.Hard).AimErrorDegrees, Is.EqualTo(4f));
         }

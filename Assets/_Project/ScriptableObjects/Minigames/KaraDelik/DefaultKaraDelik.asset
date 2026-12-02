@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Minigames.KaraDelik.KaraDelikSettings
   platformRadius: 12
   eliminationHeight: -5
-  startRadius: 1.35
-  endRadius: 4.8
+  startRadius: 1
+  endRadius: 4.2
   orbitRadius: 5.25
   orbitSpeed: {x: 0.38, y: 0.55}
   swallowFraction: 0.85
-  pullRange: 4.5
-  pullSpeed: 1.7
+  pullRange: 3.6
+  pullSpeed: 1
   pullInterval: 0.9

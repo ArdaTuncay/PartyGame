@@ -1062,11 +1062,10 @@ MonoBehaviour:
   height: 3
   thickness: 0.35
   segments: 30
-  breakStart: -1
-  breakEnd: 0
+  breakStart: 40
+  breakEnd: 65
   material: {fileID: 0}
   color: {r: 1, g: 0.85, b: 0.35, a: 1}
-  allowRecovery: 1
 --- !u!4 &1122822087
 Transform:
   m_ObjectHideFlags: 0

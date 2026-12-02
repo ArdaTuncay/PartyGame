@@ -57,7 +57,7 @@ namespace Kaos.Network.Match
         private const float OpeningSeconds = 3f;
 
         /// <summary>Delik açılırken (ilk saniyeler) ve biraz sonrasına kadar botlar kimseyi tutmaz.</summary>
-        public override float BotGrabDelaySeconds => OpeningSeconds + 1.5f;
+        public override float BotGrabDelaySeconds => OpeningSeconds + 7f; // Geliştirme paketi: botlar tur 9 sn sürdüğü için daha geç tutar.
 
         protected override void OnTick()
         {

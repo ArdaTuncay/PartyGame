@@ -76,7 +76,7 @@ namespace Kaos.Bots
             switch (preset)
             {
                 case BotLevel.Easy:
-                    Set(0.6f, 30f, 0.15f, 0.35f, 0.75f, 0.18f, 0.3f, 0.8f);
+                    Set(0.7f, 34f, 0.15f, 0.35f, 0.75f, 0.2f, 0.3f, 0.8f); // Geliştirme paketi: yeni başlayana biraz daha yumuşak.
                     break;
                 case BotLevel.Medium:
                     Set(0.3f, 12f, 0.06f, 0.6f, 0.9f, 0.12f, 0.5f, 0.9f);

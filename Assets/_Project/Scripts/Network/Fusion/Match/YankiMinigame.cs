@@ -44,6 +44,13 @@ namespace Kaos.Network.Match
             }
         }
 
+        /// <summary>Süre dolunca ayakta kalanlar arasında hayalete en az çarpılan önde (duvar yıkılmadığı için beraberlik çok çıkıyordu).</summary>
+        protected override IReadOnlyList<Kaos.Match.PlayerPlacement> BuildRanking(bool timeUp)
+        {
+            IReadOnlyList<Kaos.Match.PlayerPlacement> ranking = base.BuildRanking(timeUp);
+            return timeUp && _rules != null ? Kaos.Minigames.Yanki.YankiRules.BreakSurvivorTies(ranking, _rules.HitsOf) : ranking;
+        }
+
         protected override void OnTick()
         {
             if (_rules == null)
