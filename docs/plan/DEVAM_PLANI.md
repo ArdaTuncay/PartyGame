@@ -31,6 +31,12 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
   - Mağaza sayfası metni, etiketler, ekran görüntüsü ve fragman planı, Next Fest listesi: `docs/magaza/magaza_sayfasi_taslak.md`.
   - **Kalan (👤 karar/para/indirme):** Steamworks hesabı + 100 USD, mağaza sayfası görselleri, Steamworks.NET (F20.1), Remote Play Together testi, Next Fest başvurusu.
 
+- **Geliştirme paketi (2026-12-02, karar `docs/kararlar/2026-12-02_gelistirme_paketi_kararlari.md`): 🔶 SÜRÜYOR**
+  - ✅ 1. grup: masa eşyaları + dükkân, Kaos Gemisi haritası, masada takımlar (`33ba36b`); 4 yeni mini oyun Tepe Kralı, Kaos Futbolu,
+    Paket Teslimatı, Kaos Koşusu (`08f4e81`, maç listesinde 15 oyun).
+  - ⬜ 2. grup: kopan oyuncunun geri dönmesi (F19.2), gecikme telafili tutma · ⬜ 3. grup: bot ayarı, akıllı masa botları, tur süreleri ·
+    ⬜ 4. grup: yeni kostümler, emote çarkı/zafer pozu, rozet/unvan · ⬜ 5. grup: DE/ES/PT-BR/FR, ses (CC0 ≤20 MB) ve arayüz cilası
+
 **Proje sahibinden bekleyenler (👤):** her şeyi oynayıp yorum (masa modu sayıları, takımlar, kurallar, görev ödülleri, sezon parçalarının elde duruşu,
 tekrar penceresi); kendi Twitch kanalıyla oylama denemesi; bir Windows Demo derlemesi alıp deneme; 2 bilgisayarlı ağ testleri; F19.2 geri dönme.
 
