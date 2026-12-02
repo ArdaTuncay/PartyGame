@@ -15,6 +15,12 @@ MonoBehaviour:
   m_GroupName: Localization-Locales
   m_GUID: a553c77c66acf96418b3d06ec38bcf59
   m_SerializeEntries:
+  - m_GUID: 059a80d9a4d816f4e8ab46a8eb9aee81
+    m_Address: French
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 39959b9c84f666640a3dc387f13d54a0
     m_Address: Turkish
     m_ReadOnly: 1
@@ -23,6 +29,24 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7876a1ce3a38f534eb11bba9ef4d3f5c
     m_Address: English
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d59fec0c99bc96944b32a722d4282e45
+    m_Address: German
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dfa1001588aa39f44b141e182c81ce84
+    m_Address: Portuguese (Brazil)
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe7add214ce26424292c80af6ef5c5f1
+    m_Address: Spanish
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale

@@ -12,7 +12,7 @@ namespace Kaos.Tests.EditMode
     /// </summary>
     public sealed class LocalizationTablesTests
     {
-        private static readonly string[] RequiredLocales = { "tr", "en" };
+        private static readonly string[] RequiredLocales = { "tr", "en", "de", "es", "pt-BR", "fr" }; // Geliştirme paketi 5. grup: 4 yeni dil.
 
         [Test]
         public void UICollection_HasTurkishAndEnglishTables()

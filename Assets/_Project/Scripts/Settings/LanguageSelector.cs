@@ -5,8 +5,9 @@ using UnityEngine;
 namespace Kaos.Settings
 {
     /// <summary>
-    /// Hangi dilin açılacağını seçer (F10.2): kayıtlı seçim varsa o; yoksa sistem dili Türkçe ise Türkçe,
-    /// başka her şeyde İngilizce (desteklenen dillerde yoksa listenin ilki).
+    /// Hangi dilin açılacağını seçer (F10.2): kayıtlı seçim varsa o; yoksa sistem dili destekleniyorsa o
+    /// (Türkçe, İngilizce, Almanca, İspanyolca, Portekizce-Brezilya, Fransızca), başka her şeyde İngilizce
+    /// (İngilizce de yoksa listenin ilki).
     /// </summary>
     public static class LanguageSelector
     {
@@ -16,7 +17,15 @@ namespace Kaos.Settings
         /// <summary>Sistem dilinden dil kodu (desteklenmeyen diller İngilizce sayılır).</summary>
         public static string FromSystem(SystemLanguage system)
         {
-            return system == SystemLanguage.Turkish ? Turkish : English;
+            switch (system)
+            {
+                case SystemLanguage.Turkish: return Turkish;
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.Portuguese: return "pt-BR";
+                case SystemLanguage.French: return "fr";
+                default: return English;
+            }
         }
 
         /// <param name="saved">Ayarlardaki dil kodu (boş = daha seçilmedi).</param>
@@ -34,7 +43,12 @@ namespace Kaos.Settings
             }
 
             string byLanguage = FromSystem(system);
-            return available.Contains(byLanguage) ? byLanguage : available[0];
+            if (available.Contains(byLanguage))
+            {
+                return byLanguage;
+            }
+
+            return available.Contains(English) ? English : available[0];
         }
 
         /// <summary>Dil değiştirme düğmesi için sıradaki dil (sona gelince başa döner).</summary>

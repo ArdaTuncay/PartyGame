@@ -17,6 +17,7 @@ namespace Kaos.Tests.EditMode
             Assert.That(AudioRules.MusicFor(AudioContext.Training, MatchState.Playing, 3), Is.EqualTo(MusicId.Lobby));
             Assert.That(AudioRules.MusicFor(AudioContext.Match, MatchState.Lobby, 3), Is.EqualTo(MusicId.Lobby));
             Assert.That(AudioRules.MusicFor(AudioContext.Match, MatchState.Final, 3), Is.EqualTo(MusicId.Lobby));
+            Assert.That(AudioRules.MusicFor(AudioContext.Match, MatchState.Board, 3), Is.EqualTo(MusicId.Board));
 
             MusicId a = AudioRules.MusicFor(AudioContext.Match, MatchState.Playing, 0);
             MusicId b = AudioRules.MusicFor(AudioContext.Match, MatchState.Countdown, 1);

@@ -111,7 +111,11 @@ namespace Kaos.Tests.EditMode
 
         [TestCase(SystemLanguage.Turkish, "tr")]
         [TestCase(SystemLanguage.English, "en")]
-        [TestCase(SystemLanguage.German, "en")]
+        [TestCase(SystemLanguage.German, "de")]
+        [TestCase(SystemLanguage.Spanish, "es")]
+        [TestCase(SystemLanguage.Portuguese, "pt-BR")]
+        [TestCase(SystemLanguage.French, "fr")]
+        [TestCase(SystemLanguage.Japanese, "en")]
         public void FromSystem_TurkishOrElseEnglish(SystemLanguage system, string expected)
         {
             Assert.That(LanguageSelector.FromSystem(system), Is.EqualTo(expected));

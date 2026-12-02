@@ -173,6 +173,8 @@ namespace Kaos.Network.Match
             }
         }
 
+        private int _heardGoals = -1;
+
         public override void Render()
         {
             MatchManager match = MatchManager.Instance;
@@ -201,6 +203,12 @@ namespace Kaos.Network.Match
                 if (slot >= 0 && slot < Slots)
                 {
                     MinigameHint.Set(MinigameTexts.SoccerGoals, SlotGoals[slot]);
+                    if (SlotGoals[slot] > _heardGoals && _heardGoals >= 0)
+                    {
+                        Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Goal);
+                    }
+
+                    _heardGoals = SlotGoals[slot];
                 }
             }
         }

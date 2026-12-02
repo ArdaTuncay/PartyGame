@@ -405,6 +405,17 @@ namespace Kaos.UI
             Kaos.Cosmetics.CosmeticCatalog catalog = Kaos.Cosmetics.CosmeticService.Catalog;
             if (catalog != null)
             {
+                var thresholds = new System.Collections.Generic.List<int>();
+                foreach (Kaos.Cosmetics.CosmeticItem item in catalog.Items)
+                {
+                    if (item.unlock == Kaos.Cosmetics.CosmeticUnlock.Season && item.season == season)
+                    {
+                        thresholds.Add(item.value);
+                    }
+                }
+
+                AddSeasonBar(p.seasonPoints, thresholds);
+
                 foreach (Kaos.Cosmetics.CosmeticItem item in catalog.Items)
                 {
                     if (item.unlock == Kaos.Cosmetics.CosmeticUnlock.Season && item.season == season)
@@ -417,6 +428,45 @@ namespace Kaos.UI
             }
 
             AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Profile); });
+        }
+
+        /// <summary>Sezon ilerleme çubuğu: dolu kısım puan, ince çizgiler parçaların açıldığı eşikler.</summary>
+        private void AddSeasonBar(int points, System.Collections.Generic.List<int> thresholds)
+        {
+            float fraction = QuestBook.SeasonFraction(points, thresholds);
+            int max = 0;
+            foreach (int t in thresholds)
+            {
+                max = Mathf.Max(max, t);
+            }
+
+            RectTransform holder = new GameObject("SeasonBar", typeof(RectTransform), typeof(LayoutElement)).GetComponent<RectTransform>();
+            holder.SetParent(_panel, false);
+            LayoutElement size = holder.GetComponent<LayoutElement>();
+            size.minHeight = size.preferredHeight = 26f;
+
+            RectTransform back = NewImage("Back", holder, new Color(0.32f, 0.33f, 0.45f, 1f));
+            back.anchorMin = new Vector2(0.04f, 0.15f);
+            back.anchorMax = new Vector2(0.96f, 0.85f);
+            back.offsetMin = back.offsetMax = Vector2.zero;
+
+            RectTransform fill = NewImage("Fill", back, new Color(1f, 0.83f, 0.35f, 1f));
+            fill.anchorMin = Vector2.zero;
+            fill.anchorMax = new Vector2(fraction, 1f);
+            fill.offsetMin = fill.offsetMax = Vector2.zero;
+
+            if (max > 0)
+            {
+                foreach (int t in thresholds)
+                {
+                    RectTransform tick = NewImage("Tick", back, new Color(0f, 0f, 0f, 0.55f));
+                    float x = t / (float)max;
+                    tick.anchorMin = new Vector2(x, 0f);
+                    tick.anchorMax = new Vector2(x, 1f);
+                    tick.sizeDelta = new Vector2(3f, 0f);
+                    tick.anchoredPosition = Vector2.zero;
+                }
+            }
         }
 
         private static string QuestLine(QuestSlot slot)

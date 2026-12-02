@@ -217,6 +217,31 @@ MonoBehaviour:
     volume: 0.9
     pitchJitter: 0
     cooldown: 0.5
+  - id: 33
+    clips:
+    - {fileID: 8300000, guid: bdc11f87e4061e9468211e5ee61ad268, type: 3}
+    - {fileID: 8300000, guid: 32f78a65e7a4c974ebce631bbb0080b9, type: 3}
+    volume: 0.75
+    pitchJitter: 0.08
+    cooldown: 0.1
+  - id: 34
+    clips:
+    - {fileID: 8300000, guid: 2e51af2fb9be1bd4eb366de82fc50015, type: 3}
+    volume: 0.75
+    pitchJitter: 0.08
+    cooldown: 0.1
+  - id: 35
+    clips:
+    - {fileID: 8300000, guid: 365824e4eb07d97468b021cdc6cc3cdc, type: 3}
+    volume: 0.7
+    pitchJitter: 0.08
+    cooldown: 0.1
+  - id: 43
+    clips:
+    - {fileID: 8300000, guid: 3224aa5fe33fd304c9a5d95632d43067, type: 3}
+    volume: 0.7
+    pitchJitter: 0.08
+    cooldown: 0.1
   music:
   - id: 1
     clip: {fileID: 8300000, guid: 5f518315a4458fb4296c14bdab43934f, type: 3}
@@ -233,3 +258,6 @@ MonoBehaviour:
   - id: 5
     clip: {fileID: 8300000, guid: 2cf80c3f08bbc624f9589ec6f83e7496, type: 3}
     volume: 0.35
+  - id: 6
+    clip: {fileID: 8300000, guid: 5f518315a4458fb4296c14bdab43934f, type: 3}
+    volume: 0.45

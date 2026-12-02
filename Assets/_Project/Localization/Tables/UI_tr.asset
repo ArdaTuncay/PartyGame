@@ -1672,7 +1672,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3145009913126914
     m_Localized: "Demoyu oynad\u0131\u011F\u0131n i\xE7in te\u015Fekk\xFCrler! Tam
-      s\xFCr\xFCmde 11 mini oyun, Kaos Turnuvas\u0131 (10-15 tur), 2v2 tak\u0131mlar,
+      s\xFCr\xFCmde 15 mini oyun, Kaos Turnuvas\u0131 (10-15 tur), 2v2 tak\u0131mlar,
       \xF6zel kurallar, g\xFCnl\xFCk g\xF6revler ve sezon kost\xFCmleri seni bekliyor."
     m_Metadata:
       m_Items: []
@@ -1983,6 +1983,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3227485650018336
     m_Localized: "Kaos Turnuvas\u0131'nda {0} y\u0131ld\u0131z al"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032490127360
+    m_Localized: Deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681792
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681793
+    m_Localized: "Portugu\xEAs (Brasil)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681794
+    m_Localized: "Fran\xE7ais"
     m_Metadata:
       m_Items: []
   references:

@@ -90,6 +90,8 @@ namespace Kaos.Network.Match
             }
         }
 
+        private int _heardSeconds = -1;
+
         public override void Render()
         {
             MatchManager match = MatchManager.Instance;
@@ -128,7 +130,14 @@ namespace Kaos.Network.Match
                 int slot = match.SlotOf(MatchManager.LocalId);
                 if (slot >= 0 && slot < Slots)
                 {
-                    MinigameHint.Set(MinigameTexts.KingSeconds, Mathf.FloorToInt(SlotScore[slot]));
+                    int seconds = Mathf.FloorToInt(SlotScore[slot]);
+                    MinigameHint.Set(MinigameTexts.KingSeconds, seconds);
+                    if (seconds > _heardSeconds && _heardSeconds >= 0)
+                    {
+                        Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.CountdownTick, 0.35f); // Kral olduğun her saniye hafif tık.
+                    }
+
+                    _heardSeconds = seconds;
                 }
             }
         }

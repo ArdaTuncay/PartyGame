@@ -122,6 +122,8 @@ namespace Kaos.Network.Match
             }
         }
 
+        private int _heardDelivered = -1;
+
         public override void Render()
         {
             MatchManager match = MatchManager.Instance;
@@ -152,6 +154,12 @@ namespace Kaos.Network.Match
                 if (slot >= 0 && slot < Slots)
                 {
                     MinigameHint.Set(MinigameTexts.DeliveryCount, SlotDelivered[slot]);
+                    if (SlotDelivered[slot] > _heardDelivered && _heardDelivered >= 0)
+                    {
+                        Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Delivery);
+                    }
+
+                    _heardDelivered = SlotDelivered[slot];
                 }
             }
         }

@@ -500,7 +500,7 @@ namespace Kaos.Network.Match
             {
                 if (director.Phase == BoardPhase.Moving && _lastPhase == BoardPhase.WaitingRoll)
                 {
-                    AudioService.Play(SoundId.CountdownTick);
+                    AudioService.Play(SoundId.DiceRoll);
                 }
 
                 _lastPhase = director.Phase;
@@ -529,6 +529,14 @@ namespace Kaos.Network.Match
             if (kind == BoardEventKind.StarBought)
             {
                 AudioService.Play(SoundId.Victory);
+            }
+            else if (kind == BoardEventKind.ItemBought)
+            {
+                AudioService.Play(SoundId.Purchase);
+            }
+            else if (kind == BoardEventKind.ItemUsed || kind == BoardEventKind.Teleported || kind == BoardEventKind.ShieldBlocked)
+            {
+                AudioService.Play(SoundId.ItemUse);
             }
             else if (mood > 0)
             {

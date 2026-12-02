@@ -12,6 +12,14 @@ namespace Kaos.Tests.EditMode
         private static readonly DateTime Wednesday = new DateTime(2026, 12, 2, 15, 0, 0);
 
         [Test]
+        public void SeasonFraction_PointsOverHighestThreshold()
+        {
+            Assert.That(QuestBook.SeasonFraction(3, new[] { 4, 12 }), Is.EqualTo(0.25f).Within(0.001f));
+            Assert.That(QuestBook.SeasonFraction(30, new[] { 4, 12 }), Is.EqualTo(1f));
+            Assert.That(QuestBook.SeasonFraction(5, new int[0]), Is.EqualTo(0f));
+        }
+
+        [Test]
         public void Refresh_GivesThreeDailyAndTwoWeekly_DistinctAndStableForTheDay()
         {
             var p = new ProfileData();

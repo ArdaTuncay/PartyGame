@@ -126,6 +126,13 @@ namespace Kaos.Progress
             return year * 4 + SeasonIndex(now);
         }
 
+        /// <summary>Sezon çubuğunun doluluğu (0-1): puan / sezonun en yüksek parça eşiği. Eşik yoksa 0.</summary>
+        public static float SeasonFraction(int points, IEnumerable<int> thresholds)
+        {
+            int max = thresholds == null ? 0 : thresholds.DefaultIfEmpty(0).Max();
+            return max <= 0 ? 0f : Math.Max(0f, Math.Min(1f, points / (float)max));
+        }
+
         // ---------------- İlerleme ----------------
 
         /// <summary>Gün/hafta/sezon değiştiyse görevleri yeniler. Olay kaydetmeden önce ve ekranda göstermeden önce çağrılır.</summary>

@@ -1,0 +1,1992 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UI_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: e464ab8f3198ead4093bbc0282e1def4, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 921690112
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779863965696
+    m_Localized: Menu do desenvolvedor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103040
+    m_Localized: Criar sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103041
+    m_Localized: Entrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103042
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103043
+    m_Localized: "C\xF3digo de 6 d\xEDgitos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103044
+    m_Localized: "C\xF3digo da sala"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103045
+    m_Localized: "Crie uma sala ou entre com um c\xF3digo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103046
+    m_Localized: Conectando...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103047
+    m_Localized: "A rede ainda n\xE3o est\xE1 configurada (aguardando o Photon Fusion)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103048
+    m_Localized: "O anfitri\xE3o saiu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103049
+    m_Localized: "O c\xF3digo precisa ter 6 d\xEDgitos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103050
+    m_Localized: "Nenhuma sala encontrada com este c\xF3digo. Confira o c\xF3digo
+      e se voc\xEAs t\xEAm a mesma vers\xE3o do jogo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103051
+    m_Localized: "A sala est\xE1 cheia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103052
+    m_Localized: "N\xE3o foi poss\xEDvel conectar ao servidor. Verifique sua internet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103100
+    m_Localized: Arena vazia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103101
+    m_Localized: "Minijogo de teste: ap\xF3s 5 segundos a classifica\xE7\xE3o \xE9
+      sorteada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103102
+    m_Localized: 'Mover: {0}. Pular: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103110
+    m_Localized: Rodada {0} / {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103111
+    m_Localized: Duelo final
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103112
+    m_Localized: Jogando...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103113
+    m_Localized: Resultado da rodada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103114
+    m_Localized: Placar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103115
+    m_Localized: Duelo final!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103116
+    m_Localized: Fim de partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103117
+    m_Localized: Jogador {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103118
+    m_Localized: +{0} pts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103119
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103120
+    m_Localized: Jogar de novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103121
+    m_Localized: "Voltar ao sagu\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103130
+    m_Localized: "Sagu\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103131
+    m_Localized: Rodadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103132
+    m_Localized: '{0}: Pronto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103133
+    m_Localized: '{0}: Aguardando'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103134
+    m_Localized: "{0} (anfitri\xE3o)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103135
+    m_Localized: Estou pronto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103136
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103137
+    m_Localized: "A partida come\xE7a quando todos estiverem prontos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103140
+    m_Localized: "Ringue do empurr\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103141
+    m_Localized: "Derrube seus rivais da plataforma e seja o \xFAltimo de p\xE9!
+      A plataforma encolhe pelas bordas e, quando o tempo acaba, o centro tamb\xE9m
+      desmorona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103142
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103150
+    m_Localized: "Ch\xE3o que desaba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103151
+    m_Localized: "Os ladrilhos tremem quando voc\xEA pisa e desabam um segundo depois.
+      Se cair do andar de cima, voc\xEA cai no de baixo; se cair do de baixo, est\xE1
+      fora. Jogue rivais em ladrilhos tremendo; o \xFAltimo de p\xE9 vence!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103152
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103160
+    m_Localized: Bomba quente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103161
+    m_Localized: "N\xE3o esteja com a bomba quando ela explodir! Arremesse-a num
+      rival com o bot\xE3o de agarrar; esbarrar em algu\xE9m n\xE3o a passa. Quem
+      \xE9 atingido por uma bomba voando a pega. Uma bomba no ch\xE3o s\xF3 pode
+      ser pega por quem a arremessou por \xFAltimo: se voc\xEA n\xE3o for busc\xE1-la,
+      ela explode em voc\xEA. Quem estiver com ela na explos\xE3o est\xE1 fora; o
+      \xFAltimo de p\xE9 vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34779910103162
+    m_Localized: 'Mover: {0}. Pular: {1}. Com a bomba, {2} a arremessa (aperte, solte);
+      sem ela, {2} agarra um rival.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468256964608
+    m_Localized: Bot {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907648
+    m_Localized: Completar com bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907649
+    m_Localized: Remover bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907650
+    m_Localized: 'Bot: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907651
+    m_Localized: "F\xE1cil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907652
+    m_Localized: "M\xE9dio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1082468298907653
+    m_Localized: "Dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1420365514399744
+    m_Localized: "Voc\xEA est\xE1 na sala. Outros podem entrar com este c\xF3digo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1701139698409472
+    m_Localized: Iniciar partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1729745208205312
+    m_Localized: "Eliminado \u2014 {0}\xBA lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1751564111831040
+    m_Localized: "H\xE1 uma partida em andamento nesta sala. Tente de novo quando
+      ela acabar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870603513856
+    m_Localized: 'Hurly
+
+      Burly'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651200
+    m_Localized: Criar sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651201
+    m_Localized: Entrar na sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651202
+    m_Localized: Jogar com bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651203
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651204
+    m_Localized: "C\xF3digo da sala"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651205
+    m_Localized: Entrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2120870649651206
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178030985216
+    m_Localized: "C\xF3digo da sala: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928256
+    m_Localized: Copiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2122178072928257
+    m_Localized: Copiado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2124261836709888
+    m_Localized: "J\xE1!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441884672000
+    m_Localized: 'Assistindo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392256
+    m_Localized: "Vis\xE3o geral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2190441943392257
+    m_Localized: "Esquerda/Direita: trocar jogador \xB7 Cima: vis\xE3o geral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291593707520
+    m_Localized: Pausado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650560
+    m_Localized: No online o jogo continua rodando!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650561
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650562
+    m_Localized: Sair da sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650563
+    m_Localized: Sair da sala?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650564
+    m_Localized: "Voc\xEA \xE9 o anfitri\xE3o: se sair, a sala fecha para todos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650565
+    m_Localized: "Se sair, voc\xEA deixa a partida e um bot assume seu lugar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650566
+    m_Localized: Sim, sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192291635650567
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823150436352
+    m_Localized: Algo deu errado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379392
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2192823192379393
+    m_Localized: "Conex\xE3o perdida. Voc\xEA voltou ao menu principal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213427994624
+    m_Localized: "Configura\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743360
+    m_Localized: "Configura\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743361
+    m_Localized: 'Idioma: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743362
+    m_Localized: "T\xFCrk\xE7e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213465743363
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937664
+    m_Localized: 'Volume geral: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937665
+    m_Localized: "M\xFAsica: {0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937666
+    m_Localized: 'Efeitos sonoros: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937667
+    m_Localized: 'Tela: cheia'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937668
+    m_Localized: 'Tela: janela'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937669
+    m_Localized: 'V-Sync: Ligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937670
+    m_Localized: 'V-Sync: Desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937671
+    m_Localized: 'Qualidade: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937672
+    m_Localized: "Resolu\xE7\xE3o: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937673
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937674
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937675
+    m_Localized: Teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937676
+    m_Localized: Controle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937677
+    m_Localized: 'Mover: cima'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937678
+    m_Localized: 'Mover: baixo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937679
+    m_Localized: 'Mover: esquerda'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937680
+    m_Localized: 'Mover: direita'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937681
+    m_Localized: Pular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937682
+    m_Localized: Agarrar / Arremessar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937683
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937684
+    m_Localized: 'Aperte uma tecla... (Esc: cancelar)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2194213469937685
+    m_Localized: "Restaurar padr\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814891626496
+    m_Localized: Escolher idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375232
+    m_Localized: '{0} (selecionado)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375233
+    m_Localized: Tem certeza?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375234
+    m_Localized: "O idioma ser\xE1 alterado para {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375235
+    m_Localized: Confirmar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2199814929375236
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823097225216
+    m_Localized: Eco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168256
+    m_Localized: "O passado est\xE1 atr\xE1s de voc\xEA! A cada 8 segundos, seus
+      \xFAltimos trajetos se repetem como fantasmas. Encoste num fantasma e voc\xEA
+      \xE9 lan\xE7ado na dire\xE7\xE3o em que ele anda; at\xE9 seu pr\xF3prio fantasma
+      pode te derrubar. Caiu da plataforma, est\xE1 fora; o \xFAltimo de p\xE9 vence.
+      Dica: jogue um rival no caminho de um fantasma!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168257
+    m_Localized: 'Mover: {0}. Pular: {1}. Agarrar e arremessar: {2}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168258
+    m_Localized: "Multid\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168259
+    m_Localized: "Todo mundo \xE9 igual! Encontre os jogadores de verdade na multid\xE3o:
+      agarrar um jogador real vale +2 pontos; agarrar algu\xE9m da multid\xE3o tira
+      1 ponto e te atordoa. Voc\xEA reconhece seu personagem pela seta acima dele.
+      Quando o tempo acaba, vence a maior pontua\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168260
+    m_Localized: 'Mover: {0}. Pular: {1}. Agarre quem estiver perto: {2}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168261
+    m_Localized: "Ca\xE7a secreta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168262
+    m_Localized: "Cada jogador tem um alvo secreto, e s\xF3 voc\xEA v\xEA o seu.
+      Se seu alvo cair da plataforma, n\xE3o importa quem empurrou, voc\xEA ganha
+      +3 pontos. Voc\xEA nunca sabe quem est\xE1 te ca\xE7ando! Quando o tempo acaba,
+      vence a maior pontua\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2207823139168263
+    m_Localized: 'Mover: {0}. Pular: {1}. Agarrar e arremessar: {2}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261848354816
+    m_Localized: "Seu alvo: {0} \xB7 Seus pontos: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657984
+    m_Localized: "Sem alvo \xB7 Seus pontos: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657985
+    m_Localized: 'Seus pontos: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657986
+    m_Localized: Jogos ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657987
+    m_Localized: Enterrada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657988
+    m_Localized: "Agarre um rival e arremesse-o no aro brilhante! Se o arremesso
+      cair no aro, voc\xEA pontua e o aro muda de lugar. Mais pontos vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657989
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar e arremessar: {2} (aperte = agarrar,
+      segure = for\xE7a, solte = arremessar). Se for agarrado, aperte o bot\xE3o
+      sem parar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657990
+    m_Localized: "Ch\xE3o do caos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657991
+    m_Localized: "O ch\xE3o \xE9 dividido em quatro zonas coloridas e seus efeitos
+      vivem trocando: verde acelera, marrom freia, rosa faz quicar, laranja te desliza
+      para a borda. N\xE3o caia \u2013 o \xFAltimo de p\xE9 vence!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657992
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657993
+    m_Localized: "Este ch\xE3o: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657994
+    m_Localized: "R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657995
+    m_Localized: Lama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657996
+    m_Localized: Quique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657997
+    m_Localized: Esteira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657998
+    m_Localized: Buraco negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919657999
+    m_Localized: "Um buraco negro passeia pela plataforma, crescendo e puxando tudo
+      para si. Caiu dentro, est\xE1 fora! Fique longe \u2013 e jogue os rivais l\xE1
+      dentro. O \xFAltimo de p\xE9 vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658000
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658001
+    m_Localized: Gangorra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658002
+    m_Localized: "A plataforma inclina para onde os jogadores se juntam e desliza
+      todos para l\xE1. N\xE3o se amontoem num lado s\xF3 \u2013 mantenham o equil\xEDbrio!
+      A inclina\xE7\xE3o aumenta com o tempo. N\xE3o caia; o \xFAltimo de p\xE9 vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658003
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658004
+    m_Localized: Polaridade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658005
+    m_Localized: "Todos t\xEAm um marcador de polo sobre a cabe\xE7a: um losango
+      laranja \xE9 positivo, uma barra ciano \xE9 negativo. Opostos se atraem, iguais
+      se repelem! Os polos mudam a cada 10 segundos \u2013 os marcadores piscam pouco
+      antes. N\xE3o caia; o \xFAltimo de p\xE9 vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658006
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar: {2}; segure e solte para arremessar.
+      Se for agarrado, aperte os bot\xF5es sem parar para se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658007
+    m_Localized: 'Seu polo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658008
+    m_Localized: Positivo (+)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658009
+    m_Localized: "Negativo (\u2212)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658010
+    m_Localized: 'Regra do caos: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658011
+    m_Localized: "Rodada r\xE1pida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658012
+    m_Localized: "Todos correm 25% mais r\xE1pido!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658013
+    m_Localized: Rodada lenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658014
+    m_Localized: Todos correm 20% mais devagar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658015
+    m_Localized: Pontos em dobro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658016
+    m_Localized: Os pontos desta rodada valem o dobro!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658017
+    m_Localized: 'Regras do caos: Ligadas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658018
+    m_Localized: 'Regras do caos: Desligadas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658019
+    m_Localized: Acessibilidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658020
+    m_Localized: "Cores para dalt\xF4nicos: Ligado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658021
+    m_Localized: "Cores para dalt\xF4nicos: Desligado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658022
+    m_Localized: 'Reduzir movimento: Ligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658023
+    m_Localized: 'Reduzir movimento: Desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658024
+    m_Localized: 'Tamanho da interface: {0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658025
+    m_Localized: 'Aviso de inatividade: Ligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658026
+    m_Localized: 'Aviso de inatividade: Desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658027
+    m_Localized: "Parece que voc\xEA est\xE1 parado \u2013 se mexa!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658028
+    m_Localized: "Anal\xF3gico esquerdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658029
+    m_Localized: Xis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658030
+    m_Localized: Quadrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658031
+    m_Localized: "C\xEDrculo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658032
+    m_Localized: "Tri\xE2ngulo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658033
+    m_Localized: "Perfil \xB7 N\xEDvel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658034
+    m_Localized: Perfil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658035
+    m_Localized: "N\xEDvel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658036
+    m_Localized: "Experi\xEAncia: {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658037
+    m_Localized: "Experi\xEAncia: {0} (n\xEDvel m\xE1ximo)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658038
+    m_Localized: "Partidas: {0} jogadas \xB7 {1} vencidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658039
+    m_Localized: "Rodadas: {0} jogadas \xB7 {1} vencidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658040
+    m_Localized: "Melhor sequ\xEAncia de vit\xF3rias: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658041
+    m_Localized: "Seus melhores minijogos (vit\xF3rias / jogados):"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658042
+    m_Localized: '{0}: {1} / {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658043
+    m_Localized: Treino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658044
+    m_Localized: Treino {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658045
+    m_Localized: 'Mover: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658046
+    m_Localized: 'Pular: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658047
+    m_Localized: 'Agarre uma caixa ou o boneco: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658048
+    m_Localized: "Segure o bot\xE3o e solte para arremessar (quanto mais segurar,
+      mais longe vai)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658049
+    m_Localized: Arremesse o boneco no aro brilhante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658050
+    m_Localized: "Treino conclu\xEDdo! Use Sair (canto superior direito) para voltar
+      ao menu ou continue praticando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658051
+    m_Localized: "Dica: se algu\xE9m te agarrar, aperte os bot\xF5es sem parar para
+      se soltar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658052
+    m_Localized: Boneco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658053
+    m_Localized: Jogo local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658054
+    m_Localized: "Jogo local: aperte A (Espa\xE7o no teclado) para entrar, Start
+      (Enter no teclado) para come\xE7ar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658055
+    m_Localized: 'Jogador {0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658056
+    m_Localized: Controle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658057
+    m_Localized: Teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658058
+    m_Localized: "Partida r\xE1pida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658059
+    m_Localized: Expulsar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658060
+    m_Localized: "O anfitri\xE3o removeu voc\xEA da sala."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658061
+    m_Localized: "Regi\xE3o da partida r\xE1pida: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658062
+    m_Localized: "Autom\xE1tica (mais pr\xF3xima)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658063
+    m_Localized: Europa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658064
+    m_Localized: Turquia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658065
+    m_Localized: EUA Leste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658066
+    m_Localized: EUA Oeste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658067
+    m_Localized: "\xC1sia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658068
+    m_Localized: "Am\xE9rica do Sul"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658069
+    m_Localized: "Jap\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658070
+    m_Localized: Coreia do Sul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658071
+    m_Localized: "\xCDndia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658072
+    m_Localized: "Austr\xE1lia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658073
+    m_Localized: "\xC1frica do Sul"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2209261919658074
+    m_Localized: "Canad\xE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311521579008
+    m_Localized: Guarda-roupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522048
+    m_Localized: Guarda-roupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522049
+    m_Localized: 'Ouro: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522050
+    m_Localized: Personagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522051
+    m_Localized: "M\xE3o direita"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522052
+    m_Localized: "M\xE3o esquerda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522053
+    m_Localized: "Cabe\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522054
+    m_Localized: Costas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522055
+    m_Localized: '[Equipado]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522056
+    m_Localized: Equipar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522057
+    m_Localized: "Requer n\xEDvel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522058
+    m_Localized: 'Comprar: {0} de ouro'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522059
+    m_Localized: '{0} de ouro (insuficiente)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522060
+    m_Localized: Em breve (loja)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522061
+    m_Localized: Comprado e equipado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522062
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522063
+    m_Localized: <
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522064
+    m_Localized: '>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522065
+    m_Localized: "Novo cosm\xE9tico desbloqueado: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522066
+    m_Localized: +{0} de ouro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522067
+    m_Localized: Cavaleiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522068
+    m_Localized: Mago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522069
+    m_Localized: Ladino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522070
+    m_Localized: "B\xE1rbaro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522071
+    m_Localized: Patrulheiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522072
+    m_Localized: Ladino encapuzado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522073
+    m_Localized: Do personagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522074
+    m_Localized: Nenhum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522075
+    m_Localized: Elmo de cavaleiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522076
+    m_Localized: "Chap\xE9u de mago"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522077
+    m_Localized: Gorro de urso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522078
+    m_Localized: "M\xE1scara misteriosa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522079
+    m_Localized: Do personagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522080
+    m_Localized: Nenhuma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522081
+    m_Localized: Capa de cavaleiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522082
+    m_Localized: Capa de mago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522083
+    m_Localized: Capa de ladino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522084
+    m_Localized: Capa de patrulheiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522085
+    m_Localized: Aljava
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522086
+    m_Localized: Capa com capuz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522087
+    m_Localized: Vazia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522088
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522089
+    m_Localized: Adaga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522090
+    m_Localized: Machado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522091
+    m_Localized: Varinha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522092
+    m_Localized: Caneca cheia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522093
+    m_Localized: Cajado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522094
+    m_Localized: "Grim\xF3rio aberto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522095
+    m_Localized: Besta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522096
+    m_Localized: "Espad\xE3o colorido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522097
+    m_Localized: Vazia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522098
+    m_Localized: Escudo redondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522099
+    m_Localized: "Escudo com bras\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522100
+    m_Localized: "Grim\xF3rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522101
+    m_Localized: Caneca vazia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522102
+    m_Localized: "Bomba de fuma\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522103
+    m_Localized: Escudo quadrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522104
+    m_Localized: Escudo com espinhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522105
+    m_Localized: Escudo redondo colorido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522106
+    m_Localized: "Escudo com bras\xE3o colorido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2765311563522107
+    m_Localized: Escudo com espinhos colorido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598946414592
+    m_Localized: "+{0} XP  \xB7  +{1} de ouro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2766598988357632
+    m_Localized: "N\xEDvel {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747109978112
+    m_Localized: Destaques da partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726848
+    m_Localized: "{0} \xB7 {1} vezes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726849
+    m_Localized: Mestre arremessador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726850
+    m_Localized: "M\xE3os grudentas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726851
+    m_Localized: Artista da fuga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726852
+    m_Localized: Monstro das rodadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726853
+    m_Localized: "Cr\xE9ditos e licen\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2773747147726854
+    m_Localized: Este jogo usa as seguintes obras livres. Obrigado a todos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732560818176
+    m_Localized: "Modo: Cl\xE1ssico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732736
+    m_Localized: 'Modo: Torneio do Caos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732737
+    m_Localized: +{0} moedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732738
+    m_Localized: '{0} estrelas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927040
+    m_Localized: "Torneio do Caos \u2014 Rodada {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927041
+    m_Localized: 'Vez de: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927042
+    m_Localized: Sua vez, {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927043
+    m_Localized: '{0}: Rolar o dado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927044
+    m_Localized: "Esquerda/Direita: escolher caminho \xB7 {0}: confirmar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927045
+    m_Localized: "{0} est\xE1 escolhendo o caminho..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927046
+    m_Localized: Comprar uma estrela? ({0} moedas)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927047
+    m_Localized: "{0}: Sim \xB7 {1}: N\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927048
+    m_Localized: "{0} est\xE1 pensando..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927049
+    m_Localized: '{0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927050
+    m_Localized: 'Estrelas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927051
+    m_Localized: 'Moedas: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927052
+    m_Localized: 'A seguir: minijogo!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927053
+    m_Localized: "Pre\xE7o da estrela: {0} moedas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927054
+    m_Localized: '{0}: +{1} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927055
+    m_Localized: '{0}: -{1} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927056
+    m_Localized: '{0} ganhou uma ESTRELA!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927057
+    m_Localized: '{0}: uma estrela custa {1} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927058
+    m_Localized: '{0} recusou a estrela'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927059
+    m_Localized: 'Sorte! {0}: +{1} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927060
+    m_Localized: Sorte! {0} pegou {1} moedas de {2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927061
+    m_Localized: Sorte! {0} rola de novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927062
+    m_Localized: 'Armadilha! {0}: -{1} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927063
+    m_Localized: Armadilha! {0} pagou {1} moedas para {2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927064
+    m_Localized: CAOS! {0} e {2} trocaram de lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927065
+    m_Localized: CAOS! A estrela mudou de lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927066
+    m_Localized: CAOS! Todos ganham +{1} moedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927067
+    m_Localized: 'CAOS! Moedas divididas: {1} para cada'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927068
+    m_Localized: '{0} descansa na largada'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893166665728
+    m_Localized: Regras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134720
+    m_Localized: Regras do jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134721
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134722
+    m_Localized: 'Equipes (2x2): Ligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134723
+    m_Localized: 'Equipes (2x2): Desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134724
+    m_Localized: "Equipes precisam de 4 jogadores: jogadores 1-2 s\xE3o Vermelhos,
+      3-4 Azuis. No Cl\xE1ssico a equipe soma os pontos dos dois; no Torneio do Caos,
+      as estrelas dos dois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134725
+    m_Localized: "O Torneio do Caos \xE9 jogado individualmente; equipes valem s\xF3
+      no modo Cl\xE1ssico."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134726
+    m_Localized: O modo equipes precisa de exatamente 4 jogadores (complete com bots).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134727
+    m_Localized: 'Gravidade: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134728
+    m_Localized: 'Velocidade: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134729
+    m_Localized: 'Tempo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134730
+    m_Localized: Baixa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134731
+    m_Localized: Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134732
+    m_Localized: Lenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134733
+    m_Localized: "R\xE1pida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134734
+    m_Localized: Curto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134735
+    m_Localized: Longo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3138893263134736
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587015364608
+    m_Localized: "Miss\xF5es e temporada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473472
+    m_Localized: "Miss\xF5es di\xE1rias (renovam toda noite)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473473
+    m_Localized: "Miss\xF5es semanais (renovam toda segunda)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473474
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473475
+    m_Localized: Feito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473476
+    m_Localized: '{0} moedas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473477
+    m_Localized: "Miss\xE3o conclu\xEDda: {0} (+{1} moedas)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473478
+    m_Localized: "Temporada de {0} \xB7 Pontos de temporada: {1} (miss\xE3o di\xE1ria
+      +1, semanal +3)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473479
+    m_Localized: "{0} \u2014 desbloqueia com {1} pontos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473480
+    m_Localized: Inverno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473481
+    m_Localized: Primavera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473482
+    m_Localized: "Ver\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473483
+    m_Localized: Outono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473484
+    m_Localized: Jogue {0} rodadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473485
+    m_Localized: "Ven\xE7a {0} rodadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473486
+    m_Localized: Termine {0} rodadas entre os dois primeiros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473487
+    m_Localized: Termine {0} partida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473488
+    m_Localized: "Suba ao p\xF3dio em {0} partida (top tr\xEAs)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473489
+    m_Localized: Termine {0} partida do Torneio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473490
+    m_Localized: Compre {0} estrela no Torneio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473491
+    m_Localized: Termine {0} partida em equipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473492
+    m_Localized: Termine {0} partidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473493
+    m_Localized: "Ven\xE7a {0} partidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473494
+    m_Localized: Jogue {0} rodadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473495
+    m_Localized: "Ven\xE7a {0} rodadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473496
+    m_Localized: Termine {0} partidas do Torneio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473497
+    m_Localized: Compre {0} estrelas no Torneio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473498
+    m_Localized: "Temporada de {0} \xB7 {1} pts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473499
+    m_Localized: Cristal de gelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473500
+    m_Localized: Estrela de inverno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473501
+    m_Localized: "Cora\xE7\xE3o de primavera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473502
+    m_Localized: Gema verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473503
+    m_Localized: Bola de praia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473504
+    m_Localized: "Bandeira de ver\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473505
+    m_Localized: Bomba da colheita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473506
+    m_Localized: Cone de outono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141091292340224
+    m_Localized: "{0} \u2014 desbloqueado!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835126988800
+    m_Localized: 'Replay do momento: Ligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514752
+    m_Localized: 'Replay do momento: Desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141835181514753
+    m_Localized: "MOMENTO DA RODADA \xB7 C\xC2MERA LENTA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984198512640
+    m_Localized: "Vota\xE7\xE3o dos espectadores da Twitch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649984
+    m_Localized: "Quando ligado, seus espectadores escolhem a Regra do caos da pr\xF3xima
+      rodada digitando !1 (nenhuma), !2 (R\xE1pida), !3 (Pesada) ou !4 (Pontos em
+      dobro) no chat. As Regras do caos precisam estar ligadas; o jogo s\xF3 l\xEA
+      o chat, sem login."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649985
+    m_Localized: "Vota\xE7\xE3o: Ligada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649986
+    m_Localized: "Vota\xE7\xE3o: Desligada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649987
+    m_Localized: 'Seu canal da Twitch (ex.: hurlyburly)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649988
+    m_Localized: 'Status: desligado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649989
+    m_Localized: 'Status: conectando...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649990
+    m_Localized: 'Status: conectado ao chat'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649991
+    m_Localized: 'Status: falha ao conectar (confira o nome do canal e a internet)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649992
+    m_Localized: "VOTA\xC7\xC3O DA TWITCH \xB7 pr\xF3xima rodada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649993
+    m_Localized: Sem regra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3143784840814592
+    m_Localized: "Jogue Hurly Burly comigo! C\xF3digo da sala: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009866989568
+    m_Localized: Jogo completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126912
+    m_Localized: "Vers\xE3o {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126913
+    m_Localized: DEMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126914
+    m_Localized: "Obrigado por jogar a demo! O jogo completo tem 15 minijogos, o
+      Torneio do Caos (10-15 rodadas), equipes 2x2, regras personalizadas, miss\xF5es
+      di\xE1rias e roupas de temporada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3145009913126915
+    m_Localized: "Adicionar \xE0 lista de desejos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349853478912
+    m_Localized: '{0} parou na loja'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004864
+    m_Localized: '{0} comprou {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004865
+    m_Localized: '{0} usou {1}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004866
+    m_Localized: Escudo! {0} bloqueou o azar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004867
+    m_Localized: Teleporte! {0} pulou para perto da estrela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004868
+    m_Localized: "Ladr\xE3o! {0} roubou {1} moedas de {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004869
+    m_Localized: 'Sorte! {0} achou: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004870
+    m_Localized: '{0}: usar {1} (Esquerda/Direita: trocar)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004871
+    m_Localized: "Loja: {0} \xB7 Esquerda/Direita: escolher \xB7 {1}: Comprar \xB7
+      {2}: Pular"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004872
+    m_Localized: '{0} ({1} moedas)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004873
+    m_Localized: "N\xE3o comprar nada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004874
+    m_Localized: "{0} est\xE1 comprando..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004875
+    m_Localized: Dado duplo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004876
+    m_Localized: Carta de teleporte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004877
+    m_Localized: "Ladr\xE3o de moedas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004878
+    m_Localized: Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004879
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004880
+    m_Localized: Ilha do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004881
+    m_Localized: Navio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004882
+    m_Localized: 'Tabuleiro: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3207349908004883
+    m_Localized: "Aleat\xF3rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837253677056
+    m_Localized: Rei da colina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620096
+    m_Localized: "Fique sozinho na zona brilhante para acumular segundos! Se houver
+      dois jogadores dentro, ningu\xE9m pontua: agarre seu rival e jogue-o para fora.
+      A zona muda de lugar de vez em quando. Quem for rei por mais tempo vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620097
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar e arremessar: {2} (aperte = agarrar,
+      segure = for\xE7a, solte = arremessar). Se for agarrado, aperte o bot\xE3o
+      sem parar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620098
+    m_Localized: 'Tempo de rei: {0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620099
+    m_Localized: Futebol do caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620100
+    m_Localized: "Pegue a bola e arremesse-a num gol advers\xE1rio! Agarre quem est\xE1
+      com a bola para ele solt\xE1-la; jogar um rival dentro do gol tamb\xE9m vale.
+      Gol contra n\xE3o vale. Mais gols vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620101
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar e arremessar: {2} (aperte = agarrar,
+      segure = for\xE7a, solte = arremessar). Se for agarrado, aperte o bot\xE3o
+      sem parar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620102
+    m_Localized: 'Seus gols: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620103
+    m_Localized: "P\xE2nico das entregas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620104
+    m_Localized: "Pegue os pacotes do centro e leve-os \xE0 sua base colorida! Agarre
+      quem est\xE1 carregando para ele soltar e corra. Cuidado: o ponto vai para
+      o dono da base onde o pacote cair. Mais pacotes vence."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620105
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar e arremessar: {2} (aperte = agarrar,
+      segure = for\xE7a, solte = arremessar). Se for agarrado, aperte o bot\xE3o
+      sem parar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620106
+    m_Localized: 'Pacotes entregues: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837295620107
+    m_Localized: Corrida do caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814400
+    m_Localized: "Corra pelos obst\xE1culos at\xE9 a linha de chegada! Agarre o rival
+      ao seu lado e jogue-o para tr\xE1s. O primeiro a cruzar vence; se o tempo acabar,
+      lidera quem estiver mais \xE0 frente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814401
+    m_Localized: "Mover: {0}. Pular: {1}. Agarrar e arremessar: {2} (aperte = agarrar,
+      segure = for\xE7a, solte = arremessar). Se for agarrado, aperte o bot\xE3o
+      sem parar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3210837299814402
+    m_Localized: "Posi\xE7\xE3o: {0} \xB7 Percurso: {1}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3219610005397504
+    m_Localized: "Voltar \xE0 partida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485599686656
+    m_Localized: Arco longo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018304
+    m_Localized: Machado grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018305
+    m_Localized: Besta pesada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018306
+    m_Localized: "Espada do her\xF3i"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018307
+    m_Localized: "Escudo b\xE1rbaro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018308
+    m_Localized: Escudo de torre colorido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018309
+    m_Localized: Feixe de flechas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018310
+    m_Localized: Virotes de besta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018311
+    m_Localized: Acenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018312
+    m_Localized: Comemorar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018313
+    m_Localized: "Flex\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018314
+    m_Localized: Sentar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018315
+    m_Localized: Deitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018316
+    m_Localized: Abdominais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018317
+    m_Localized: "Ins\xEDgnias ({0}/{1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018318
+    m_Localized: "T\xEDtulo: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018319
+    m_Localized: Nenhum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018320
+    m_Localized: "Pose de vit\xF3ria: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018321
+    m_Localized: "Primeira vit\xF3ria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018322
+    m_Localized: "Ven\xE7a {0} partida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018323
+    m_Localized: Veterano do caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018324
+    m_Localized: Termine {0} partidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018325
+    m_Localized: Fera das rodadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018326
+    m_Localized: "Ven\xE7a {0} rodadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018327
+    m_Localized: "Impar\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018328
+    m_Localized: "Ven\xE7a {0} partidas seguidas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018329
+    m_Localized: "Estrela em ascens\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018330
+    m_Localized: "Alcance o n\xEDvel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018331
+    m_Localized: Lenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018332
+    m_Localized: "Alcance o n\xEDvel {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018333
+    m_Localized: "Ca\xE7ador de miss\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018334
+    m_Localized: "Conclua {0} miss\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018335
+    m_Localized: Colecionador de estrelas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018336
+    m_Localized: Compre {0} estrelas no Torneio do Caos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032490127360
+    m_Localized: Deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681792
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681793
+    m_Localized: "Portugu\xEAs (Brasil)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681794
+    m_Localized: "Fran\xE7ais"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

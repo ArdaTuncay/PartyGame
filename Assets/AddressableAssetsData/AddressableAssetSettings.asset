@@ -15,7 +15,8 @@ MonoBehaviour:
   m_DefaultGroup: 6c639f6ab094f6a42aa766d98248f10e
   m_currentHash:
     serializedVersion: 2
-    Hash: 8dafedf4e79dea3c09a7d3f1dcf260a8
+    Hash: 695ee1999a828db97af326886abb683d
+  m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -24,11 +25,11 @@ MonoBehaviour:
   m_InternalBundleIdMode: 1
   m_AssetLoadMode: 0
   m_BundledAssetProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider
   m_AssetBundleProviderType:
-    m_AssemblyName: 
-    m_ClassName: 
+    m_AssemblyName: Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    m_ClassName: UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider
   m_IgnoreUnsupportedFilesInBuild: 0
   m_UniqueBundleIds: 0
   m_EnableJsonCatalog: 0
@@ -42,6 +43,7 @@ MonoBehaviour:
   m_BundleRedirectLimit: -1
   m_SharedBundleSettings: 0
   m_SharedBundleSettingsCustomGroupIndex: 0
+  m_simulatedLoadDelay: 0.1
   m_ContiguousBundles: 1
   m_StripUnityVersionFromBundleBuild: 0
   m_DisableVisibleSubAssetRepresentations: 0
@@ -60,11 +62,15 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 7d2c7b5715ba6984ea594343b9fb0282, type: 2}
   - {fileID: 11400000, guid: 177610028baf88641a91d7e1facc28c1, type: 2}
+  - {fileID: 11400000, guid: 57d57d2faaee8d94c88eea663dd6b905, type: 2}
   - {fileID: 11400000, guid: b4721d4526b7b44448367a16eb8f59cb, type: 2}
   - {fileID: 11400000, guid: 9602b378dae4caf4d9db6df3af85bf99, type: 2}
   - {fileID: 11400000, guid: 4a08e2e92f7ee7740a02fec7124272f6, type: 2}
   - {fileID: 11400000, guid: a88ffed89c3a96d4997e4730da37c35c, type: 2}
+  - {fileID: 11400000, guid: 1489a738a23da9d4a9e462c9433fc3c6, type: 2}
+  - {fileID: 11400000, guid: 7820e9f1a129da34a9d4bd6b8542fca8, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -107,6 +113,10 @@ MonoBehaviour:
     - Locale
     - Locale-en
     - Locale-tr
+    - Locale-de
+    - Locale-es
+    - Locale-pt-BR
+    - Locale-fr
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 8bcbe51e37598d247b937eeae429cd71, type: 2}

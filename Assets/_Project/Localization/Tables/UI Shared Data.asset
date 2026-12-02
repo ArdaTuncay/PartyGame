@@ -1895,6 +1895,22 @@ MonoBehaviour:
     m_Key: badge.star_hunter.desc
     m_Metadata:
       m_Items: []
+  - m_Id: 3230032490127360
+    m_Key: settings.lang_de
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681792
+    m_Key: settings.lang_es
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681793
+    m_Key: settings.lang_pt-BR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681794
+    m_Key: settings.lang_fr
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1648,7 +1648,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 3145009913126914
-    m_Localized: Thanks for playing the demo! The full game has 11 minigames, the
+    m_Localized: Thanks for playing the demo! The full game has 15 minigames, the
       Chaos Tournament (10-15 rounds), 2v2 teams, custom rules, daily quests and
       seasonal outfits.
     m_Metadata:
@@ -1955,6 +1955,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 3227485650018336
     m_Localized: Buy {0} stars in the Chaos Tournament
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032490127360
+    m_Localized: Deutsch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681792
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681793
+    m_Localized: "Portugu\xEAs (Brasil)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3230032523681794
+    m_Localized: "Fran\xE7ais"
     m_Metadata:
       m_Items: []
   references:

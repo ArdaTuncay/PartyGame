@@ -29,9 +29,13 @@ namespace Kaos.Audio
         BombTick = 30,
         BombExplode = 31,
         TileCrack = 32,
+        DiceRoll = 33,   // Kaos Turnuvası: zar atılınca.
+        Goal = 34,       // Kaos Futbolu: kendi golün.
+        Delivery = 35,   // Paket Teslimatı: kendi teslimatın.
         Purchase = 40,
         LevelUp = 41,
         Reward = 42,
+        ItemUse = 43,    // Kaos Turnuvası: eşya kullanıldı.
         AnnounceOne = 50,
         AnnounceTwo = 51,
         AnnounceThree = 52,
@@ -50,6 +54,7 @@ namespace Kaos.Audio
         Game1 = 3,
         Game2 = 4,
         Game3 = 5,
+        Board = 6,       // Kaos Turnuvası masası (lobi müziğinden ayrı).
     }
 
     [Serializable]

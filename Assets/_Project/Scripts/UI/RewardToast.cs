@@ -18,7 +18,9 @@ namespace Kaos.UI
         private const float ShowSeconds = 2.6f;
         private const float FadeSeconds = 0.3f;
 
-        private readonly Queue<string> _queue = new Queue<string>();
+        private readonly Queue<(string Text, bool Celebrate)> _queue = new Queue<(string, bool)>();
+        private Image _image;
+        private bool _celebrating;
         private TextMeshProUGUI _text;
         private RectTransform _box;
         private CanvasGroup _group;
@@ -40,11 +42,14 @@ namespace Kaos.UI
         }
 
         /// <summary>Bildirimi sıraya ekler (başka sistemler de kullanabilir).</summary>
-        public static void Show(string message)
+        public static void Show(string message) => Show(message, false);
+
+        /// <param name="celebrate">Görev/kostüm gibi özel anlar: altın kutu, kısa büyüme ve seviye sesi.</param>
+        public static void Show(string message, bool celebrate)
         {
             if (_instance != null && !string.IsNullOrEmpty(message))
             {
-                _instance._queue.Enqueue(message);
+                _instance._queue.Enqueue((message, celebrate));
             }
         }
 
@@ -70,8 +75,9 @@ namespace Kaos.UI
             _box.anchoredPosition = new Vector2(0f, -24f);
             _box.sizeDelta = new Vector2(760f, 64f);
             var image = box.GetComponent<Image>();
-            image.color = new Color(0.10f, 0.08f, 0.22f, 0.9f);
+            image.color = NormalColor;
             image.raycastTarget = false;
+            _image = image;
             _group = box.GetComponent<CanvasGroup>();
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
@@ -111,7 +117,7 @@ namespace Kaos.UI
         {
             foreach (QuestDefinition q in report.Completed)
             {
-                Show(UiText.Get(QuestTexts.Completed, UiText.Get(q.TextKey, q.Target), q.Gold));
+                Show(UiText.Get(QuestTexts.Completed, UiText.Get(q.TextKey, q.Target), q.Gold), true);
             }
 
             CosmeticCatalog catalog = CosmeticService.Catalog;
@@ -120,10 +126,13 @@ namespace Kaos.UI
                 CosmeticItem item = catalog != null ? catalog.Find(id) : null;
                 if (item != null)
                 {
-                    Show(UiText.Get(CosmeticTexts.Unlocked, UiText.Get(item.NameKey)));
+                    Show(UiText.Get(CosmeticTexts.Unlocked, UiText.Get(item.NameKey)), true);
                 }
             }
         }
+
+        private static readonly Color NormalColor = new Color(0.10f, 0.08f, 0.22f, 0.9f);
+        private static readonly Color CelebrateColor = new Color(0.55f, 0.36f, 0.05f, 0.95f);
 
         private void OnRecorded(ProgressResult result)
         {
@@ -159,9 +168,12 @@ namespace Kaos.UI
                     return;
                 }
 
-                _text.text = _queue.Dequeue();
+                (string text, bool celebrate) = _queue.Dequeue();
+                _text.text = text;
+                _celebrating = celebrate;
+                _image.color = celebrate ? CelebrateColor : NormalColor;
                 _shownAt = now;
-                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Reward, 0.7f);
+                Kaos.Audio.AudioService.Play(celebrate ? Kaos.Audio.SoundId.LevelUp : Kaos.Audio.SoundId.Reward, 0.7f);
             }
 
             float t = now - _shownAt;
@@ -169,6 +181,10 @@ namespace Kaos.UI
             _group.alpha = Mathf.Clamp01(alpha);
             float slide = GameSettings.Current.reduceMotion ? 0f : (1f - Mathf.Clamp01(t / FadeSeconds)) * 30f;
             _box.anchoredPosition = new Vector2(0f, -24f + slide);
+
+            // Kutlama: ilk yarım saniyede kısa bir büyüyüp küçülme (hareketi azalt açıksa yok).
+            float pop = _celebrating && !GameSettings.Current.reduceMotion && t < 0.5f ? Mathf.Sin(t / 0.5f * Mathf.PI) * 0.12f : 0f;
+            _box.localScale = Vector3.one * (1f + pop);
             if (t >= ShowSeconds)
             {
                 _shownAt = -1f;
