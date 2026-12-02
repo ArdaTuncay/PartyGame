@@ -32,7 +32,7 @@ namespace Kaos.Network.Match
                 return;
             }
 
-            int localId = match.Runner.LocalPlayer.PlayerId;
+            int localId = match.LocalMatchId;
             switch (match.State)
             {
                 case MatchState.Intro:

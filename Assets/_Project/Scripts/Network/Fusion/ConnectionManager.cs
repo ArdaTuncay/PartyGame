@@ -171,16 +171,33 @@ namespace Kaos.Network
             return result.Ok ? ConnectionResult.Success(null) : ConnectionResult.Failure(result.ShutdownReason);
         }
 
+        /// <summary>
+        /// Bağlantısı kopan oyuncu aynı maça geri döner (F19.2): son oturuma aynı cihaz kimliğiyle yeniden bağlanır.
+        /// Host onu tanırsa eski kimliğine, puanına ve karakterine kavuşur.
+        /// </summary>
+        public async Task<ConnectionResult> RejoinAsync()
+        {
+            if (!DeviceIdentity.TryGetRejoin(out string session, out string region))
+            {
+                return ConnectionResult.Failure(ShutdownReason.GameNotFound);
+            }
+
+            StartGameResult result = await StartAsync(GameMode.Client, session, region: region);
+            return result.Ok ? ConnectionResult.Success(RoomCodeValue) : ConnectionResult.Failure(result.ShutdownReason);
+        }
+
         /// <summary>Odadan ayrılır. Host ayrılırsa oda herkes için kapanır (MVP kararı).</summary>
         public async Task LeaveAsync()
         {
+            DeviceIdentity.ForgetSession(); // Kendi isteğimizle ayrıldık: "Maça geri dön" çıkmasın.
             if (Runner != null)
             {
                 await Runner.Shutdown(true, ShutdownReason.Ok);
             }
         }
 
-        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName, int sceneBuildIndex = -1, bool training = false, bool local = false)
+        private async Task<StartGameResult> StartAsync(GameMode mode, string sessionName, int sceneBuildIndex = -1, bool training = false, bool local = false,
+            string region = null)
         {
             if (sceneBuildIndex < 0)
             {
@@ -215,6 +232,7 @@ namespace Kaos.Network
                 // Katılan oyuncu yanlış kod yazdıysa yeni oda açılmasın, "oda bulunamadı" desin.
                 // Hızlı oyunda oda bulunamazsa kurulur; kodla katılan yanlış kod yazdıysa yeni oda açılmaz.
                 EnableClientSessionCreation = mode == GameMode.AutoHostOrClient,
+                ConnectionToken = mode == GameMode.Single ? null : DeviceIdentity.Token, // F19.2: geri dönen cihaz tanınsın.
             };
 
             // Kodlu arkadaş odaları listede görünmez (hızlı oyun oraya düşmesin); hızlı oyun odaları görünür.
@@ -235,6 +253,11 @@ namespace Kaos.Network
                 if (mode == GameMode.AutoHostOrClient)
                 {
                     app.FixedRegion = Settings.GameSettings.Current.quickPlayRegion; // Boş = otomatik (en düşük gecikmeli bölge).
+                }
+
+                if (!string.IsNullOrEmpty(region))
+                {
+                    app.FixedRegion = region; // Geri dönerken oturumun bölgesi.
                 }
                 args.CustomPhotonAppSettings = app;
             }
@@ -262,6 +285,10 @@ namespace Kaos.Network
             {
                 RoomCodeValue = mode == GameMode.Single || mode == GameMode.AutoHostOrClient ? null : sessionName;
                 Debug.Log($"[Ağ] {mode} başladı. Oda: {RoomCodeValue ?? "-"}");
+                if (!runner.IsServer && runner.SessionInfo.IsValid)
+                {
+                    DeviceIdentity.RememberSession(runner.SessionInfo.Name, runner.SessionInfo.Region); // Koparsa geri dönülebilsin.
+                }
             }
             else
             {
@@ -336,7 +363,18 @@ namespace Kaos.Network
         public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
         public void OnConnectedToServer(NetworkRunner runner) { }
         public void OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason) { }
-        public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+        public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token)
+        {
+            // F19.2: maç sürerken yalnızca bu maçtan kopmuş bir cihaz geri girebilir; diğerlerine "maç sürüyor".
+            Match.MatchManager match = Match.MatchManager.Instance;
+            if (match != null && !match.AcceptsConnection(token))
+            {
+                request.Refuse();
+                return;
+            }
+
+            request.Accept();
+        }
         public void OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason) { }
 #pragma warning disable CS0618 // Arayüz hâlâ bu eski tipi istiyor (Fusion 2.1).
         public void OnUserSimulationMessage(NetworkRunner runner, SimulationMessagePtr message) { }

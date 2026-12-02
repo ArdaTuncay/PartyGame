@@ -182,7 +182,7 @@ namespace Kaos.Network.Match
                 return;
             }
 
-            int localId = Runner.LocalPlayer.PlayerId;
+            int localId = MatchManager.LocalId;
             int slot = match.SlotOf(localId);
             if (slot >= 0 && slot < Slots)
             {

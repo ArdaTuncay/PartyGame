@@ -47,6 +47,20 @@ namespace Kaos.Network.Match
         private MatchFlow _flow;
         private LobbyState _lobby;
         private BoardGame _board;
+        private readonly RejoinRegistry _rejoin = new RejoinRegistry();
+
+        /// <summary>Geri dönen oyuncunun yeni bağlantı numarası → maçtaki eski kimliği (F19.2). Herkes okur.</summary>
+        [Networked, Capacity(8)] private NetworkDictionary<int, int> Aliases => default;
+
+        /// <summary>Bağlantı numarasını maç kimliğine çevirir (geri dönen oyuncu eski kimliğiyle sayılır).</summary>
+        public int MatchIdOf(int connectionPlayerId) =>
+            Object != null && Object.IsValid && Aliases.TryGet(connectionPlayerId, out int id) ? id : connectionPlayerId;
+
+        /// <summary>Bu bilgisayarın oyuncusunun maç kimliği.</summary>
+        public int LocalMatchId => Runner != null ? MatchIdOf(Runner.LocalPlayer.PlayerId) : 0;
+
+        /// <summary>Ekranlar için kısayol: bu bilgisayarın oyuncusunun maç kimliği (maç yöneticisi yoksa 0).</summary>
+        public static int LocalId => Instance != null ? Instance.LocalMatchId : 0;
         private bool _skipHubLoad;
 
         public static MatchManager Instance { get; private set; }
@@ -517,7 +531,7 @@ namespace Kaos.Network.Match
         [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
         private void RPC_NotifyKicked(int playerId)
         {
-            if (Runner != null && Runner.LocalPlayer.PlayerId == playerId && ConnectionManager.Instance != null)
+            if (Runner != null && LocalMatchId == playerId && ConnectionManager.Instance != null)
             {
                 ConnectionManager.Instance.MarkKicked();
             }
@@ -536,13 +550,71 @@ namespace Kaos.Network.Match
 
         /// <summary>İsteği gönderen oyuncu (host kendi isteğini yerelde çalıştırınca kaynak boş gelebilir).</summary>
         private int SenderId(RpcInfo info) =>
-            info.Source.IsRealPlayer ? info.Source.PlayerId : Runner.LocalPlayer.PlayerId;
+            MatchIdOf(info.Source.IsRealPlayer ? info.Source.PlayerId : Runner.LocalPlayer.PlayerId);
 
         void IPlayerJoined.PlayerJoined(PlayerRef player)
         {
-            if (HasStateAuthority && _lobby != null && _flow.State == MatchState.Lobby)
+            if (!HasStateAuthority || _lobby == null)
+            {
+                return;
+            }
+
+            if (_flow.State == MatchState.Lobby)
             {
                 AddToLobby(player);
+                return;
+            }
+
+            // F19.2: maç sürerken yalnızca bu maçtan kopmuş cihaz girebilir (bağlantı isteğinde süzülür); eski yerine döner.
+            if (_rejoin.TryGetReturning(TokenOf(player), out int matchId))
+            {
+                Return(player, matchId);
+            }
+        }
+
+        /// <summary>Host: bu bağlantı isteği kabul edilsin mi (ConnectionManager.OnConnectRequest sorar)?</summary>
+        public bool AcceptsConnection(byte[] token)
+        {
+            return !HasStateAuthority || _flow == null || _rejoin.Accepts(DeviceIdentity.ToText(token), _flow.State != MatchState.Lobby);
+        }
+
+        private string TokenOf(PlayerRef player)
+        {
+            try
+            {
+                return DeviceIdentity.ToText(Runner.GetPlayerConnectionToken(player));
+            }
+            catch (System.Exception)
+            {
+                return string.Empty;
+            }
+        }
+
+        /// <summary>Kopan oyuncu geri döndü: eski kimliğine, puanına ve (varsa) botun oynattığı karakterine kavuşur.</summary>
+        private void Return(PlayerRef player, int matchId)
+        {
+            Aliases.Set(player.PlayerId, matchId);
+            _departed.Remove(matchId);
+            _rejoin.MarkBack(matchId);
+            foreach (Spike.PlayerCharacterKcc body in FindObjectsByType<Spike.PlayerCharacterKcc>(FindObjectsSortMode.None))
+            {
+                if (body.PlayerId == matchId && body.Object != null && body.Object.IsValid)
+                {
+                    body.Object.AssignInputAuthority(player);
+                    Runner.SetPlayerObject(player, body.Object);
+                }
+            }
+
+            UpdateRoomOpen();
+            Debug.Log($"[Maç] Oyuncu {matchId} geri döndü (bağlantı {player.PlayerId}).");
+        }
+
+        /// <summary>Oda lobide açık; maç sürerken yalnızca dönmesi beklenen biri varsa açık (yabancılar bağlantıda reddedilir).</summary>
+        private void UpdateRoomOpen()
+        {
+            if (_flow != null)
+            {
+                SetRoomOpen(_flow.State == MatchState.Lobby || _rejoin.Away.Count > 0);
             }
         }
 
@@ -644,7 +716,7 @@ namespace Kaos.Network.Match
 
         void IPlayerLeft.PlayerLeft(PlayerRef player)
         {
-            int id = player.PlayerId;
+            int id = MatchIdOf(player.PlayerId);
             if (!HasStateAuthority || _lobby == null || id == _lobby.HostId || !_lobby.Players.Contains(id))
             {
                 return;
@@ -654,12 +726,16 @@ namespace Kaos.Network.Match
             {
                 // Lobide çıkanın koltuğu boşalır, bot doldurur.
                 _lobby.RemovePlayer(id);
+                _rejoin.Remove(id);
+                Aliases.Remove(player.PlayerId);
                 RefillBots();
                 return;
             }
 
             // Maç sırasında çıkan (F04 Adım 9, karar a): puanı korunur, karakterini ve sonraki turlarını bot oynar.
             _departed.Add(id);
+            _rejoin.MarkAway(id); // F19.2: aynı cihazdan geri dönebilir.
+            UpdateRoomOpen();
             Debug.Log($"[Maç] Oyuncu {id} çıktı; yerine bot oynayacak.");
         }
 
@@ -672,6 +748,7 @@ namespace Kaos.Network.Match
             }
 
             _departed.Clear();
+            _rejoin.DropAway();
             RefillBots();
             _lobby.ResetReady(); // Lobiye dönünce herkes yeniden "Hazırım" der (botlar hazır kalır).
             ReadyLocalPlayers();
@@ -716,11 +793,13 @@ namespace Kaos.Network.Match
 
         private void AddToLobby(PlayerRef player)
         {
-            int id = player.PlayerId;
+            int id = MatchIdOf(player.PlayerId);
             if (!_lobby.Players.Contains(id) && _lobby.HasRoomForHuman)
             {
                 _lobby.AddPlayer(id);
             }
+
+            _rejoin.Register(TokenOf(player), id);
         }
 
         private void RefillBots()
@@ -796,7 +875,7 @@ namespace Kaos.Network.Match
         private void OnFlowStateChanged(MatchState previous, MatchState next)
         {
             Debug.Log($"[Maç] {previous} → {next} (tur {_flow.RoundIndex + 1}/{_flow.RoundCount})");
-            SetRoomOpen(next == MatchState.Lobby);
+            UpdateRoomOpen();
             switch (next)
             {
                 case MatchState.Intro:

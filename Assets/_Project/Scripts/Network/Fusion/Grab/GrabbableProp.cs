@@ -80,6 +80,11 @@ namespace Kaos.Network.Grab
 
         public override void FixedUpdateNetwork()
         {
+            if (HasStateAuthority && Runner.IsForward)
+            {
+                PlayerGrab.History.Record(Object.Id.Raw, Runner.Tick.Raw, transform.position);
+            }
+
             if (!HasStateAuthority || Holder == null)
             {
                 return;

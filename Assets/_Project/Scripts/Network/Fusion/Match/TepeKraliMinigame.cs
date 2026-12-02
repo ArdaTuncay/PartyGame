@@ -125,7 +125,7 @@ namespace Kaos.Network.Match
 
             if (match.State == MatchState.Playing)
             {
-                int slot = match.SlotOf(Runner.LocalPlayer.PlayerId);
+                int slot = match.SlotOf(MatchManager.LocalId);
                 if (slot >= 0 && slot < Slots)
                 {
                     MinigameHint.Set(MinigameTexts.KingSeconds, Mathf.FloorToInt(SlotScore[slot]));

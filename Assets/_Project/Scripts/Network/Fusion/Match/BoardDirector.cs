@@ -338,8 +338,8 @@ namespace Kaos.Network.Match
                 return false;
             }
 
-            int sender = info.Source.IsRealPlayer ? info.Source.PlayerId : Runner.LocalPlayer.PlayerId;
-            bool senderIsHost = sender == Runner.LocalPlayer.PlayerId;
+            int sender = match.MatchIdOf(info.Source.IsRealPlayer ? info.Source.PlayerId : Runner.LocalPlayer.PlayerId);
+            bool senderIsHost = sender == match.LocalMatchId;
             return sender == playerId || (senderIsHost && LocalPlayers.IsExtra(playerId));
         }
 

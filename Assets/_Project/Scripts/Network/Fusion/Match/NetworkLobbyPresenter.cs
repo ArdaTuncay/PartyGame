@@ -81,7 +81,7 @@ namespace Kaos.Network.Match
             screen.SetRoomCode(ConnectionManager.Instance != null ? ConnectionManager.Instance.RoomCodeValue : null);
             if (!screen.IsVisible)
             {
-                screen.Show(_view, match.Runner.LocalPlayer.PlayerId);
+                screen.Show(_view, match.LocalMatchId);
             }
         }
 

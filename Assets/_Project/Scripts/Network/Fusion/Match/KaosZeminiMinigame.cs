@@ -201,7 +201,7 @@ namespace Kaos.Network.Match
 
             if (match.State == MatchState.Playing)
             {
-                PlayerCharacterKcc mine = Characters().FirstOrDefault(c => c.PlayerId == Runner.LocalPlayer.PlayerId);
+                PlayerCharacterKcc mine = Characters().FirstOrDefault(c => c.PlayerId == MatchManager.LocalId);
                 if (mine != null)
                 {
                     FloorEffect here = KaosZeminiRules.EffectAt(effects, Flat(mine.transform.position));

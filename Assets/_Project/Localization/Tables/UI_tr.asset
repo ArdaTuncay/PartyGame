@@ -1845,6 +1845,10 @@ MonoBehaviour:
     m_Localized: "S\u0131ran: {0} \xB7 Yol: %{1}"
     m_Metadata:
       m_Items: []
+  - m_Id: 3219610005397504
+    m_Localized: "Ma\xE7a Geri D\xF6n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

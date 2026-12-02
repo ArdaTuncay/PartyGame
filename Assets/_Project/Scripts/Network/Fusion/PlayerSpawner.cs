@@ -169,7 +169,8 @@ namespace Kaos.Network
                 return;
             }
 
-            int id = player.PlayerId;
+            // F19.2: geri dönen oyuncu eski maç kimliğiyle doğar.
+            int id = Match.MatchManager.Instance != null ? Match.MatchManager.Instance.MatchIdOf(player.PlayerId) : player.PlayerId;
             if (OnBoard)
             {
                 return;
@@ -200,7 +201,7 @@ namespace Kaos.Network
             var connected = new HashSet<int>();
             foreach (PlayerRef player in runner.ActivePlayers)
             {
-                connected.Add(player.PlayerId);
+                connected.Add(match.MatchIdOf(player.PlayerId));
             }
 
             foreach (int id in match.Participants)

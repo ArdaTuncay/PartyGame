@@ -133,7 +133,7 @@ namespace Kaos.Network.Match
         {
             MinigameBase minigame = MatchManager.ActiveMinigame;
             return minigame != null && match.Runner != null
-                ? minigame.EliminationPlaceOf(match.Runner.LocalPlayer.PlayerId)
+                ? minigame.EliminationPlaceOf(match.LocalMatchId)
                 : 0;
         }
 

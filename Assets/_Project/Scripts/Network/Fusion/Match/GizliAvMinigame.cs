@@ -131,7 +131,7 @@ namespace Kaos.Network.Match
                 return;
             }
 
-            int slot = match.SlotOf(Runner.LocalPlayer.PlayerId);
+            int slot = match.SlotOf(MatchManager.LocalId);
             if (slot < 0 || slot >= Slots)
             {
                 SetMarker(false, Vector3.zero);

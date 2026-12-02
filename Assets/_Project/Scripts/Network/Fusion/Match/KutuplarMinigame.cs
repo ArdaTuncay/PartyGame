@@ -198,7 +198,7 @@ namespace Kaos.Network.Match
                 _markers.Remove(id);
             }
 
-            if (Runner != null && poles.TryGetValue(Runner.LocalPlayer.PlayerId, out int mine))
+            if (Runner != null && poles.TryGetValue(MatchManager.LocalId, out int mine))
             {
                 MinigameHint.Set(MinigameTexts.PoleHint, UiText.Get(mine == KutuplarRules.Plus ? MinigameTexts.PolePlus : MinigameTexts.PoleMinus));
             }

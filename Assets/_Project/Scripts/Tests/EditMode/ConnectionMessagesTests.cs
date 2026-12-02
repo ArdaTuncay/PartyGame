@@ -13,7 +13,7 @@ namespace Kaos.Tests.EditMode
         [TestCase(ShutdownReason.GameNotFound, DevLobbyTexts.ErrorRoomNotFound)]
         [TestCase(ShutdownReason.GameClosed, DevLobbyTexts.ErrorMatchInProgress)]
         [TestCase(ShutdownReason.GameIsFull, DevLobbyTexts.ErrorRoomFull)]
-        [TestCase(ShutdownReason.ConnectionRefused, DevLobbyTexts.ErrorNoConnection)]
+        [TestCase(ShutdownReason.ConnectionRefused, DevLobbyTexts.ErrorMatchInProgress)] // F19.2: maç sürerken yabancı reddedilir
         [TestCase(ShutdownReason.InvalidAuthentication, DevLobbyTexts.ErrorNoConnection)]
         public void StartFailure_MapsToExpectedKey(ShutdownReason reason, string expected)
         {

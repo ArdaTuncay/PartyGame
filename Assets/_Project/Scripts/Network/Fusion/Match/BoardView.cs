@@ -578,7 +578,7 @@ namespace Kaos.Network.Match
                 }
 
                 if (director.EventKind == BoardEventKind.StarBought && match.Runner != null &&
-                    director.EventPlayer == match.Runner.LocalPlayer.PlayerId && !MatchManager.DebugAutoPlayHost)
+                    director.EventPlayer == match.LocalMatchId && !MatchManager.DebugAutoPlayHost)
                 {
                     Kaos.Progress.ProfileService.RecordQuest(Kaos.Progress.QuestEvent.StarBought); // B4 görevi
                 }
@@ -746,7 +746,7 @@ namespace Kaos.Network.Match
                 return true;
             }
 
-            if (playerId == match.Runner.LocalPlayer.PlayerId && !MatchManager.DebugAutoPlayHost)
+            if (playerId == match.LocalMatchId && !MatchManager.DebugAutoPlayHost)
             {
                 buttons = FindFirstObjectByType<PlayerInputReader>();
                 return buttons != null;

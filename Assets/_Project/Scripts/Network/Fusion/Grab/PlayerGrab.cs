@@ -32,6 +32,12 @@ namespace Kaos.Network.Grab
         [Networked] private NetworkButtons PreviousButtons { get; set; }
 
         private readonly Collider[] _hits = new Collider[16];
+
+        /// <summary>Gecikme telafili tutma için tutulabilir her şeyin son adımlardaki konumu (yalnızca host doldurur).</summary>
+        public static readonly GrabHistory History = new GrabHistory();
+
+        /// <summary>Geri sarılınca hedef en fazla bu kadar uzakta olabilir (m); hile/haksızlık sınırı.</summary>
+        private const float MaxRewindReach = 2.5f;
         private readonly List<IGrabbable> _candidates = new List<IGrabbable>();
         private readonly List<Vector3> _candidatePoints = new List<Vector3>();
 
@@ -135,6 +141,11 @@ namespace Kaos.Network.Grab
             if (hasInput)
             {
                 PreviousButtons = input.Buttons;
+            }
+
+            if (HasStateAuthority && Runner.IsForward)
+            {
+                History.Record(Object.Id.Raw, Runner.Tick.Raw, GrabPoint);
             }
 
             float dt = Runner.DeltaTime;
@@ -279,12 +290,27 @@ namespace Kaos.Network.Grab
             }
         }
 
+        /// <summary>Host'ta, bu karakteri uzaktaki bir oyuncu oynuyorsa geri sarılacak adım sayısı; host'un kendi oyuncusu ve botlar için 0.</summary>
+        private int RewindTicks()
+        {
+            PlayerRef owner = Object.InputAuthority;
+            if (!HasStateAuthority || owner == PlayerRef.None || owner == Runner.LocalPlayer)
+            {
+                return 0;
+            }
+
+            return GrabHistory.LagTicks(Runner.GetPlayerRtt(owner), Runner.DeltaTime);
+        }
+
         private void CollectCandidates(Vector3 center)
         {
             _candidates.Clear();
             _candidatePoints.Clear();
 
-            int count = Runner.GetPhysicsScene().OverlapSphere(center, settings.GrabRadius + 0.5f, _hits, ~0,
+            // Gecikme telafisi: uzaktaki oyuncu hedefleri ekranda biraz geçmişte görür; onları o ana geri sararak seçeriz.
+            int lag = RewindTicks();
+            float reach = settings.GrabRadius + 0.5f + (lag > 0 ? MaxRewindReach : 0f);
+            int count = Runner.GetPhysicsScene().OverlapSphere(center, reach, _hits, ~0,
                 QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
@@ -295,8 +321,15 @@ namespace Kaos.Network.Grab
                     continue;
                 }
 
+                Vector3 point = grabbable.GrabPoint;
+                if (lag > 0 && grabbable.GrabObject != null &&
+                    History.TrySample(grabbable.GrabObject.Id.Raw, Runner.Tick.Raw - lag, out Vector3 past))
+                {
+                    point = past;
+                }
+
                 _candidates.Add(grabbable);
-                _candidatePoints.Add(grabbable.GrabPoint);
+                _candidatePoints.Add(point);
             }
         }
 

@@ -1755,6 +1755,10 @@ MonoBehaviour:
     m_Key: minigame.kaos_kosusu.hint
     m_Metadata:
       m_Items: []
+  - m_Id: 3219610005397504
+    m_Key: menu.rejoin
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -32,6 +32,7 @@ namespace Kaos.Network
             menu.TrainingRequested += OnTrainingRequested;
             menu.LocalRequested += OnLocalRequested;
             menu.QuickRequested += OnQuickRequested;
+            menu.RejoinRequested += OnRejoinRequested;
             _connection.Disconnected += OnDisconnected;
         }
 
@@ -45,6 +46,7 @@ namespace Kaos.Network
                 menu.TrainingRequested -= OnTrainingRequested;
                 menu.LocalRequested -= OnLocalRequested;
                 menu.QuickRequested -= OnQuickRequested;
+                menu.RejoinRequested -= OnRejoinRequested;
             }
 
             if (_connection != null)
@@ -66,6 +68,8 @@ namespace Kaos.Network
         private void OnHostRequested() => Run(_connection.HostAsync());
 
         private void OnJoinRequested(string code) => Run(_connection.JoinAsync(code));
+
+        private void OnRejoinRequested() => Run(_connection.RejoinAsync());
 
         private void OnSoloRequested() => Run(_connection.StartSingleAsync());
 

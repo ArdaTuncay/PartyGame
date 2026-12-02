@@ -63,6 +63,11 @@ namespace Kaos.UI
         /// <summary>Hızlı oyun isteği (F19.1).</summary>
         public event Action QuickRequested;
 
+        /// <summary>"Maça Geri Dön" (F19.2): bağlantısı kopan oyuncu son oturuma döner.</summary>
+        public event Action RejoinRequested;
+
+        private Button _rejoinButton;
+
         /// <summary>Yerel oyun isteği (F18).</summary>
         public event Action LocalRequested;
 
@@ -234,6 +239,41 @@ namespace Kaos.UI
         private void Start()
         {
             ShowIdle();
+            CreateRejoinButton();
+        }
+
+        /// <summary>Son 20 dakikada kopulan bir maç varsa menünün başına "Maça Geri Dön" düğmesi eklenir (F19.2).</summary>
+        private void CreateRejoinButton()
+        {
+            if (quickButton == null || !DeviceIdentity.TryGetRejoin(out _, out _))
+            {
+                return;
+            }
+
+            _rejoinButton = Instantiate(quickButton, quickButton.transform.parent);
+            _rejoinButton.name = "RejoinButton";
+            _rejoinButton.transform.SetSiblingIndex(quickButton.transform.GetSiblingIndex());
+            _rejoinButton.onClick = new Button.ButtonClickedEvent();
+            foreach (Component c in _rejoinButton.GetComponentsInChildren<Component>(true))
+            {
+                if (c != null && c.GetType().Name.Contains("LocalizeString"))
+                {
+                    Destroy(c); // Yazıyı kod verir.
+                }
+            }
+
+            TMP_Text label = _rejoinButton.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+            {
+                label.text = UiText.Get(MenuTexts.Rejoin);
+            }
+
+            _rejoinButton.onClick.AddListener(() =>
+            {
+                ShowConnecting();
+                _rejoinButton.gameObject.SetActive(false);
+                RejoinRequested?.Invoke();
+            });
         }
 
         /// <summary>Başlangıç durumu: düğmeler açık.</summary>
