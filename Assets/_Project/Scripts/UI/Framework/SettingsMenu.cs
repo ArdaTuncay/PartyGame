@@ -305,6 +305,30 @@ namespace Kaos.UI
                 }
             }
 
+            // Unvan, zafer pozu ve rozetler (geliştirme paketi).
+            string titleName = string.IsNullOrEmpty(p.title) || Badges.TitleIndex(p) == 0 ? UiText.Get(BadgeTexts.NoTitle) : UiText.Get("badge." + p.title);
+            AddRow(UiText.Get(BadgeTexts.Title, titleName), () =>
+            {
+                Badges.CycleTitle(p);
+                ProfileService.Save();
+                ShowPage(Page.Profile);
+            });
+            int pose = Mathf.Clamp(p.victoryPose, 0, Badges.VictoryPoseEmotes.Length - 1);
+            AddRow(UiText.Get(BadgeTexts.VictoryPose, UiText.Get(EmoteWheel.NameKeys[Badges.VictoryPoseEmotes[pose] - 1])), () =>
+            {
+                p.victoryPose = (pose + 1) % Badges.VictoryPoseEmotes.Length;
+                ProfileService.Save();
+                ShowPage(Page.Profile);
+            });
+            AddText(UiText.Get(BadgeTexts.Header, Badges.Unlocked(p).Count(), Badges.All.Length));
+            foreach (BadgeDefinition badge in Badges.All)
+            {
+                bool open = Badges.IsUnlocked(p, badge);
+                AddText((open ? "<color=#8CFF8C>" : "<alpha=#88>") + UiText.Get(badge.NameKey) + " — " +
+                        UiText.Get(badge.DescriptionKey, badge.Target) + "  (" + Mathf.Min(badge.Progress(p), badge.Target) + "/" + badge.Target + ")" +
+                        (open ? "</color>" : string.Empty));
+            }
+
             AddRow(UiText.Get(QuestTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Quests); });
             AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
         }

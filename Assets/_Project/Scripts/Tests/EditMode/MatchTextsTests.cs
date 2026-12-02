@@ -14,7 +14,7 @@ namespace Kaos.Tests.EditMode
             var collection = LocalizationEditorSettings.GetStringTableCollection(MatchTexts.Table);
             Assert.That(collection, Is.Not.Null, "UI tablosu yok");
 
-            var missing = MatchTexts.All.Concat(LobbyTexts.All).Concat(MenuTexts.All).Concat(PauseTexts.All).Concat(DialogTexts.All).Concat(SettingsTexts.All).Concat(ProfileTexts.All).Concat(TrainingTexts.All).Concat(Kaos.Network.LocalTexts.All).Concat(MinigameTexts.All).Concat(Kaos.Player.GlyphTexts.All).Concat(Kaos.Cosmetics.CosmeticTexts.All).Concat(RewardTexts.All).Concat(BoardTexts.All).Concat(QuestTexts.All).Concat(StreamTexts.All)
+            var missing = MatchTexts.All.Concat(LobbyTexts.All).Concat(MenuTexts.All).Concat(PauseTexts.All).Concat(DialogTexts.All).Concat(SettingsTexts.All).Concat(ProfileTexts.All).Concat(TrainingTexts.All).Concat(Kaos.Network.LocalTexts.All).Concat(MinigameTexts.All).Concat(Kaos.Player.GlyphTexts.All).Concat(Kaos.Cosmetics.CosmeticTexts.All).Concat(RewardTexts.All).Concat(BoardTexts.All).Concat(QuestTexts.All).Concat(StreamTexts.All).Concat(BadgeTexts.All)
                 .Where(key => collection.SharedData.GetEntry(key) == null).ToList();
 
             Assert.That(missing, Is.Empty, "Tabloda olmayan anahtarlar: " + string.Join(", ", missing));

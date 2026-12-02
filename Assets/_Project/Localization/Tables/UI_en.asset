@@ -1821,6 +1821,142 @@ MonoBehaviour:
     m_Localized: Rejoin Match
     m_Metadata:
       m_Items: []
+  - m_Id: 3227485599686656
+    m_Localized: Longbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018304
+    m_Localized: Great Axe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018305
+    m_Localized: Heavy Crossbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018306
+    m_Localized: Hero Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018307
+    m_Localized: Barbarian Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018308
+    m_Localized: Colorful Tower Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018309
+    m_Localized: Arrow Bundle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018310
+    m_Localized: Crossbow Bolts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018311
+    m_Localized: Wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018312
+    m_Localized: Cheer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018313
+    m_Localized: Push-ups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018314
+    m_Localized: Sit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018315
+    m_Localized: Lie Down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018316
+    m_Localized: Sit-ups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018317
+    m_Localized: Badges ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018318
+    m_Localized: 'Title: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018319
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018320
+    m_Localized: 'Victory pose: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018321
+    m_Localized: First Victory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018322
+    m_Localized: Win {0} match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018323
+    m_Localized: Chaos Veteran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018324
+    m_Localized: Finish {0} matches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018325
+    m_Localized: Round Beast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018326
+    m_Localized: Win {0} rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018327
+    m_Localized: Unstoppable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018328
+    m_Localized: Win {0} matches in a row
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018329
+    m_Localized: Rising Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018330
+    m_Localized: Reach level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018331
+    m_Localized: Legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018332
+    m_Localized: Reach level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018333
+    m_Localized: Quest Hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018334
+    m_Localized: Complete {0} quests
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018335
+    m_Localized: Star Collector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018336
+    m_Localized: Buy {0} stars in the Chaos Tournament
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

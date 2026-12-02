@@ -252,6 +252,7 @@ namespace Kaos.Network.Match
             Instance = this;
             Runner.MakeDontDestroyOnLoad(gameObject);
             Kaos.Cosmetics.CosmeticService.LoadoutChanged += OnLocalLoadoutChanged;
+            Kaos.Progress.ProfileService.Changed += OnProfileChanged;
 
             if (!HasStateAuthority)
             {
@@ -285,6 +286,9 @@ namespace Kaos.Network.Match
 
         private void OnLocalLoadoutChanged(Kaos.Cosmetics.CharacterLoadout loadout) => SendLocalLoadout();
 
+        /// <summary>Profil değişti (unvan/zafer pozu seçildi ya da rozet açıldı): ek bilgi yeniden gönderilir.</summary>
+        private void OnProfileChanged() => SendLocalLoadout();
+
         public override void Render()
         {
             // Ağdan bağımsız sistemler (Twitch oylaması) maçın durumunu buradan okur.
@@ -297,6 +301,7 @@ namespace Kaos.Network.Match
             MatchStateProbe.InSession = false;
             MatchStateProbe.Current = MatchState.Lobby;
             Kaos.Cosmetics.CosmeticService.LoadoutChanged -= OnLocalLoadoutChanged;
+            Kaos.Progress.ProfileService.Changed -= OnProfileChanged;
             Grab.PlayerGrab.CharacterGrabbed -= OnCharacterGrabbed;
             Grab.PlayerGrab.CharacterThrown -= OnCharacterThrown;
             Grab.PlayerGrab.CharacterEscaped -= OnCharacterEscaped;
@@ -635,6 +640,38 @@ namespace Kaos.Network.Match
             {
                 RPC_SetLoadout(loadout.Pack());
             }
+
+            if (Object != null && Object.IsValid)
+            {
+                Kaos.Progress.ProfileData profile = Kaos.Progress.ProfileService.Current;
+                RPC_SetExtras(Kaos.Progress.Badges.PackExtras(profile.victoryPose, Kaos.Progress.Badges.TitleIndex(profile)));
+            }
+        }
+
+        /// <summary>Oyuncu başına zafer pozu ve unvan (Badges.PackExtras).</summary>
+        [Networked, Capacity(LookCapacity)] private NetworkDictionary<int, int> PlayerExtras => default;
+
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_SetExtras(int packed, RpcInfo info = default)
+        {
+            int id = SenderId(info);
+            (int pose, int title) = Kaos.Progress.Badges.UnpackExtras(packed);
+            pose = Mathf.Clamp(pose, 0, Kaos.Progress.Badges.VictoryPoseEmotes.Length - 1);
+            title = Kaos.Progress.Badges.ByTitleIndex(title) != null ? title : 0;
+            if (id != 0 && (PlayerExtras.ContainsKey(id) || PlayerExtras.Count < LookCapacity))
+            {
+                PlayerExtras.Set(id, Kaos.Progress.Badges.PackExtras(pose, title));
+            }
+        }
+
+        /// <summary>Oyuncunun zafer pozu (emote numarası) ve unvanının çeviri anahtarı (yoksa null).</summary>
+        public (int PoseEmote, string TitleKey) ExtrasOf(int playerId)
+        {
+            int packed = Object != null && Object.IsValid && PlayerExtras.TryGet(playerId, out int v) ? v : 0;
+            (int pose, int title) = Kaos.Progress.Badges.UnpackExtras(packed);
+            Kaos.Progress.BadgeDefinition badge = Kaos.Progress.Badges.ByTitleIndex(title);
+            return (Kaos.Progress.Badges.VictoryPoseEmotes[Mathf.Clamp(pose, 0, Kaos.Progress.Badges.VictoryPoseEmotes.Length - 1)],
+                badge != null ? badge.NameKey : null);
         }
 
         [Rpc(RpcSources.All, RpcTargets.StateAuthority)]

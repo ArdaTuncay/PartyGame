@@ -46,6 +46,11 @@ namespace Kaos.Progress
         /// <summary>Bir görev olayını sayar; tamamlanan görev varsa kaydeder ve haber verir.</summary>
         public static QuestReport RecordQuest(QuestEvent e, int amount = 1)
         {
+            if (e == QuestEvent.StarBought)
+            {
+                Current.starsBought += amount; // "Yıldız Avcısı" rozeti.
+            }
+
             QuestReport report = QuestBook.Record(Current, e, amount, Now, SeasonalItems());
             ProfileStore.Save(FilePath, Current);
             if (report.HasNews)

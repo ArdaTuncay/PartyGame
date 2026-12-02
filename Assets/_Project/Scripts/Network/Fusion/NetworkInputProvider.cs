@@ -41,6 +41,7 @@ namespace Kaos.Network
             data.Buttons.Set(InputButton.Grab, frame.GrabHeld);
             data.Buttons.Set(InputButton.EmoteWave, frame.EmoteWaveHeld);
             data.Buttons.Set(InputButton.EmoteCheer, frame.EmoteCheerHeld);
+            data.Emote = (byte)Mathf.Clamp(frame.EmoteRequest, 0, 255);
             input.Set(data);
         }
     }

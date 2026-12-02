@@ -183,6 +183,7 @@ namespace Kaos.Progress
                     slot.rewarded = true;
                     profile.gold = ProgressRules.AddGold(profile.gold, q.Gold);
                     profile.seasonPoints += q.SeasonPoints;
+                    profile.questsCompleted++;
                     report.GoldGained += q.Gold;
                     report.Completed.Add(q);
                 }

@@ -25,6 +25,9 @@ namespace Kaos.Player
         public bool EmoteWaveHeld;
         public bool EmoteCheerHeld;
 
+        /// <summary>Bu adımda istenen emote (0 = yok, 1-6; emote çarkı ya da 1-6 tuşları).</summary>
+        public int EmoteRequest;
+
         /// <summary>Zıpla bu adımda yeni mi basıldı (önceki adımda basılı değildi)?</summary>
         public bool JumpPressed(in InputFrame previous) => JumpHeld && !previous.JumpHeld;
 

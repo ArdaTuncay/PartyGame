@@ -31,6 +31,8 @@ namespace Kaos.Network
             }
         }
 
+        private string _shownTitle;
+
         private void LateUpdate()
         {
             if (_character.Object == null || !_character.Object.IsValid || _character.PlayerId == 0)
@@ -62,13 +64,19 @@ namespace Kaos.Network
 
             int id = _character.PlayerId;
             bool colorblind = GameSettings.Current.colorblindColors;
-            if (id != _shownId || colorblind != _shownColorblind)
+            string titleKey = Match.MatchManager.Instance != null ? Match.MatchManager.Instance.ExtrasOf(id).TitleKey : null;
+            if (id != _shownId || colorblind != _shownColorblind || titleKey != _shownTitle)
             {
                 _shownId = id;
                 _shownColorblind = colorblind;
+                _shownTitle = titleKey;
                 // Renk körü modunda renge ek olarak koltuk numarası yazılır (renk tek ipucu olmasın).
                 string name = TrainingSession.Active && id >= 2001 ? UiText.Get(TrainingTexts.Dummy) : UiText.PlayerName(id);
                 _label.text = colorblind ? "[" + PlayerPalette.Mark(_character.ColorSlot) + "] " + name : name;
+                if (titleKey != null)
+                {
+                    _label.text += "\n<size=65%><color=#FFD45A>" + UiText.Get(titleKey) + "</color></size>"; // Unvan (rozet).
+                }
                 _label.color = PlayerPalette.ColorOf(_character.ColorSlot);
             }
 

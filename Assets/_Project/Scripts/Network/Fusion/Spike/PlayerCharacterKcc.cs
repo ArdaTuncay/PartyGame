@@ -123,6 +123,7 @@ namespace Kaos.Network.Spike
                 input.Buttons.Set(InputButton.EmoteWave, wave || local.EmoteWaveHeld); // Emote: cihazdan ya da ağ girdisinden.
                 input.Buttons.Set(InputButton.EmoteCheer, cheer || local.EmoteCheerHeld);
                 input.Move = local.Move;
+                input.Emote = (byte)Mathf.Clamp(local.EmoteRequest, 0, 255);
                 input.Buttons.Set(InputButton.Jump, local.JumpHeld);
                 input.Buttons.Set(InputButton.Grab, local.GrabHeld);
                 hasInput = true;
@@ -389,6 +390,12 @@ namespace Kaos.Network.Spike
             {
                 Emote = 2;
                 EmoteTimer = TickTimer.CreateFromSeconds(Runner, EmoteSeconds);
+            }
+            else if (input.Emote >= 1 && input.Emote <= CharacterAnimationRules.EmoteCount && input.Emote != Emote)
+            {
+                // Emote çarkı / 1-6 tuşları (geliştirme paketi): oturma, uzanma gibi uzun emote'lar biraz daha uzun sürer.
+                Emote = input.Emote;
+                EmoteTimer = TickTimer.CreateFromSeconds(Runner, input.Emote >= 3 ? EmoteSeconds * 1.6f : EmoteSeconds);
             }
             else if (Emote != 0 && (move.sqrMagnitude > 0.04f || jumpPressed || EmoteTimer.ExpiredOrNotRunning(Runner)))
             {

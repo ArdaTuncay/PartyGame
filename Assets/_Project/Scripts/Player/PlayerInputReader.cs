@@ -108,6 +108,7 @@ namespace Kaos.Player
                 _grabLatch.Consume(_grab.IsPressed()));
             frame.EmoteWaveHeld = EmoteWaveHeld;
             frame.EmoteCheerHeld = EmoteCheerHeld;
+            frame.EmoteRequest = Kaos.UI.EmoteWheel.ConsumeRequest(); // Çark ya da 3-6 tuşları (yalnızca bu oyuncunun klavyesi).
             return frame;
         }
 

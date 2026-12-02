@@ -81,6 +81,16 @@ namespace Kaos.Progress
         public int seasonKey = -1;
         public int seasonPoints;
 
+        // Rozetler, unvan ve zafer pozu (geliştirme paketi 2026-12-02).
+        public int questsCompleted;
+        public int starsBought;
+
+        /// <summary>Seçili unvan (rozet kimliği; boş = unvansız).</summary>
+        public string title = string.Empty;
+
+        /// <summary>Zafer pozu: Badges.VictoryPoseEmotes sırası (0 = sevinç dansı).</summary>
+        public int victoryPose;
+
         public int Level => ProgressRules.LevelFor(totalXp);
 
         public bool OwnsCosmetic(string id) => !string.IsNullOrEmpty(id) && ownedCosmetics != null && ownedCosmetics.Contains(id);

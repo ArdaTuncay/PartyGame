@@ -405,3 +405,67 @@ MonoBehaviour:
     prefab: {fileID: 8824563868242786140, guid: daf1989fbe5d65144aadcdcafa820f87, type: 3}
     partNames: 
     keepOwn: 0
+  - id: right_bow
+    slot: 1
+    unlock: 1
+    value: 13
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: 1d8f64c881391b1428e40dff21b8017c, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_axe_big
+    slot: 1
+    unlock: 2
+    value: 280
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: 683cbfd9979f40445a61d97473a48d92, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_crossbow_big
+    slot: 1
+    unlock: 1
+    value: 18
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: cb1531e65353b8344a69b9c58b0c74d6, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: right_sword_classic
+    slot: 1
+    unlock: 2
+    value: 320
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: 3ee1cb49bab9d66459d499a2f85eeeee, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_barbarian
+    slot: 2
+    unlock: 2
+    value: 220
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: cf5e0c7ee9aa5ca46af0da637450ac79, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_shield_square_color
+    slot: 2
+    unlock: 1
+    value: 16
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: ed3b9c056c163dc4dbde0549e725c22d, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_arrows
+    slot: 2
+    unlock: 2
+    value: 120
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: f16f700a12eaa304fa863a0556084cab, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: left_bolts
+    slot: 2
+    unlock: 2
+    value: 90
+    season: 0
+    prefab: {fileID: 919132149155446097, guid: 91a70c0cddaf6e14794a8bd68e23c5b5, type: 3}
+    partNames: 
+    keepOwn: 0

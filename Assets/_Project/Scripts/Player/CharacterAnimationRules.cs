@@ -13,6 +13,10 @@ namespace Kaos.Player
         Stunned = 4,
         Celebrate = 5,
         Wave = 6,
+        PushUps = 7,
+        SitFloor = 8,
+        LieDown = 9,
+        SitUps = 10,
     }
 
     /// <summary>
@@ -40,13 +44,30 @@ namespace Kaos.Player
             }
         }
 
-        /// <summary>Emote'u da hesaba katar: 1 = selam, 2 = sevinç (yalnızca yerde ve serbestken; hareket ağ tarafında emote'u bitirir).</summary>
+        /// <summary>Emote sayısı (1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik).</summary>
+        public const int EmoteCount = 6;
+
+        /// <summary>
+        /// Emote'u da hesaba katar: 1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik (yalnızca yerde ve serbestken;
+        /// hareket ağ tarafında emote'u bitirir).
+        /// </summary>
         public static CharacterAnimState StateFor(CharacterAction action, bool grounded, bool celebrating, int emote)
         {
             CharacterAnimState state = StateFor(action, grounded, celebrating || emote == 2);
-            return state == CharacterAnimState.Locomotion && emote == 1 && action == CharacterAction.Normal
-                ? CharacterAnimState.Wave
-                : state;
+            if (state != CharacterAnimState.Locomotion || action != CharacterAction.Normal)
+            {
+                return state;
+            }
+
+            switch (emote)
+            {
+                case 1: return CharacterAnimState.Wave;
+                case 3: return CharacterAnimState.PushUps;
+                case 4: return CharacterAnimState.SitFloor;
+                case 5: return CharacterAnimState.LieDown;
+                case 6: return CharacterAnimState.SitUps;
+                default: return state;
+            }
         }
 
         /// <summary>Kollar katmanının hedef ağırlığı: bir şey/birini tutarken kollar öne uzanır.</summary>

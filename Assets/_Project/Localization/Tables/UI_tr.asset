@@ -1849,6 +1849,142 @@ MonoBehaviour:
     m_Localized: "Ma\xE7a Geri D\xF6n"
     m_Metadata:
       m_Items: []
+  - m_Id: 3227485599686656
+    m_Localized: Uzun Yay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018304
+    m_Localized: Dev Balta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018305
+    m_Localized: "A\u011F\u0131r Arbalet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018306
+    m_Localized: "Kahraman K\u0131l\u0131c\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018307
+    m_Localized: "Barbar Kalkan\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018308
+    m_Localized: "Renkli Kale Kalkan\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018309
+    m_Localized: Ok Demeti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018310
+    m_Localized: "Arbalet Oklar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018311
+    m_Localized: Selam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018312
+    m_Localized: "Sevin\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018313
+    m_Localized: "\u015E\u0131nav"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018314
+    m_Localized: Yere Otur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018315
+    m_Localized: Uzan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018316
+    m_Localized: Mekik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018317
+    m_Localized: Rozetler ({0}/{1})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018318
+    m_Localized: 'Unvan: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018319
+    m_Localized: Yok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018320
+    m_Localized: 'Zafer pozu: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018321
+    m_Localized: "\u0130lk Zafer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018322
+    m_Localized: "{0} ma\xE7 kazan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018323
+    m_Localized: Kaos Gazisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018324
+    m_Localized: "{0} ma\xE7 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018325
+    m_Localized: "Tur Canavar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018326
+    m_Localized: '{0} tur kazan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018327
+    m_Localized: Durdurulamaz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018328
+    m_Localized: "\xDCst \xFCste {0} ma\xE7 kazan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018329
+    m_Localized: "Y\xFCkselen Y\u0131ld\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018330
+    m_Localized: "{0}. seviyeye ula\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018331
+    m_Localized: Efsane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018332
+    m_Localized: "{0}. seviyeye ula\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018333
+    m_Localized: "G\xF6rev Avc\u0131s\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018334
+    m_Localized: "{0} g\xF6rev tamamla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018335
+    m_Localized: "Y\u0131ld\u0131z Toplay\u0131c\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018336
+    m_Localized: "Kaos Turnuvas\u0131'nda {0} y\u0131ld\u0131z al"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

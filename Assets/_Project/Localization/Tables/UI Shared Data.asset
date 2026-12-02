@@ -1759,6 +1759,142 @@ MonoBehaviour:
     m_Key: menu.rejoin
     m_Metadata:
       m_Items: []
+  - m_Id: 3227485599686656
+    m_Key: cosmetic.item_right_bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018304
+    m_Key: cosmetic.item_right_axe_big
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018305
+    m_Key: cosmetic.item_right_crossbow_big
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018306
+    m_Key: cosmetic.item_right_sword_classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018307
+    m_Key: cosmetic.item_left_shield_barbarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018308
+    m_Key: cosmetic.item_left_shield_square_color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018309
+    m_Key: cosmetic.item_left_arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018310
+    m_Key: cosmetic.item_left_bolts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018311
+    m_Key: emote.wave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018312
+    m_Key: emote.cheer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018313
+    m_Key: emote.pushups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018314
+    m_Key: emote.sit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018315
+    m_Key: emote.lie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018316
+    m_Key: emote.situps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018317
+    m_Key: badge.header
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018318
+    m_Key: badge.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018319
+    m_Key: badge.no_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018320
+    m_Key: badge.victory_pose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018321
+    m_Key: badge.first_win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018322
+    m_Key: badge.first_win.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018323
+    m_Key: badge.veteran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018324
+    m_Key: badge.veteran.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018325
+    m_Key: badge.round_beast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018326
+    m_Key: badge.round_beast.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018327
+    m_Key: badge.unstoppable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018328
+    m_Key: badge.unstoppable.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018329
+    m_Key: badge.rising
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018330
+    m_Key: badge.rising.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018331
+    m_Key: badge.legend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018332
+    m_Key: badge.legend.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018333
+    m_Key: badge.questor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018334
+    m_Key: badge.questor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018335
+    m_Key: badge.star_hunter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3227485650018336
+    m_Key: badge.star_hunter.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
