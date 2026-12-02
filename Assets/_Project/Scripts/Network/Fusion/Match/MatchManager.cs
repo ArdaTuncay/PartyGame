@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Fusion;
+using Kaos.Board;
 using Kaos.Bots;
 using Kaos.Match;
 using Kaos.Minigames;
@@ -27,6 +28,9 @@ namespace Kaos.Network.Match
         [Tooltip("Lobi/merkez sahnesi (Build listesinde olmalı). Maç bitip lobiye dönülünce yüklenir.")]
         [SerializeField] private string hubSceneName = "Sandbox";
 
+        [Tooltip("Kaos Turnuvası masa sahnesi (Build listesinde olmalı). Masa modunda her turun başında yüklenir.")]
+        [SerializeField] private string boardSceneName = "KaosTurnuvasi";
+
         [Tooltip("Boş koltuklar botla doldurulsun mu (lobi varsayılanı). Botların karakteri F08'de gelecek.")]
         [SerializeField] private bool fillWithBots = true;
 
@@ -42,6 +46,7 @@ namespace Kaos.Network.Match
         // Yalnızca host'ta.
         private MatchFlow _flow;
         private LobbyState _lobby;
+        private BoardGame _board;
         private bool _skipHubLoad;
 
         public static MatchManager Instance { get; private set; }
@@ -73,6 +78,12 @@ namespace Kaos.Network.Match
 
         /// <summary>Lobide Kaos Kuralları açık mı?</summary>
         [Networked] public NetworkBool LobbyChaosRules { get; private set; }
+
+        /// <summary>Lobide seçili maç modu (Klasik / Kaos Turnuvası).</summary>
+        [Networked] public MatchMode LobbyMode { get; private set; }
+
+        /// <summary>Sürmekte olan (ya da son) maçın modu; ekranlar puan mı yıldız mı yazacağını buradan bilir.</summary>
+        [Networked] public MatchMode ActiveMode { get; private set; }
 
         /// <summary>Şu anki turun Kaos Kuralı (herkes okur; hız ve puan çarpanı buna göre).</summary>
         [Networked] public RoundModifier CurrentModifier { get; private set; }
@@ -155,6 +166,12 @@ namespace Kaos.Network.Match
             }
         }
 
+        /// <summary>Kaos Turnuvası masa kuralları (yalnızca host'ta; masa modunda maç başlayınca kurulur, yoksa null).</summary>
+        public BoardGame Board => _board;
+
+        /// <summary>Lobideki bot zorluğu (yalnızca host'ta anlamlı).</summary>
+        public BotLevel LobbyBotLevelOnHost => _lobby != null ? _lobby.BotLevel : BotLevel.Medium;
+
         internal static void RegisterMinigame(MinigameBase minigame) => _activeMinigame = minigame;
 
         internal static void UnregisterMinigame(MinigameBase minigame)
@@ -229,7 +246,30 @@ namespace Kaos.Network.Match
                 AwardValue.Set(i, 0);
             }
 
-            _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
+            if (_lobby.Mode == MatchMode.Board)
+            {
+                _board = new BoardGame(KaosIslandLayout.Create(), _lobby.Players, Random.Range(int.MinValue, int.MaxValue));
+                _flow.StartMatch(_lobby.Players, _lobby.RoundCount, MatchMode.Board, _board);
+            }
+            else
+            {
+                _board = null;
+                _flow.StartMatch(_lobby.Players, _lobby.RoundCount);
+            }
+
+            Mirror();
+            return true;
+        }
+
+        /// <summary>Masada herkes oynadı: mini oyuna geçilir (yalnızca host, BoardDirector çağırır).</summary>
+        public bool TryFinishBoardPhase()
+        {
+            if (!HasStateAuthority || _flow.State != MatchState.Board)
+            {
+                return false;
+            }
+
+            _flow.FinishBoardPhase();
             Mirror();
             return true;
         }
@@ -330,6 +370,16 @@ namespace Kaos.Network.Match
             if (InLobby)
             {
                 _lobby.TrySetChaosRules(SenderId(info), !_lobby.ChaosRules);
+            }
+        }
+
+        /// <summary>Oda sahibi: maç modunu değiştirir (Klasik ↔ Kaos Turnuvası).</summary>
+        [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+        public void RPC_ToggleMode(RpcInfo info = default)
+        {
+            if (InLobby)
+            {
+                _lobby.TrySetMode(SenderId(info), _lobby.Mode == MatchMode.Board ? MatchMode.Classic : MatchMode.Board);
             }
         }
 
@@ -595,6 +645,12 @@ namespace Kaos.Network.Match
                     }
                 }
 
+                // Kaos Turnuvası: mini oyun sırasına göre altın (düello turu altın vermez).
+                if (_board != null && _flow.Mode == MatchMode.Board && !_flow.IsTiebreakerRound)
+                {
+                    _board.AwardMinigame(result, RoundModifiers.PointsMultiplier(_flow.CurrentModifier));
+                }
+
                 _flow.ReportRoundResult(result);
             }
 
@@ -638,6 +694,9 @@ namespace Kaos.Network.Match
             {
                 case MatchState.Intro:
                     LoadScene(minigames[_flow.CurrentMinigame].SceneName);
+                    break;
+                case MatchState.Board:
+                    LoadScene(boardSceneName);
                     break;
                 case MatchState.Final:
                     PublishAwards();
@@ -757,6 +816,8 @@ namespace Kaos.Network.Match
             LobbyBotLevel = _lobby.BotLevel;
             LobbyDisabledMinigames = _lobby.DisabledMinigameMask;
             LobbyChaosRules = _lobby.ChaosRules;
+            LobbyMode = _lobby.Mode;
+            ActiveMode = _flow.Mode;
             CurrentModifier = _flow.CurrentModifier;
             Dictionary<int, MatchStanding> standings = _flow.FinalStandings().ToDictionary(s => s.PlayerId);
             Dictionary<int, PlayerPlacement> round = _flow.LastRoundResult.ToDictionary(p => p.PlayerId);

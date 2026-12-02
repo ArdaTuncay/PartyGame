@@ -1219,6 +1219,138 @@ MonoBehaviour:
     m_Localized: This game uses the following free works. Thanks to all of them!
     m_Metadata:
       m_Items: []
+  - m_Id: 3118732560818176
+    m_Localized: 'Mode: Classic'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732736
+    m_Localized: 'Mode: Chaos Tournament'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732737
+    m_Localized: +{0} coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732738
+    m_Localized: '{0} stars'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927040
+    m_Localized: "Chaos Tournament \u2014 Round {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927041
+    m_Localized: 'Turn: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927042
+    m_Localized: Your turn, {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927043
+    m_Localized: '{0}: Roll the dice'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927044
+    m_Localized: "Left/Right: choose a path \xB7 {0}: confirm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927045
+    m_Localized: '{0} is choosing a path...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927046
+    m_Localized: Buy a star? ({0} coins)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927047
+    m_Localized: "{0}: Yes \xB7 {1}: No"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927048
+    m_Localized: '{0} is thinking...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927049
+    m_Localized: '{0}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927050
+    m_Localized: 'Stars: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927051
+    m_Localized: 'Coins: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927052
+    m_Localized: 'Next up: minigame!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927053
+    m_Localized: 'Star price: {0} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927054
+    m_Localized: '{0}: +{1} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927055
+    m_Localized: '{0}: -{1} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927056
+    m_Localized: '{0} got a STAR!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927057
+    m_Localized: '{0}: a star costs {1} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927058
+    m_Localized: '{0} passed on the star'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927059
+    m_Localized: 'Lucky! {0}: +{1} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927060
+    m_Localized: Lucky! {0} snatched {1} coins from {2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927061
+    m_Localized: Lucky! {0} rolls again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927062
+    m_Localized: 'Trap! {0}: -{1} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927063
+    m_Localized: Trap! {0} paid {1} coins to {2}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927064
+    m_Localized: CHAOS! {0} and {2} swapped places
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927065
+    m_Localized: CHAOS! The star moved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927066
+    m_Localized: CHAOS! Everyone gets +{1} coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927067
+    m_Localized: 'CHAOS! Coins split evenly: {1} each'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927068
+    m_Localized: '{0} rests at the start'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

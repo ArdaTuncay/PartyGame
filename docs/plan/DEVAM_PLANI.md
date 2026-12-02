@@ -16,8 +16,13 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
     Yankı/Gizli Av'da yıkılmayan duvar; fırlatma gücü 6-14, açı 30°; fırlatılınca havada **yalnızca yön** (zıplama YOK, proje sahibi reddetti)
   - Bot ölçümü (kurtarma zıplaması varken): Yankı 90, Çöken Zemin 44, Sıcak Bomba 53, Tahterevalli 27, Smaç 75 sn (önce 7-15 sn)
   - 👤 Proje sahibi oynayıp hissi söyleyecek (korkuluk yüksekliği / yıkılma zamanı ayarlanabilir); diğer 6 oyunun süresi henüz ölçülmedi
-- **Aşama B — Uzun süre oynatan yapı: ⬜ SIRADAKİ**
-  - B1 "Kaos Turnuvası" masa modu (Pummel Party tarzı harita, zar, ödül/tuzak, araya mini oyunlar) — en büyük satış eklentisi
+- **Aşama B — Uzun süre oynatan yapı: 🔶 SÜRÜYOR**
+  - 🔶 B1 "Kaos Turnuvası" masa modu — **ilk sürüm çalışıyor (2026-12-02)**. Karar: `docs/kararlar/2026-12-02_kaos_turnuvasi_masa_modu.md`
+    (vizyon Bölüm 15 güncellendi). Lobide "Mod" düğmesi; her tur masa (zar 1-6, dallı "Kaos Adası" 44 kare, Altın/Kayıp/Şans/Tuzak/Kaos,
+    20 altına yıldız) + mini oyun (1./2./3./4. → 10/6/3/1 altın); kazanan yıldız, eşitlikte altın. Kod: `Core/Board/` (ağsız kurallar,
+    23 test), `BoardDirector` (MatchManager prefab'ında, host), `BoardView` + `BoardHud` (sahne `Scenes/KaosTurnuvasi`).
+    MCP: 5 turluk bot maçı baştan sona hatasız, final yıldızla. **Kalan:** 👤 oynayıp his/sayı yorumu (5 tur kısa: 3 yıldız alındı → masada
+    varsayılan 10/15 tur?), masa dekoru (KayKit), piyonlara zıplama sesi/efekt, yerel oyunda gerçek gamepad ile zar, 2 PC ağ denemesi.
   - B2 takım modları (2v2) · B3 özel oyun kuralları (oda sahibi yerçekimi/hız/süre/liste ayarlar) · B4 günlük/haftalık görevler, sezonluk kostümler
 - **Aşama C — Yayıncı/viral:** C1 "maçın anı" ağır çekim tekrarı · C2 Twitch izleyici oylaması (Kaos Kuralı) · C3 parti kodu paylaşımı cilası
 - **Aşama D — Satışa hazırlık (proje sahibi "şimdilik değil" dedi):** ücretsiz demo + Steam Next Fest, mağaza sayfası/fragman, Remote Play Together, Steam (F20)
@@ -27,7 +32,7 @@ saydamlık oranı %18, sunucu sesi); 2 bilgisayarlı ağ testleri; kopan oyuncun
 
 **Çalışma notları:** indirme sınırı toplam 150 MB (bu oturumda ~13 MB ses + font kullanıldı); commit serbest, push proje sahibine sorulur;
 uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme (Unity derleyip keser).
-Testler: EditMode 643, PlayMode 45.
+Testler: EditMode 668, PlayMode 45.
 
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.

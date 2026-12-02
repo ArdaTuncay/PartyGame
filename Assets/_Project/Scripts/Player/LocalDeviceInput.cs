@@ -10,7 +10,7 @@ namespace Kaos.Player
     /// Not: Tuş atama ayarı yalnızca ana oyuncunun klavye/gamepad girdisini etkiler; yerel oyunda varsayılan düzen kullanılır.
     /// Basışlar sahnede her karede mandallanır (Tick(Time.deltaTime)); ağ adımı karelerden seyrek olduğu için kısa basış kaçmaz.
     /// </summary>
-    public sealed class LocalDeviceInput : ICharacterInputSource
+    public sealed class LocalDeviceInput : ICharacterInputSource, IBoardButtons
     {
         private readonly InputDevice _device;
         private ButtonLatch _jumpLatch;
@@ -22,6 +22,10 @@ namespace Kaos.Player
         }
 
         public InputDevice Device => _device;
+
+        bool IBoardButtons.JumpPressedThisFrame => JumpPressedThisFrame();
+        bool IBoardButtons.GrabPressedThisFrame => GrabPressedThisFrame();
+        Vector2 IBoardButtons.RawMoveValue => RawMove();
 
         /// <summary>Cihazın adı (ekranda "Gamepad" / "Klavye" ayrımı için).</summary>
         public bool IsKeyboard => _device is Keyboard;

@@ -92,6 +92,11 @@ namespace Kaos.Network
         /// </summary>
         private void SpawnLocalExtras(NetworkRunner runner)
         {
+            if (OnBoard)
+            {
+                return;
+            }
+
             foreach (int id in LocalPlayers.PlayerIds)
             {
                 if (id < 2 || (InMinigame && !IsParticipant(id)) || HasCharacter(id))
@@ -165,6 +170,11 @@ namespace Kaos.Network
             }
 
             int id = player.PlayerId;
+            if (OnBoard)
+            {
+                return;
+            }
+
             if (InMinigame && !IsParticipant(id))
             {
                 return; // Bu turda oynamıyor (ör. düelloya kalmadı ya da maç sırasında katıldı).
@@ -231,6 +241,10 @@ namespace Kaos.Network
         private const int MaxSlots = 4;
 
         /// <summary>Mini oyun sahnesinde miyiz (sahnede doğma noktaları var ve maç sürüyor)?</summary>
+        /// <summary>Kaos Turnuvası masa sahnesi: ağ karakteri doğmaz (masada modeller masa verisine göre yürür).</summary>
+        private static bool OnBoard => Match.MatchManager.Instance != null &&
+                                       Match.MatchManager.Instance.State == Kaos.Match.MatchState.Board;
+
         private bool InMinigame => _scenePoints != null && Match.MatchManager.Instance != null &&
                                    Match.MatchManager.Instance.State != Kaos.Match.MatchState.Lobby;
 

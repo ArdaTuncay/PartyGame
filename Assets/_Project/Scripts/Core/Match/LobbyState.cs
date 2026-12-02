@@ -57,6 +57,26 @@ namespace Kaos.Match
             return true;
         }
 
+        /// <summary>Maç modu (Klasik / Kaos Turnuvası). Varsayılan Klasik.</summary>
+        public MatchMode Mode { get; private set; } = MatchMode.Classic;
+
+        /// <summary>Oda sahibi maç modunu seçer. Oda sahibi değilse ya da geçersiz modda false.</summary>
+        public bool TrySetMode(int requesterId, MatchMode mode)
+        {
+            if (requesterId != HostId || !Enum.IsDefined(typeof(MatchMode), mode))
+            {
+                return false;
+            }
+
+            if (Mode != mode)
+            {
+                Mode = mode;
+                Changed?.Invoke();
+            }
+
+            return true;
+        }
+
         /// <summary>Lobideki mini oyun listesinin uzunluğu.</summary>
         public int MinigameCount { get; }
 

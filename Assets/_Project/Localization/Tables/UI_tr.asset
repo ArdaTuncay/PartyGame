@@ -1237,6 +1237,139 @@ MonoBehaviour:
       te\u015Fekk\xFCrler!"
     m_Metadata:
       m_Items: []
+  - m_Id: 3118732560818176
+    m_Localized: 'Mod: Klasik'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732736
+    m_Localized: "Mod: Kaos Turnuvas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732737
+    m_Localized: "+{0} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732738
+    m_Localized: "{0} y\u0131ld\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927040
+    m_Localized: "Kaos Turnuvas\u0131 \u2014 Tur {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927041
+    m_Localized: "S\u0131ra: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927042
+    m_Localized: "S\u0131ra sende, {0}!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927043
+    m_Localized: '{0}: Zar at'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927044
+    m_Localized: "Sa\u011F/Sol: yol se\xE7 \xB7 {0}: onayla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927045
+    m_Localized: "{0} yol se\xE7iyor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927046
+    m_Localized: "Y\u0131ld\u0131z al\u0131ns\u0131n m\u0131? ({0} alt\u0131n)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927047
+    m_Localized: "{0}: Evet \xB7 {1}: Hay\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927048
+    m_Localized: "{0} d\xFC\u015F\xFCn\xFCyor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927049
+    m_Localized: '{0} sn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927050
+    m_Localized: "Y\u0131ld\u0131z: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927051
+    m_Localized: "Alt\u0131n: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927052
+    m_Localized: "S\u0131radaki: mini oyun!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927053
+    m_Localized: "Y\u0131ld\u0131z fiyat\u0131: {0} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927054
+    m_Localized: "{0}: +{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927055
+    m_Localized: "{0}: -{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927056
+    m_Localized: "{0} bir YILDIZ ald\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927057
+    m_Localized: "{0}: y\u0131ld\u0131z i\xE7in {1} alt\u0131n gerek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927058
+    m_Localized: "{0} y\u0131ld\u0131z\u0131 almad\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927059
+    m_Localized: "\u015Eans! {0}: +{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927060
+    m_Localized: "\u015Eans! {0}, {2} oyuncusundan {1} alt\u0131n kapt\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927061
+    m_Localized: "\u015Eans! {0} bir daha zar at\u0131yor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927062
+    m_Localized: "Tuzak! {0}: -{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927063
+    m_Localized: "Tuzak! {0}, {2} oyuncusuna {1} alt\u0131n \xF6dedi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927064
+    m_Localized: "KAOS! {0} ve {2} yer de\u011Fi\u015Ftirdi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927065
+    m_Localized: "KAOS! Y\u0131ld\u0131z yer de\u011Fi\u015Ftirdi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927066
+    m_Localized: "KAOS! Herkese +{1} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927067
+    m_Localized: "KAOS! Alt\u0131nlar e\u015Fit payla\u015F\u0131ld\u0131: herkese
+      {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927068
+    m_Localized: "{0} ba\u015Flang\u0131\xE7ta dinleniyor"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

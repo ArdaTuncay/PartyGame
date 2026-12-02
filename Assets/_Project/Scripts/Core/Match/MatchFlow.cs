@@ -15,6 +15,9 @@ namespace Kaos.Match
         Scoreboard,
         Tiebreaker,
         Final,
+
+        /// <summary>Kaos Turnuvası: masa aşaması (zar + yürüyüş). Süresizdir; host masa bitince <see cref="MatchFlow.FinishBoardPhase"/> çağırır.</summary>
+        Board,
     }
 
     /// <summary>
@@ -24,6 +27,8 @@ namespace Kaos.Match
     /// Unity'ye ve ağa bağlı değildir. Ağda yalnızca host işletir; MatchManager (Fusion) durumu, turu ve
     /// kalan süreyi [Networked] alanlara yazar, istemciler ekranlarını buna göre değiştirir.
     /// Düello turu genel puana eklenmez; yalnızca birinciyi belirler.
+    /// Kaos Turnuvası (masa modu, karar 2026-12-02): her tur Masa → Tanıtım → 3-2-1 → Oyun → Tur Sonucu; skor ekranı yoktur
+    /// (masa altın ve yıldızları gösterir). Sıralama dışarıdan verilen <see cref="IMatchRanking"/>'den (yıldız + altın) gelir.
     /// </summary>
     public sealed class MatchFlow
     {
@@ -67,6 +72,13 @@ namespace Kaos.Match
 
         public MatchScoreboard Scoreboard { get; private set; }
 
+        public MatchMode Mode { get; private set; } = MatchMode.Classic;
+
+        /// <summary>Final düellosu ve genel sıralamanın kaynağı: klasikte puan tablosu, masada yıldız + altın.</summary>
+        public IMatchRanking Ranking => _boardRanking ?? (IMatchRanking)Scoreboard;
+
+        private IMatchRanking _boardRanking;
+
         /// <summary>
         /// Mini oyun uygunluğu (F15.1): (mini oyun sıra numarası, bu turun oyuncu sayısı) → oynanabilir mi.
         /// Boşsa her oyun uygun. Ağda MatchManager lobide kapatılan oyunları ve oyuncu sayısı sınırlarını buradan verir.
@@ -84,8 +96,16 @@ namespace Kaos.Match
         public int TiebreakerWinner { get; private set; } = -1;
 
         /// <summary>Lobiden maçı başlatır. Oyuncu kimlikleri insanlar ve botlar birlikte, 2-4 kişi.</summary>
-        public void StartMatch(IEnumerable<int> players, int roundCount)
+        public void StartMatch(IEnumerable<int> players, int roundCount) => StartMatch(players, roundCount, MatchMode.Classic, null);
+
+        /// <summary>Lobiden maçı belirli modda başlatır. Masa modunda <paramref name="boardRanking"/> (yıldız + altın) zorunludur.</summary>
+        public void StartMatch(IEnumerable<int> players, int roundCount, MatchMode mode, IMatchRanking boardRanking)
         {
+            if (mode == MatchMode.Board && boardRanking == null)
+            {
+                throw new ArgumentNullException(nameof(boardRanking), "Masa modu sıralama kaynağı ister.");
+            }
+
             if (State != MatchState.Lobby)
             {
                 throw new InvalidOperationException($"Maç yalnızca lobiden başlar (şu an: {State}).");
@@ -103,6 +123,8 @@ namespace Kaos.Match
             }
 
             Scoreboard = new MatchScoreboard(list); // Aynı kimlik iki kez verilirse burada hata verir.
+            Mode = mode;
+            _boardRanking = mode == MatchMode.Board ? boardRanking : null;
             RoundCount = roundCount;
             RoundIndex = -1;
             TiebreakerWinner = -1;
@@ -166,6 +188,17 @@ namespace Kaos.Match
             Enter(MatchState.RoundResult, _settings.RoundResultSeconds);
         }
 
+        /// <summary>Masa aşaması bitti (herkes zar attı): bu turun mini oyunu seçilir ve tanıtıma geçilir.</summary>
+        public void FinishBoardPhase()
+        {
+            if (State != MatchState.Board)
+            {
+                throw new InvalidOperationException($"Masa aşaması yalnızca Masa durumunda biter (şu an: {State}).");
+            }
+
+            SelectMinigameAndIntro();
+        }
+
         /// <summary>Final ekranından lobiye döner ("Lobiye Dön" / "Tekrar Oyna").</summary>
         public void ReturnToLobby()
         {
@@ -188,7 +221,8 @@ namespace Kaos.Match
                 return Array.Empty<MatchStanding>();
             }
 
-            List<IEnumerable<int>> groups = Scoreboard.GroupsBestFirst().ToList();
+            IMatchRanking ranking = Ranking;
+            List<IEnumerable<int>> groups = ranking.GroupsBestFirst().ToList();
             if (TiebreakerWinner >= 0)
             {
                 var others = groups[0].Where(id => id != TiebreakerWinner).ToList();
@@ -197,7 +231,7 @@ namespace Kaos.Match
             }
 
             return RankingCalculator.FromGroups(groups)
-                .Select(p => new MatchStanding(p.PlayerId, p.Place, Scoreboard.PointsOf(p.PlayerId)))
+                .Select(p => new MatchStanding(p.PlayerId, p.Place, ranking.ScoreOf(p.PlayerId)))
                 .ToList();
         }
 
@@ -221,6 +255,10 @@ namespace Kaos.Match
                     if (IsTiebreakerRound)
                     {
                         FinishTiebreakerRound();
+                    }
+                    else if (Mode == MatchMode.Board)
+                    {
+                        AfterScoreboard(); // Masada skor ekranı yok: masa altın ve yıldızları zaten gösteriyor.
                     }
                     else
                     {
@@ -247,7 +285,7 @@ namespace Kaos.Match
                 return;
             }
 
-            IReadOnlyList<int> leaders = Scoreboard.Leaders();
+            IReadOnlyList<int> leaders = Ranking.GroupsBestFirst().First().ToList();
             if (leaders.Count > 1)
             {
                 StartTiebreaker(leaders);
@@ -288,6 +326,19 @@ namespace Kaos.Match
                 RoundIndex++;
             }
 
+            // Kaos Turnuvası: normal turda önce masa; mini oyun masa bitince seçilir.
+            if (!isTiebreaker && Mode == MatchMode.Board)
+            {
+                Enter(MatchState.Board, 0f);
+                return;
+            }
+
+            SelectMinigameAndIntro();
+        }
+
+        private void SelectMinigameAndIntro()
+        {
+            bool isTiebreaker = IsTiebreakerRound;
             Func<int, int, bool> filter = MinigameFilter;
             int playerCount = _participants.Count;
             CurrentMinigame = _selector.Next(filter == null ? null : (Func<int, bool>)(i => filter(i, playerCount)));

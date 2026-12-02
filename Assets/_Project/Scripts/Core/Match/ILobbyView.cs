@@ -26,6 +26,9 @@ namespace Kaos.Match
         /// <summary>Kaos Kuralları açık mı?</summary>
         bool ChaosRules { get; }
 
+        /// <summary>Maç modu: Klasik ya da Kaos Turnuvası (masa).</summary>
+        MatchMode Mode { get; }
+
         /// <summary>Lobideki mini oyun listesinin uzunluğu (0 = liste ayarı yok).</summary>
         int MinigameCount { get; }
 

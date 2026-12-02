@@ -25,7 +25,7 @@ namespace Kaos.Match
     /// Maç boyunca toplanan puanlar. Puanı yalnızca host hesaplar (F04 sık hatalar); istemciler sonucu ağdan alır.
     /// Oyuncu listesi maç başında sabitlenir: oyunu bırakanın yerini bot alır, puanı korunur (vizyon Bölüm 3).
     /// </summary>
-    public sealed class MatchScoreboard
+    public sealed class MatchScoreboard : IMatchRanking
     {
         private readonly Dictionary<int, int> _points = new Dictionary<int, int>();
         private readonly List<int> _players;
@@ -81,7 +81,9 @@ namespace Kaos.Match
             return GroupsBestFirst().First().ToList();
         }
 
-        internal IEnumerable<IEnumerable<int>> GroupsBestFirst()
+        int IMatchRanking.ScoreOf(int playerId) => PointsOf(playerId);
+
+        public IEnumerable<IEnumerable<int>> GroupsBestFirst()
         {
             // Aynı puandakiler, maça katılma sırasıyla listelenir (ekranda sıra değişmesin diye).
             return _players

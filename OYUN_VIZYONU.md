@@ -265,7 +265,7 @@ Renk Kapma, Dönen Çubuk, Kral Tepesi, Yumurta Kapma, Mayın Tarlası, Yarış 
 
 ## 15. Kapsam Dışı (Şimdilik)
 
-Tahta oyunu modu, mobil sürüm, karakterlere özel yetenekler, sıralamalı (ranked) eşleştirme, turnuvalar, sohbet sistemi, mod desteği.
+~~Tahta oyunu modu~~ (2026-12-02'de kapsama alındı: "Kaos Turnuvası", bkz. `docs/kararlar/2026-12-02_kaos_turnuvasi_masa_modu.md`), mobil sürüm, karakterlere özel yetenekler, sıralamalı (ranked) eşleştirme, turnuvalar, sohbet sistemi, mod desteği.
 
 ---
 

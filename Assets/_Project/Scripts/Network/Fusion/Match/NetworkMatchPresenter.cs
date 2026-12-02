@@ -83,6 +83,7 @@ namespace Kaos.Network.Match
         private void Present(MatchManager match, MatchState state, int countdown)
         {
             screens.SetModifier(match.CurrentModifier);
+            screens.SetBoardMode(match.ActiveMode == MatchMode.Board);
             switch (state)
             {
                 case MatchState.Intro:

@@ -32,6 +32,8 @@ namespace Kaos.Audio
             {
                 case MatchState.Lobby:
                     return MusicId.Lobby;
+                case MatchState.Board:
+                    return MusicId.Lobby; // Kaos Turnuvası masası: sakin lobi müziği, mini oyunda hareketli parça.
                 case MatchState.Final:
                     return MusicId.Lobby; // Zafer müziği ayrı bir kısa ses (Victory) olarak çalar, sonra lobi müziği.
                 default:

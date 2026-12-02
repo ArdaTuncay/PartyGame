@@ -1175,6 +1175,138 @@ MonoBehaviour:
     m_Key: settings.credits_intro
     m_Metadata:
       m_Items: []
+  - m_Id: 3118732560818176
+    m_Key: lobby.mode_classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732736
+    m_Key: lobby.mode_board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732737
+    m_Key: match.coins_gained
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732623732738
+    m_Key: match.stars_total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927040
+    m_Key: board.round_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927041
+    m_Key: board.turn_of
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927042
+    m_Key: board.your_turn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927043
+    m_Key: board.roll_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927044
+    m_Key: board.path_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927045
+    m_Key: board.choosing_path
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927046
+    m_Key: board.star_offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927047
+    m_Key: board.star_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927048
+    m_Key: board.thinking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927049
+    m_Key: board.seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927050
+    m_Key: board.stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927051
+    m_Key: board.coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927052
+    m_Key: board.next_minigame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927053
+    m_Key: board.star_price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927054
+    m_Key: board.ev.coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927055
+    m_Key: board.ev.loss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927056
+    m_Key: board.ev.star_bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927057
+    m_Key: board.ev.star_expensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927058
+    m_Key: board.ev.star_declined
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927059
+    m_Key: board.ev.lucky_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927060
+    m_Key: board.ev.lucky_steal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927061
+    m_Key: board.ev.lucky_extra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927062
+    m_Key: board.ev.trap_lose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927063
+    m_Key: board.ev.trap_pay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927064
+    m_Key: board.ev.chaos_swap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927065
+    m_Key: board.ev.chaos_star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927066
+    m_Key: board.ev.chaos_everyone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927067
+    m_Key: board.ev.chaos_share
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3118732627927068
+    m_Key: board.ev.start
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

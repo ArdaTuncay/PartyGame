@@ -24,6 +24,8 @@ namespace Kaos.UI
         public const string Kick = "lobby.kick";                      // Çıkar
         public const string ChaosOn = "lobby.chaos_on";               // Kaos Kuralları: Açık
         public const string ChaosOff = "lobby.chaos_off";             // Kaos Kuralları: Kapalı
+        public const string ModeClassic = "lobby.mode_classic";       // Mod: Klasik
+        public const string ModeBoard = "lobby.mode_board";           // Mod: Kaos Turnuvası
 
         /// <summary>Bot zorluğunun çeviri anahtarı.</summary>
         public static string LevelName(Kaos.Bots.BotLevel level) => level switch
@@ -38,7 +40,7 @@ namespace Kaos.UI
         {
             Title, RoundCount, PlayerReady, PlayerWaiting, HostName, ReadyButton, CancelReady, Hint,
             FillBots, RemoveBots, BotLevel, BotEasy, BotMedium, BotHard,
-            RoomCode, Copy, Copied, Minigames, Kick, ChaosOn, ChaosOff,
+            RoomCode, Copy, Copied, Minigames, Kick, ChaosOn, ChaosOff, ModeClassic, ModeBoard,
         };
     }
 }

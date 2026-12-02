@@ -10,7 +10,7 @@ namespace Kaos.Player
     /// ve kendi cihazlarını verir. Ortak/global girdi kullanılmaz (ileride aynı ekranda yerel oyun için).
     /// </summary>
     [RequireComponent(typeof(PlayerInput))]
-    public sealed class PlayerInputReader : MonoBehaviour, ICharacterInputSource
+    public sealed class PlayerInputReader : MonoBehaviour, ICharacterInputSource, IBoardButtons
     {
         [Tooltip("Hareket yönünün göreceği kamera. Boş bırakılırsa sahnedeki ana kamera (MainCamera) kullanılır.")]
         [SerializeField] private Transform cameraTransform;
@@ -62,6 +62,14 @@ namespace Kaos.Player
         public bool EmoteCheerHeld => _emoteCheer != null && _emoteCheer.IsPressed();
 
         public bool SpectateOverviewPressed => _spectateOverview != null && _spectateOverview.WasPressedThisFrame();
+
+        /// <summary>Masa ekranı: Zıpla bu karede basıldı mı (karakter girdisinin mandalını tüketmez).</summary>
+        public bool JumpPressedThisFrame => _jump != null && _jump.WasPressedThisFrame();
+
+        /// <summary>Masa ekranı: Tut bu karede basıldı mı.</summary>
+        public bool GrabPressedThisFrame => _grab != null && _grab.WasPressedThisFrame();
+
+        public Vector2 RawMoveValue => _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
 
         private void OnDisable()
         {

@@ -45,6 +45,10 @@ namespace Kaos.UI
         [SerializeField] private UnityEngine.UI.Button chaosButton;
         [SerializeField] private TMP_Text chaosLabel;
 
+        [Header("Maç modu (isteğe bağlı, B1): oda sahibi Klasik / Kaos Turnuvası arasında geçer")]
+        [SerializeField] private UnityEngine.UI.Button modeButton;
+        [SerializeField] private TMP_Text modeLabel;
+
         [Tooltip("Seçili tur sayısı düğmesinin rengi.")]
         [SerializeField] private Color selectedRoundColor = new Color(1f, 0.83f, 0.35f);
 
@@ -112,6 +116,9 @@ namespace Kaos.UI
         /// <summary>Oda sahibi Kaos Kuralları düğmesine bastı (açıksa kapat, kapalıysa aç).</summary>
         public event Action ChaosToggled;
 
+        /// <summary>Oda sahibi mod düğmesine bastı (Klasik ↔ Kaos Turnuvası).</summary>
+        public event Action ModeToggled;
+
         /// <summary>Oda sahibi bir mini oyunun düğmesine bastı (açıksa kapat, kapalıysa aç); değer: oyunun sıra numarası.</summary>
         public event Action<int> MinigameToggled;
 
@@ -171,6 +178,11 @@ namespace Kaos.UI
                 chaosButton.onClick.AddListener(OnChaosClicked);
             }
 
+            if (modeButton != null)
+            {
+                modeButton.onClick.AddListener(OnModeClicked);
+            }
+
             for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
             {
                 int card = i;
@@ -198,6 +210,11 @@ namespace Kaos.UI
             if (chaosButton != null)
             {
                 chaosButton.onClick.RemoveListener(OnChaosClicked);
+            }
+
+            if (modeButton != null)
+            {
+                modeButton.onClick.RemoveListener(OnModeClicked);
             }
 
             for (int i = 0; kickButtons != null && i < kickButtons.Length; i++)
@@ -401,6 +418,15 @@ namespace Kaos.UI
                     chaosLabel.text = UiText.Get(_lobby.ChaosRules ? LobbyTexts.ChaosOn : LobbyTexts.ChaosOff);
                 }
             }
+
+            if (modeButton != null)
+            {
+                modeButton.interactable = isHost;
+                if (modeLabel != null)
+                {
+                    modeLabel.text = UiText.Get(_lobby.Mode == MatchMode.Board ? LobbyTexts.ModeBoard : LobbyTexts.ModeClassic);
+                }
+            }
         }
 
         private void RedrawMinigames(bool isHost)
@@ -506,6 +532,8 @@ namespace Kaos.UI
         private void OnBotLevelClicked() => BotLevelCycled?.Invoke();
 
         private void OnChaosClicked() => ChaosToggled?.Invoke();
+
+        private void OnModeClicked() => ModeToggled?.Invoke();
 
         private void OnKickClicked(int card)
         {

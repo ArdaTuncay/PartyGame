@@ -261,6 +261,17 @@ namespace Kaos.UI
         /// <summary>Bu turun Kaos Kuralı: tanıtımda ve oyun sırasındaki yazıda gösterilir. Her turda ShowIntro'dan önce verilir.</summary>
         public void SetModifier(RoundModifier modifier) => _modifier = modifier;
 
+        private static bool _boardMode;
+
+        /// <summary>Kaos Turnuvası: tur sonucunda puan yerine kazanılan altın, genel sıralamada puan yerine yıldız yazılır.</summary>
+        public void SetBoardMode(bool boardMode) => _boardMode = boardMode;
+
+        private static string TotalKey => _boardMode ? MatchTexts.StarsTotal : MatchTexts.PointsTotal;
+
+        /// <summary>Tur sonucunda gösterilen kazanç: klasikte puan, masada mini oyun altını (Kaos Kuralı çarpanıyla).</summary>
+        private static int RoundGain(PlayerPlacement p) =>
+            _boardMode ? Kaos.Board.BoardRules.MinigameCoins(p.Place) * RoundModifiers.PointsMultiplier(_modifier) : p.Points;
+
         /// <summary>"Kaos Kuralı: Hızlı Tur — ..." satırı (kural yoksa boş).</summary>
         private static string ModifierLine()
         {
@@ -419,7 +430,8 @@ namespace Kaos.UI
                 {
                     PlayerPlacement p = sorted[i];
                     float t = ListAnimation.RevealProgress(elapsed, count - 1 - i); // En alttaki ilk gelir.
-                    rows.Add(new Row(p.Place, p.PlayerId, MatchTexts.PointsGained, ListAnimation.CountUp(p.Points, t),
+                    rows.Add(new Row(p.Place, p.PlayerId, _boardMode ? MatchTexts.CoinsGained : MatchTexts.PointsGained,
+                        ListAnimation.CountUp(RoundGain(p), t),
                         alpha: t > 0f ? 1f : 0f, scale: Mathf.Lerp(ListAnimation.RevealScale, 1f, ListAnimation.Ease(t))));
                 }
 
@@ -465,7 +477,7 @@ namespace Kaos.UI
                     float scale = reordered && e.PlaceChanged
                         ? Mathf.Lerp(ListAnimation.MoveScale, 1f, ListAnimation.Ease(pop))
                         : 1f;
-                    rows.Add(new Row(reordered ? e.NewPlace : e.OldPlace, e.PlayerId, MatchTexts.PointsTotal, points, 1f, scale));
+                    rows.Add(new Row(reordered ? e.NewPlace : e.OldPlace, e.PlayerId, TotalKey, points, 1f, scale));
                 }
 
                 return rows;
@@ -572,7 +584,7 @@ namespace Kaos.UI
 
             _podium.transform.SetAsLastSibling();
             _podium.Show(standings,
-                s => PlayerName(s.PlayerId) + "\n<size=70%>" + Text(MatchTexts.PointsTotal, s.TotalPoints) + "</size>",
+                s => PlayerName(s.PlayerId) + "\n<size=70%>" + Text(TotalKey, s.TotalPoints) + "</size>",
                 LobbyScreen.PlayerColors, panelTop + 16f);
 
             Action listRedraw = _redraw;
@@ -698,7 +710,7 @@ namespace Kaos.UI
         {
             var sorted = new List<MatchStanding>(standings ?? throw new ArgumentNullException(nameof(standings)));
             sorted.Sort((a, b) => a.Place.CompareTo(b.Place));
-            return sorted.ConvertAll(s => new Row(s.Place, s.PlayerId, MatchTexts.PointsTotal, s.TotalPoints));
+            return sorted.ConvertAll(s => new Row(s.Place, s.PlayerId, TotalKey, s.TotalPoints));
         }
 
         private static List<PlayerPlacement> SortedByPlace(IReadOnlyList<PlayerPlacement> result)
