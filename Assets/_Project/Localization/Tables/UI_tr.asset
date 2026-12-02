@@ -1605,6 +1605,54 @@ MonoBehaviour:
     m_Localized: "MA\xC7IN ANI \xB7 A\u011EIR \xC7EK\u0130M"
     m_Metadata:
       m_Items: []
+  - m_Id: 3142984198512640
+    m_Localized: "Twitch izleyici oylamas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649984
+    m_Localized: "A\xE7\u0131kken izleyicilerin sohbete !1 (kurals\u0131z), !2 (H\u0131zl\u0131),
+      !3 (A\u011F\u0131r) ya da !4 (\xC7ifte Puan) yazarak bir sonraki turun Kaos
+      Kural\u0131'n\u0131 se\xE7er. Kaos Kurallar\u0131 a\xE7\u0131k olmal\u0131;
+      oyun sohbeti yaln\u0131zca okur, giri\u015F gerekmez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649985
+    m_Localized: "Oylama: A\xE7\u0131k"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649986
+    m_Localized: "Oylama: Kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649987
+    m_Localized: "Twitch kanal ad\u0131n (\xF6r. hurlyburly)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649988
+    m_Localized: "Durum: kapal\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649989
+    m_Localized: "Durum: ba\u011Flan\u0131yor..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649990
+    m_Localized: "Durum: sohbete ba\u011Fl\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649991
+    m_Localized: "Durum: ba\u011Flanamad\u0131 (kanal ad\u0131n\u0131 ve interneti
+      kontrol et)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649992
+    m_Localized: "TWITCH OYLAMASI \xB7 sonraki tur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3142984244649993
+    m_Localized: "Kurals\u0131z"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

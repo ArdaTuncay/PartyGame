@@ -31,6 +31,7 @@ namespace Kaos.UI
             Credits,
             Profile,
             Quests,
+            Twitch,
             Language,
             LanguageConfirm,
         }
@@ -124,6 +125,7 @@ namespace Kaos.UI
                 case Page.Credits:
                 case Page.Profile:
                 case Page.Language:
+                case Page.Twitch:
                     _selectedRow = 0;
                     ShowPage(Page.Main);
                     break;
@@ -216,6 +218,9 @@ namespace Kaos.UI
                 case Page.Quests:
                     BuildQuests();
                     break;
+                case Page.Twitch:
+                    BuildTwitch();
+                    break;
                 default:
                     BuildControls();
                     break;
@@ -271,6 +276,7 @@ namespace Kaos.UI
                 () => { s.quickPlayRegion = PhotonRegions.Next(s.quickPlayRegion); Apply(); });
             AddRow(UiText.Get(SettingsTexts.Controls), () => { _selectedRow = 0; ShowPage(Page.Controls); });
             AddRow(UiText.Get(SettingsTexts.Accessibility), () => { _selectedRow = 0; ShowPage(Page.Accessibility); });
+            AddRow(UiText.Get(StreamTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Twitch); });
             AddRow(UiText.Get(SettingsTexts.Credits), () => { _selectedRow = 0; ShowPage(Page.Credits); });
             AddRow(UiText.Get(SettingsTexts.Back), Close);
         }
@@ -301,6 +307,54 @@ namespace Kaos.UI
 
             AddRow(UiText.Get(QuestTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Quests); });
             AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+        }
+
+        // ---------------- Twitch izleyici oylaması (C2) ----------------
+
+        private void BuildTwitch()
+        {
+            SettingsData s = GameSettings.Current;
+            AddTitle(UiText.Get(StreamTexts.Title));
+            AddText(UiText.Get(StreamTexts.Help));
+            AddRow(UiText.Get(s.twitchVoting ? StreamTexts.On : StreamTexts.Off), () => { s.twitchVoting = !s.twitchVoting; Apply(); });
+            AddInput(UiText.Get(StreamTexts.ChannelPlaceholder), s.twitchChannel, value =>
+            {
+                s.twitchChannel = (value ?? string.Empty).Trim();
+                Apply();
+            });
+            AddText(UiText.Get(StreamTexts.StatusKey(Kaos.Streaming.TwitchVoting.Status)));
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+        }
+
+        /// <summary>Tek satırlık yazı alanı (Twitch kanal adı). Enter ya da odaktan çıkınca kaydeder.</summary>
+        private void AddInput(string placeholder, string value, Action<string> onSubmit)
+        {
+            GameObject go = TMP_DefaultControls.CreateInputField(new TMP_DefaultControls.Resources());
+            go.transform.SetParent(_panel, false);
+            var size = go.AddComponent<LayoutElement>();
+            size.minHeight = size.preferredHeight = RowHeight;
+            var field = go.GetComponent<TMP_InputField>();
+            TMP_Text sample = bodyPrefab.GetComponentInChildren<TMP_Text>(true);
+            foreach (TMP_Text t in go.GetComponentsInChildren<TMP_Text>(true))
+            {
+                if (sample != null)
+                {
+                    t.font = sample.font;
+                }
+
+                t.fontSize = 26f;
+                t.alignment = TextAlignmentOptions.Center;
+            }
+
+            field.characterLimit = 40;
+            field.text = value ?? string.Empty;
+            if (field.placeholder is TMP_Text hint)
+            {
+                hint.text = placeholder;
+            }
+
+            field.onEndEdit.AddListener(v => onSubmit(v));
+            _rows.Add(go);
         }
 
         // ---------------- Görevler ve sezon (B4) ----------------

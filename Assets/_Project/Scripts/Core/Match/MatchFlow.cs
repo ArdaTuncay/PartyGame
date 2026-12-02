@@ -95,6 +95,12 @@ namespace Kaos.Match
         /// <summary>Kaos Kuralları açık mı (lobi ayarı)? Varsayılan kapalı: ağda MatchManager lobi ayarını vererek açar. Kapalıysa hiçbir turda kural çıkmaz.</summary>
         public bool ChaosRulesEnabled { get; set; }
 
+        /// <summary>
+        /// Dışarıdan Kaos Kuralı seçimi (C2 Twitch oylaması): Kaos Kuralları açıkken normal turun başında sorulur; değer verirse zar atılmaz.
+        /// null dönerse (oy yok / oylama kapalı) her zamanki zar kullanılır.
+        /// </summary>
+        public Func<RoundModifier?> ModifierOverride { get; set; }
+
         /// <summary>Şu anki turun Kaos Kuralı (düelloda ve kapalıyken None).</summary>
         public RoundModifier CurrentModifier { get; private set; }
 
@@ -363,9 +369,10 @@ namespace Kaos.Match
             CurrentMinigame = _selector.Next(filter == null ? null : (Func<int, bool>)(i => filter(i, playerCount)));
 
             // Final düellosu hep kuralsızdır (adil olsun); normal turlarda Kaos Kuralları açıksa zar atılır.
+            RoundModifier? voted = !isTiebreaker && ChaosRulesEnabled ? ModifierOverride?.Invoke() : null;
             CurrentModifier = isTiebreaker || !ChaosRulesEnabled
                 ? RoundModifier.None
-                : RoundModifiers.Roll(_chaosRandom, _settings.ChaosChance, CurrentModifier);
+                : voted ?? RoundModifiers.Roll(_chaosRandom, _settings.ChaosChance, CurrentModifier);
             Enter(MatchState.Intro, _settings.IntroSeconds);
         }
 

@@ -51,6 +51,12 @@ namespace Kaos.Settings
         /// <summary>Tur sonunda "Maçın anı" ağır çekim tekrarı gösterilsin mi (C1)?</summary>
         public bool momentReplay = true;
 
+        /// <summary>Twitch izleyici oylaması açık mı (C2)? Açıkken kanal sohbeti anonim okunur.</summary>
+        public bool twitchVoting;
+
+        /// <summary>Oylamanın okunacağı Twitch kanalı (yayıncının kullanıcı adı).</summary>
+        public string twitchChannel = string.Empty;
+
         /// <summary>Hızlı oyunun Photon bölgesi (PhotonRegions); boş = otomatik.</summary>
         public string quickPlayRegion = string.Empty;
         /// <summary>Bozuk/aralık dışı değerleri düzeltir (elle düzenlenmiş dosyaya karşı).</summary>

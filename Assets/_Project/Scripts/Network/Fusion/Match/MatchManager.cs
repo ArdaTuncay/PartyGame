@@ -259,8 +259,17 @@ namespace Kaos.Network.Match
 
         private void OnLocalLoadoutChanged(Kaos.Cosmetics.CharacterLoadout loadout) => SendLocalLoadout();
 
+        public override void Render()
+        {
+            // Ağdan bağımsız sistemler (Twitch oylaması) maçın durumunu buradan okur.
+            MatchStateProbe.InSession = true;
+            MatchStateProbe.Current = State;
+        }
+
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
+            MatchStateProbe.InSession = false;
+            MatchStateProbe.Current = MatchState.Lobby;
             Kaos.Cosmetics.CosmeticService.LoadoutChanged -= OnLocalLoadoutChanged;
             Grab.PlayerGrab.CharacterGrabbed -= OnCharacterGrabbed;
             Grab.PlayerGrab.CharacterThrown -= OnCharacterThrown;
@@ -282,6 +291,7 @@ namespace Kaos.Network.Match
             }
 
             _flow.ChaosRulesEnabled = _lobby.ChaosRules;
+            _flow.ModifierOverride = Kaos.Streaming.TwitchVoting.TakeWinner; // C2: izleyiciler oyladıysa onların seçimi
             _awards.Clear();
             for (int i = 0; i < MatchAwards.KindCount; i++)
             {
