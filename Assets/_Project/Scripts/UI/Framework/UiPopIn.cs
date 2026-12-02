@@ -6,6 +6,7 @@ namespace Kaos.UI
     /// <summary>
     /// Panel açılış animasyonu (F11.7): panel her görünür olduğunda kısa sürede hafifçe büyüyerek ve belirerek gelir.
     /// "Hareketi azalt" açıksa yalnızca belirir (büyüme yok). Panel rolündeki UIThemed oyunda kendiliğinden ekler.
+    /// E7: panel ekrana sığmıyorsa (geniş/kısa ekran, uzun lobi) bütünüyle küçültülür; kenarlarda pay bırakılır.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     public sealed class UiPopIn : MonoBehaviour
@@ -48,12 +49,36 @@ namespace Kaos.UI
                 Step();
                 _done = Time.unscaledTime - _startedAt >= Seconds;
             }
+            else
+            {
+                // Pencere boyutu veya panel içeriği değişebilir: sığdırma her karede güncel kalır.
+                transform.localScale = Vector3.one * Fit();
+            }
+        }
+
+        /// <summary>Panelin üst nesneye sığması için gereken ölçek (en fazla 1). <paramref name="margin"/> her kenardan pay.</summary>
+        public static float FitScale(Vector2 size, Vector2 available, float margin)
+        {
+            if (size.x <= 0f || size.y <= 0f)
+            {
+                return 1f;
+            }
+
+            float sx = (available.x - margin * 2f) / size.x;
+            float sy = (available.y - margin * 2f) / size.y;
+            return Mathf.Clamp(Mathf.Min(sx, sy), 0.3f, 1f);
+        }
+
+        private float Fit()
+        {
+            var parent = transform.parent as RectTransform;
+            return parent == null ? 1f : FitScale(((RectTransform)transform).rect.size, parent.rect.size, 24f);
         }
 
         private void Step()
         {
             (float scale, float alpha) = At(Time.unscaledTime - _startedAt, GameSettings.Current.reduceMotion);
-            transform.localScale = Vector3.one * scale;
+            transform.localScale = Vector3.one * (scale * Fit());
             _group.alpha = alpha;
         }
     }

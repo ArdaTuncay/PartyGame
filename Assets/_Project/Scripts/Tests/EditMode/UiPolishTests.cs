@@ -25,6 +25,10 @@ namespace Kaos.Tests.EditMode
             Assert.That(UiPopIn.At(1f, false).Scale, Is.EqualTo(1f));
             Assert.That(UiPopIn.At(1f, false).Alpha, Is.EqualTo(1f));
             Assert.That(UiPopIn.At(0.05f, true).Scale, Is.EqualTo(1f));
+
+            // Sığdırma: büyük panel küçülür, küçük panel 1'de kalır.
+            Assert.That(UiPopIn.FitScale(new Vector2(960f, 1232f), new Vector2(2013f, 1030f), 24f), Is.EqualTo((1030f - 48f) / 1232f).Within(0.001f));
+            Assert.That(UiPopIn.FitScale(new Vector2(400f, 300f), new Vector2(1920f, 1080f), 24f), Is.EqualTo(1f));
         }
 
         [Test]
