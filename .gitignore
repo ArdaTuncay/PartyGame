@@ -103,3 +103,7 @@ steam_appid.txt
 # Photon App ID içeren ayar dosyası: gizli anahtar, asla commitlenmez
 **/PhotonAppSettings.asset
 **/PhotonAppSettings.asset.meta
+
+# MCP ekran görüntüleri (geçici)
+/[Aa]ssets/Screenshots/
+/[Aa]ssets/Screenshots.meta
