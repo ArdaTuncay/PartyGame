@@ -3,6 +3,7 @@
 ## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (ara verildi: 2026-12-02 gece)
 
 **DURUM:** Kodla yapılabilen her şey bitti ve push edildi (son commit `15278f4`, dal `faz-01b-fusion`). Proje sahibinin testi bekleniyor.
+**YENİ ÖNCELİK (2026-12-02):** Aşama E — görsel cila (aşağıda E0→E7). Testler bunun yanında sürer.
 **Sıradaki adım (önerilen sıra):** 1) Proje sahibi botlarla oynar (Kaos Turnuvası kısa maç + Klasik 5 tur, yeni 4 mini oyun, T ile emote çarkı)
 ve notlarını getirir → ayarlar düzeltilir. 2) Arkadaşla 2 bilgisayarlı test (oda kodu, maç ortasında bağlantı kopup **Maça Dön**) — derleme adımları
 istenirse anlatılacak. 3) Testler tamamsa `faz-01b-fusion` → `main` birleştirme + etiket. 4) Steam hazırlığı (para/karar, Aşama D kalanı).
@@ -45,6 +46,19 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
     atlaslarına Latin-1 + Latin Genişletilmiş-A; masaya ayrı müzik (Board), zar/gol/teslimat/eşya sesleri (mevcut CC0 dosyalardan,
     indirme yapılmadı: Kenney sayfası otomatik indirmeye izin vermedi); görev tamamlanınca altın "kutlama" bildirimi, sezon çubuğu.
   - Not: çevirileri Claude yazdı, ana dili konuşan biri okumadı; çıkıştan önce her dil için birer okuma önerilir.
+
+- **Aşama E — Görsel cila (2026-12-02'de başladı; proje sahibi: "yeni özellik değil, görünüş güzelleşsin")** ⬜
+  Kural: bu aşamada yeni oyun özelliği eklenmez; yalnızca yazı tipi, arayüz ve dünya görünümü. Her adımda önce/sonra ekran görüntüsü.
+  - E0 Görsel denetim: MCP ile tüm ekranların görüntüsü (ana menü, lobi, ayarlar, kostüm, masa HUD, maç HUD, sonuç, podyum) + sorun listesi
+  - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
+    (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı
+  - E2 Renk ve tema: `UITheme` genişler (ana/vurgu/başarı/uyarı, oyuncu renkleri), panel gradyanı + gölge + kenarlık,
+    düğme durumları (üstüne gelince büyüme, basınca çökme), gamepad odak çerçevesi
+  - E3 Bileşenler: düğme (ikon + yazı), sekme, kaydırıcı, açılır liste, aç/kapa; ikonlar (CC0 ikon paketi, **indirme onayı gerekir**)
+  - E4 Ekran ekran yerleşim: ana menü (logo hareketi), lobi oyuncu kartları, maç HUD (skor, süre), masa HUD, sonuç/podyum, geçişler
+  - E5 Hareket: açılış/kapanış animasyonları, sayıların sayarak artması ("hareketi azalt" ayarına uyar)
+  - E6 Dünya görünümü: ışık + post-process (`PC_RPAsset` Volume Profile, HATIRLATMALAR #5), toon/çizgi, gökyüzü, arena malzemeleri, parçacıklar
+  - E7 Son kontrol: 1080p/1440p/4K, 16:10 ve Steam Deck 1280×800, 6 dilde taşma (Almanca en uzun)
 
 **Proje sahibinden bekleyenler (👤):** her şeyi oynayıp yorum (masa modu sayıları, takımlar, kurallar, görev ödülleri, sezon parçalarının elde duruşu,
 tekrar penceresi); kendi Twitch kanalıyla oylama denemesi; bir Windows Demo derlemesi alıp deneme; 2 bilgisayarlı ağ testleri; F19.2 geri dönme.
