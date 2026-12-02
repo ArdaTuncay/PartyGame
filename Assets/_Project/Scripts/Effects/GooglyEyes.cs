@@ -18,13 +18,17 @@ namespace Kaos.Effects
     /// </summary>
     public sealed class GooglyEyes : MonoBehaviour
     {
-        // Kafa kemiğine göre yerleşim (model ölçeği 1; KayKit Rig_Medium kafası).
-        private const float EyeHeight = 0.37f;
+        // Kafa kemiğine göre yerleşim (model ölçeği 1; KayKit Rig_Medium kafası). 2026-12-03: altı KayKit modelinin kendi (dokudaki)
+        // gözleri ölçüldü (merkez ±0.185, kafadan 0.355 yukarıda, ~0.085 × 0.12 dikey oval). Oynak göz tam onların üstüne oturur ve
+        // onları örter; gözbebeği modelin kendi gözü gibi siyah dikey ovaldir. Böylece göz "yapıştırılmış" değil, karakterin kendi gözü gibi durur.
+        private const float EyeHeight = 0.378f;
         private const float EyeForward = 0.6f;
-        private const float EyeSpacing = 0.18f;
-        private const float EyeSize = 0.24f;
-        private const float PupilSize = 0.42f;   // Göz akına göre.
-        private const float PupilTravel = 0.22f; // Gözbebeğinin göz içinde gidebileceği en uzak mesafe (göz akına göre).
+        private const float EyeSpacing = 0.185f;
+        private const float EyeSize = 0.215f;        // Göz akının yüksekliği.
+        private const float EyeWidthRatio = 0.84f;   // Göz akı dikey oval (genişlik / yükseklik).
+        private const float PupilSize = 0.6f;        // Gözbebeği yüksekliği (göz akına göre).
+        private const float PupilWidthRatio = 0.75f; // Gözbebeği de dikey oval (modelin gözü gibi).
+        private const float PupilTravel = 0.18f;     // Gözbebeğinin göz içinde gidebileceği en uzak mesafe (göz akına göre).
 
         private static Material _white;
         private static Material _black;
@@ -157,7 +161,7 @@ namespace Kaos.Effects
                 var pupil = new GameObject("Pupil");
                 pupil.transform.SetParent(eye.transform, false);
                 pupil.transform.localPosition = new Vector3(0f, 0f, -0.02f);
-                pupil.transform.localScale = Vector3.one * PupilSize;
+                pupil.transform.localScale = new Vector3(PupilSize * PupilWidthRatio, PupilSize, 1f);
                 pupil.AddComponent<MeshFilter>().sharedMesh = _disc;
                 pupil.AddComponent<MeshRenderer>().sharedMaterial = _black;
 
@@ -202,15 +206,16 @@ namespace Kaos.Effects
 
             float open = _mood == EyeMood.Happy ? 0.3f : (Time.time < _blinkUntil && _mood == EyeMood.Normal ? 0.15f : 1f);
             float eyeScale = _mood == EyeMood.Wide ? 1.3f : 1f;
-            float pupilScale = _mood == EyeMood.Wide ? 0.32f : PupilSize;
+            float pupilScale = _mood == EyeMood.Wide ? 0.45f : PupilSize;
             _width = Mathf.MoveTowards(_width, eyeScale, dt * 6f);
             _open = Mathf.MoveTowards(_open, open, dt * 12f);
             for (int i = 0; i < 2; i++)
             {
                 float w = _baseSize * _width;
-                _eyes[i].localScale = new Vector3(w, w * _open, w);
+                _eyes[i].localScale = new Vector3(w * EyeWidthRatio, w * _open, w);
                 _pupils[i].localPosition = new Vector3(-_offset.x * PupilTravel, _offset.y * PupilTravel, -0.02f);
-                _pupils[i].localScale = Vector3.one * Mathf.MoveTowards(_pupils[i].localScale.x, pupilScale, dt * 3f);
+                float ph = Mathf.MoveTowards(_pupils[i].localScale.y, pupilScale, dt * 3f);
+                _pupils[i].localScale = new Vector3(ph * PupilWidthRatio, ph, 1f);
             }
         }
     }
