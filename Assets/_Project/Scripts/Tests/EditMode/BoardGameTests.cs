@@ -377,6 +377,9 @@ namespace Kaos.Tests.EditMode
             Assert.That(lobby.TrySetMode(2, MatchMode.Board), Is.False);
             Assert.That(lobby.TrySetMode(1, MatchMode.Board), Is.True);
             Assert.That(lobby.Mode, Is.EqualTo(MatchMode.Board));
+            Assert.That(lobby.RoundCount, Is.EqualTo(MatchFlowSettings.BoardDefaultRoundCount));
+            lobby.TrySetMode(1, MatchMode.Classic);
+            Assert.That(lobby.RoundCount, Is.EqualTo(MatchFlowSettings.AllowedRoundCounts[0]));
         }
 
         [Test]

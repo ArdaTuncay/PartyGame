@@ -78,6 +78,7 @@ namespace Kaos.Network.Match
             public Vector3 To;
             public float HopTime = 1f;
             public float HopLength = 1f;
+            public bool Landed = true;
         }
 
         private void Start()
@@ -313,6 +314,7 @@ namespace Kaos.Network.Match
                     piece.HopLength = adjacent ? hopSeconds : hopSeconds * 3f;
                     piece.HopTime = 0f;
                     piece.Node = node;
+                    piece.Landed = false;
                 }
 
                 piece.HopTime += Time.deltaTime;
@@ -321,6 +323,11 @@ namespace Kaos.Network.Match
                 float height = piece.HopLength > hopSeconds ? hopHeight * 3f : hopHeight;
                 pos.y += Mathf.Sin(t * Mathf.PI) * height;
                 piece.Root.position = pos;
+                if (t >= 1f && !piece.Landed)
+                {
+                    piece.Landed = true;
+                    Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Dust, piece.To);
+                }
 
                 Vector3 flat = piece.To - piece.From;
                 flat.y = 0f;
@@ -478,6 +485,19 @@ namespace Kaos.Network.Match
                 {
                     _celebrateSlot = match.SlotOf(director.EventPlayer);
                     _celebrateUntil = Time.time + 2f;
+                }
+
+                if (director.EventKind == BoardEventKind.StarBought && _star != null)
+                {
+                    Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Poof, _star.position, new Color(1f, 0.85f, 0.3f));
+                }
+                else if (director.EventKind == BoardEventKind.ChaosSwap || director.EventKind == BoardEventKind.ChaosStarMoved)
+                {
+                    int a = match.SlotOf(director.EventPlayer);
+                    if (a >= 0 && _pieces[a] != null)
+                    {
+                        Kaos.Effects.VfxService.Play(Kaos.Effects.VfxId.Poof, _pieces[a].Root.position, new Color(1f, 0.62f, 0.22f));
+                    }
                 }
             }
 

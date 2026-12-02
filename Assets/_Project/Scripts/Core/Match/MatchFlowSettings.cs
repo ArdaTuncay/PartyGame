@@ -12,6 +12,9 @@ namespace Kaos.Match
         /// <summary>Lobide seçilebilen tur sayıları (vizyon Bölüm 3).</summary>
         public static readonly int[] AllowedRoundCounts = { 5, 10, 15 };
 
+        /// <summary>Kaos Turnuvası seçilince lobinin varsayılan tur sayısı (karar 2026-12-02: 5 tur masada kısa kalıyor).</summary>
+        public const int BoardDefaultRoundCount = 10;
+
         public const int MinPlayers = 2;
         public const int MaxPlayers = 4;
 

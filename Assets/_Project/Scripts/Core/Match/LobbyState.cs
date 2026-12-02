@@ -71,6 +71,8 @@ namespace Kaos.Match
             if (Mode != mode)
             {
                 Mode = mode;
+                // Mod değişince tur sayısı o modun varsayılanına döner (oda sahibi sonra yine değiştirebilir).
+                RoundCount = mode == MatchMode.Board ? MatchFlowSettings.BoardDefaultRoundCount : MatchFlowSettings.AllowedRoundCounts[0];
                 Changed?.Invoke();
             }
 
