@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 110850382}
   - component: {fileID: 110850379}
   - component: {fileID: 110850378}
+  - component: {fileID: 110850383}
   m_Layer: 0
   m_Name: CosmeticsButton
   m_TagString: Untagged
@@ -277,6 +278,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &110850383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 110850376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: f19e
 --- !u!1 &191240103
 GameObject:
   m_ObjectHideFlags: 0
@@ -530,6 +545,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1252644123}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 245473806}
@@ -560,7 +578,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 245473801}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1252644118}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -727,6 +745,7 @@ GameObject:
   - component: {fileID: 349458847}
   - component: {fileID: 349458844}
   - component: {fileID: 349458843}
+  - component: {fileID: 349458848}
   m_Layer: 0
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -871,6 +890,25 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &349458848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349458841}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e8b8
+--- !u!1 &350605352 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 769947810}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &367338601
 GameObject:
   m_ObjectHideFlags: 0
@@ -1408,6 +1446,7 @@ GameObject:
   - component: {fileID: 631637030}
   - component: {fileID: 631637027}
   - component: {fileID: 631637026}
+  - component: {fileID: 631637031}
   m_Layer: 0
   m_Name: LocalButton
   m_TagString: Untagged
@@ -1552,6 +1591,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &631637031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 631637024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: ea28
 --- !u!1 &739414551
 GameObject:
   m_ObjectHideFlags: 0
@@ -1721,6 +1774,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 769947820}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 769947815}
@@ -1751,7 +1807,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 769947810}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 350605352}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -1797,6 +1853,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &769947820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 350605352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: ea77
 --- !u!1 &931052360
 GameObject:
   m_ObjectHideFlags: 0
@@ -1966,6 +2036,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1273204921}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1009691949}
@@ -1996,7 +2069,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 1009691944}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1273204916}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -2552,6 +2625,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1708633335}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1092972700}
@@ -2582,7 +2658,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 1092972695}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1708633330}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -2628,6 +2704,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!1 &1129615046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 1194268952}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1194268952
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2744,6 +2825,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1194268962}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1194268957}
@@ -2774,7 +2858,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 1194268952}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1129615046}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -2820,6 +2904,39 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1194268962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1129615046}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: f06c
+--- !u!1 &1252644118 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 245473801}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1252644123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252644118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e879
 --- !u!1 &1256227344
 GameObject:
   m_ObjectHideFlags: 0
@@ -2998,6 +3115,25 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1256227344}
   m_CullTransparentMesh: 1
+--- !u!1 &1273204916 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 1009691944}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1273204921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1273204916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e5c4
 --- !u!1001 &1284246263
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3197,6 +3333,11 @@ MonoBehaviour:
   top: {r: 1, g: 0.93, b: 0.35, a: 1}
   bottom: {r: 1, g: 0.56, b: 0.12, a: 1}
   tiltDegrees: -4
+--- !u!1 &1284329082 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 1337874659}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1297296949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3211,7 +3352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_fontSize
-      value: 34
+      value: 26
       objectReference: {fileID: 0}
     - target: {fileID: 7775761025893445976, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
       propertyPath: m_fontAsset
@@ -3529,6 +3670,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1337874672}
     - targetCorrespondingSourceObject: {fileID: 3390190127226856875, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1337874664}
@@ -3559,7 +3703,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 659176220049040042, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
   m_PrefabInstance: {fileID: 1337874659}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1284329082}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
@@ -3605,6 +3749,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1337874672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284329082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e145
 --- !u!1 &1340102624
 GameObject:
   m_ObjectHideFlags: 0
@@ -3873,7 +4031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5213051924119214183, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
       propertyPath: m_fontSize
-      value: 51.2
+      value: 37.85
       objectReference: {fileID: 0}
     - target: {fileID: 5213051924119214183, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
       propertyPath: m_sharedMaterial
@@ -4008,6 +4166,25 @@ MonoBehaviour:
   titlePrefab: {fileID: 7033247494754764732, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
   bodyPrefab: {fileID: 4460844624060343479, guid: 7689be1ea89d9c8438eff116b259a33d, type: 3}
   buttonPrefab: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+--- !u!1 &1708633330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3209955193811683371, guid: bd54ae6f99029f540a9e3e52bbf6e82f, type: 3}
+  m_PrefabInstance: {fileID: 1092972695}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1708633335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708633330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: ea77
 --- !u!1 &1763373564
 GameObject:
   m_ObjectHideFlags: 0
@@ -4690,6 +4867,7 @@ GameObject:
   - component: {fileID: 1943996608}
   - component: {fileID: 1943996605}
   - component: {fileID: 1943996604}
+  - component: {fileID: 1943996609}
   m_Layer: 0
   m_Name: TrainingButton
   m_TagString: Untagged
@@ -4834,6 +5012,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1943996609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943996602}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: e80c
 --- !u!21 &2009562848
 Material:
   serializedVersion: 8
@@ -5052,6 +5244,7 @@ GameObject:
   - component: {fileID: 2143089330}
   - component: {fileID: 2143089327}
   - component: {fileID: 2143089326}
+  - component: {fileID: 2143089331}
   m_Layer: 0
   m_Name: QuickButton
   m_TagString: Untagged
@@ -5196,6 +5389,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2143089331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143089324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31d5c181049425241acefd671445b059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.ButtonIcon
+  theme: {fileID: 11400000, guid: 5ac48957b4c2c9b45b67aa87b5be57f1, type: 2}
+  codepointHex: ea0b
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

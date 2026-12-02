@@ -49,7 +49,7 @@ namespace Kaos.Tests.EditMode
         {
             var credits = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Project/Resources/Credits.txt");
             Assert.That(credits, Is.Not.Null);
-            foreach (string name in new[] { "Kay Lousberg", "Kenney", "Cleyton Kauffman", "MintoDog", "TAD", "Zane Little", "TinyWorlds", "Nunito" })
+            foreach (string name in new[] { "Kay Lousberg", "Kenney", "Cleyton Kauffman", "MintoDog", "TAD", "Zane Little", "TinyWorlds", "Nunito", "Material Icons" })
             {
                 Assert.That(credits.text, Does.Contain(name), name);
             }

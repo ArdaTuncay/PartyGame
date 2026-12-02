@@ -56,6 +56,11 @@ namespace Kaos.UI
         [SerializeField] private float headingScale = 0.8f;
 
         public TMP_FontAsset HeadingFont => headingFont != null ? headingFont : font;
+
+        [Tooltip("Düğme ikonları için ikon yazı tipi (Material Icons Round, Apache 2.0).")]
+        [SerializeField] private TMP_FontAsset iconFont;
+
+        public TMP_FontAsset IconFont => iconFont;
         public float HeadingScale => headingFont != null ? headingScale : 1f;
     }
 }

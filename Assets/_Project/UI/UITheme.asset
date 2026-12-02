@@ -27,3 +27,4 @@ MonoBehaviour:
   buttonCornerScale: 1.4
   headingFont: {fileID: 11400000, guid: cf59378275905f8418a29e45c422eb9e, type: 2}
   headingScale: 0.8
+  iconFont: {fileID: 11400000, guid: 2daa1b7b68edd9044866afa50c4d31a2, type: 2}

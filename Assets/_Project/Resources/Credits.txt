@@ -16,5 +16,6 @@ Müzik / Music (CC0, OpenGameArt.org):
 Yazı tipi / Font:
 Nunito — The Nunito Project Authors (SIL Open Font License 1.1)
 Bungee — The Bungee Project Authors (SIL Open Font License 1.1)
+Material Icons — Google (Apache License 2.0)
 
 Unity · Photon Fusion
