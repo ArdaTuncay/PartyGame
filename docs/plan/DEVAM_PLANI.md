@@ -1,6 +1,11 @@
 # Devam planı (2026-11-27)
 
-## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (2026-12-02)
+## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (ara verildi: 2026-12-02 gece)
+
+**DURUM:** Kodla yapılabilen her şey bitti ve push edildi (son commit `15278f4`, dal `faz-01b-fusion`). Proje sahibinin testi bekleniyor.
+**Sıradaki adım (önerilen sıra):** 1) Proje sahibi botlarla oynar (Kaos Turnuvası kısa maç + Klasik 5 tur, yeni 4 mini oyun, T ile emote çarkı)
+ve notlarını getirir → ayarlar düzeltilir. 2) Arkadaşla 2 bilgisayarlı test (oda kodu, maç ortasında bağlantı kopup **Maça Dön**) — derleme adımları
+istenirse anlatılacak. 3) Testler tamamsa `faz-01b-fusion` → `main` birleştirme + etiket. 4) Steam hazırlığı (para/karar, Aşama D kalanı).
 
 **Oyunun adı: Hurly Burly** (karar: `docs/kararlar/2026-12-01_oyun_adi.md`; teknik ürün adı bilerek hâlâ KAOS).
 Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama tek tek, "en gelişmiş ve profesyonel" şekilde yapılıyor.
@@ -47,7 +52,7 @@ tekrar penceresi); kendi Twitch kanalıyla oylama denemesi; bir Windows Demo der
 **Çalışma notları:** indirme sınırı (B/C/D için CC0 ≤20 MB izinli, bu turda indirme yapılmadı); MCP bot maçlarında `ProfileService.FilePath` test profiline
 çevrilmeli (gerçek profil kirlenmesin); editörde gizli kalıcı nesneler (`HideAndDontSave`) oyundan çıkınca yaşar — açılışta eskisini temizle;
 uzun bot ölçümünde `MatchManager.DebugAutoPlayHost = true` ve `[Denge]` günlüğü; bot maçı sürerken .cs dosyası değiştirme.
-Testler: EditMode 702, PlayMode 45.
+Testler: EditMode 731, PlayMode 45.
 
 > Bu dosya "şu an neredeyiz, sırada ne var" sorusunun tek cevabıdır. Her iş biriminden sonra ilgili satır güncellenir.
 > Ayrıntılı adım tanımları faz planlarındadır (`F01`...`F13`); burada yalnızca durum ve sıra tutulur.
