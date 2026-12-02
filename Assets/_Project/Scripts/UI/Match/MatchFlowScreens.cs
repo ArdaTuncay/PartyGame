@@ -598,6 +598,7 @@ namespace Kaos.UI
                 var go = new GameObject("FinalPodium", typeof(RectTransform));
                 go.transform.SetParent(transform, false);
                 _podium = go.AddComponent<FinalPodium>();
+                _podium.Theme = hudTheme; // E4: başlık yazı tipi ve yuvarlak köşe.
             }
 
             // Kürsü, liste panelinin hemen üstünde durur.

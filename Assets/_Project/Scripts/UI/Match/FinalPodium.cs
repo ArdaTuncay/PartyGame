@@ -25,7 +25,6 @@ namespace Kaos.UI
         /// <summary>Kürsüde kaç sıra gösterilir.</summary>
         public const int PodiumPlaces = 3;
 
-        private static readonly Color BackdropColor = new Color(0.09f, 0.1f, 0.15f, 1f);
 
         private static readonly float[] BlockHeights = { 190f, 140f, 100f }; // 1., 2., 3.
 
@@ -40,6 +39,9 @@ namespace Kaos.UI
         private Color[] _palette;
         private IReadOnlyList<MatchStanding> _standings;
         private System.Random _random;
+
+        /// <summary>E4: sıra rakamları başlık yazı tipiyle, bloklar yuvarlak köşeli olsun (boşsa sade çizilir).</summary>
+        public UITheme Theme { get; set; }
 
         /// <summary>Bir kürsü sütununun ekrandaki yeri: kim, kaçıncı, soldan kaçıncı kutu.</summary>
         public readonly struct Slot
@@ -250,8 +252,20 @@ namespace Kaos.UI
             _backdrop.anchorMax = Vector2.one;
             _backdrop.offsetMin = _backdrop.offsetMax = Vector2.zero;
             var backdropImage = backdropGo.GetComponent<Image>();
-            backdropImage.color = BackdropColor;
+            // E4: düz lacivert yerine mordan koyuya geçiş ve kürsünün arkasında altın sahne ışığı.
+            backdropImage.sprite = UiGradients.Vertical(new Color(0.26f, 0.16f, 0.52f), new Color(0.06f, 0.03f, 0.14f));
+            backdropImage.color = Color.white;
             backdropImage.raycastTarget = false;
+
+            var glow = new GameObject("PodiumGlow", typeof(RectTransform), typeof(RawImage)).GetComponent<RectTransform>();
+            glow.SetParent(_backdrop, false);
+            glow.anchorMin = glow.anchorMax = new Vector2(0.5f, 0.5f);
+            glow.anchoredPosition = new Vector2(0f, 220f);
+            glow.sizeDelta = new Vector2(1300f, 900f);
+            var glowImage = glow.GetComponent<RawImage>();
+            glowImage.texture = UiGradients.Radial();
+            glowImage.color = new Color(1f, 0.8f, 0.4f, 0.28f);
+            glowImage.raycastTarget = false;
 
             // Konfeti zeminin hemen üstünde (kürsüden bağımsız, tam ekran); tıklamaları engellemesin diye ışın almaz.
             var go = new GameObject("Confetti", typeof(RectTransform));
@@ -284,12 +298,39 @@ namespace Kaos.UI
             var image = blockGo.GetComponent<Image>();
             image.color = color;
             image.raycastTarget = false;
+            if (Theme != null && Theme.RoundedSprite != null)
+            {
+                image.sprite = Theme.RoundedSprite;
+                image.type = Image.Type.Sliced;
+                image.pixelsPerUnitMultiplier = 0.9f;
+            }
+
+            Shadow shadow = blockGo.AddComponent<Shadow>();
+            shadow.effectColor = new Color(0.03f, 0.01f, 0.1f, 0.6f);
+            shadow.effectDistance = new Vector2(0f, -8f);
 
             TMP_Text number = CreateText("Place", block, slot.Place.ToString(), 72f);
             number.rectTransform.anchorMin = number.rectTransform.anchorMax = new Vector2(0.5f, 1f);
             number.rectTransform.pivot = new Vector2(0.5f, 1f);
             number.rectTransform.anchoredPosition = new Vector2(0f, -10f);
-            number.color = new Color(1f, 1f, 1f, 0.85f);
+            number.color = Color.white;
+            if (Theme != null && Theme.HeadingFont != null)
+            {
+                number.font = Theme.HeadingFont;
+                TextStyle.ApplyTitle(number); // Kalın kontur + gölge.
+            }
+
+            // Sıra madalyası rengi: rakamın altında ince şerit (altın/gümüş/bronz).
+            var medal = new GameObject("Medal", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
+            medal.SetParent(block, false);
+            medal.anchorMin = new Vector2(0.15f, 1f);
+            medal.anchorMax = new Vector2(0.85f, 1f);
+            medal.pivot = new Vector2(0.5f, 1f);
+            medal.anchoredPosition = new Vector2(0f, -86f);
+            medal.sizeDelta = new Vector2(0f, 8f);
+            Image medalImage = medal.GetComponent<Image>();
+            medalImage.color = RowCard.StripColor(slot.Place);
+            medalImage.raycastTarget = false;
 
             TMP_Text name = CreateText("Name", transform, _labelOf(StandingOf(slot.PlayerId)), 36f);
             name.rectTransform.anchorMin = name.rectTransform.anchorMax = new Vector2(0.5f, 0f);
