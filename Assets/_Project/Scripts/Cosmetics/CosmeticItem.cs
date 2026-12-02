@@ -36,6 +36,9 @@ namespace Kaos.Cosmetics
 
         /// <summary>Gerçek parayla satın alınır (Steam mağazası, F20.5). Şimdilik satın alınamaz, "yakında" görünür.</summary>
         Premium = 3,
+
+        /// <summary>Sezon ödülü (B4): kendi sezonunda görevlerden sezon puanı toplayınca açılır (değer = gereken puan, <see cref="CosmeticItem.season"/> = sezon).</summary>
+        Season = 4,
     }
 
     /// <summary>
@@ -53,6 +56,9 @@ namespace Kaos.Cosmetics
 
         [Tooltip("Seviye ile açılıyorsa gereken seviye; altınla açılıyorsa fiyat.")]
         [Min(0)] public int value;
+
+        /// <summary>Sezon ödülüyse hangi sezon: 0 Kış, 1 Bahar, 2 Yaz, 3 Sonbahar (diğer kilit türlerinde kullanılmaz).</summary>
+        [Range(0, 3)] public int season;
 
         [Tooltip("Görünen model. Karakter yuvasında karakterin modeli; el yuvalarında tutulan nesne; baş/sırt yuvasında parçayı taşıyan karakter modeli. Boş = 'yok'.")]
         public GameObject prefab;

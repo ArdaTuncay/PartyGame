@@ -1444,6 +1444,155 @@ MonoBehaviour:
     m_Localized: Normal
     m_Metadata:
       m_Items: []
+  - m_Id: 3140587015364608
+    m_Localized: "G\xF6revler ve Sezon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473472
+    m_Localized: "G\xFCnl\xFCk g\xF6revler (her gece yenilenir)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473473
+    m_Localized: "Haftal\u0131k g\xF6revler (her pazartesi yenilenir)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473474
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473475
+    m_Localized: "Tamamland\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473476
+    m_Localized: "{0} alt\u0131n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473477
+    m_Localized: "G\xF6rev tamamland\u0131: {0} (+{1} alt\u0131n)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473478
+    m_Localized: "{0} sezonu \xB7 Sezon puan\u0131: {1} (g\xFCnl\xFCk g\xF6rev +1,
+      haftal\u0131k +3)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473479
+    m_Localized: "{0} \u2014 {1} puanda a\xE7\u0131l\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473480
+    m_Localized: "K\u0131\u015F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473481
+    m_Localized: Bahar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473482
+    m_Localized: Yaz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473483
+    m_Localized: Sonbahar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473484
+    m_Localized: '{0} tur oyna'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473485
+    m_Localized: '{0} tur kazan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473486
+    m_Localized: '{0} turu ilk ikide bitir'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473487
+    m_Localized: "{0} ma\xE7 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473488
+    m_Localized: "{0} ma\xE7ta podyuma \xE7\u0131k (ilk \xFC\xE7)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473489
+    m_Localized: "{0} Kaos Turnuvas\u0131 ma\xE7\u0131 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473490
+    m_Localized: "Kaos Turnuvas\u0131'nda {0} y\u0131ld\u0131z al"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473491
+    m_Localized: "{0} tak\u0131ml\u0131 ma\xE7 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473492
+    m_Localized: "{0} ma\xE7 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473493
+    m_Localized: "{0} ma\xE7 kazan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473494
+    m_Localized: '{0} tur oyna'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473495
+    m_Localized: '{0} tur kazan'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473496
+    m_Localized: "{0} Kaos Turnuvas\u0131 ma\xE7\u0131 bitir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473497
+    m_Localized: "Kaos Turnuvas\u0131'nda {0} y\u0131ld\u0131z al"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473498
+    m_Localized: "{0} sezonu \xB7 {1} puan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473499
+    m_Localized: Buz Kristali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473500
+    m_Localized: "Y\u0131lba\u015F\u0131 Y\u0131ld\u0131z\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473501
+    m_Localized: Bahar Kalbi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473502
+    m_Localized: "Ye\u015Fil M\xFCcevher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473503
+    m_Localized: Plaj Topu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473504
+    m_Localized: "Yaz Bayra\u011F\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473505
+    m_Localized: "Hasat Bombas\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473506
+    m_Localized: Sonbahar Konisi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141091292340224
+    m_Localized: "{0} \u2014 a\xE7\u0131ld\u0131!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -479,7 +479,19 @@ namespace Kaos.Network.Match
         {
             if (director.EventSerial != _shownEventSerial)
             {
+                // Sahne açılınca görülen ilk olay önceki turdan kalmadır: yeniden kutlanmaz, görev de sayılmaz.
+                bool stale = _shownEventSerial < 0;
                 _shownEventSerial = director.EventSerial;
+                if (stale)
+                {
+                    return;
+                }
+
+                if (director.EventKind == BoardEventKind.StarBought && match.Runner != null &&
+                    director.EventPlayer == match.Runner.LocalPlayer.PlayerId && !MatchManager.DebugAutoPlayHost)
+                {
+                    Kaos.Progress.ProfileService.RecordQuest(Kaos.Progress.QuestEvent.StarBought); // B4 görevi
+                }
                 if (director.EventKind == BoardEventKind.StarBought || director.EventKind == BoardEventKind.LuckyCoins ||
                     director.EventKind == BoardEventKind.LuckySteal)
                 {

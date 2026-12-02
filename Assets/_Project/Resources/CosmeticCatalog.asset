@@ -17,6 +17,7 @@ MonoBehaviour:
     slot: 0
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
     partNames: 
     keepOwn: 0
@@ -24,6 +25,7 @@ MonoBehaviour:
     slot: 0
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
     partNames: 
     keepOwn: 0
@@ -31,6 +33,7 @@ MonoBehaviour:
     slot: 0
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: c14eba865c03ab94586ff4d628d170a7, type: 3}
     partNames: 
     keepOwn: 0
@@ -38,6 +41,7 @@ MonoBehaviour:
     slot: 0
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: f5c6f26f94601e74cbed85d9cc6df329, type: 3}
     partNames: 
     keepOwn: 0
@@ -45,6 +49,7 @@ MonoBehaviour:
     slot: 0
     unlock: 1
     value: 5
+    season: 0
     prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
     partNames: 
     keepOwn: 0
@@ -52,6 +57,7 @@ MonoBehaviour:
     slot: 0
     unlock: 2
     value: 300
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
     partNames: 
     keepOwn: 0
@@ -59,6 +65,7 @@ MonoBehaviour:
     slot: 3
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 1
@@ -66,6 +73,7 @@ MonoBehaviour:
     slot: 3
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 0
@@ -73,6 +81,7 @@ MonoBehaviour:
     slot: 3
     unlock: 1
     value: 3
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
     partNames: Knight_Helmet,Knight_HelmetVisor
     keepOwn: 0
@@ -80,6 +89,7 @@ MonoBehaviour:
     slot: 3
     unlock: 1
     value: 7
+    season: 0
     prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
     partNames: Mage_Hat
     keepOwn: 0
@@ -87,6 +97,7 @@ MonoBehaviour:
     slot: 3
     unlock: 2
     value: 250
+    season: 0
     prefab: {fileID: 919132149155446097, guid: f5c6f26f94601e74cbed85d9cc6df329, type: 3}
     partNames: Barbarian_BearHat
     keepOwn: 0
@@ -94,6 +105,7 @@ MonoBehaviour:
     slot: 3
     unlock: 2
     value: 150
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
     partNames: RogueHooded_Mask
     keepOwn: 0
@@ -101,6 +113,7 @@ MonoBehaviour:
     slot: 4
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 1
@@ -108,6 +121,7 @@ MonoBehaviour:
     slot: 4
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 0
@@ -115,6 +129,7 @@ MonoBehaviour:
     slot: 4
     unlock: 1
     value: 2
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 2e554d07b8e87954f8c4a22e872b5296, type: 3}
     partNames: Knight_Cape
     keepOwn: 0
@@ -122,6 +137,7 @@ MonoBehaviour:
     slot: 4
     unlock: 2
     value: 150
+    season: 0
     prefab: {fileID: 919132149155446097, guid: af0696e8944a2b44ebc09fd37ca576de, type: 3}
     partNames: Mage_Cape
     keepOwn: 0
@@ -129,6 +145,7 @@ MonoBehaviour:
     slot: 4
     unlock: 1
     value: 9
+    season: 0
     prefab: {fileID: 919132149155446097, guid: c14eba865c03ab94586ff4d628d170a7, type: 3}
     partNames: Rogue_Cape
     keepOwn: 0
@@ -136,6 +153,7 @@ MonoBehaviour:
     slot: 4
     unlock: 1
     value: 12
+    season: 0
     prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
     partNames: Ranger_Cape
     keepOwn: 0
@@ -143,6 +161,7 @@ MonoBehaviour:
     slot: 4
     unlock: 2
     value: 200
+    season: 0
     prefab: {fileID: 919132149155446097, guid: cc1d9d56fec6dca488dfdfe91ddb86c7, type: 3}
     partNames: Ranger_Quiver
     keepOwn: 0
@@ -150,6 +169,7 @@ MonoBehaviour:
     slot: 4
     unlock: 2
     value: 250
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 7b48a435fc6066a4c8f1e21a5c4cc19d, type: 3}
     partNames: RogueHooded_Cape
     keepOwn: 0
@@ -157,6 +177,7 @@ MonoBehaviour:
     slot: 1
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 0
@@ -164,6 +185,7 @@ MonoBehaviour:
     slot: 1
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 0c405b6590950e04fa20eaca24d7a402, type: 3}
     partNames: 
     keepOwn: 0
@@ -171,6 +193,7 @@ MonoBehaviour:
     slot: 1
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: bae950fa7e6f9a541a7d0f58d2843a54, type: 3}
     partNames: 
     keepOwn: 0
@@ -178,6 +201,7 @@ MonoBehaviour:
     slot: 1
     unlock: 1
     value: 4
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 16c21b8d017281241bfabdceac15aee8, type: 3}
     partNames: 
     keepOwn: 0
@@ -185,6 +209,7 @@ MonoBehaviour:
     slot: 1
     unlock: 1
     value: 6
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 6bb9e24479ed5bf4c89b7e2c08c0ad64, type: 3}
     partNames: 
     keepOwn: 0
@@ -192,6 +217,7 @@ MonoBehaviour:
     slot: 1
     unlock: 2
     value: 120
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 58450a1409acba94d9bdcd68b79edb66, type: 3}
     partNames: 
     keepOwn: 0
@@ -199,6 +225,7 @@ MonoBehaviour:
     slot: 1
     unlock: 2
     value: 300
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 301ca370eee3dab47a74c75f8a736bf3, type: 3}
     partNames: 
     keepOwn: 0
@@ -206,6 +233,7 @@ MonoBehaviour:
     slot: 1
     unlock: 1
     value: 10
+    season: 0
     prefab: {fileID: 919132149155446097, guid: dbea9083fa2881e4d855243859051c87, type: 3}
     partNames: 
     keepOwn: 0
@@ -213,6 +241,7 @@ MonoBehaviour:
     slot: 1
     unlock: 1
     value: 15
+    season: 0
     prefab: {fileID: 919132149155446097, guid: a1ac8ae25c138c44abae3731592b707c, type: 3}
     partNames: 
     keepOwn: 0
@@ -220,6 +249,7 @@ MonoBehaviour:
     slot: 1
     unlock: 3
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 2d355095e98ef6046ba9f34a092e7a50, type: 3}
     partNames: 
     keepOwn: 0
@@ -227,6 +257,7 @@ MonoBehaviour:
     slot: 2
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 0}
     partNames: 
     keepOwn: 0
@@ -234,6 +265,7 @@ MonoBehaviour:
     slot: 2
     unlock: 0
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: ac921ab06e9fa0c43a6d7154879d27e6, type: 3}
     partNames: 
     keepOwn: 0
@@ -241,6 +273,7 @@ MonoBehaviour:
     slot: 2
     unlock: 1
     value: 3
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 29c946fab0d49f54bb7ec7e32a3a0dc0, type: 3}
     partNames: 
     keepOwn: 0
@@ -248,6 +281,7 @@ MonoBehaviour:
     slot: 2
     unlock: 1
     value: 8
+    season: 0
     prefab: {fileID: 919132149155446097, guid: f27541e34dd3b9645a7448e8ebced09b, type: 3}
     partNames: 
     keepOwn: 0
@@ -255,6 +289,7 @@ MonoBehaviour:
     slot: 2
     unlock: 2
     value: 100
+    season: 0
     prefab: {fileID: 919132149155446097, guid: c58b67c770a39064f8853a87adf9c962, type: 3}
     partNames: 
     keepOwn: 0
@@ -262,6 +297,7 @@ MonoBehaviour:
     slot: 2
     unlock: 2
     value: 180
+    season: 0
     prefab: {fileID: 919132149155446097, guid: ef17219010565454ca7bfa27b516d024, type: 3}
     partNames: 
     keepOwn: 0
@@ -269,6 +305,7 @@ MonoBehaviour:
     slot: 2
     unlock: 1
     value: 11
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 85fdea2942136e54e99c4ec509b9f116, type: 3}
     partNames: 
     keepOwn: 0
@@ -276,6 +313,7 @@ MonoBehaviour:
     slot: 2
     unlock: 2
     value: 350
+    season: 0
     prefab: {fileID: 919132149155446097, guid: c80df043843661f43b97095cdf53d399, type: 3}
     partNames: 
     keepOwn: 0
@@ -283,6 +321,7 @@ MonoBehaviour:
     slot: 2
     unlock: 1
     value: 14
+    season: 0
     prefab: {fileID: 919132149155446097, guid: f6dfd4fd4b4f9234ea318bd777d84f47, type: 3}
     partNames: 
     keepOwn: 0
@@ -290,6 +329,7 @@ MonoBehaviour:
     slot: 2
     unlock: 2
     value: 400
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 89d15d3d7e7d1c349bd999ebc6f64fd6, type: 3}
     partNames: 
     keepOwn: 0
@@ -297,6 +337,71 @@ MonoBehaviour:
     slot: 2
     unlock: 3
     value: 0
+    season: 0
     prefab: {fileID: 919132149155446097, guid: 54b55e28e2fec1b478c864a94cc3e94f, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_winter_crystal
+    slot: 1
+    unlock: 4
+    value: 5
+    season: 0
+    prefab: {fileID: 7007905573532635172, guid: 870bc92e394f36f48b8c73b53b62b7e1, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_winter_star
+    slot: 2
+    unlock: 4
+    value: 12
+    season: 0
+    prefab: {fileID: 5706022572170716896, guid: cf1d9c8e01bba6c4bb3924da02c3af96, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_spring_heart
+    slot: 1
+    unlock: 4
+    value: 5
+    season: 1
+    prefab: {fileID: 6615775555630088067, guid: 036a12fe5aa3cc8458124acd58627af5, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_spring_gem
+    slot: 2
+    unlock: 4
+    value: 12
+    season: 1
+    prefab: {fileID: 2111066930137879711, guid: 8bb6b5ad607b617468f5706a1da0ba8a, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_summer_ball
+    slot: 1
+    unlock: 4
+    value: 5
+    season: 2
+    prefab: {fileID: 5015882182348768863, guid: a87cf3eddd7efae4e98fc895b45c827a, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_summer_flag
+    slot: 2
+    unlock: 4
+    value: 12
+    season: 2
+    prefab: {fileID: 6808470887962800031, guid: 023e79d816269f14a9dcd618d3564405, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_autumn_bomb
+    slot: 1
+    unlock: 4
+    value: 5
+    season: 3
+    prefab: {fileID: 310780148276512285, guid: 754149d132ea5114b92be3142dec0397, type: 3}
+    partNames: 
+    keepOwn: 0
+  - id: season_autumn_cone
+    slot: 2
+    unlock: 4
+    value: 12
+    season: 3
+    prefab: {fileID: 8824563868242786140, guid: daf1989fbe5d65144aadcdcafa820f87, type: 3}
     partNames: 
     keepOwn: 0

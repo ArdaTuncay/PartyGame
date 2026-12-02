@@ -21,6 +21,9 @@ namespace Kaos.Cosmetics
 
         /// <summary>Gerçek parayla satılacak (Steam mağazası gelince); şimdilik alınamaz.</summary>
         ComingSoon,
+
+        /// <summary>Sezon ödülü: kendi sezonunda görev puanıyla açılır (B4).</summary>
+        LockedBySeason,
     }
 
     /// <summary>
@@ -61,6 +64,8 @@ namespace Kaos.Cosmetics
                     return _profile.Level >= item.value ? CosmeticState.Owned : CosmeticState.LockedByLevel;
                 case CosmeticUnlock.Gold:
                     return _profile.gold >= item.value ? CosmeticState.Buyable : CosmeticState.TooExpensive;
+                case CosmeticUnlock.Season:
+                    return CosmeticState.LockedBySeason;
                 default:
                     return CosmeticState.ComingSoon;
             }

@@ -73,6 +73,14 @@ namespace Kaos.Progress
         /// <summary>Kuşanılan parçalar (yuva sırasıyla: karakter, sağ el, sol el). Boş = yuvanın ilk açık parçası.</summary>
         public List<string> equippedCosmetics = new List<string>();
 
+        // Görevler ve sezon (B4, 2026-12-02). Eski kayıtlarda bu alanlar yoktur; QuestBook.Refresh ilk açılışta doldurur.
+        public int questDay = -1;
+        public List<QuestSlot> dailyQuests = new List<QuestSlot>();
+        public int questWeek = -1;
+        public List<QuestSlot> weeklyQuests = new List<QuestSlot>();
+        public int seasonKey = -1;
+        public int seasonPoints;
+
         public int Level => ProgressRules.LevelFor(totalXp);
 
         public bool OwnsCosmetic(string id) => !string.IsNullOrEmpty(id) && ownedCosmetics != null && ownedCosmetics.Contains(id);

@@ -16,6 +16,7 @@ namespace Kaos.Cosmetics
         public const string LockedLevel = "cosmetic.locked_level";      // Seviye {0} gerekli
         public const string Buy = "cosmetic.buy";                       // Satın al: {0} altın
         public const string NotEnoughGold = "cosmetic.not_enough_gold"; // Altın yetmiyor ({0})
+        public const string SeasonReward = "cosmetic.season_reward";   // {0} sezonu ödülü · {1} görev puanı
         public const string ComingSoon = "cosmetic.coming_soon";        // Yakında (mağaza)
         public const string Bought = "cosmetic.bought";                 // Satın alındı!
         public const string Back = "cosmetic.back";                     // Geri
@@ -30,7 +31,7 @@ namespace Kaos.Cosmetics
         public static readonly string[] All =
         {
             Open, Title, Gold, SlotBody, SlotRightHand, SlotLeftHand, SlotHead, SlotBack, Equipped, Equip, LockedLevel, Buy, NotEnoughGold,
-            ComingSoon, Bought, Back, Previous, Next, Unlocked, GoldGained,
+            ComingSoon, Bought, Back, Previous, Next, Unlocked, GoldGained, SeasonReward,
         };
 
         public static string SlotName(CosmeticSlot slot)

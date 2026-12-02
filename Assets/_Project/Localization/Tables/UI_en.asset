@@ -1424,6 +1424,154 @@ MonoBehaviour:
     m_Localized: Normal
     m_Metadata:
       m_Items: []
+  - m_Id: 3140587015364608
+    m_Localized: Quests and Season
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473472
+    m_Localized: Daily quests (refresh every night)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473473
+    m_Localized: Weekly quests (refresh every Monday)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473474
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473475
+    m_Localized: Done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473476
+    m_Localized: '{0} coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473477
+    m_Localized: 'Quest complete: {0} (+{1} coins)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473478
+    m_Localized: "{0} season \xB7 Season points: {1} (daily quest +1, weekly +3)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473479
+    m_Localized: "{0} \u2014 unlocks at {1} points"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473480
+    m_Localized: Winter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473481
+    m_Localized: Spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473482
+    m_Localized: Summer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473483
+    m_Localized: Autumn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473484
+    m_Localized: Play {0} rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473485
+    m_Localized: Win {0} rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473486
+    m_Localized: Finish {0} rounds in the top two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473487
+    m_Localized: Finish {0} match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473488
+    m_Localized: Reach the podium in {0} match (top three)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473489
+    m_Localized: Finish {0} Chaos Tournament match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473490
+    m_Localized: Buy {0} star in the Chaos Tournament
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473491
+    m_Localized: Finish {0} team match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473492
+    m_Localized: Finish {0} matches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473493
+    m_Localized: Win {0} matches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473494
+    m_Localized: Play {0} rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473495
+    m_Localized: Win {0} rounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473496
+    m_Localized: Finish {0} Chaos Tournament matches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473497
+    m_Localized: Buy {0} stars in the Chaos Tournament
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473498
+    m_Localized: "{0} season \xB7 {1} pts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473499
+    m_Localized: Ice Crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473500
+    m_Localized: Winter Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473501
+    m_Localized: Spring Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473502
+    m_Localized: Green Gem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473503
+    m_Localized: Beach Ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473504
+    m_Localized: Summer Flag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473505
+    m_Localized: Harvest Bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3140587082473506
+    m_Localized: Autumn Cone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141091292340224
+    m_Localized: "{0} \u2014 unlocked!"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

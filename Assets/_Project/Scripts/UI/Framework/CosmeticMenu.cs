@@ -245,6 +245,8 @@ namespace Kaos.UI
                     return UiText.Get(CosmeticTexts.Buy, item.value);
                 case CosmeticState.TooExpensive:
                     return UiText.Get(CosmeticTexts.NotEnoughGold, item.value);
+                case CosmeticState.LockedBySeason:
+                    return UiText.Get(CosmeticTexts.SeasonReward, UiText.Get(QuestTexts.SeasonName(item.season)), item.value);
                 default:
                     return UiText.Get(CosmeticTexts.ComingSoon);
             }

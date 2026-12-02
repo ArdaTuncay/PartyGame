@@ -98,11 +98,31 @@ namespace Kaos.UI
         private void OnEnable()
         {
             ProfileService.Recorded += OnRecorded;
+            ProfileService.QuestsCompleted += OnQuestsCompleted;
         }
 
         private void OnDisable()
         {
             ProfileService.Recorded -= OnRecorded;
+            ProfileService.QuestsCompleted -= OnQuestsCompleted;
+        }
+
+        private void OnQuestsCompleted(QuestReport report)
+        {
+            foreach (QuestDefinition q in report.Completed)
+            {
+                Show(UiText.Get(QuestTexts.Completed, UiText.Get(q.TextKey, q.Target), q.Gold));
+            }
+
+            CosmeticCatalog catalog = CosmeticService.Catalog;
+            foreach (string id in report.UnlockedCosmetics)
+            {
+                CosmeticItem item = catalog != null ? catalog.Find(id) : null;
+                if (item != null)
+                {
+                    Show(UiText.Get(CosmeticTexts.Unlocked, UiText.Get(item.NameKey)));
+                }
+            }
         }
 
         private void OnRecorded(ProgressResult result)

@@ -104,7 +104,8 @@ namespace Kaos.Network.Match
                 return;
             }
 
-            ProfileService.RecordMatch(mine.Value.Place, standings.Count, HasOtherHumans(standings.Select(s => s.PlayerId), localId));
+            ProfileService.RecordMatch(mine.Value.Place, standings.Count, HasOtherHumans(standings.Select(s => s.PlayerId), localId),
+                board: match.ActiveMode == MatchMode.Board, teams: match.ActiveTeams);
         }
 
         /// <summary>Başka bir insan oyuncu var mı (botlar 1001+ kimlikli)? Yoksa XP yarıya iner.</summary>

@@ -30,6 +30,7 @@ namespace Kaos.UI
             Accessibility,
             Credits,
             Profile,
+            Quests,
             Language,
             LanguageConfirm,
         }
@@ -126,6 +127,10 @@ namespace Kaos.UI
                     _selectedRow = 0;
                     ShowPage(Page.Main);
                     break;
+                case Page.Quests:
+                    _selectedRow = 0;
+                    ShowPage(Page.Profile);
+                    break;
                 case Page.LanguageConfirm:
                     _selectedRow = 0;
                     ShowPage(Page.Language);
@@ -207,6 +212,9 @@ namespace Kaos.UI
                     break;
                 case Page.Profile:
                     BuildProfile();
+                    break;
+                case Page.Quests:
+                    BuildQuests();
                     break;
                 default:
                     BuildControls();
@@ -291,7 +299,61 @@ namespace Kaos.UI
                 }
             }
 
+            AddRow(UiText.Get(QuestTexts.Title), () => { _selectedRow = 0; ShowPage(Page.Quests); });
             AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Main); });
+        }
+
+        // ---------------- Görevler ve sezon (B4) ----------------
+
+        private void BuildQuests()
+        {
+            ProfileService.RefreshQuests();
+            ProfileData p = ProfileService.Current;
+            AddTitle(UiText.Get(QuestTexts.Title));
+            AddText(UiText.Get(QuestTexts.Daily));
+            foreach (QuestSlot slot in p.dailyQuests)
+            {
+                AddText(QuestLine(slot));
+            }
+
+            AddText(UiText.Get(QuestTexts.Weekly));
+            foreach (QuestSlot slot in p.weeklyQuests)
+            {
+                AddText(QuestLine(slot));
+            }
+
+            int season = QuestBook.SeasonIndex(ProfileService.Now);
+            AddText(UiText.Get(QuestTexts.SeasonLine, UiText.Get(QuestTexts.SeasonName(season)), p.seasonPoints));
+            Kaos.Cosmetics.CosmeticCatalog catalog = Kaos.Cosmetics.CosmeticService.Catalog;
+            if (catalog != null)
+            {
+                foreach (Kaos.Cosmetics.CosmeticItem item in catalog.Items)
+                {
+                    if (item.unlock == Kaos.Cosmetics.CosmeticUnlock.Season && item.season == season)
+                    {
+                        AddText(p.OwnsCosmetic(item.id)
+                            ? "<color=#8CFF8C>" + UiText.Get(QuestTexts.SeasonItemOwned, UiText.Get(item.NameKey)) + "</color>"
+                            : "• " + UiText.Get(QuestTexts.SeasonItem, UiText.Get(item.NameKey), item.value));
+                    }
+                }
+            }
+
+            AddRow(UiText.Get(SettingsTexts.Back), () => { _selectedRow = 0; ShowPage(Page.Profile); });
+        }
+
+        private static string QuestLine(QuestSlot slot)
+        {
+            QuestDefinition q = QuestBook.Find(slot.id);
+            if (q == null)
+            {
+                return string.Empty;
+            }
+
+            string text = UiText.Get(q.TextKey, q.Target);
+            string state = slot.rewarded
+                ? "<color=#8CFF8C>" + UiText.Get(QuestTexts.Done) + "</color>"
+                : UiText.Get(QuestTexts.Progress, slot.progress, q.Target);
+            return text + "  ·  " + state + "  ·  " + UiText.Get(QuestTexts.Reward, q.Gold);
         }
 
         // ---------------- Erişilebilirlik (F17) ----------------
