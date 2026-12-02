@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PastelSky
-  m_Shader: {fileID: 106, guid: 0000000000000000f000000000000000, type: 0}
+  m_Shader: {fileID: 4800000, guid: 4fb7c6cd9ba61894b873ecf430b57cb6, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _SUNDISK_SIMPLE
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -27,12 +27,23 @@ Material:
     m_Ints: []
     m_Floats:
     - _AtmosphereThickness: 0.55
+    - _CloudCover: 0.48
+    - _CloudScale: 1.6
+    - _CloudSpeed: 0.012
     - _Exposure: 1.1
+    - _GlowStrength: 0.35
+    - _HorizonSharpness: 2.4
     - _SunDisk: 1
     - _SunSize: 0.03
     - _SunSizeConvergence: 5
     m_Colors:
+    - _BottomColor: {r: 0.45999992, g: 0.5, b: 0.86, a: 1}
+    - _CloudColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CloudShade: {r: 0.8, g: 0.8, b: 0.96, a: 1}
+    - _GlowColor: {r: 1, g: 0.93, b: 0.75, a: 1}
     - _GroundColor: {r: 0.42, g: 0.52, b: 0.82, a: 1}
+    - _HorizonColor: {r: 0.98999995, g: 0.82, b: 0.92, a: 1}
     - _SkyTint: {r: 0.62, g: 0.76, b: 1, a: 1}
+    - _TopColor: {r: 0.29999998, g: 0.52, b: 0.96, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
