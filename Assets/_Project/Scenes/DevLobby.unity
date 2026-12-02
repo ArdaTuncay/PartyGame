@@ -254,11 +254,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_NormalColor: {r: 0.35, g: 0.24, b: 0.72, a: 1}
     m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_PressedColor: {r: 1, g: 0.62, b: 0.2, a: 1}
     m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+    m_DisabledColor: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -848,11 +848,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_NormalColor: {r: 0.35, g: 0.24, b: 0.72, a: 1}
     m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_PressedColor: {r: 1, g: 0.62, b: 0.2, a: 1}
     m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+    m_DisabledColor: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -1529,11 +1529,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_NormalColor: {r: 0.35, g: 0.24, b: 0.72, a: 1}
     m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_PressedColor: {r: 1, g: 0.62, b: 0.2, a: 1}
     m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+    m_DisabledColor: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -3117,6 +3117,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7033247494754764732, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1284246267}
+    - targetCorrespondingSourceObject: {fileID: 7033247494754764732, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1284246271}
   m_SourcePrefab: {fileID: 100100000, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
 --- !u!224 &1284246264 stripped
 RectTransform:
@@ -3179,6 +3182,21 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &1284246271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284246265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6907ebbe363ebaa469c085540555e175, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.MenuLogo
+  top: {r: 1, g: 0.93, b: 0.35, a: 1}
+  bottom: {r: 1, g: 0.56, b: 0.12, a: 1}
+  tiltDegrees: -4
 --- !u!1001 &1297296949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3852,6 +3870,10 @@ PrefabInstance:
     - target: {fileID: 1004820001692947570, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5213051924119214183, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
+      propertyPath: m_fontSize
+      value: 51.2
       objectReference: {fileID: 0}
     - target: {fileID: 5213051924119214183, guid: 6197819a29b0b8a419577a637b4409e6, type: 3}
       propertyPath: m_sharedMaterial
@@ -4789,11 +4811,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_NormalColor: {r: 0.35, g: 0.24, b: 0.72, a: 1}
     m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_PressedColor: {r: 1, g: 0.62, b: 0.2, a: 1}
     m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+    m_DisabledColor: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -5151,11 +5173,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+    m_NormalColor: {r: 0.35, g: 0.24, b: 0.72, a: 1}
     m_HighlightedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_PressedColor: {r: 0.9, g: 0.6, b: 0.2, a: 1}
+    m_PressedColor: {r: 1, g: 0.62, b: 0.2, a: 1}
     m_SelectedColor: {r: 1, g: 0.83, b: 0.35, a: 1}
-    m_DisabledColor: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+    m_DisabledColor: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:

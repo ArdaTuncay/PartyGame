@@ -598,8 +598,13 @@ namespace Kaos.UI
                 labelSize = labelGo.AddComponent<LayoutElement>();
             }
 
-            labelSize.minWidth = labelSize.preferredWidth = 260f;
+            labelSize.minWidth = labelSize.preferredWidth = 300f;
             labelSize.flexibleWidth = 0f;
+            // Etiket tek satırda kalır; uzun dillerde (Almanca) taşmak yerine küçülür.
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.fontSizeMax = label.fontSize;
+            label.fontSizeMin = Mathf.Min(18f, label.fontSize);
+            label.enableAutoSizing = true;
             label.text = UiText.Get(labelKey, SettingsMath.ToPercent(get()));
 
             Slider slider = CreateSlider(row.transform);
@@ -623,7 +628,7 @@ namespace Kaos.UI
             var go = new GameObject("Slider", typeof(RectTransform), typeof(Slider), typeof(LayoutElement));
             go.transform.SetParent(parent, false);
             var size = go.GetComponent<LayoutElement>();
-            size.minWidth = size.preferredWidth = 340f;
+            size.minWidth = size.preferredWidth = 300f;
             size.flexibleWidth = 0f;
 
             RectTransform background = NewImage("Background", go.transform, new Color(0.2f, 0.22f, 0.3f, 1f));

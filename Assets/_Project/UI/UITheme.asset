@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc370eafa3d6f6b49a3ad937e53841a7, type: 3}
   m_Name: UITheme
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.UI.UITheme
-  panelColor: {r: 0.08, g: 0.09, b: 0.13, a: 0.92}
-  buttonNormal: {r: 0.22, g: 0.25, b: 0.34, a: 1}
+  panelColor: {r: 0.13, g: 0.09, b: 0.27, a: 0.94}
+  buttonNormal: {r: 0.35, g: 0.24, b: 0.72, a: 1}
   buttonHighlighted: {r: 1, g: 0.83, b: 0.35, a: 1}
-  buttonPressed: {r: 0.9, g: 0.6, b: 0.2, a: 1}
-  buttonDisabled: {r: 0.22, g: 0.25, b: 0.34, a: 0.45}
+  buttonPressed: {r: 1, g: 0.62, b: 0.2, a: 1}
+  buttonDisabled: {r: 0.3, g: 0.27, b: 0.42, a: 0.55}
   textColor: {r: 1, g: 1, b: 1, a: 1}
   titleSize: 64
   bodySize: 34

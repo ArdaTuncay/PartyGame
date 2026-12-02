@@ -71,6 +71,14 @@ namespace Kaos.UI
                         gameObject.AddComponent<UiPopIn>(); // Açılış animasyonu (yalnızca oyunda).
                     }
 
+                    if (panel != null && Application.isPlaying && !_validating && panel.GetComponent<Shadow>() == null)
+                    {
+                        // E2: panelin altına koyu gölge, arka plandan ayrılsın.
+                        Shadow panelShadow = panel.gameObject.AddComponent<Shadow>();
+                        panelShadow.effectColor = new Color(0.04f, 0.02f, 0.12f, 0.55f);
+                        panelShadow.effectDistance = new Vector2(0f, -10f);
+                    }
+
                     break;
                 case Role.Button:
                     if (TryGetComponent(out Button button) && keepColors && button.targetGraphic is Image keptImage)
@@ -93,6 +101,11 @@ namespace Kaos.UI
                     }
 
                     StyleText(GetComponentInChildren<TMP_Text>(true), theme.ButtonTextSize, heading: true);
+                    if (button != null && Application.isPlaying && !_validating && GetComponent<ButtonJuice>() == null)
+                    {
+                        gameObject.AddComponent<ButtonJuice>().KeepTextColor = keepColors; // E2: derinlik + büyüme.
+                    }
+
                     break;
                 case Role.Title:
                     StyleText(GetComponent<TMP_Text>(), theme.TitleSize, heading: true);
