@@ -113,6 +113,24 @@ namespace Kaos.UI
                 return;
             }
 
+            // E4: liste satırları kart görünümünde (sıra rengi şeridi). Oyun dışında (EditMode testleri) eklenmez.
+            if (Application.isPlaying)
+            {
+                foreach (TMP_Text row in listRows)
+                {
+                    if (row != null)
+                    {
+                        RowCard card = row.GetComponent<RowCard>();
+                        if (card == null)
+                        {
+                            card = row.gameObject.AddComponent<RowCard>();
+                        }
+
+                        card.Setup(hudTheme);
+                    }
+                }
+            }
+
             HideAll();
         }
 
@@ -551,6 +569,10 @@ namespace Kaos.UI
                     listRows[i].color = row.Place == 1 ? firstPlaceColor : rowColor;
                     listRows[i].alpha = row.Alpha;
                     listRows[i].rectTransform.localScale = Vector3.one * row.Scale;
+                    if (listRows[i].TryGetComponent(out RowCard card))
+                    {
+                        card.SetPlace(row.Place);
+                    }
                 }
 
                 playAgainLabel.text = Text(MatchTexts.PlayAgain);
