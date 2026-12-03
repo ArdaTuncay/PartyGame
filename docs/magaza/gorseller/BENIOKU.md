@@ -12,8 +12,12 @@ Oyun içinden alınmış ham görseller ve Steam kapsül **taslakları**. Hepsi 
 | 04_gizli_av.png | Gizli Av oynanış, süre ve durum kutuları |
 | 05_lobi_kurallar.png | Lobi + Oyun Kuralları penceresi |
 | 06_kostum_dolabi.png | Kostüm dolabı vitrini |
+| 07_itis_ringi_firlatma.png | İtiş Ringi: biri kaldırılmış, ring kenarında fırlatılmak üzere |
+| 08_sicak_bomba.png | Sıcak Bomba: kırmızı yanan bomba (en yüksek tehlike), rakip yakında |
+| 09_macin_ani.png | Tur sonucu + köşede "Maçın Anı" ağır çekim tekrarı |
+| 10_final_kursu.png | Maç sonu kürsüsü, konfeti, Maçın Yıldızları |
 
-Eksik (sonra çekilecek): İtiş Ringi fırlatma anı, Sıcak Bomba patlama öncesi, final kürsüsü + konfeti, "Maçın Anı" tekrarı.
+07-09 (2026-12-04) bot maçında, yalnızca çekim için kullanılan yakın plan kamerayla otomatik çekildi (oyunun normal kamerası değişmedi).
 
 ## kapsul/ — Steam kapsül taslakları
 header 920×430 · small 462×174 · main 1232×706 · vertical 748×896 · library 600×900 ·

@@ -59,7 +59,8 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
     **4 yeni emote (2026-12-04):** 7 Alay, 8 Fırıldak, 9 Tekme, 0 Ölü Taklidi (KayKit Character Animations: Special + CombatMelee FBX, Death_A);
     çark 10 dilim, yatay elips + arka plan karartması; 7-9 zafer pozu olarak da seçilebilir. Animator'a ekleme `KAOS > Animasyon > Emote Durumlarını Kur`
     (tekrar çalıştırılabilir). EditMode 732/732; oyunda MCP ile denendi.
-  - Kalan: eksik mağaza kareleri (İtiş Ringi, Sıcak Bomba, podyum, Maçın Anı); proje sahibinin genel görsel yorumu.
+  - ✅ Eksik mağaza kareleri çekildi (2026-12-04): `docs/magaza/gorseller/ekran/07-10` (İtiş Ringi, Sıcak Bomba, Maçın Anı, final kürsüsü).
+  - Kalan: proje sahibinin genel görsel yorumu; indirme listesindeki 3-6 (her biri ayrı onay).
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı
   - E2 Renk ve tema: `UITheme` genişler (ana/vurgu/başarı/uyarı, oyuncu renkleri), panel gradyanı + gölge + kenarlık,
