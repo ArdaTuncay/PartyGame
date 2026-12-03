@@ -153,6 +153,48 @@ namespace Kaos.Tests.EditMode
             Assert.That(frames.Any(f => f.GrabHeld), Is.False);
         }
 
+        /// <summary>Hareketi basitçe uygular (5 m/sn, duvarlar içinde) ve botu çalıştırır.</summary>
+        private void Simulate(BombBot bot, float seconds, float half = 7f)
+        {
+            for (int i = 0; i < Mathf.RoundToInt(seconds / Step); i++)
+            {
+                InputFrame f = bot.ReadFrame();
+                _self += Vector2.ClampMagnitude(f.Move, 1f) * 5f * Step;
+                float wall = half + 0.4f; // Karakter duvara bu kadar yaklaşabilir (Sıcak Bomba: bomba ≤ yarı genişlik, duvar biraz dışarıda).
+                _self = new Vector2(Mathf.Clamp(_self.x, -wall, wall), Mathf.Clamp(_self.y, -wall, wall));
+            }
+        }
+
+        [TestCase(BotLevel.Easy)]
+        [TestCase(BotLevel.Hard)]
+        public void BombOnGround_InCorner_LastThrowerReachesIt(BotLevel level)
+        {
+            // 2026-12-04 hata: köşeye düşen kendi bombasına duvar kaçınması yüzünden ulaşamıyor, bombayla patlıyordu.
+            Object.DestroyImmediate(_difficulty);
+            _difficulty = BotDifficulty.Create(level);
+            _self = new Vector2(1f, 2f);
+            var corner = new Vector2(7f, 7f);
+            var bot = new BombBot(4, Step, _difficulty,
+                () => new BotSnapshot(_self, _action, _rivals, 7f),
+                () => new BombView(true, false, false, corner, 2, bombOnGround: true, selfIsLastThrower: true));
+
+            Simulate(bot, 3f);
+
+            Assert.That(Vector2.Distance(_self, corner), Is.LessThan(1.1f), "dokunma mesafesine (1,1 m) girmeli");
+        }
+
+        [Test]
+        public void Fleeing_IntoWall_SlidesAlongInsteadOfStopping()
+        {
+            // Bomba merkez tarafında: kaçış yönü duvara doğru. Bot yerinde titremek yerine duvar boyunca kaymalı.
+            _self = new Vector2(-6.3f, 1f);
+            _bombAt = new Vector2(-3.5f, 1f);
+            Vector2 start = _self;
+            Simulate(NewBot(2), 1.5f);
+
+            Assert.That(Vector2.Distance(start, _self), Is.GreaterThan(1.5f), "duvar dibinde takılı kalmamalı");
+        }
+
         [Test]
         public void BombOnGround_OtherPlayer_IgnoresIt()
         {

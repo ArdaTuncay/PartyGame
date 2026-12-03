@@ -37,6 +37,9 @@ namespace Kaos.Bots
         private float _thinkTimer;
         private Vector2 _wander;
         private bool _grabWasHeld;
+        private int _targetIndex = -1;
+        private bool _returning; // Kenardan merkeze dönüyor (geri dönüş eşiği daha içeride: sınırda gidip gelmesin).
+        private bool _avoiding;
 
         /// <param name="gravity">Yerçekimi büyüklüğü (m/sn², pozitif); menzil hesabı için.</param>
         /// <param name="target">Fırlatılacak noktanın (x, z) konumu.</param>
@@ -108,25 +111,50 @@ namespace Kaos.Bots
                 if (zone.z > 0f)
                 {
                     Vector2 away = world.SelfPosition - new Vector2(zone.x, zone.y);
-                    if (away.magnitude < zone.z)
+                    // Eşik gecikmeli: bölgeye girince biraz daha uzaklaşana kadar kaçar (sınırda ileri-geri titremesin).
+                    _avoiding = away.magnitude < zone.z || (_avoiding && away.magnitude < zone.z * 1.3f);
+                    if (_avoiding)
                     {
                         return new InputFrame { Move = (away.sqrMagnitude > 0.0001f ? away.normalized : Vector2.right) * _difficulty.MoveInput };
                     }
                 }
             }
 
-            if (_edgeRadius > 0f && world.SelfPosition.magnitude > _edgeRadius * 0.8f)
+            if (_edgeRadius > 0f)
             {
-                return new InputFrame { Move = -world.SelfPosition.normalized * _difficulty.MoveInput };
+                float r = world.SelfPosition.magnitude;
+                _returning = r > _edgeRadius * 0.8f || (_returning && r > _edgeRadius * 0.6f);
+                if (_returning)
+                {
+                    return new InputFrame { Move = -world.SelfPosition.normalized * _difficulty.MoveInput };
+                }
             }
 
             _thinkTimer -= _step;
-            int nearest = Nearest(world, out float distance);
+            int nearest = BotTargeting.Sticky(world, ref _targetIndex, ChaseRange, out float distance);
             if (_thinkTimer <= 0f)
             {
                 _thinkTimer = _difficulty.NextThinkDelay(_random);
-                float angle = (float)(_random.NextDouble() * Math.PI * 2.0);
-                _wander = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (0.6f * _difficulty.MoveInput);
+                // Dolaşma yönü ara sıra ve yumuşak değişir (saniyede ~0,6 kez, en çok 80°). Eskiden her düşünmede (Zor: 0,2 sn)
+                // rastgele yeni yön seçip olduğu yerde yalpalıyordu (2026-12-04).
+                if (_wander.sqrMagnitude < 0.0001f)
+                {
+                    float angle = (float)(_random.NextDouble() * Math.PI * 2.0);
+                    _wander = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                }
+                else if (_random.NextDouble() < 0.6f * _difficulty.ReactionSeconds)
+                {
+                    _wander = Rotate(_wander.normalized, Range(-80f, 80f) * Mathf.Deg2Rad);
+                }
+
+                // Duvara/kenara doğru dolaşıyorsa yön içeri döner (yön kalıcı olduğu için duvarı itip durmasın).
+                if (world.SafeRadius > 0f && world.SelfPosition.magnitude > world.SafeRadius * 0.7f &&
+                    Vector2.Dot(_wander, world.SelfPosition) > 0f)
+                {
+                    _wander = Rotate(-world.SelfPosition.normalized, Range(-0.6f, 0.6f));
+                }
+
+                _wander = _wander.normalized * (0.6f * _difficulty.MoveInput);
             }
 
             bool chase = nearest >= 0 && distance <= ChaseRange;
@@ -200,23 +228,6 @@ namespace Kaos.Bots
             float speed = Mathf.Sqrt(distance * _gravity / sin2);
             float charge = Mathf.InverseLerp(_grab.MinThrowSpeed, _grab.MaxThrowSpeed, speed);
             return Mathf.Clamp(charge, 0.05f, 1f);
-        }
-
-        private static int Nearest(BotSnapshot world, out float distance)
-        {
-            int best = -1;
-            distance = float.MaxValue;
-            for (int i = 0; i < world.Rivals.Count; i++)
-            {
-                float d = Vector2.Distance(world.SelfPosition, world.Rivals[i]);
-                if (d < distance)
-                {
-                    distance = d;
-                    best = i;
-                }
-            }
-
-            return best;
         }
 
         private static Vector2 Rotate(Vector2 v, float radians)

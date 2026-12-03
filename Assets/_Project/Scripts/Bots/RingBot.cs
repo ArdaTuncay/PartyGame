@@ -50,6 +50,7 @@ namespace Kaos.Bots
         private float _aimError;
         private float _escapeTimer;
         private bool _grabWasHeld;
+        private int _targetIndex = -1;
 
         /// <param name="see">Her adımda botun gördüğü dünyayı verir.</param>
         public RingBot(int seed, float stepSeconds, GrabThrowSettings grabSettings, BotDifficulty difficulty, Func<BotSnapshot> see)
@@ -122,7 +123,7 @@ namespace Kaos.Bots
 
                     break;
                 case Plan.Chase:
-                    int target = Nearest(world, out float targetDistance);
+                    int target = BotTargeting.Sticky(world, ref _targetIndex, ChaseRange, out float targetDistance);
                     if (target < 0 || targetDistance > ChaseRange)
                     {
                         _plan = Plan.Wander;
@@ -149,11 +150,15 @@ namespace Kaos.Bots
 
                     break;
                 default:
-                    move = _wanderDirection;
-                    if (distance > world.SafeRadius * ComfortFraction && Vector2.Dot(move, world.SelfPosition) > 0f)
+                    if (distance > world.SafeRadius * ComfortFraction && Vector2.Dot(_wanderDirection, world.SelfPosition) > 0f)
                     {
-                        move = TowardCenter(world.SelfPosition); // Rahat alanın dışına doğru yürüme.
+                        // Rahat alanın dışına doğru yürüme: yeni yön merkeze doğru (biraz sapmalı). Yön kalıcı değişir; eskiden
+                        // sınırda her adımda "dışarı / merkeze" arasında gidip geliyordu (2026-12-04).
+                        float spread = Range(-0.6f, 0.6f);
+                        _wanderDirection = Rotate(TowardCenter(world.SelfPosition), spread) * Mathf.Max(0.4f, _wanderDirection.magnitude);
                     }
+
+                    move = _wanderDirection;
 
                     break;
             }

@@ -263,12 +263,21 @@ namespace Kaos.Network.Spike
                 return false;
             }
 
-            _botBrain ??= minigame.IsNpc(PlayerId)
-                ? minigame.CreateNpcBrain(PlayerId, this)
-                : minigame.CreateBotBrain(PlayerId, this);
             if (_botBrain == null)
             {
-                return false;
+                ICharacterInputSource brain = minigame.IsNpc(PlayerId)
+                    ? minigame.CreateNpcBrain(PlayerId, this)
+                    : minigame.CreateBotBrain(PlayerId, this);
+                if (brain == null)
+                {
+                    return false;
+                }
+
+                // 2026-12-04: her beyin insan sınırlarından geçer (yumuşak dönüş, tutma tepkisi, taşıma süresi, basış hızı).
+                // NPC'ler de geçer: Kalabalık'ta insanla bot ayırt edilemesin.
+                Kaos.Bots.BotDifficulty difficulty = Match.MatchManager.Instance != null ? Match.MatchManager.Instance.CurrentBotDifficulty : null;
+                _botBrain = new Kaos.Bots.BotHumanizer(brain,
+                    () => _grab != null ? _grab.Action : Kaos.Player.Grab.CharacterAction.Normal, Runner.DeltaTime, difficulty);
             }
 
             InputFrame frame = _botBrain.ReadFrame();

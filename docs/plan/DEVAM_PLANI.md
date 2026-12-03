@@ -60,6 +60,16 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
     çark 10 dilim, yatay elips + arka plan karartması; 7-9 zafer pozu olarak da seçilebilir. Animator'a ekleme `KAOS > Animasyon > Emote Durumlarını Kur`
     (tekrar çalıştırılabilir). EditMode 732/732; oyunda MCP ile denendi.
   - ✅ Eksik mağaza kareleri çekildi (2026-12-04): `docs/magaza/gorseller/ekran/07-10` (İtiş Ringi, Sıcak Bomba, Maçın Anı, final kürsüsü).
+  - ✅ Bot insanlaştırma + hata temizliği (2026-12-04, proje sahibi: "köşedeki bombayı alamıyor, sağ-sol takılıyor, insanüstü hamle"):
+    `BotHumanizer` her bot beynini sarar (`PlayerCharacterKcc.TryReadBotInput`): çubuk dönüş hızı sınırı + ani geri dönüşte yavaşlama;
+    tutma kararı tepki süresi sonra basılır (Zor 0,27 / Orta 0,38 / Kolay 0,55 sn) ve o ana kadar karar yönüne bakılır; denemeler arası bekleme;
+    tuttuktan sonra en az taşıma (0,45-0,8 sn), doldurma ertelenir ama süresi (fırlatma gücü) korunur; kurtulma basışı en çok ~8/sn.
+    Zor seviye 0,12 → 0,22 sn karar aralığı, 4° → 8° nişan. `BombBot`: yerdeki bombaya doğrudan gider (köşe), duvarda kayar.
+    `BotTargeting.Sticky` (hedefi 1,5 m fark olmadan değiştirmez), TargetThrowBot kenar/kaçış eşik gecikmesi, RingBot dolaşma yönü kalıcı,
+    `CrowdBot` av hedefine 1,5-3 sn bağlı + av sonrası dinlenme. Kara Delik: botlar tutma izni gelene kadar (10 sn) rakibi görmez
+    (eskiden yanına gidip yüz yüze dikiliyordu, duruş %38-76 → %0-2); TargetThrowBot dolaşma yönü kalıcı, duvara doğruysa içeri döner.
+    Kısa oyun içi test (15 oyun × 20 sn, Zor botlar): titreme yok denecek kadar az. EditMode 744/744.
+    Kaos Koşusu botlarla ~9 sn'de bitiyordu (pist 66 m) → proje sahibi: "uzat ve piste zorluklar ekle" (sıradaki iş).
   - Kalan: proje sahibinin genel görsel yorumu; indirme listesindeki 3-6 (her biri ayrı onay).
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı

@@ -62,6 +62,20 @@ namespace Kaos.Bots
         /// <summary>Orta ve Zor botlar daha akıllı taktikler de kullanır (konumlanma, kolay hedef seçimi vb.).</summary>
         public bool UsesTactics => level != BotLevel.Easy;
 
+        // İnsan sınırları (BotHumanizer, 2026-12-04). Seviyeye bağlı sabitler: varlık dosyası gerektirmez.
+
+        /// <summary>Çubuğun en hızlı dönüşü (derece/sn).</summary>
+        public static float TurnSpeedFor(BotLevel level) => level == BotLevel.Easy ? 380f : level == BotLevel.Medium ? 480f : 580f;
+
+        /// <summary>Rakip menzile girdikten sonra tutma tuşuna basma gecikmesi (sn). İnsanın görsel tepkisi ~0,25 sn.</summary>
+        public static float GrabReactionFor(BotLevel level) => level == BotLevel.Easy ? 0.55f : level == BotLevel.Medium ? 0.38f : 0.27f;
+
+        /// <summary>İki tutma denemesi arasında en az bekleme (sn).</summary>
+        public static float GrabCooldownFor(BotLevel level) => level == BotLevel.Easy ? 1.6f : level == BotLevel.Medium ? 1.15f : 0.85f;
+
+        /// <summary>Tuttuktan sonra fırlatma doldurmaya başlamadan önce en az taşıma süresi (sn).</summary>
+        public static float MinHoldBeforeThrowFor(BotLevel level) => level == BotLevel.Easy ? 0.8f : level == BotLevel.Medium ? 0.6f : 0.45f;
+
         /// <summary>Bir sonraki karar aralığı (sn).</summary>
         public float NextThinkDelay(System.Random random)
         {
@@ -76,13 +90,14 @@ namespace Kaos.Bots
             switch (preset)
             {
                 case BotLevel.Easy:
-                    Set(0.7f, 34f, 0.15f, 0.35f, 0.75f, 0.2f, 0.3f, 0.8f); // Geliştirme paketi: yeni başlayana biraz daha yumuşak.
+                    Set(0.7f, 34f, 0.15f, 0.35f, 0.75f, 0.22f, 0.3f, 0.8f); // Geliştirme paketi: yeni başlayana biraz daha yumuşak.
                     break;
                 case BotLevel.Medium:
-                    Set(0.3f, 12f, 0.06f, 0.6f, 0.9f, 0.12f, 0.5f, 0.9f);
+                    Set(0.3f, 12f, 0.06f, 0.6f, 0.9f, 0.14f, 0.5f, 0.9f); // 2026-12-04: yalnızca basış hızı insan sınırına (0,12 → 0,14).
                     break;
                 case BotLevel.Hard:
-                    Set(0.12f, 4f, 0.02f, 0.85f, 1f, 0.08f, 0.75f, 1f);
+                    // 2026-12-04: insanüstü değerler (0,12 sn tepki, saniyede 12 basış) insan sınırına çekildi.
+                    Set(0.22f, 8f, 0.04f, 0.75f, 1f, 0.13f, 0.7f, 1f);
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(nameof(preset), preset, null);

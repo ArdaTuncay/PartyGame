@@ -36,10 +36,10 @@ namespace Kaos.Tests.EditMode
         {
             Assert.That(Make(BotLevel.Easy).ReactionSeconds, Is.EqualTo(0.7f));
             Assert.That(Make(BotLevel.Medium).ReactionSeconds, Is.EqualTo(0.3f));
-            Assert.That(Make(BotLevel.Hard).ReactionSeconds, Is.EqualTo(0.12f));
+            Assert.That(Make(BotLevel.Hard).ReactionSeconds, Is.EqualTo(0.22f)); // 2026-12-04: insan sınırı
             Assert.That(Make(BotLevel.Easy).AimErrorDegrees, Is.EqualTo(34f));
             Assert.That(Make(BotLevel.Medium).AimErrorDegrees, Is.EqualTo(12f));
-            Assert.That(Make(BotLevel.Hard).AimErrorDegrees, Is.EqualTo(4f));
+            Assert.That(Make(BotLevel.Hard).AimErrorDegrees, Is.EqualTo(8f));
         }
 
         [Test]
@@ -62,7 +62,8 @@ namespace Kaos.Tests.EditMode
         {
             // F08 sık hatalar: "Zor bot hile gibi" olmasın.
             BotDifficulty hard = Make(BotLevel.Hard);
-            Assert.That(hard.ReactionSeconds, Is.GreaterThan(0.05f));
+            Assert.That(hard.ReactionSeconds, Is.GreaterThanOrEqualTo(0.2f), "insanın görsel tepkisinden hızlı olmamalı");
+            Assert.That(hard.EscapePressInterval, Is.GreaterThanOrEqualTo(0.12f), "saniyede ~8 basıştan hızlı olmamalı");
             Assert.That(hard.AimErrorDegrees, Is.GreaterThan(0f));
             Assert.That(hard.MistakeChance, Is.GreaterThan(0f));
         }

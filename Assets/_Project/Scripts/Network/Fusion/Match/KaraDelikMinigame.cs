@@ -230,8 +230,11 @@ namespace Kaos.Network.Match
 
         private BotSnapshot See(PlayerCharacterKcc body, PlayerGrab grab)
         {
+            // Botlar henüz tutamıyorken rakibi görmesin: yoksa yanına gidip tutma izni gelene kadar yüz yüze dikiliyorlardı (2026-12-04);
+            // bu sürede delikten uzak durup dolaşırlar.
+            bool mayGrab = PlayElapsed >= BotGrabDelaySeconds;
             List<Vector2> rivals = Characters()
-                .Where(c => c != body && Tracker != null && Tracker.IsAlive(c.PlayerId))
+                .Where(c => mayGrab && c != body && Tracker != null && Tracker.IsAlive(c.PlayerId))
                 .Select(c => Flat(c.transform.position))
                 .ToList();
             return new BotSnapshot(Flat(body.transform.position), grab.Action, rivals, settings.PlatformRadius);

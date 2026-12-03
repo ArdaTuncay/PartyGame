@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: BotHard
   m_EditorClassIdentifier: Kaos.Runtime::Kaos.Bots.BotDifficulty
   level: 2
-  reactionSeconds: 0.12
+  reactionSeconds: 0.22
   reactionJitter: 0.5
-  aimErrorDegrees: 4
-  mistakeChance: 0.02
-  aggression: 0.85
+  aimErrorDegrees: 8
+  mistakeChance: 0.04
+  aggression: 0.75
   moveInput: 1
-  escapePressInterval: 0.08
-  minCharge: 0.75
+  escapePressInterval: 0.13
+  minCharge: 0.7
   maxCharge: 1

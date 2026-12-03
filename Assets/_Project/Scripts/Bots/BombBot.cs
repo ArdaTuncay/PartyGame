@@ -71,6 +71,9 @@ namespace Kaos.Bots
         private bool _charging;
         private bool _grabWasHeld;
         private float _escapeTimer;
+        private bool _fetching; // Yerdeki kendi bombama gidiyorum (yön her adımda bombaya göre tazelenir).
+        private float _arenaHalf;
+        private float _slideSign; // Duvar boyunca kayma yönü (0 = kaymıyor).
 
         /// <param name="route">
         /// İsteğe bağlı yol bulucu (F08.1): (bulunulan yer, gidilmek istenen yer) → yoldaki bir sonraki köşe. Ağda host
@@ -124,10 +127,23 @@ namespace Kaos.Bots
                 Think(world, bomb);
             }
 
-            Vector2 move = Steer(world, _direction);
-            if (!_charging && !_wantsThrow)
+            Vector2 move;
+            if (_fetching && bomb.BombOnGround && bomb.SelfIsLastThrower)
             {
-                move = FollowRoute(world.SelfPosition, move); // Atış nişanı bozulmasın diye fırlatırken yol izlenmez.
+                // 2026-12-04 hata düzeltmesi: köşeye/duvar dibine düşen kendi bombasına ulaşamayıp patlıyordu (duvar kaçınması geri
+                // itiyordu, yön de yalnızca düşünme anında tazeleniyordu). Bombaya giderken duvardan kaçılmaz, yön her adımda bombaya.
+                Vector2 toBomb = bomb.BombPosition - world.SelfPosition;
+                move = toBomb.sqrMagnitude > 0.0001f ? toBomb.normalized : Vector2.zero;
+                move = FollowRoute(world.SelfPosition, move, bomb.BombPosition);
+            }
+            else
+            {
+                _fetching = false;
+                move = Steer(world, _direction);
+                if (!_charging && !_wantsThrow)
+                {
+                    move = FollowRoute(world.SelfPosition, move, null); // Atış nişanı bozulmasın diye fırlatırken yol izlenmez.
+                }
             }
 
             if (!bomb.SelfHasBomb || !bomb.CanPass)
@@ -164,25 +180,24 @@ namespace Kaos.Bots
         private void Think(BotSnapshot world, BombView bomb)
         {
             _wantsThrow = false;
+            _fetching = false;
+            if (bomb.BombOnGround && bomb.SelfIsLastThrower)
+            {
+                // Kendi bombam yerde: hata payı yok, gidip almazsam bende patlar (insan da bunu hiç unutmaz).
+                _fetching = true;
+                return;
+            }
+
             if (!bomb.BombActive || _random.NextDouble() < _difficulty.MistakeChance)
             {
                 Wander();
                 return;
             }
 
-            // Bomba yerde: son atan gidip alır (almazsa üstünde patlar); diğerleri bombayla ilgilenmez.
+            // Bomba başkasının, yerde: onunla ilgilenmez.
             if (bomb.BombOnGround)
             {
-                if (bomb.SelfIsLastThrower)
-                {
-                    Vector2 toBomb = bomb.BombPosition - world.SelfPosition;
-                    _direction = toBomb.sqrMagnitude > 0.0001f ? toBomb.normalized : Vector2.zero;
-                }
-                else
-                {
-                    Wander();
-                }
-
+                Wander();
                 return;
             }
 
@@ -269,23 +284,43 @@ namespace Kaos.Bots
                 : Rotate(Vector2.right, Range(0f, 6.28f)) * (0.5f * _difficulty.MoveInput);
         }
 
-        /// <summary>Duvara yaklaşınca dışarı doğru bileşeni kaldırıp içeri doğru iter (köşeye sıkışmasın).</summary>
-        /// <summary>İstenen yönü, engelin etrafından dolaşan yolun bir sonraki köşesine çevirir (hız aynı kalır).</summary>
-        private Vector2 FollowRoute(Vector2 self, Vector2 move)
+        /// <summary>
+        /// İstenen yönü, engelin etrafından dolaşan yolun bir sonraki köşesine çevirir (hız aynı kalır). Hedef verilirse yol ona,
+        /// verilmezse yürüme yönünde biraz ileriye çizilir; o ileri nokta duvarın arkasına düşmesin diye arena içine kırpılır
+        /// (2026-12-04: duvar dibinde yol yana sapıyor, bot sağa sola takılıyordu).
+        /// </summary>
+        private Vector2 FollowRoute(Vector2 self, Vector2 move, Vector2? goal)
         {
             if (_route == null || move.sqrMagnitude < 0.01f)
             {
                 return move;
             }
 
-            Vector2 next = _route(self, self + move.normalized * RouteLookAhead);
+            Vector2 target = goal ?? self + move.normalized * RouteLookAhead;
+            if (!goal.HasValue && _arenaHalf > 0f)
+            {
+                float limit = Mathf.Max(0.5f, _arenaHalf - 0.5f);
+                target = new Vector2(Mathf.Clamp(target.x, -limit, limit), Mathf.Clamp(target.y, -limit, limit));
+            }
+
+            if ((target - self).sqrMagnitude < 0.04f)
+            {
+                return move;
+            }
+
+            Vector2 next = _route(self, target);
             Vector2 toNext = next - self;
             return toNext.sqrMagnitude > 0.0025f ? toNext.normalized * move.magnitude : move;
         }
 
-        private static Vector2 Steer(BotSnapshot world, Vector2 desired)
+        /// <summary>
+        /// Duvara yaklaşınca dışarı doğru bileşen duvara yakınlıkla orantılı azalır, hafif içeri itiş eklenir: bot duvar boyunca kayar.
+        /// (2026-12-04: eskiden sınırda yön birden tersine çevriliyordu; bot sınırda ileri-geri titriyordu.)
+        /// </summary>
+        private Vector2 Steer(BotSnapshot world, Vector2 desired)
         {
             float half = world.SafeRadius;
+            _arenaHalf = half;
             if (half <= 0f)
             {
                 return Vector2.ClampMagnitude(desired, 1f);
@@ -293,16 +328,50 @@ namespace Kaos.Bots
 
             Vector2 p = world.SelfPosition;
             Vector2 result = desired;
-            if (p.x > half - WallMargin && result.x > 0f) result.x = -0.5f;
-            if (p.x < -half + WallMargin && result.x < 0f) result.x = 0.5f;
-            if (p.y > half - WallMargin && result.y > 0f) result.y = -0.5f;
-            if (p.y < -half + WallMargin && result.y < 0f) result.y = 0.5f;
-            if (result != desired && result.sqrMagnitude > 0.0001f)
+            result.x = SoftWall(p.x, result.x, half);
+            result.y = SoftWall(p.y, result.y, half);
+            if (desired.sqrMagnitude > 0.0001f && result.magnitude < desired.magnitude * 0.5f)
+            {
+                // Duvar isteği neredeyse sıfırladı (ör. duvara doğru kaçıyor): yerinde kalmak yerine duvar boyunca kay. Kayma yönü
+                // bir kez seçilir ve duvardan ayrılana kadar korunur (yoksa duvarın ortasında sağ-sol titrer).
+                bool xWall = Mathf.Abs(p.x) >= Mathf.Abs(p.y);
+                float tangent = xWall ? desired.y : desired.x;
+                if (_slideSign == 0f)
+                {
+                    _slideSign = Mathf.Abs(tangent) > 0.05f ? Mathf.Sign(tangent) : (_random.NextDouble() < 0.5 ? -1f : 1f);
+                }
+
+                result += xWall ? new Vector2(0f, _slideSign * 0.8f) : new Vector2(_slideSign * 0.8f, 0f);
+            }
+            else if (result.magnitude >= desired.magnitude * 0.8f)
+            {
+                _slideSign = 0f; // Duvardan ayrıldı: sonraki kaymada yön yeniden seçilir.
+            }
+
+            if (desired.sqrMagnitude > 0.0001f && result.sqrMagnitude > 0.0001f)
             {
                 result = result.normalized * Mathf.Max(desired.magnitude, 0.5f);
             }
 
             return Vector2.ClampMagnitude(result, 1f);
+        }
+
+        /// <summary>Tek eksende yumuşak duvar: 0 (duvardan uzak) → 1 (duvar dibinde) arası yakınlığa göre.</summary>
+        private static float SoftWall(float position, float wanted, float half)
+        {
+            float closeness = Mathf.Clamp01((Mathf.Abs(position) - (half - WallMargin)) / WallMargin);
+            if (closeness <= 0f)
+            {
+                return wanted;
+            }
+
+            float outward = Mathf.Sign(position);
+            if (wanted * outward > 0f)
+            {
+                wanted *= 1f - closeness; // Duvara doğru gitme isteği söner.
+            }
+
+            return wanted - outward * closeness * 0.6f; // Hafif içeri itiş.
         }
 
         private InputFrame Escape()

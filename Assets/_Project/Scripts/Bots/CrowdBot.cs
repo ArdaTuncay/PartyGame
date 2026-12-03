@@ -20,6 +20,8 @@ namespace Kaos.Bots
         private const float HuntRange = 3.5f;
         private const float StuckSeconds = 1.2f;
         private const float HoldSeconds = 0.5f;
+        private static readonly Vector2 HuntSeconds = new Vector2(1.5f, 3f);          // Bir hedefin en fazla kovalanma süresi.
+        private static readonly Vector2 RestAfterHuntSeconds = new Vector2(1f, 2.5f);
 
         private readonly Random _random;
         private readonly float _step;
@@ -35,6 +37,7 @@ namespace Kaos.Bots
         private float _pauseTimer;
         private float _thinkTimer;
         private int _huntIndex = -1;
+        private float _huntTimer;
         private Vector2 _lastPosition;
         private float _stuckTimer;
         private float _holdTimer;
@@ -88,14 +91,28 @@ namespace Kaos.Bots
             _holdTimer = HoldSeconds;
             if (_hunts)
             {
-                _thinkTimer -= _step;
-                if (_thinkTimer <= 0f)
+                if (_huntIndex >= 0)
                 {
-                    _thinkTimer = _difficulty.NextThinkDelay(_random);
-                    ThinkHunt(world);
+                    // Seçilen hedefe bağlı kal (eskiden her düşünmede yeni rastgele hedef/dolaşma seçip sağ-sol titriyordu, 2026-12-04).
+                    _huntTimer -= _step;
+                    bool lost = _huntIndex >= world.Rivals.Count ||
+                                Vector2.Distance(world.SelfPosition, world.Rivals[_huntIndex]) > HuntRange * 1.5f;
+                    if (_huntTimer <= 0f || lost)
+                    {
+                        EndHunt();
+                    }
+                }
+                else
+                {
+                    _thinkTimer -= _step;
+                    if (_thinkTimer <= 0f)
+                    {
+                        _thinkTimer = _difficulty.NextThinkDelay(_random);
+                        ThinkHunt(world);
+                    }
                 }
 
-                if (_huntIndex >= 0 && _huntIndex < world.Rivals.Count)
+                if (_huntIndex >= 0)
                 {
                     return Chase(world);
                 }
@@ -108,7 +125,8 @@ namespace Kaos.Bots
         private void ThinkHunt(BotSnapshot world)
         {
             _huntIndex = -1;
-            if (_random.NextDouble() > _difficulty.Aggression)
+            // Saniyedeki av niyeti karar sıklığından bağımsız olsun (hızlı düşünen Zor bot durmadan avlanmasın).
+            if (_random.NextDouble() > _difficulty.Aggression * 0.5 * (_difficulty.ReactionSeconds / 0.6f))
             {
                 return;
             }
@@ -133,9 +151,17 @@ namespace Kaos.Bots
                 if (Vector2.Distance(world.SelfPosition, world.Rivals[i]) < HuntRange && pick-- == 0)
                 {
                     _huntIndex = i;
+                    _huntTimer = Range(HuntSeconds.x, HuntSeconds.y);
                     return;
                 }
             }
+        }
+
+        /// <summary>Av bitti (denedi ya da vazgeçti): bir süre normal dolaşır, hemen yeni av aramaz.</summary>
+        private void EndHunt()
+        {
+            _huntIndex = -1;
+            _thinkTimer = Range(RestAfterHuntSeconds.x, RestAfterHuntSeconds.y);
         }
 
         private InputFrame Chase(BotSnapshot world)
@@ -144,7 +170,7 @@ namespace Kaos.Bots
             if (toTarget.magnitude < GrabDistance)
             {
                 // Yeterince yakın: tuşa kısa süre bas (tutma bu basışla başlar).
-                _huntIndex = -1;
+                EndHunt();
                 return new InputFrame { Move = toTarget.normalized * 0.2f, GrabHeld = !_grabWasHeld };
             }
 

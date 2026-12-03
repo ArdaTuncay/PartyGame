@@ -19,6 +19,6 @@ MonoBehaviour:
   mistakeChance: 0.06
   aggression: 0.6
   moveInput: 0.9
-  escapePressInterval: 0.12
+  escapePressInterval: 0.14
   minCharge: 0.5
   maxCharge: 0.9
