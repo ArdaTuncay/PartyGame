@@ -69,7 +69,13 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
     `CrowdBot` av hedefine 1,5-3 sn bağlı + av sonrası dinlenme. Kara Delik: botlar tutma izni gelene kadar (10 sn) rakibi görmez
     (eskiden yanına gidip yüz yüze dikiliyordu, duruş %38-76 → %0-2); TargetThrowBot dolaşma yönü kalıcı, duvara doğruysa içeri döner.
     Kısa oyun içi test (15 oyun × 20 sn, Zor botlar): titreme yok denecek kadar az. EditMode 744/744.
-    Kaos Koşusu botlarla ~9 sn'de bitiyordu (pist 66 m) → proje sahibi: "uzat ve piste zorluklar ekle" (sıradaki iş).
+    Kaos Koşusu botlarla ~9 sn'de bitiyordu (pist 66 m) → proje sahibi: "uzat ve piste zorluklar ekle".
+  - ✅ Kaos Koşusu yeni pist (2026-12-04): 66 m → ~140 m. Bölümler: zikzak bloklar → 2 dönen süpürge (zıpla; botun geçtiği yarıda
+    çubuk karşıdan gelir) → 3 uçurum, dar köprülü (atla ya da köprüden geç) → 3 enine itici (zamanla) → dar kapı + hızlı son süpürge.
+    Düşen ulaştığı son kontrol noktasından devam eder (açık mavi şerit; `MinigameBase.RespawnPosition`). Veri `RaceCourse`'ta;
+    sabit parçalar `KAOS > Sahne > Kaos Koşusu Pistini Kur` ile kurulur (tekrar çalıştırılabilir), hareketli engeller ağ süresinden
+    çizilir ve çarpmayı host uygular. Botlar `RaceHazardBot`: süpürgede zıplar (Zor %88, Kolay %40), iticide boşluğu bekler, köprü
+    ağzına tam varmadan geçmez. Botlarla yarış 26-43 sn (eskiden 9). EditMode 753, PlayMode 45. 👤 Oynayıp zorluk hissi.
   - Kalan: proje sahibinin genel görsel yorumu; indirme listesindeki 3-6 (her biri ayrı onay).
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı

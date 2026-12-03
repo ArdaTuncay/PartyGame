@@ -237,7 +237,8 @@ namespace Kaos.Network.Spike
 
             if (transform.position.y < respawnBelowY && respawnWhenFallen)
             {
-                _kcc.SetPosition(SpawnPosition, true);
+                Vector3? respawn = minigame != null ? minigame.RespawnPosition(this) : null;
+                _kcc.SetPosition(respawn ?? SpawnPosition, true);
                 _kcc.ResetVelocity();
                 HorizontalVelocity = Vector3.zero;
                 PendingLift = 0f;

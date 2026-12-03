@@ -7,32 +7,25 @@ using Kaos.Minigames.NewWave;
 using Kaos.Network.Grab;
 using Kaos.Network.Spike;
 using Kaos.Player;
+using Kaos.Player.Grab;
 using Kaos.UI;
 using UnityEngine;
 
 namespace Kaos.Network.Match
 {
     /// <summary>
-    /// Kaos Koşusu (geliştirme paketi 2026-12-02): engelli koridorda bitiş çizgisine koşu. Rakibi tutup geriye fırlatabilirsin.
+    /// Kaos Koşusu (geliştirme paketi 2026-12-02; pist 2026-12-04'te uzatıldı): engelli koridorda bitiş çizgisine koşu.
+    /// Rakibi tutup geriye fırlatabilirsin. Pist <see cref="RaceCourse"/>'tadır: zikzak bloklar, dönen süpürgeler (zıpla),
+    /// köprülü uçurumlar, enine iticiler, dar kapı + son süpürge. Uçuruma düşen ulaştığı son kontrol noktasından devam eder.
+    /// Hareketli engeller ağdaki ortak oyun süresinden hesaplanır (ağ nesnesi yok); çarpmayı host uygular.
     /// Herkes varınca ya da süre dolunca biter; sıralama varış sırası, sonra en ileri gidenler (<see cref="RaceRules"/>, host).
-    /// Koridorun ekseni +z; engeller sahnededir. Botlar ara noktaları (waypoint) izler, yalnızca yanlarındaki rakibi tutar.
     /// </summary>
     public sealed class KaosKosusuMinigame : MinigameBase
     {
         private const int Slots = MatchManager.MaxSlots;
 
-        /// <summary>Elemesiz oyun: duvarın üstünden uçan geri döner.</summary>
+        /// <summary>Elemesiz oyun: düşen son kontrol noktasına döner.</summary>
         public override bool RespawnsFallen => true;
-
-        [SerializeField] private float startZ = -6f;
-        [SerializeField] private float finishZ = 60f;
-        [SerializeField] private float trackHalfWidth = 6f;
-        [Tooltip("Botların izlediği ara noktalar (x, z), başlangıçtan bitişe sırayla.")]
-        [SerializeField] private Vector2[] waypoints =
-        {
-            new Vector2(-3f, 8f), new Vector2(3f, 16f), new Vector2(-3f, 24f), new Vector2(0f, 31f), new Vector2(3f, 40f),
-            new Vector2(-3f, 48f), new Vector2(0f, 55f), new Vector2(0f, 64f),
-        };
 
         [SerializeField] private float botGravity = 30f;
         [SerializeField] private Material markerMaterial;
@@ -40,14 +33,19 @@ namespace Kaos.Network.Match
         [Networked, Capacity(Slots)] private NetworkArray<float> SlotProgress => default;
         [Networked, Capacity(Slots)] private NetworkArray<int> SlotFinishPlace => default;
 
+        private readonly Dictionary<int, float> _lastHazardHit = new Dictionary<int, float>();
         private RaceRules _rules;
         private Transform _finishLine;
+        private Transform _hazardRoot;
+        private Transform[] _sweeperViews;
+        private Transform[] _pusherViews;
+        private float _visualTime;
 
         protected override bool UsesDefaultEndCondition => false;
 
         protected override void OnBegin(IReadOnlyList<int> participants)
         {
-            _rules = new RaceRules(participants, startZ, finishZ);
+            _rules = new RaceRules(participants, RaceCourse.StartZ, RaceCourse.FinishZ);
             Mirror();
         }
 
@@ -62,6 +60,7 @@ namespace Kaos.Network.Match
             foreach (PlayerCharacterKcc body in ArenaMarkers.Characters())
             {
                 positions[body.PlayerId] = body.transform.position.z;
+                ApplyHazards(body);
             }
 
             int before = _rules.FinishedCount;
@@ -77,6 +76,43 @@ namespace Kaos.Network.Match
             {
                 Finish(_rules.BuildRanking());
             }
+        }
+
+        /// <summary>Süpürge ya da itici çarptıysa savurur (host). Tutulan karakter taşıyanla birlikte gider; ona ayrıca çarpılmaz.</summary>
+        private void ApplyHazards(PlayerCharacterKcc body)
+        {
+            var grab = body.GetComponent<PlayerGrab>();
+            if (grab != null && grab.Action == CharacterAction.Held)
+            {
+                return;
+            }
+
+            if (_lastHazardHit.TryGetValue(body.PlayerId, out float last) && Elapsed - last < RaceCourse.HazardCooldownSeconds)
+            {
+                return;
+            }
+
+            Vector3 position = body.transform.position;
+            if (RaceCourse.HazardHit(ArenaMarkers.Flat(position), position.y, Elapsed, out Vector3 knockback))
+            {
+                _lastHazardHit[body.PlayerId] = Elapsed;
+                body.ApplyKnockback(knockback);
+                Kaos.Audio.AudioService.Play(Kaos.Audio.SoundId.Impact);
+            }
+        }
+
+        /// <summary>Uçuruma düşen, ulaştığı en ileri kontrol noktasından devam eder (ağdaki ilerlemeden: herkeste aynı).</summary>
+        public override Vector3? RespawnPosition(PlayerCharacterKcc body)
+        {
+            MatchManager match = MatchManager.Instance;
+            int slot = match != null ? match.SlotOf(body.PlayerId) : -1;
+            if (slot < 0 || slot >= Slots)
+            {
+                return null;
+            }
+
+            float bestZ = Mathf.Lerp(RaceCourse.StartZ, RaceCourse.FinishZ, SlotProgress[slot]);
+            return new Vector3(-2.25f + 1.5f * slot, 0.1f, RaceCourse.CheckpointFor(bestZ));
         }
 
         private void Mirror()
@@ -106,9 +142,12 @@ namespace Kaos.Network.Match
 
             if (_finishLine == null)
             {
-                _finishLine = ArenaMarkers.Rect("FinishLine", new Vector3(0f, 0f, finishZ + 0.75f), new Vector2(trackHalfWidth * 2f, 1.5f),
-                    new Color(1f, 0.83f, 0.35f), markerMaterial);
+                _finishLine = ArenaMarkers.Rect("FinishLine", new Vector3(0f, 0f, RaceCourse.FinishZ + 0.75f),
+                    new Vector2(RaceCourse.HalfWidth * 2f, 1.5f), new Color(1f, 0.83f, 0.35f), markerMaterial);
             }
+
+            EnsureHazardViews();
+            UpdateHazardViews();
 
             if (match.State == MatchState.Playing)
             {
@@ -120,6 +159,81 @@ namespace Kaos.Network.Match
             }
         }
 
+        // ---------------- Hareketli engellerin görüntüsü (herkes, yerel) ----------------
+
+        private static readonly Color SweeperColor = new Color(1f, 0.62f, 0.18f);
+        private static readonly Color PusherColor = new Color(0.62f, 0.42f, 1f);
+        private static readonly Color CheckpointColor = new Color(0.45f, 0.85f, 1f);
+
+        private void EnsureHazardViews()
+        {
+            if (_hazardRoot != null)
+            {
+                return;
+            }
+
+            _hazardRoot = new GameObject("RaceHazards").transform;
+            _sweeperViews = new Transform[RaceCourse.Sweepers.Length];
+            for (int i = 0; i < _sweeperViews.Length; i++)
+            {
+                RaceSweeper sweeper = RaceCourse.Sweepers[i];
+                var pivot = new GameObject("Sweeper" + i).transform;
+                pivot.SetParent(_hazardRoot, false);
+                pivot.position = new Vector3(sweeper.Pivot.x, 0f, sweeper.Pivot.y);
+                // Çubuk yerel x ekseninde; uçlarında açık renkli başlık (dönüş yönü fark edilsin).
+                ArenaMarkers.Piece(PrimitiveType.Cube, pivot, new Vector3(0f, 0.42f, 0f), new Vector3(sweeper.Radius * 2f, 0.42f, 0.42f),
+                    SweeperColor, markerMaterial);
+                foreach (float end in new[] { -sweeper.Radius, sweeper.Radius })
+                {
+                    ArenaMarkers.Piece(PrimitiveType.Cube, pivot, new Vector3(end, 0.42f, 0f), new Vector3(0.5f, 0.6f, 0.6f),
+                        Color.Lerp(SweeperColor, Color.white, 0.5f), markerMaterial);
+                }
+
+                _sweeperViews[i] = pivot;
+            }
+
+            _pusherViews = new Transform[RaceCourse.Pushers.Length];
+            for (int i = 0; i < _pusherViews.Length; i++)
+            {
+                RacePusher pusher = RaceCourse.Pushers[i];
+                var block = new GameObject("Pusher" + i).transform;
+                block.SetParent(_hazardRoot, false);
+                block.position = new Vector3(0f, 0f, pusher.Z);
+                ArenaMarkers.Piece(PrimitiveType.Cube, block, new Vector3(0f, pusher.Height * 0.5f, 0f),
+                    new Vector3(pusher.HalfWidth * 2f, pusher.Height, pusher.HalfDepth * 2f), PusherColor, markerMaterial);
+                ArenaMarkers.Piece(PrimitiveType.Cube, block, new Vector3(0f, pusher.Height + 0.03f, 0f),
+                    new Vector3(pusher.HalfWidth * 2f - 0.3f, 0.06f, pusher.HalfDepth * 2f - 0.3f), Color.Lerp(PusherColor, Color.white, 0.45f),
+                    markerMaterial);
+                _pusherViews[i] = block;
+            }
+
+            // Kontrol noktaları: yerde açık mavi şerit (düşersen buradan devam).
+            for (int i = 1; i < RaceCourse.Checkpoints.Length; i++)
+            {
+                Transform stripe = ArenaMarkers.Rect("Checkpoint" + i, new Vector3(0f, 0f, RaceCourse.Checkpoints[i]),
+                    new Vector2(RaceCourse.HalfWidth * 2f, 0.6f), CheckpointColor, markerMaterial);
+                stripe.SetParent(_hazardRoot, true);
+            }
+        }
+
+        private void UpdateHazardViews()
+        {
+            // Ağ süresi adım adım gelir; görüntü yerel saatle akar, ağ süresine yumuşakça yaklaşır (çok saparsa atlar).
+            float target = PlayElapsed;
+            _visualTime += Time.deltaTime;
+            _visualTime = Mathf.Abs(_visualTime - target) > 0.25f ? target : Mathf.Lerp(_visualTime, target, 0.1f);
+            for (int i = 0; i < _sweeperViews.Length; i++)
+            {
+                _sweeperViews[i].localRotation = Quaternion.Euler(0f, -RaceCourse.Sweepers[i].AngleDegrees(_visualTime), 0f);
+            }
+
+            for (int i = 0; i < _pusherViews.Length; i++)
+            {
+                RacePusher pusher = RaceCourse.Pushers[i];
+                _pusherViews[i].position = new Vector3(pusher.CenterX(_visualTime), 0f, pusher.Z);
+            }
+        }
+
         public override void Despawned(NetworkRunner runner, bool hasState)
         {
             base.Despawned(runner, hasState);
@@ -128,9 +242,14 @@ namespace Kaos.Network.Match
             {
                 Destroy(_finishLine.gameObject);
             }
+
+            if (_hazardRoot != null)
+            {
+                Destroy(_hazardRoot.gameObject);
+            }
         }
 
-        // ---------------- Bot: ara noktaları izle, yanındaki rakibi tut ve geriye at ----------------
+        // ---------------- Bot: rotayı izle, engellere dikkat et, yanındaki rakibi tut ve geriye at ----------------
 
         public override ICharacterInputSource CreateBotBrain(int botId, PlayerCharacterKcc body)
         {
@@ -143,12 +262,15 @@ namespace Kaos.Network.Match
             }
 
             int seed = unchecked(botId * 7919 + Runner.Tick.Raw);
+            int waypoint = 0;
             var racer = new TargetThrowBot(seed, Runner.DeltaTime, grab.Settings, difficulty, botGravity,
-                () => ArenaMarkers.See(body, grab.Action, NearbyRivals(body), trackHalfWidth),
+                () => ArenaMarkers.See(body, grab.Action, NearbyRivals(body), RaceCourse.HalfWidth),
                 () => ArenaMarkers.Flat(body.transform.position) + new Vector2(0f, -4f),
-                home: () => NextWaypoint(body));
-            return new FinishedIdle(racer, () => _rules != null && _rules.HasFinished(botId),
-                () => body.transform.position.z, finishZ + 6f);
+                home: () => RaceCourse.NextWaypoint(ref waypoint, ArenaMarkers.Flat(body.transform.position)));
+            var careful = new RaceHazardBot(racer, seed + 1, Runner.DeltaTime, difficulty, () => ArenaMarkers.Flat(body.transform.position),
+                () => PlayElapsed, () => grab.Action);
+            return new FinishedIdle(careful, () => _rules != null && _rules.HasFinished(botId),
+                () => body.transform.position.z, RaceCourse.FinishZ + 6f);
         }
 
         /// <summary>
@@ -194,20 +316,6 @@ namespace Kaos.Network.Match
                     yield return p;
                 }
             }
-        }
-
-        private Vector2 NextWaypoint(PlayerCharacterKcc self)
-        {
-            float z = self.transform.position.z;
-            foreach (Vector2 w in waypoints)
-            {
-                if (w.y > z + 1f)
-                {
-                    return w;
-                }
-            }
-
-            return new Vector2(0f, finishZ + 4f);
         }
     }
 }

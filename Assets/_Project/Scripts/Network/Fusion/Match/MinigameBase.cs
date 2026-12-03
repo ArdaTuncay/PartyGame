@@ -75,6 +75,12 @@ namespace Kaos.Network.Match
         /// <summary>Düşen (boşluğa uçan) karakter doğduğu yere geri konur mu (elemesiz oyunlar, ör. Kaos Koşusu)?</summary>
         public virtual bool RespawnsFallen => false;
 
+        /// <summary>
+        /// Düşen karakterin geri konacağı yer; null ise doğduğu yer. Host'ta ve tahmin yapan istemcide aynı sonucu vermeli
+        /// (yalnızca ağdaki durumdan hesaplanır; ör. Kaos Koşusu'nda ulaşılan son kontrol noktası).
+        /// </summary>
+        public virtual Vector3? RespawnPosition(PlayerCharacterKcc body) => null;
+
         /// <summary>Bu mini oyunda karakterlerin başındaki isim etiketleri gizlenir mi?</summary>
         public virtual bool HidesNameTags => false;
 
