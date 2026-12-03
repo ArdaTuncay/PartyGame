@@ -2003,6 +2003,22 @@ MonoBehaviour:
     m_Localized: Jogo
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Provocar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: Giro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Chute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: Fingir de morto
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

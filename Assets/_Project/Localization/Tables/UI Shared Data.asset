@@ -1927,6 +1927,22 @@ MonoBehaviour:
     m_Key: settings.tab_game
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Key: emote.taunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Key: emote.spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Key: emote.kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Key: emote.playdead
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

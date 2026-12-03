@@ -373,7 +373,7 @@ namespace Kaos.Network.Spike
             }
         }
 
-        /// <summary>Emote (selam/sevinç): 0 = yok, 1 = selam, 2 = sevinç. Herkes görür (ağ durumu); hareket edince ya da süre dolunca biter.</summary>
+        /// <summary>Emote: 0 = yok, 1-10 (bkz. CharacterAnimationRules.StateFor). Herkes görür (ağ durumu); hareket edince ya da süre dolunca biter.</summary>
         [Networked] public int Emote { get; private set; }
         [Networked] private TickTimer EmoteTimer { get; set; }
 
@@ -393,7 +393,7 @@ namespace Kaos.Network.Spike
             }
             else if (input.Emote >= 1 && input.Emote <= CharacterAnimationRules.EmoteCount && input.Emote != Emote)
             {
-                // Emote çarkı / 1-6 tuşları (geliştirme paketi): oturma, uzanma gibi uzun emote'lar biraz daha uzun sürer.
+                // Emote çarkı / 1-9, 0 tuşları (geliştirme paketi): oturma, uzanma gibi uzun emote'lar biraz daha uzun sürer.
                 Emote = input.Emote;
                 EmoteTimer = TickTimer.CreateFromSeconds(Runner, input.Emote >= 3 ? EmoteSeconds * 1.6f : EmoteSeconds);
             }

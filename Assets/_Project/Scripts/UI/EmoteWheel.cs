@@ -7,15 +7,16 @@ using UnityEngine.UI;
 namespace Kaos.UI
 {
     /// <summary>
-    /// Emote çarkı (geliştirme paketi 2026-12-02): oyun sırasında T basılı tutulunca (gamepad: sağ çubuk tıklaması) ekranın ortasında
-    /// 6 dilimli çark açılır; fare ya da sağ çubukla seçilir, bırakınca oynatılır. Klavyede 1-6 tuşları da doğrudan çalışır
-    /// (1 ve 2 eskiden beri ayrı tuşlardır). İstek, girdi okuyucunun bir sonraki adımına bir kez verilir (<see cref="ConsumeRequest"/>).
+    /// Emote çarkı (geliştirme paketi 2026-12-02; 2026-12-04'te 10 dilim): oyun sırasında T basılı tutulunca (gamepad: sağ çubuk
+    /// tıklaması) ekranın ortasında yatay elips biçiminde çark açılır; fare ya da sağ çubukla seçilir, bırakınca oynatılır. Klavyede
+    /// 1-9 ve 0 (= 10.) tuşları da doğrudan çalışır (1 ve 2 eskiden beri ayrı tuşlardır). İstek, girdi okuyucunun bir sonraki adımına bir kez verilir (<see cref="ConsumeRequest"/>).
     /// Yalnızca bu bilgisayarın ana oyuncusu içindir.
     /// </summary>
     public sealed class EmoteWheel : MonoBehaviour
     {
-        private const int Count = 6;
-        private const float Radius = 170f;
+        private const int Count = Kaos.Player.CharacterAnimationRules.EmoteCount;
+        private const float RadiusX = 380f; // Elips: 10 kutu yan yana sığsın diye yatayda geniş.
+        private const float RadiusY = 250f;
 
         private static EmoteWheel _instance;
         private static int _pending;
@@ -25,10 +26,11 @@ namespace Kaos.UI
         private int _selected = -1;
         private bool _open;
 
-        /// <summary>Emote adlarının çeviri anahtarları (1-6 sırasıyla).</summary>
+        /// <summary>Emote adlarının çeviri anahtarları (1-10 sırasıyla).</summary>
         public static readonly string[] NameKeys =
         {
             "emote.wave", "emote.cheer", "emote.pushups", "emote.sit", "emote.lie", "emote.situps",
+            "emote.taunt", "emote.spin", "emote.kick", "emote.playdead",
         };
 
         /// <summary>Bekleyen emote isteği (0 = yok); okununca sıfırlanır.</summary>
@@ -64,10 +66,10 @@ namespace Kaos.UI
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
 
-            // Doğrudan tuşlar: 3-6 (1 ve 2 girdi eylemlerindedir).
+            // Doğrudan tuşlar: 3-9 ve 0 (1 ve 2 girdi eylemlerindedir).
             if (keyboard != null)
             {
-                Key[] keys = { Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6 };
+                Key[] keys = { Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9, Key.Digit0 };
                 for (int i = 0; i < keys.Length; i++)
                 {
                     if (keyboard[keys[i]].wasPressedThisFrame)
@@ -89,10 +91,8 @@ namespace Kaos.UI
                 else if (Mouse.current != null)
                 {
                     direction = Mouse.current.position.ReadValue() - new Vector2(Screen.width, Screen.height) * 0.5f;
-                    if (direction.magnitude < 30f)
-                    {
-                        direction = Vector2.zero;
-                    }
+                    // Kutular elips üstünde: fare yönü elipse göre düzeltilir ki imleç hangi kutudaysa o seçilsin.
+                    direction = direction.magnitude < 30f ? Vector2.zero : new Vector2(direction.x / RadiusX, direction.y / RadiusY);
                 }
 
                 _selected = direction == Vector2.zero ? -1 : SlotOf(direction);
@@ -109,7 +109,7 @@ namespace Kaos.UI
             }
         }
 
-        /// <summary>Yöne göre dilim: üstten başlayıp saat yönünde 6 dilim.</summary>
+        /// <summary>Yöne göre dilim: üstten başlayıp saat yönünde <see cref="Count"/> dilim.</summary>
         public static int SlotOf(Vector2 direction)
         {
             float angle = Mathf.Atan2(direction.x, direction.y) * Mathf.Rad2Deg; // 0 = yukarı, saat yönü pozitif.
@@ -146,7 +146,7 @@ namespace Kaos.UI
         {
             for (int i = 0; i < Count; i++)
             {
-                _slots[i].color = i == _selected ? new Color(1f, 0.83f, 0.35f, 0.95f) : new Color(0.08f, 0.09f, 0.13f, 0.85f);
+                _slots[i].color = i == _selected ? new Color(1f, 0.83f, 0.35f, 0.95f) : new Color(0.08f, 0.09f, 0.13f, 0.96f);
                 _slots[i].transform.localScale = Vector3.one * (i == _selected ? 1.12f : 1f);
             }
         }
@@ -163,6 +163,17 @@ namespace Kaos.UI
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
 
+            // Arka plan hafif kararır: çark lobi paneli ya da oyun görüntüsü üstünde de okunsun.
+            var dim = new GameObject("Dim", typeof(RectTransform), typeof(Image));
+            var dimRect = (RectTransform)dim.transform;
+            dimRect.SetParent(_canvas.transform, false);
+            dimRect.anchorMin = Vector2.zero;
+            dimRect.anchorMax = Vector2.one;
+            dimRect.offsetMin = dimRect.offsetMax = Vector2.zero;
+            var dimImage = dim.GetComponent<Image>();
+            dimImage.color = new Color(0.05f, 0.03f, 0.12f, 0.6f);
+            dimImage.raycastTarget = false;
+
             _slots = new Image[Count];
             for (int i = 0; i < Count; i++)
             {
@@ -171,8 +182,8 @@ namespace Kaos.UI
                 var rect = (RectTransform)slot.transform;
                 rect.SetParent(_canvas.transform, false);
                 rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-                rect.anchoredPosition = new Vector2(Mathf.Sin(a), Mathf.Cos(a)) * Radius;
-                rect.sizeDelta = new Vector2(190f, 64f);
+                rect.anchoredPosition = new Vector2(Mathf.Sin(a) * RadiusX, Mathf.Cos(a) * RadiusY);
+                rect.sizeDelta = new Vector2(212f, 60f);
                 _slots[i] = slot.GetComponent<Image>();
                 _slots[i].raycastTarget = false;
 
@@ -183,8 +194,11 @@ namespace Kaos.UI
                 labelRect.anchorMax = Vector2.one;
                 labelRect.offsetMin = labelRect.offsetMax = Vector2.zero;
                 var text = label.GetComponent<TextMeshProUGUI>();
-                text.text = (i + 1) + "  " + UiText.Get(NameKeys[i]);
-                text.fontSize = 26f;
+                text.text = ((i + 1) % 10) + "  " + UiText.Get(NameKeys[i]); // 10. emote 0 tuşundadır.
+                text.enableAutoSizing = true; // Uzun çeviriler ("Hacerse el muerto") kutuya sığsın.
+                text.fontSizeMin = 16f;
+                text.fontSizeMax = 26f;
+                text.margin = new Vector4(8f, 0f, 8f, 0f);
                 text.alignment = TextAlignmentOptions.Center;
                 text.color = Color.white;
                 text.raycastTarget = false;

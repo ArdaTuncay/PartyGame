@@ -17,6 +17,10 @@ namespace Kaos.Player
         SitFloor = 8,
         LieDown = 9,
         SitUps = 10,
+        Taunt = 11,
+        Spin = 12,
+        Kick = 13,
+        PlayDead = 14,
     }
 
     /// <summary>
@@ -44,12 +48,12 @@ namespace Kaos.Player
             }
         }
 
-        /// <summary>Emote sayısı (1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik).</summary>
-        public const int EmoteCount = 6;
+        /// <summary>Emote sayısı (1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik, 7 alay, 8 fırıldak, 9 tekme, 10 ölü taklidi).</summary>
+        public const int EmoteCount = 10;
 
         /// <summary>
-        /// Emote'u da hesaba katar: 1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik (yalnızca yerde ve serbestken;
-        /// hareket ağ tarafında emote'u bitirir).
+        /// Emote'u da hesaba katar: 1 selam, 2 sevinç, 3 şınav, 4 yere otur, 5 uzan, 6 mekik, 7 alay, 8 fırıldak, 9 tekme,
+        /// 10 ölü taklidi (yalnızca yerde ve serbestken; hareket ağ tarafında emote'u bitirir).
         /// </summary>
         public static CharacterAnimState StateFor(CharacterAction action, bool grounded, bool celebrating, int emote)
         {
@@ -66,6 +70,10 @@ namespace Kaos.Player
                 case 4: return CharacterAnimState.SitFloor;
                 case 5: return CharacterAnimState.LieDown;
                 case 6: return CharacterAnimState.SitUps;
+                case 7: return CharacterAnimState.Taunt;
+                case 8: return CharacterAnimState.Spin;
+                case 9: return CharacterAnimState.Kick;
+                case 10: return CharacterAnimState.PlayDead;
                 default: return state;
             }
         }

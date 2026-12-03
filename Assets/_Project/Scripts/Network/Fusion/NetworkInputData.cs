@@ -22,7 +22,7 @@ namespace Kaos.Network
         public Vector2 Move;
         public NetworkButtons Buttons;
 
-        /// <summary>İstenen emote (0 = yok, 1-6).</summary>
+        /// <summary>İstenen emote (0 = yok, 1-<see cref="Kaos.Player.CharacterAnimationRules.EmoteCount"/>).</summary>
         public byte Emote;
     }
 }

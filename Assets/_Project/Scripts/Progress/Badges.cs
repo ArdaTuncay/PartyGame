@@ -71,7 +71,7 @@ namespace Kaos.Progress
         }
 
         /// <summary>Zafer pozları: emote numarası (2 sevinç, 1 selam, 3 şınav, 6 mekik).</summary>
-        public static readonly int[] VictoryPoseEmotes = { 2, 1, 3, 6 };
+        public static readonly int[] VictoryPoseEmotes = { 2, 1, 3, 6, 7, 8, 9 };
 
         /// <summary>Ağda giden ek bilgi: zafer pozu (4 bit) | unvan (8 bit, 4. bitten itibaren).</summary>
         public static int PackExtras(int pose, int titleIndex) =>

@@ -89,9 +89,18 @@ namespace Kaos.Network
                 return Kaos.Effects.EyeMood.Dizzy;
             }
 
-            return state == CharacterAnimState.Celebrate || state == CharacterAnimState.Wave
-                ? Kaos.Effects.EyeMood.Happy
-                : Kaos.Effects.EyeMood.Normal;
+            switch (state)
+            {
+                case CharacterAnimState.Celebrate:
+                case CharacterAnimState.Wave:
+                case CharacterAnimState.Taunt:
+                case CharacterAnimState.Spin:
+                    return Kaos.Effects.EyeMood.Happy;
+                case CharacterAnimState.PlayDead:
+                    return Kaos.Effects.EyeMood.Dizzy; // Ölü taklidi: gözler fırıl fırıl döner (komik "bayılma").
+                default:
+                    return Kaos.Effects.EyeMood.Normal;
+            }
         }
 
         /// <summary>Tur sonucu ekranındayız ve bu karakter turu birinci bitirdi mi? (sevinç dansı)</summary>
@@ -282,7 +291,7 @@ namespace Kaos.Network
             int emote = _body != null && _body.Object != null && _body.Object.IsValid ? _body.Emote : 0;
             if (celebrating && emote == 0 && Match.MatchManager.Instance != null && _body != null)
             {
-                // Tur birincisi kendi seçtiği zafer pozunu yapar (sevinç, selam, şınav, mekik).
+                // Tur birincisi kendi seçtiği zafer pozunu yapar (Badges.VictoryPoseEmotes).
                 emote = Match.MatchManager.Instance.ExtrasOf(_body.PlayerId).PoseEmote;
                 celebrating = emote == 2;
             }

@@ -55,7 +55,11 @@ Satış için yol haritası (rakip araştırması sonucu) 4 aşama; her aşama t
   - ✅ 3. tur (2026-12-03): ayarlar 4 sekme Genel/Ses/Görüntü/Oyun (`0552fbf`); sonuç listesi kartları `RowCard` altın/gümüş/bronz (`576de2a`); kostüm dolabı arka planı + hale + ayak gölgesi `UiGradients` (`d67313c`); ayarlar perdesi mor. E5 sayaç animasyonu zaten vardı.
   - ✅ 4. tur (2026-12-03): masa modu ada çimi + `Kaos/Water` çizgi film deniz (`ff99a58`); final podyumu (`16ba71d`); hareketli zeminler nesneye bağlı desen (`40102a1`); kalan 6 arenaya karolu zemin + KayKit dekor platformları (`2c6d443`). Artık 16 mini oyun sahnesinin hepsinde zemin cilalı (İtiş Ringi/Çöken Zemin KayKit karoları bilerek aynı). EditMode 731, PlayMode 45.
   - ✅ 5. tur (2026-12-03): sade mini oyun tanıtımı — yalnızca ad (proje sahibi isteği, `docs/kararlar/2026-12-03_sade_tanitim.md`, `07d5111`); ikonlar ayarlar/duraklatma/kostüm/Hazırım; boş kalan HUD/kart kutusu hatası düzeltildi; markalı sahne geçiş ekranı (`468ce82`); mağaza görselleri taslağı `docs/magaza/gorseller/` (`b97bade`). Birleştirme proje sahibinin testlerinden sonra (karar 2026-12-03).
-  - Kalan: efektler (👤 Kenney Particle Pack elle indirilecek, onaylı ~3 MB); eksik mağaza kareleri (İtiş Ringi, Sıcak Bomba, podyum, Maçın Anı); proje sahibinin genel görsel yorumu.
+  - ✅ 6. tur (2026-12-03/04): Kenney Particle Pack efektleri (`a116281`); lobi paneli sola + hareketten bağımsız; oynak gözler modelin gözüne oturur.
+    **4 yeni emote (2026-12-04):** 7 Alay, 8 Fırıldak, 9 Tekme, 0 Ölü Taklidi (KayKit Character Animations: Special + CombatMelee FBX, Death_A);
+    çark 10 dilim, yatay elips + arka plan karartması; 7-9 zafer pozu olarak da seçilebilir. Animator'a ekleme `KAOS > Animasyon > Emote Durumlarını Kur`
+    (tekrar çalıştırılabilir). EditMode 732/732; oyunda MCP ile denendi.
+  - Kalan: eksik mağaza kareleri (İtiş Ringi, Sıcak Bomba, podyum, Maçın Anı); proje sahibinin genel görsel yorumu.
   - E1 Yazı tipi ve tipografi: boyut basamakları (başlık/alt başlık/gövde/küçük), Bungee için kalın dış çizgi + gölge, Nunito için hafif gölge
     (TMP malzeme ön ayarları), satır aralığı, eksik "−" karakteri, uzaktan okunabilirlik, yazı boyutu ayarı
   - E2 Renk ve tema: `UITheme` genişler (ana/vurgu/başarı/uyarı, oyuncu renkleri), panel gradyanı + gölge + kenarlık,

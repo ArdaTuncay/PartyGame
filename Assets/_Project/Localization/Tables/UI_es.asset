@@ -1999,6 +1999,22 @@ MonoBehaviour:
     m_Localized: Juego
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Burla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: Giro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Patada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: Hacerse el muerto
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

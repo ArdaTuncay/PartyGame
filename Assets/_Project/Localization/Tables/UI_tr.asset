@@ -2017,6 +2017,22 @@ MonoBehaviour:
     m_Localized: Oyun
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Alay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: "F\u0131r\u0131ldak"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Tekme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: "\xD6l\xFC Taklidi"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

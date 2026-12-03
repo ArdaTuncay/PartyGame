@@ -2002,6 +2002,22 @@ MonoBehaviour:
     m_Localized: Spiel
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Verspotten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: Drehen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Tritt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: Tot stellen
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

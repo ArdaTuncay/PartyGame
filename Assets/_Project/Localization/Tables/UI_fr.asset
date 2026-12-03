@@ -2018,6 +2018,22 @@ MonoBehaviour:
     m_Localized: Jeu
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Provocation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: Toupie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Coup de pied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: Faire le mort
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1989,6 +1989,22 @@ MonoBehaviour:
     m_Localized: Gameplay
     m_Metadata:
       m_Items: []
+  - m_Id: 3280779281948675
+    m_Localized: Taunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948676
+    m_Localized: Spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948677
+    m_Localized: Kick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3280779281948678
+    m_Localized: Play Dead
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
