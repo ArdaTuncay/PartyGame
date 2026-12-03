@@ -169,6 +169,12 @@ namespace Kaos.UI
                 roundButtons[i].GetComponentInChildren<TMP_Text>().text = rounds.ToString();
             }
 
+            // Bekleme meydanında hareket paneli etkilemesin, panel ok ile gizlenebilsin (yalnızca oyunda).
+            if (Application.isPlaying && panel.GetComponent<LobbyPanelDock>() == null)
+            {
+                panel.AddComponent<LobbyPanelDock>();
+            }
+
             panel.SetActive(false);
         }
 

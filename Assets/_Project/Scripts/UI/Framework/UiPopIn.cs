@@ -15,6 +15,9 @@ namespace Kaos.UI
         private const float StartScale = 0.92f;
 
         private CanvasGroup _group;
+
+        /// <summary>Panel en fazla bu ölçekte çizilir (ör. lobi ekranı kaplamasın diye 0.85).</summary>
+        public float MaxScale { get; set; } = 1f;
         private float _startedAt = -10f;
 
         /// <summary>Animasyonun t anındaki ölçeği ve saydamlığı (testli).</summary>
@@ -72,7 +75,8 @@ namespace Kaos.UI
         private float Fit()
         {
             var parent = transform.parent as RectTransform;
-            return parent == null ? 1f : FitScale(((RectTransform)transform).rect.size, parent.rect.size, 24f);
+            float fit = parent == null ? 1f : FitScale(((RectTransform)transform).rect.size, parent.rect.size, 24f);
+            return Mathf.Min(fit, MaxScale);
         }
 
         private void Step()
