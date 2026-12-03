@@ -1,8 +1,16 @@
 # Devam planı (2026-11-27)
 
-## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (ara verildi: 2026-12-02 gece)
+## ⏭️ YENİ OTURUMDA BURADAN BAŞLA (ara verildi: 2026-12-04 gece)
 
-**DURUM:** Kodla yapılabilen her şey bitti ve push edildi (son commit `15278f4`, dal `faz-01b-fusion`). Proje sahibinin testi bekleniyor.
+**İLK İŞ (2026-12-05, proje sahibi: "yarın yapacağız") — bot hata ayıklamasının kalanı:**
+1. Son kontrol turu: bot düzeltmelerinden (`c200951`) sonra yeniden denenmeyen 9 oyunda 20 sn kısa test (scratchpad `bottest.py`,
+   oyun sırası 0,3,4,6,9,10,11,12,13: İtiş Ringi, Yankı, Gizli Av, Smaç, Tahterevalli, Kutuplar, Tepe Kralı, Kaos Futbolu, Paket Teslimatı).
+2. Sıcak Bomba: köşedeki bombayı botun oyunda aldığını gözle doğrula (şimdilik yalnızca birim testi var).
+3. Kalabalık: av botları son testte 20 sn'de kimseyi tutmadı — fazla pasif mi, daha uzun test.
+4. Smaç / Kaos Futbolu / Paket Teslimatı: bazı tutmalar 0,2 sn'de bitiyor — sebebi (rakip mi düşürüyor) incelenecek.
+5. Sonra 👤 proje sahibi oynar: bot hissi + yeni Kaos Koşusu zorluğu.
+
+**DURUM:** Kodla yapılabilen her şey bitti ve push edildi (son commit `e595efb`, dal `faz-01b-fusion`). Proje sahibinin testi bekleniyor.
 **YENİ ÖNCELİK (2026-12-02):** Aşama E — görsel cila (aşağıda E0→E7). Testler bunun yanında sürer.
 **Sıradaki adım (önerilen sıra):** 1) Proje sahibi botlarla oynar (Kaos Turnuvası kısa maç + Klasik 5 tur, yeni 4 mini oyun, T ile emote çarkı)
 ve notlarını getirir → ayarlar düzeltilir. 2) Arkadaşla 2 bilgisayarlı test (oda kodu, maç ortasında bağlantı kopup **Maça Dön**) — derleme adımları
