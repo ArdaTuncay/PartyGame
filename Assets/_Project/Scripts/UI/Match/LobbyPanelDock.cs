@@ -12,7 +12,7 @@ namespace Kaos.UI
     /// Lobi paneli (bekleme meydanında, karakter serbestçe dolaşırken) için girdi ve yerleşim kuralları (proje sahibi isteği 2026-12-03):
     /// <list type="bullet">
     /// <item>Hareket (WASD / sol analog / zıplama) paneli etkilemez: panel açıkken arayüz gezinmesi yalnızca gamepad'in sağ
-    /// analoğuyla, onay sağ analog basma (R3) ya da RB ile yapılır; klavyede panel yalnızca fareyle kullanılır.
+    /// analoğuyla, onay RB ile yapılır (R3 emote çarkını açar); klavyede panel yalnızca fareyle kullanılır.
     /// Panel kapanınca arayüzün eski girdileri geri konur.</item>
     /// <item>Panelin sağ kenarındaki ok düğmesi, Tab / sol-sağ ok tuşları ya da gamepad View düğmesi paneli sola kaydırıp gizler/açar.</item>
     /// <item>Panel ekranı kaplamasın diye en fazla <see cref="MaxPanelScale"/> boyutunda çizilir.</item>
@@ -92,8 +92,7 @@ namespace Kaos.UI
             _asset.name = "LobbyUiInput";
             InputActionMap map = _asset.AddActionMap("LobbyUI");
             _navigate = map.AddAction("LobbyNavigate", InputActionType.Value, "<Gamepad>/rightStick", expectedControlLayout: "Vector2");
-            _submit = map.AddAction("LobbySubmit", InputActionType.Button, "<Gamepad>/rightStickPress");
-            _submit.AddBinding("<Gamepad>/rightShoulder");
+            _submit = map.AddAction("LobbySubmit", InputActionType.Button, "<Gamepad>/rightShoulder"); // R3 emote çarkını açar, onay RB.
             map.Enable();
             _module.move = InputActionReference.Create(_navigate);
             _module.submit = InputActionReference.Create(_submit);

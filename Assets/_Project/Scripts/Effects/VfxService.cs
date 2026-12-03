@@ -27,7 +27,9 @@ namespace Kaos.Effects
     }
 
     /// <summary>
-    /// Görsel efekt çalıcı (F11.4): dışarıdan dosya gerektirmeden, Unity'nin parçacık sistemiyle koddan kurulan küçük efektler.
+    /// Görsel efekt çalıcı (F11.4): Unity'nin parçacık sistemiyle koddan kurulan küçük efektler. 2026-12-03: her efekt kendi
+    /// Kenney Particle Pack (CC0) dokusunu kullanır (Resources/Vfx); doku yoksa eski yumuşak daireye döner. Çarpma, elenme ve
+    /// patlamanın ikinci katmanı (yıldız / parıltı / duman) ayrı dokulu ikinci bir parçacık sistemidir.
     /// Her tür için bir parçacık sistemi tutulur; Play çağrısı o noktada bir kerelik patlama yayar (yeni nesne oluşturmaz).
     /// "Hareketi azalt" açıksa parçacık sayısı yarıya iner. Yalnızca görüntüdür, oynanışa etkisi yoktur.
     /// </summary>
@@ -35,7 +37,35 @@ namespace Kaos.Effects
     {
         private static VfxService _instance;
         private readonly Dictionary<VfxId, ParticleSystem> _systems = new Dictionary<VfxId, ParticleSystem>();
+        private readonly Dictionary<VfxId, ParticleSystem> _second = new Dictionary<VfxId, ParticleSystem>();
+        private readonly Dictionary<string, Material> _materials = new Dictionary<string, Material>();
         private Material _material;
+
+        /// <summary>Efektin ana dokusu (Resources/Vfx/kenney_*.png).</summary>
+        public static string TextureOf(VfxId id)
+        {
+            switch (id)
+            {
+                case VfxId.Dust: return "smoke_07";
+                case VfxId.Impact: return "smoke_04";
+                case VfxId.Poof: return "smoke_08";
+                case VfxId.Explosion: return "fire_01";
+                case VfxId.Crumble: return "dirt_02";
+                default: return "star_07";
+            }
+        }
+
+        /// <summary>İkinci katmanın dokusu ve rengi (yoksa null).</summary>
+        public static (string Texture, Color Color)? SecondLayerOf(VfxId id)
+        {
+            switch (id)
+            {
+                case VfxId.Impact: return ("star_06", new Color(1f, 0.92f, 0.35f));
+                case VfxId.Poof: return ("star_07", Color.white);
+                case VfxId.Explosion: return ("smoke_09", new Color(0.35f, 0.33f, 0.38f, 0.85f));
+                default: return null;
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
@@ -73,7 +103,7 @@ namespace Kaos.Effects
 
             if (!_systems.TryGetValue(id, out ParticleSystem system) || system == null)
             {
-                system = Build(id);
+                system = Build(id, TextureOf(id), false);
                 _systems[id] = system;
             }
 
@@ -94,12 +124,38 @@ namespace Kaos.Effects
             }
 
             system.Emit(emit, count);
-            if (id == VfxId.Explosion || id == VfxId.Impact)
+            (string Texture, Color Color)? layer = SecondLayerOf(id);
+            if (layer.HasValue)
             {
-                // İkinci katman: duman / yıldızlar ayrı renkle.
-                var second = new ParticleSystem.EmitParams { position = position, applyShapeToPosition = true, startColor = id == VfxId.Explosion ? new Color(0.35f, 0.33f, 0.38f, 0.8f) : new Color(1f, 0.92f, 0.35f) };
-                system.Emit(second, Mathf.Max(1, count / 2));
+                // İkinci katman: yıldızlar / parıltı / duman, kendi dokusu ve rengiyle.
+                if (!_second.TryGetValue(id, out ParticleSystem second) || second == null)
+                {
+                    second = Build(id, layer.Value.Texture, true);
+                    _second[id] = second;
+                }
+
+                var secondEmit = new ParticleSystem.EmitParams { position = position, applyShapeToPosition = true, startColor = layer.Value.Color };
+                second.Emit(secondEmit, Mathf.Max(1, count / 2));
             }
+        }
+
+        /// <summary>Dokuya özel malzeme (paylaşılır). Doku bulunamazsa ortak yumuşak daire malzemesi.</summary>
+        private Material MaterialFor(string texture)
+        {
+            if (_materials.TryGetValue(texture, out Material cached) && cached != null)
+            {
+                return cached;
+            }
+
+            Texture2D tex = Resources.Load<Texture2D>("Vfx/kenney_" + texture);
+            Material material = _material;
+            if (tex != null)
+            {
+                material = new Material(_material) { name = "Vfx_" + texture, mainTexture = tex };
+            }
+
+            _materials[texture] = material;
+            return material;
         }
 
         private static (int Count, Color Color) Spec(VfxId id)
@@ -115,15 +171,16 @@ namespace Kaos.Effects
             }
         }
 
-        private ParticleSystem Build(VfxId id)
+        private ParticleSystem Build(VfxId id, string texture, bool secondLayer)
         {
-            var go = new GameObject("Vfx_" + id);
+            var go = new GameObject("Vfx_" + id + (secondLayer ? "_2" : string.Empty));
             go.transform.SetParent(transform, false);
             var ps = go.AddComponent<ParticleSystem>();
             ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var renderer = go.GetComponent<ParticleSystemRenderer>();
-            renderer.sharedMaterial = _material;
+            renderer.sharedMaterial = MaterialFor(texture);
             renderer.renderMode = ParticleSystemRenderMode.Billboard;
+            bool cloud = texture.StartsWith("smoke") || texture.StartsWith("dirt") || texture.StartsWith("fire");
 
             ParticleSystem.MainModule main = ps.main;
             main.playOnAwake = false;
@@ -205,6 +262,25 @@ namespace Kaos.Effects
                     shape.radius = 0.3f;
                     size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 1f, 1f, 0f));
                     break;
+            }
+
+            // Kenney dokularında kenar boşluğu var: bulutlar biraz büyür ve rastgele döner (tekrar eden görünüm olmasın).
+            float sizeScale = cloud ? 1.7f : 1.3f;
+            ParticleSystem.MinMaxCurve startSize = main.startSize;
+            main.startSize = new ParticleSystem.MinMaxCurve(startSize.constantMin * sizeScale, startSize.constantMax * sizeScale);
+            main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
+            if (secondLayer)
+            {
+                // İkinci katman: yıldız/parıltı daha hızlı saçılır ve döner; duman daha yavaş yükselir.
+                ParticleSystem.RotationOverLifetimeModule spin = ps.rotationOverLifetime;
+                spin.enabled = !cloud;
+                spin.z = new ParticleSystem.MinMaxCurve(-6f, 6f);
+                if (cloud)
+                {
+                    main.startSpeed = new ParticleSystem.MinMaxCurve(0.8f, 2.2f);
+                    main.startLifetime = new ParticleSystem.MinMaxCurve(0.8f, 1.4f);
+                    main.gravityModifier = -0.1f;
+                }
             }
 
             ps.Play();
